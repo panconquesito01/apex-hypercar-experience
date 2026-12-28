@@ -1,6 +1,15 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- Mapa más grande: 93 km de calles (antes 65) y 60 % más de superficie. Dos zonas nuevas: Costa Vieja, un pueblo radial con plaza y Torre del Reloj, y Falcon Valley, con granjas, aeródromo, faro y dos pasos de montaña. Se llega por el Puente del Estuario, la Ruta 12 y la Ruta 9.
+- Seis eventos nuevos en esas zonas (30 en total).
+- Nitro nuevo: llama en la salida de escape real de cada auto, con anillos de choque, destello al abrirlo, luz sobre el piso y petardeo al soltar el gas o subir de marcha. También en rivales y en los autos de otros jugadores. La cámara y los bordes de la imagen acompañan; con movimiento reducido se atenúa.
+- Humo con volumen, chispas que rebotan y se enfrían, y terrones al salir al pasto.
+- Las calles ya no flotan: las vías sin acera tienen arcén de grava y talud hasta el terreno, de cerca y de lejos.
+- Casas, estacionamientos, patios y bodegas apoyados en el suelo, con entradas hasta la calle y garajes con volumen. Los autos estacionados ahora chocan.
+- Pasto y grava con más detalle de cerca; la hojarasca ya no son círculos naranjas.
+- Cerros y torres se ven a lo lejos, más allá de la distancia de dibujo.
+- Un talud muy parado frena al auto en vez de servirle de rampa, y chocar con un árbol en una ladera ya no lo lanza hacia arriba.
 - El HUD se adapta al tamaño y la forma de la ventana, desde 480×800 hasta 2560×1080, sin encimarse ni salirse. En ventanas verticales se reacomoda.
 - Frenos más fuertes: de 200 km/h a cero en 50–77 m según el auto (antes 88 m en el CCX), con humo, marcas y chillido.
 - Persecuciones nuevas: refuerzos con cuenta regresiva, embestidores, helicóptero, escondites, estructuras derribables, faltas y costo. Se pueden provocar desde la pausa.

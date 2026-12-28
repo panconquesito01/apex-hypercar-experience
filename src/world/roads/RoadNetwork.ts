@@ -1,5 +1,6 @@
 import { clamp } from '@/shared/random';
-import { ROADS, type RoadEdge, type RoadNode, type WorldData } from '../types';
+import { slabsOf, type Slab } from '../buildings/slabs';
+import { ROADS, SHOULDER, SHOULDER_DROP, type RoadEdge, type RoadNode, type WorldData } from '../types';
 
 export const enum Surface { Asphalt = 0, Walk = 1, Terrain = 2 }
 export interface GroundHit { y: number; nx: number; ny: number; nz: number; kind: Surface; edge: number; s: number; lat: number }
@@ -16,12 +17,18 @@ export class RoadNetwork {
   readonly nodes: RoadNode[]; readonly edges: RoadEdge[];
   readonly pts: Float32Array[];
   private start!: Uint32Array; private items!: Uint32Array; private nodeStart!: Uint32Array; private nodeItems!: Uint32Array;
+  /** Losas de parcelas (estacionamientos, patios, entradas) indexadas por celda. */
+  private readonly slabHash = new Map<number, { x: number; z: number; y: number; c: number; s: number; q: Slab }[]>();
   private readonly hc: number; private readonly hr: number;
   constructor(readonly world: WorldData, public heights: Float32Array | null) {
     this.nodes = world.nodes; this.edges = world.edges;
     this.pts = world.edges.map((e) => Float32Array.from(e.pts));
     this.hc = Math.ceil((world.cols * world.cell) / HASH) + 1; this.hr = Math.ceil((world.rows * world.cell) / HASH) + 1;
     this.buildHash();
+    for (const l of world.lots) for (const q of slabsOf(l)) {
+      const c = Math.cos(l.a), s = Math.sin(l.a), o = { x: l.x, z: l.z, y: l.y, c, s, q }, mx = l.x + q.u * c + q.v * s, mz = l.z - q.u * s + q.v * c, ex = Math.abs(q.hw * c) + Math.abs(q.hd * s), ez = Math.abs(q.hw * s) + Math.abs(q.hd * c);
+      for (let j = Math.floor((mz - ez - world.minZ) / HASH); j <= Math.floor((mz + ez - world.minZ) / HASH); j++) for (let i = Math.floor((mx - ex - world.minX) / HASH); i <= Math.floor((mx + ex - world.minX) / HASH); i++) { const k = j * this.hc + i; (this.slabHash.get(k) ?? this.slabHash.set(k, []).get(k)!).push(o); }
+    }
   }
   private buildHash(): void {
     const n = this.hc * this.hr, seg: number[][] = Array.from({ length: n }, () => []), nod: number[][] = Array.from({ length: n }, () => []);
@@ -55,6 +62,13 @@ export class RoadNetwork {
     out.tx = tx / h; out.ty = ty / h; out.tz = tz / h;
     return out;
   }
+  /** Pavimento de parcela en (x, z), con margen m; NaN si no hay. La normal queda en slabNormal. */
+  readonly slabNormal = { x: 0, z: 0 };
+  slabAt(x: number, z: number, m = 0): number {
+    let y = NaN; const list = this.slabHash.get(this.cell(x, z)); if (!list) return y;
+    for (const o of list) { const dx = x - o.x, dz = z - o.z, u = dx * o.c - dz * o.s, v = dx * o.s + dz * o.c, q = o.q; if (Math.abs(u - q.u) > q.hw + m || Math.abs(v - q.v) > q.hd + m) continue; const h = o.y + q.y0 + q.gu * u + q.gv * v; if (h > y || y !== y) { y = h; this.slabNormal.x = -(q.gu * o.c + q.gv * o.s); this.slabNormal.z = -(-q.gu * o.s + q.gv * o.c); } }
+    return y;
+  }
   terrainHeight(x: number, z: number): number {
     const H = this.heights; if (!H) return 0;
     const { minX, minZ, cell, cols, rows } = this.world;
@@ -62,16 +76,18 @@ export class RoadNetwork {
     const a = H[k]!, b = H[k + 1]!, c = H[k + cols]!, d = H[k + cols + 1]!;
     return u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v); // misma diagonal que la malla
   }
+  /** Normal de la calzada (pendiente y peralte) en el segmento que empieza en la posición k del arreglo. */
+  private tilt(edge: number, k: number, out: GroundHit): void { const p = this.pts[edge]!, dx = p[k + 4]! - p[k]!, dy = p[k + 5]! - p[k + 1]!, dz = p[k + 6]! - p[k + 2]!, l = Math.hypot(dx, dz), b = p[k + 3]!, sl = dy / l, rx = -dz / l, rz = dx / l; out.nx = -(dx / l) * sl - rx * b; out.nz = -(dz / l) * sl - rz * b; const m = Math.hypot(out.nx, 1, out.nz); out.nx /= m; out.ny = 1 / m; out.nz /= m; }
   /** Superficie transitable más alta por debajo de yRef + 1.6 m. */
   ground(x: number, z: number, yRef: number, out: GroundHit): GroundHit {
     const top = yRef + 1.6, ty = this.terrainHeight(x, z);
-    let py = -1e9, pe = -1, ps = 0, pl = 0, pn = 0, wy = -1e9, we = -1, ws = 0, wl = 0, flat = false;
+    let py = -1e9, pe = -1, ps = 0, pl = 0, pn = 0, wy = -1e9, we = -1, ws = 0, wl = 0, gy = -1e9, ge = 0, gn = 0, flat = false;
     const c = this.cell(x, z); let cn = 0;
     if (c >= 0) {
       for (let q = this.start[c]!, qe = this.start[c + 1]!; q < qe; q++) {
         const it = this.items[q]!, ei = it >> 12, k = it & 4095, p = this.pts[ei]!, i = k * 4, e = this.edges[ei]!, r = ROADS[e.cls];
         const ax = p[i]!, az = p[i + 2]!, dx = p[i + 4]! - ax, dz = p[i + 6]! - az, l2 = dx * dx + dz * dz;
-        const t = clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1), ox = x - ax - dx * t, oz = z - az - dz * t, d2 = ox * ox + oz * oz, lim = r.half + r.walk;
+        const t = clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1), ox = x - ax - dx * t, oz = z - az - dz * t, d2 = ox * ox + oz * oz, lim = r.half + (r.walk || SHOULDER);
         if (d2 > lim * lim) continue;
         // De cada calle solo cuenta su tramo más cercano: los vecinos prolongarían su peralte fuera de sitio.
         let n = 0; while (n < cn && CE[n] !== ei) n++; if (n === cn) { if (cn === CE.length) continue; cn++; } else if (d2 >= CD[n]!) continue;
@@ -81,6 +97,7 @@ export class RoadNetwork {
       for (let n = 0; n < cn; n++) {
         const ei = CE[n]!, e = this.edges[ei]!, y = CY[n]!, d = Math.sqrt(CD[n]!);
         if (d <= ROADS[e.cls].half) { if (y <= top && y > py) { py = y; pe = ei; ps = (CK[n]! + CT[n]!) * e.step; pl = CL[n]!; pn = CK[n]! * 4; flat = false; } }
+        else if (!ROADS[e.cls].walk) { const q = y - (SHOULDER_DROP * (d - ROADS[e.cls].half)) / SHOULDER; if (q <= top && q > gy) { gy = q; ge = ei; gn = CK[n]! * 4; } }
         else if (y + WALK_H <= top && y + WALK_H > wy) { wy = y + WALK_H; we = ei; ws = (CK[n]! + CT[n]!) * e.step; wl = CL[n]!; }
       }
       for (let q = this.nodeStart[c]!, qe = this.nodeStart[c + 1]!; q < qe; q++) {
@@ -88,11 +105,13 @@ export class RoadNetwork {
         if (nd.y <= top && nd.y > py - 0.05 && inPoly(nd.poly, x, z)) { py = Math.max(py, nd.y); flat = true; if (pe < 0) pe = nd.edges[0]!; }
       }
     }
+    const slab = py > -1e8 ? NaN : this.slabAt(x, z); if (slab <= top && slab > wy) { const n = this.slabNormal, m = Math.hypot(n.x, 1, n.z); out.y = slab; out.kind = Surface.Walk; out.edge = -1; out.s = 0; out.lat = 0; out.nx = n.x / m; out.ny = 1 / m; out.nz = n.z / m; return out; }
+    if (py < -1e8 && gy > wy && gy > ty - 0.02) { out.y = gy; out.kind = Surface.Terrain; out.edge = -1; out.s = 0; out.lat = 0; this.tilt(ge, gn, out); return out; }
     out.nx = 0; out.ny = 1; out.nz = 0;
     const road = py > -1e8 && py > wy - 1, best = road ? py : wy;
     // El terreno excavado queda bajo la calzada; solo gana si realmente está encima (fuera de la vía) y es alcanzable.
     if (best > -1e8 && (road || !(ty <= top && ty > best + 0.6))) {
-      if (road) { out.y = py; out.kind = Surface.Asphalt; out.edge = pe; out.s = ps; out.lat = pl; if (!flat) { const p = this.pts[pe]!, dx = p[pn + 4]! - p[pn]!, dy = p[pn + 5]! - p[pn + 1]!, dz = p[pn + 6]! - p[pn + 2]!, l = Math.hypot(dx, dz), b = p[pn + 3]!, sl = dy / l, rx = -dz / l, rz = dx / l; out.nx = -(dx / l) * sl - rx * b; out.nz = -(dz / l) * sl - rz * b; const m = Math.hypot(out.nx, 1, out.nz); out.nx /= m; out.ny = 1 / m; out.nz /= m; } }
+      if (road) { out.y = py; out.kind = Surface.Asphalt; out.edge = pe; out.s = ps; out.lat = pl; if (!flat) this.tilt(pe, pn, out); }
       else { out.y = wy; out.kind = Surface.Walk; out.edge = we; out.s = ws; out.lat = wl; }
       return out;
     }

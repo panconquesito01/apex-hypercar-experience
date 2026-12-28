@@ -18,12 +18,18 @@ export interface RoadEdge {
   pts: number[]; step: number; length: number; trimA: number; trimB: number;
   tunnels: [number, number][]; bridges: [number, number][];
 }
-export type LotKind = 'tower' | 'midrise' | 'shop' | 'warehouse' | 'house' | 'hotel' | 'parking' | 'tank' | 'yard' | 'crane' | 'garage';
-export interface Lot { x: number; z: number; y: number; a: number; w: number; d: number; h: number; kind: LotKind; seed: number; district: DistrictId }
+export type LotKind = 'tower' | 'midrise' | 'shop' | 'warehouse' | 'house' | 'hotel' | 'parking' | 'tank' | 'yard' | 'crane' | 'garage' | 'lighthouse';
+export interface Lot {
+  x: number; z: number; y: number; a: number; w: number; d: number; h: number; kind: LotKind; seed: number; district: DistrictId;
+  /** Retiro desde el frente (-Z local) hasta la acera; f: cota de la acera respecto al borde frontal del solar; sx, sz: inclinación del solar. */
+  b?: number; f?: number; sx?: number; sz?: number;
+}
 export interface WorldData {
   version: number; seed: number; minX: number; minZ: number; cell: number; cols: number; rows: number; heightBase: number; heightScale: number;
   nodes: RoadNode[]; edges: RoadEdge[]; lots: Lot[]; spawn: { edge: number; s: number }; garage: { x: number; z: number; edge: number; s: number };
 }
+/** Arcén de grava de las vías sin acera (m) y su caída hasta el borde exterior. */
+export const SHOULDER = 1.3, SHOULDER_DROP = 0.08;
 export const CHUNK = 128;
 export const SEA_LEVEL = 0;
 /** Offset lateral (hacia la derecha del sentido a→b) del centro de un carril; index 0 = interior. */

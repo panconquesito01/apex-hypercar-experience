@@ -22,7 +22,8 @@ export class VisibilityManager {
   update(cam: THREE.PerspectiveCamera, drawDistance: number): void {
     if (this.frozen) return; const t0 = performance.now(), st = this.stats, S = this.s; st.visible = st.frustum = st.occlusion = st.distance = 0; this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const p = cam.position; this.horizon.fill(-1e9); this.list.length = 0; this.near.length = 0;
     for (const b of this.blockers) { b.d = Math.hypot(b.x - p.x, b.z - p.z); if (b.d < 330 && b.d > b.r + 6) this.near.push(b); } this.near.sort((a, b) => a.d - b.d);
-    for (const s of S.sectors.values()) if (s.dist < drawDistance) this.list.push(s); else { st.distance++; this.set(s, false, false, false); }
+    // Más allá del alcance solo quedan las siluetas altas (cerros y torres), o todo cuando se mira desde una altura.
+    for (const s of S.sectors.values()) if (s.dist < drawDistance || (s.dist < drawDistance * 2.6 && (s.top > 52 || p.y > 48))) this.list.push(s); else { st.distance++; this.set(s, false, false, false); }
     this.list.sort((a, b) => a.dist - b.dist); let k = 0, dirty = false;
     for (const s of this.list) {
       const dn = Math.hypot(Math.max(0, Math.abs(s.x - p.x) - 64), Math.max(0, Math.abs(s.z - p.z) - 64));

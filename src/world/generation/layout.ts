@@ -1,7 +1,7 @@
 import type { DistrictId } from '@/shared/contracts';
 import { noise2 } from '@/shared/random';
 import type { RoadClass } from '../types';
-import { coastZ, districtAt } from './natural';
+import { coastZ, districtAt, OLDTOWN } from './natural';
 
 export interface DraftNode { x: number; z: number; kind: 'junction' | 'merge' | 'end' }
 export interface DraftEdge { a: number; b: number; cls: RoadClass; name: string; via: [number, number][]; elevated: boolean; district: DistrictId; raw?: boolean }
@@ -100,7 +100,8 @@ export function buildLayout(): Layout {
   L.edge('h0,0', 'e0', 'avenue', 'Av. de los Muelles', [[985, -120], [1010, -340]]);
   L.node('r1', 1010, -1990); L.node('r2', -420, -2080); L.node('r3', -2290, -760); L.node('r4', -2280, 560);
   const R9 = 'Ruta 9 Panorámica';
-  L.edge('e0', 'r1', 'highway', R9, [[1260, -575], [1560, -640], [1780, -800], [1880, -1060], [1850, -1340], [1740, -1590], [1560, -1800], [1300, -1940]]);
+  L.node('r5', 1880, -1060); L.node('r6', 1560, -1800);
+  L.edge('e0', 'r5', 'highway', R9, [[1260, -575], [1560, -640], [1780, -800]]); L.edge('r5', 'r6', 'highway', R9, [[1850, -1340], [1740, -1590]]); L.edge('r6', 'r1', 'highway', R9, [[1300, -1940]]);
   L.edge('r1', 'r2', 'highway', R9, [[780, -2040], [520, -2085], [240, -2100], [-80, -2085]]);
   L.edge('r2', 'r3', 'highway', R9, [[-760, -2070], [-1150, -2070], [-1540, -2010], [-1870, -1850], [-2120, -1600], [-2260, -1290], [-2310, -1010]]);
   L.edge('r3', 'r4', 'highway', R9, [[-2270, -480], [-2250, -160], [-2270, 180]]);
@@ -110,5 +111,36 @@ export function buildLayout(): Layout {
   L.edge('n0', 'r2', 'mountain', 'Paso del Cóndor', [[-230, -900], [-330, -1010], [-480, -1040], [-560, -1140], [-470, -1250], [-310, -1270], [-230, -1380], [-300, -1500], [-460, -1540], [-590, -1630], [-560, -1770], [-440, -1850], [-400, -1960]]);
   L.edge('n1', 'r1', 'mountain', 'Garganta del Eco', [[500, -920], [620, -1010], [760, -1030], [840, -1130], [760, -1240], [620, -1290], [590, -1420], [700, -1520], [860, -1540], [960, -1640], [920, -1770], [980, -1880]]);
   L.edge('g1,0', 'n0', 'mountain', 'Balcón Norte', [[-1240, -720], [-1080, -830], [-900, -820], [-740, -900], [-560, -850], [-390, -800]]);
+  // --- COSTA VIEJA: plaza, tres anillos y ocho radios ---
+  const { x: tx, z: tz } = OLDTOWN, rr = [125, 300, 480], oldName = ['Calle del Reloj', 'Calle de los Faroles', 'Ronda Vieja'], spoke = ['Levante', 'del Faro', 'Real', 'de las Redes', 'del Puente', 'del Molino', 'del Convento', 'de la Feria'];
+  const polar = (r: number, q: number): [number, number] => { const a = (q * Math.PI) / 4 + (r < 200 ? 0.12 : 0), w = r > 400 ? 0 : 7 * Math.sin(q * 2.3 + r); return [tx + (r + w) * Math.cos(a), tz + (r + w) * Math.sin(a)]; };
+  const cut = new Set(['r1,1', 'r1,6', 's0,3', 's0,7', 's1,0', 's1,5']);
+  rr.forEach((r, i) => { for (let k = 0; k < 8; k++) L.node(`t${i},${k}`, ...polar(r, k)); });
+  rr.forEach((r, i) => { for (let k = 0; k < 8; k++) {
+    if (!cut.has(`r${i},${k}`)) L.edge(`t${i},${k}`, `t${i},${(k + 1) % 8}`, i === 2 ? 'avenue' : 'street', oldName[i]!, [0.25, 0.5, 0.75].map((t) => polar(r, k + t)));
+    if (i < 2 && !cut.has(`s${i},${k}`)) L.edge(`t${i},${k}`, `t${i + 1},${k}`, k % 4 === 2 ? 'avenue' : 'street', `Calle ${spoke[k]!}`);
+  } });
+  const COSTA = 'Costanera Vieja', cliff = (a: number, b: number, off = 78): [number, number][] => { const n = Math.max(2, Math.round((b - a) / 90)); return Array.from({ length: n - 1 }, (_, k) => { const x = a + ((b - a) * (k + 1)) / n; return [x, coastZ(x) - off]; }); };
+  [2690, 3060, 3450].forEach((x, i) => L.node(`q${i}`, x, coastZ(x) - 78));
+  L.edge('q0', 'q1', 'coastal', COSTA, cliff(2690, 3060)); L.edge('q1', 'q2', 'coastal', COSTA, cliff(3060, 3450));
+  L.edge('t2,3', 'q0', 'street', 'Bajada de las Redes'); L.edge('t2,2', 'q1', 'avenue', 'Calle Real'); L.edge('t2,1', 'q2', 'street', 'Bajada del Faro');
+  // --- Puente del Estuario, Autopista del Este, Ruta 12 y FALCON VALLEY ---
+  L.node('s0', 2420, -985); L.node('s1', 3240, -960); L.node('s2', 4770, -790); L.node('s3', 4830, -330); L.node('s4', 4700, coastZ(4700) - 95); L.node('r7', 3300, -2080); L.node('a0', 3560, -330); L.node('a1', 4520, -470);
+  L.edge('h3,1', 't2,4', 'highway', 'Puente del Estuario', [[1800, 318], [2000, 330], [2235, 335], [2440, 331]]);
+  L.edge('t2,0', 's3', 'highway', 'Autopista del Este', [[3720, 325], [3960, 240], [4230, 60], [4520, -90], [4720, -210]]);
+  L.edge('q2', 's4', 'coastal', COSTA, cliff(3450, 4700, 88));
+  L.edge('s4', 's3', 'coastal', 'Punta del Faro', [[4850, 780], [4905, 520], [4870, 230], [4900, -60]]);
+  const R12 = 'Ruta 12 del Valle';
+  L.edge('r5', 's0', 'highway', R12, [[2060, -1035], [2240, -965]]); L.edge('s0', 's1', 'highway', R12, [[2690, -1035], [2970, -930]]);
+  L.edge('s1', 's2', 'highway', R12, [[3560, -1040], [3950, -975], [4330, -1010], [4620, -930]]); L.edge('s2', 's3', 'highway', R12, [[4850, -560]]);
+  L.edge('r6', 'r7', 'highway', 'Ruta 9 Norte', [[1800, -1960], [2150, -2060], [2700, -2105]]);
+  L.edge('r7', 's2', 'highway', 'Ruta 9 Norte', [[3850, -2075], [4350, -1960], [4690, -1680], [4800, -1320], [4800, -1010]]);
+  L.edge('s1', 'r7', 'mountain', 'Paso del Halcón', [[3200, -1090], [3090, -1180], [3130, -1310], [3290, -1370], [3400, -1480], [3330, -1610], [3180, -1680], [3170, -1820], [3270, -1930]]);
+  L.edge('t2,6', 's1', 'mountain', 'Camino del Halcón', [[3075, -300], [2980, -430], [3090, -570], [3240, -690], [3200, -830]]);
+  L.edge('t2,5', 's0', 'mountain', 'Vía del Molino', [[2640, -130], [2490, -270], [2590, -450], [2520, -620], [2390, -740], [2440, -870]]);
+  L.edge('t2,7', 'a0', 'avenue', 'Av. del Aeródromo', [[3480, -130]]);
+  L.edge('a0', 'a1', 'highway', 'Pista del Aeródromo', [0.2, 0.4, 0.6, 0.8].map((t) => [3560 + 960 * t, -330 - 140 * t] as [number, number]));
+  L.edge('a1', 's3', 'mountain', 'Camino del Aeródromo', [[4640, -440], [4740, -350]]);
+  L.edge('a1', 's2', 'mountain', 'Camino de las Eras', [[4560, -590], [4680, -690]]);
   return L;
 }

@@ -3,7 +3,7 @@ import type { ActionId, DistrictId, EventInfo, MarkId, Profile, QualityPreset, R
 
 export const KIND: Record<RaceKind, string> = { circuit: 'Circuito', sprint: 'Sprint', timetrial: 'Contrarreloj', elimination: 'Eliminación', speedtrap: 'Radares', drift: 'Derrape', evasion: 'Evasión', drag: 'Arrancones', toll: 'Peajes' };
 export const KIND_CODE: Record<RaceKind, string> = { circuit: 'CIR', sprint: 'SPR', timetrial: 'CRO', elimination: 'ELI', speedtrap: 'RAD', drift: 'DER', evasion: 'EVA', drag: 'ARR', toll: 'PEA' };
-export const DISTRICT: Record<DistrictId, string> = { central: 'Centro', harbor: 'Puerto', heights: 'Las Alturas', ridge: 'La Sierra', expressway: 'Autopista', oceanfront: 'Costanera' };
+export const DISTRICT: Record<DistrictId, string> = { central: 'Centro', harbor: 'Puerto', heights: 'Las Alturas', ridge: 'La Sierra', expressway: 'Autopista', oceanfront: 'Costanera', oldtown: 'Costa Vieja', valley: 'El Valle' };
 export const WEATHER: Record<WeatherKind, string> = { clear: 'Despejado', cloudy: 'Nublado', rain: 'Lluvia', storm: 'Tormenta', fog: 'Niebla' };
 export const PRESET: Record<QualityPreset, string> = { auto: 'Automático', low: 'Bajo', medium: 'Medio', high: 'Alto', ultra: 'Ultra', custom: 'Personalizado' };
 export const FINISH: Record<VehicleBuild['finish'], string> = { gloss: 'Brillante', metallic: 'Metálico', satin: 'Satinado', matte: 'Mate' };

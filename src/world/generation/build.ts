@@ -2,9 +2,10 @@ import type { DistrictId } from '@/shared/contracts';
 import { clamp, hash2, lerp, Rng, smoothstep } from '@/shared/random';
 import { ROADS, type Lot, type LotKind, type RoadEdge, type RoadNode, type WorldData } from '../types';
 import { computeTrims, junctionShape } from '../roads/junctions';
-import { newPoint, RoadNetwork } from '../roads/RoadNetwork';
+import { newPoint, RoadNetwork, WALK_H } from '../roads/RoadNetwork';
 import { buildLayout, type DraftEdge } from './layout';
-import { BOUNDS, districtAt, erode, naturalHeight } from './natural';
+import { DRIVE_U, slabsOf } from '../buildings/slabs';
+import { BOUNDS, coastZ, districtAt, erode, naturalHeight, OLDTOWN } from './natural';
 
 const CELL = 4, STEP = 6;
 function spline(ctrl: [number, number][]): { x: number[]; z: number[]; len: number } {
@@ -32,7 +33,7 @@ export function buildWorld(seed: number, log: (s: string) => void): { world: Wor
   const C2 = CELL * 2, c2 = (cols - 1) / 2 + 1, r2 = (rows - 1) / 2 + 1, low = new Float32Array(c2 * r2);
   for (let j = 0; j < r2; j++) for (let i = 0; i < c2; i++) low[j * c2 + i] = naturalHeight(BOUNDS.minX + i * C2, BOUNDS.minZ + j * C2);
   const rng = new Rng(seed);
-  erode(low, c2, r2, C2, 260000, () => rng.next(), (i) => { const z = BOUNDS.minZ + Math.floor(i / c2) * C2, x = BOUNDS.minX + (i % c2) * C2; return Math.max(smoothstep(-820, -1150, z), smoothstep(2060, 2200, x), smoothstep(-2460, -2620, x), 0.25 * smoothstep(-900, -1300, x) * smoothstep(500, 200, z)); });
+  erode(low, c2, r2, C2, 260000, () => rng.next(), (i) => { const z = BOUNDS.minZ + Math.floor(i / c2) * C2, x = BOUNDS.minX + (i % c2) * C2; return Math.max(smoothstep(-820, -1150, z), smoothstep(5100, 5260, x), smoothstep(-2460, -2620, x), 0.25 * smoothstep(-900, -1300, x) * smoothstep(500, 200, z)); });
   log('relieve erosionado');
   const H = new Float32Array(cols * rows);
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const a = Math.min(c2 - 2, i >> 1), b = Math.min(r2 - 2, j >> 1), u = i / 2 - a, v = j / 2 - b, k = b * c2 + a; H[j * cols + i] = lerp(lerp(low[k]!, low[k + 1]!, u), lerp(low[k + c2]!, low[k + c2 + 1]!, u), v); }
@@ -55,6 +56,7 @@ export function buildWorld(seed: number, log: (s: string) => void): { world: Wor
     for (let p = 0; p < passes; p++) { let prev = y[0]!; for (let k = 1; k < n - 1; k++) { const c = y[k]!; y[k] = c * 0.5 + (prev + y[k + 1]!) * 0.25; prev = c; } set(); }
     const m = ROADS[d.cls].maxSlope * ds;
     for (let p = 0; p < 300; p++) { for (let k = 1; k < n; k++) if (!fixed[k]) y[k] = clamp(y[k]!, y[k - 1]! - m, y[k - 1]! + m); for (let k = n - 2; k > 0; k--) if (!fixed[k]) y[k] = clamp(y[k]!, y[k + 1]! - m, y[k + 1]! + m); }
+    if (d.name === 'Puente del Estuario') for (let k = 0; k < n; k++) y[k]! += 9.5 * Math.sin((Math.PI * clamp((k * ds - 60) / (len - 120), 0, 1))) ** 2; // arco para que pasen los barcos
     for (let p = 0; p < 4; p++) { let prev = y[0]!; for (let k = 1; k < n - 1; k++) { const c = y[k]!; y[k] = c * 0.5 + (prev + y[k + 1]!) * 0.25; prev = c; } set(); }
     return y;
   };
@@ -87,7 +89,7 @@ export function buildWorld(seed: number, log: (s: string) => void): { world: Wor
   const runs = (e: RoadEdge, f: (k: number) => boolean, min: number, pad: number): [number, number][] => { const out: [number, number][] = [], n = e.pts.length / 4; let s = -1; for (let k = 0; k <= n; k++) { const v = k < n && f(k); if (v && s < 0) s = k; if (!v && s >= 0) { const a = s * e.step - pad, b = (k - 1) * e.step + pad, l = out[out.length - 1]; if (l && a - l[1] < 40) l[1] = b; else out.push([a, b]); s = -1; } } return out.filter((r) => r[1] - r[0] >= min && r[0] > 30 && r[1] < e.length - 30); };
   for (const e of edges) if (!e.elevated && (e.cls === 'highway' || e.cls === 'mountain')) { const over = (k: number): number => nat(e.pts[k * 4]!, e.pts[k * 4 + 2]!) - e.pts[k * 4 + 1]!; e.tunnels = runs(e, (k) => over(k) > 13, 36, 0); e.bridges = runs(e, (k) => over(k) < -8, 20, 0); }
   // Excavación del terreno.
-  const hard = new Float32Array(H.length).fill(1e9), sw = new Float32Array(H.length), sy = new Float32Array(H.length), inf = new Float32Array(H.length);
+  const hard = new Float32Array(H.length).fill(1e9), sw = new Float32Array(H.length), sy = new Float32Array(H.length), inf = new Float32Array(H.length), edge = new Float32Array(H.length).fill(1e9), cap = new Float32Array(H.length).fill(1e9);
   for (const e of edges) {
     const r = ROADS[e.cls], p = e.pts, city = r.walk > 0, W = city ? 26 : 48, reach = r.half + r.walk + W, skip = [...e.tunnels, ...e.bridges];
     for (let k = 0; k + 1 < p.length / 4; k++) {
@@ -98,7 +100,8 @@ export function buildWorld(seed: number, log: (s: string) => void): { world: Wor
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
         const x = BOUNDS.minX + i * CELL, z = BOUNDS.minZ + j * CELL, t = clamp(((x - x0) * dx + (z - z0) * dz) / l2, 0, 1), ox = x - x0 - dx * t, oz = z - z0 - dz * t, d = Math.hypot(ox, oz), ed = d - r.half - r.walk; if (ed > W) continue;
         const lat = (-dz * ox + dx * oz >= 0 ? d : -d), y = p[o + 1]! + (p[o + 5]! - p[o + 1]!) * t + p[o + 3]! * clamp(lat, -r.half, r.half), q = j * cols + i;
-        if (ed < (city ? 0.6 : 2.2)) hard[q] = Math.min(hard[q]!, y - (city ? 0.4 : 0.5));
+        if (ed < (city ? 0.6 : 2.2)) hard[q] = Math.min(hard[q]!, y - (city ? (ed + r.walk > 0.9 ? 0 : 0.4) : ed > 0.4 ? 0.16 : 0.42));
+        if (ed < edge[q]!) edge[q] = ed; if (ed < 7) cap[q] = Math.min(cap[q]!, y + (city ? 0.1 : -0.1) + Math.max(0, ed - 1) * 0.3);
         const w = 1 / (1 + Math.max(0, ed)) ** 3; sw[q]! += w; sy[q]! += w * (y + (city ? 0.12 : -0.12)); inf[q] = Math.max(inf[q]!, 1 - smoothstep(city ? 4 : 3, W, ed));
       }
     }
@@ -110,7 +113,7 @@ export function buildWorld(seed: number, log: (s: string) => void): { world: Wor
     const j0 = Math.floor((n.z - 50 - BOUNDS.minZ) / CELL), i0 = Math.floor((n.x - 50 - BOUNDS.minX) / CELL); for (let j = Math.max(0, j0); j < Math.min(rows, j0 + 26); j++) for (let i = Math.max(0, i0); i < Math.min(cols, i0 + 26); i++) { const x = BOUNDS.minX + i * CELL, z = BOUNDS.minZ + j * CELL, q = j * cols + i; if (H[q]! <= n.y - 0.35) continue; for (const [a, b] of [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3], [4, 4], [-4, -4], [4, -4], [-4, 4]]) if (polyHas(n.poly, x + a!, z + b!)) { H[q] = Math.min(H[q]!, n.y - 0.4); break; } } }
   log(`red vial: ${nodes.length} nodos, ${edges.length} tramos, ${(edges.reduce((a, e) => a + e.length, 0) / 1000).toFixed(1)} km`);
   net = new RoadNetwork(world, H);
-  world.lots = placeLots(net, seed); log(`${world.lots.length} parcelas`);
+  world.lots = placeLots(net, seed); levelLots(world.lots, H, cols, rows, edge, cap, hard); net = new RoadNetwork(world, H); log(`${world.lots.length} parcelas`);
   const start = edges.find((e) => e.name === 'Av. Meridian' && nodes[e.a]!.z > 100)!; world.spawn = { edge: start.id, s: start.length * 0.35 };
   const ge = edges.find((e) => e.name === 'Av. Bahía' && nodes[e.a]!.x > -240)!; const gp = net.pointAt(ge.id, ge.length / 2, newPoint()); world.garage = { x: gp.x, z: gp.z, edge: ge.id, s: ge.length / 2 };
   for (const e of edges) e.pts = e.pts.map((v, i) => (i % 4 === 3 ? Math.round(v * 1e4) / 1e4 : Math.round(v * 1e3) / 1e3));
@@ -118,7 +121,7 @@ export function buildWorld(seed: number, log: (s: string) => void): { world: Wor
 }
 /** Abre valles en torno a las carreteras de montaña; fuera quedan solo los túneles deseados. */
 function openPasses(edges: DraftEdge[], sp: { x: number[]; z: number[]; len: number }[], H: Float32Array, cols: number, rows: number): void {
-  const keep = (name: string, x: number): boolean => (name.startsWith('Ruta 9') && x > 290 && x < 560) || (name === 'Garganta del Eco' && x > 700 && x < 800);
+  const keep = (name: string, x: number): boolean => name.startsWith('Puente') || (name.startsWith('Ruta 9') && ((x > 290 && x < 560) || (x > 2330 && x < 2570))) || (name === 'Garganta del Eco' && x > 700 && x < 800);
   const at = (x: number, z: number): number => H[clamp(Math.round((z - BOUNDS.minZ) / CELL), 0, rows - 1) * cols + clamp(Math.round((x - BOUNDS.minX) / CELL), 0, cols - 1)]!;
   const target = new Float32Array(H.length), weight = new Float32Array(H.length), infl = new Float32Array(H.length);
   edges.forEach((d, i) => {
@@ -137,23 +140,58 @@ function openPasses(edges: DraftEdge[], sp: { x: number[]; z: number[]; len: num
 }
 function polyHas(p: number[], x: number, z: number): boolean { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if (p[i + 1]! > z !== p[j + 1]! > z && x < ((p[j]! - p[i]!) * (z - p[i + 1]!)) / (p[j + 1]! - p[i + 1]!) + p[i]!) c = !c; return c; }
 
+/** Nivela el terreno bajo cada parcela y su frente, y lo funde con la ladera: nada queda en el aire ni enterrado. */
+function levelLots(lots: Lot[], H: Float32Array, cols: number, rows: number, edge: Float32Array, cap: Float32Array, hard: Float32Array): void {
+  const sw = new Float32Array(H.length), sy = new Float32Array(H.length), inf = new Float32Array(H.length);
+  for (const l of lots) {
+    if (l.kind === 'crane') continue;
+    const c = Math.cos(l.a), s = Math.sin(l.a), b = l.b ?? 0, sx = l.sx ?? 0, sz = l.sz ?? 0, flat = 4.6, blend = l.kind === 'house' ? 11 : 7, R = Math.hypot(l.w, l.d + b * 2) / 2 + flat + blend, drop = l.kind === 'parking' || l.kind === 'yard' ? 0.1 : 0.03;
+    // Con el retiro muy largo solo se allana el carril de acceso, no toda la manzana.
+    const lane = b > 20 ? 4 : l.w / 2, front = -l.d / 2;
+    for (let j = Math.max(0, Math.ceil((l.z - R - BOUNDS.minZ) / CELL)); j <= Math.min(rows - 1, Math.floor((l.z + R - BOUNDS.minZ) / CELL)); j++) for (let i = Math.max(0, Math.ceil((l.x - R - BOUNDS.minX) / CELL)); i <= Math.min(cols - 1, Math.floor((l.x + R - BOUNDS.minX) / CELL)); i++) {
+      const dx = BOUNDS.minX + i * CELL - l.x, dz = BOUNDS.minZ + j * CELL - l.z, u = dx * c - dz * s, v = dx * s + dz * c;
+      let o = Math.hypot(Math.max(0, Math.abs(u) - l.w / 2), Math.max(0, Math.abs(v) - l.d / 2)), y = l.y + sx * clamp(u, -l.w / 2 - flat, l.w / 2 + flat) + sz * clamp(v, front - flat, l.d / 2 + flat) - drop;
+      if (b > 0.5 && v < front) { const oy = Math.hypot(Math.max(0, Math.abs(u) - lane), Math.max(0, front - b - v)); if (oy <= o) { o = oy; y = l.y + sz * front + ((l.f ?? 0) - 0.05) * clamp((front - v) / b, 0, 1) - drop; } }
+      if (o >= flat + blend) continue; const q = j * cols + i, w = 1 / (0.35 + o) ** 3;
+      sw[q]! += w; sy[q]! += w * y; inf[q] = Math.max(inf[q]!, 1 - smoothstep(flat, flat + blend, o));
+    }
+  }
+  for (let q = 0; q < H.length; q++) { if (!inf[q]) continue; H[q] = Math.min(lerp(H[q]!, sy[q]! / sw[q]!, inf[q]! * smoothstep(0, 2.5, edge[q]!)), Math.max(cap[q]!, H[q]!)); if (hard[q]! < 1e8) H[q] = Math.min(H[q]!, hard[q]!); }
+  // El césped nunca asoma por encima de un pavimento: baja los vértices que tocan cada losa.
+  for (const l of lots) for (const p of slabsOf(l)) {
+    const c = Math.cos(l.a), s = Math.sin(l.a), mx = l.x + p.u * c + p.v * s, mz = l.z - p.u * s + p.v * c, R = Math.hypot(p.hw, p.hd) + 6;
+    for (let j = Math.max(0, Math.ceil((mz - R - BOUNDS.minZ) / CELL)); j <= Math.min(rows - 1, Math.floor((mz + R - BOUNDS.minZ) / CELL)); j++) for (let i = Math.max(0, Math.ceil((mx - R - BOUNDS.minX) / CELL)); i <= Math.min(cols - 1, Math.floor((mx + R - BOUNDS.minX) / CELL)); i++) {
+      const dx = BOUNDS.minX + i * CELL - l.x, dz = BOUNDS.minZ + j * CELL - l.z, u = dx * c - dz * s, v = dx * s + dz * c, a = Math.abs(u - p.u) - p.hw, b = Math.abs(v - p.v) - p.hd; if (Math.max(a, b) > 4.2) continue;
+      const q = j * cols + i; H[q] = Math.min(H[q]!, l.y + p.y0 + p.gu * u + p.gv * v - 0.07);
+    }
+  }
+}
+
 /** Parcelas a ambos lados de cada calle, sin invadir vías ni otras parcelas (SAT). */
 function placeLots(net: RoadNetwork, seed: number): Lot[] {
   const lots: Lot[] = [], grid = new Map<number, number[]>(), gk = (x: number, z: number): number => Math.floor((x + 4000) / 64) * 1000 + Math.floor((z + 4000) / 64);
   const corners = (l: Lot, g = 0): [number, number][] => { const c = Math.cos(l.a), s = Math.sin(l.a), w = l.w / 2 + g, d = l.d / 2 + g; return ([[-w, -d], [w, -d], [w, d], [-w, d]] as const).map(([u, v]) => [l.x + u * c + v * s, l.z - u * s + v * c]); };
   const sat = (A: [number, number][], B: [number, number][]): boolean => { for (const P of [A, B]) for (let i = 0; i < 2; i++) { const nx = P[i + 1]![1] - P[i]![1], nz = P[i]![0] - P[i + 1]![0]; let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (const p of A) { const d = p[0] * nx + p[1] * nz; a0 = Math.min(a0, d); a1 = Math.max(a1, d); } for (const p of B) { const d = p[0] * nx + p[1] * nz; b0 = Math.min(b0, d); b1 = Math.max(b1, d); } if (a1 < b0 || b1 < a0) return false; } return true; };
-  const tryAdd = (l: Lot, gap: number): boolean => {
+  /** Accesos que ninguna parcela puede tapar. */
+  const lanes: [number, number][][] = [], T = newPoint();
+  const tryAdd = (l: Lot, gap: number, seat: () => void): boolean => {
     const C = corners(l), G = corners(l, gap);
     for (let i = 0; i < 4; i++) { const a = C[i]!, b = C[(i + 1) % 4]!, n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5); for (let k = 0; k < n; k++) { const x = lerp(a[0], b[0], k / n), z = lerp(a[1], b[1], k / n); if (net.clearance(x, z) < 0.4 || net.inJunction(x, z) >= 0) return false; } }
     if (net.clearance(l.x, l.z) < 0.4) return false;
-    const hs = C.map((p) => net.terrainHeight(p[0], p[1])); if (Math.max(...hs) - Math.min(...hs) > (l.kind === 'house' ? 4.5 : 3) || Math.min(...hs) < 2) return false;
+    const hs = C.map((p) => net.terrainHeight(p[0], p[1])); if (Math.max(...hs) - Math.min(...hs) > (l.kind === 'house' ? 5.5 : 3.2) || Math.min(...hs) < 2) return false;
     const R = Math.hypot(l.w, l.d) / 2 + 40; for (let gx = -1; gx <= 1; gx++) for (let gz = -1; gz <= 1; gz++) for (const i of grid.get(gk(l.x + gx * 64, l.z + gz * 64)) ?? []) { const o = lots[i]!; if (Math.hypot(o.x - l.x, o.z - l.z) < R + Math.hypot(o.w, o.d) / 2 && sat(G, corners(o))) return false; }
-    l.y = Math.round(Math.max(...hs) * 100) / 100; for (const k of ['x', 'z', 'a', 'w', 'd', 'h'] as const) l[k] = Math.round(l[k] * 1000) / 1000;
+    if (lanes.some((q) => Math.hypot(q[0]![0] - l.x, q[0]![1] - l.z) < R + 40 && sat(C, q))) return false;
+    seat(); const b = l.b ?? 0;
+    if (l.kind === 'parking' && b > 20) { // aparcamiento interior: necesita un acceso libre desde la calle
+      const cc = Math.cos(l.a), ss = Math.sin(l.a), q = ([[-4.5, -l.d / 2 - b + 1], [4.5, -l.d / 2 - b + 1], [4.5, -l.d / 2], [-4.5, -l.d / 2]] as const).map(([u, v]): [number, number] => [l.x + u * cc + v * ss, l.z - u * ss + v * cc]);
+      if (Math.abs(l.f ?? 0) > b * 0.09 || lots.some((o) => Math.hypot(o.x - l.x, o.z - l.z) < R + b + 40 && sat(q, corners(o)))) return false; lanes.push(q);
+    }
+    for (const k of ['x', 'z', 'a', 'w', 'd', 'h', 'y', 'b', 'f'] as const) if (l[k] !== undefined) l[k] = Math.round(l[k]! * 1000) / 1000; for (const k of ['sx', 'sz'] as const) if (l[k] !== undefined) l[k] = Math.round(l[k]! * 1e5) / 1e5;
     const key = gk(l.x, l.z); (grid.get(key) ?? grid.set(key, []).get(key)!).push(lots.length); lots.push(l); return true;
   };
   const p = newPoint(), order = [...net.edges].sort((a, b) => ROADS[b.cls].half - ROADS[a.cls].half);
   for (const pass of [0, 1]) for (const e of order) {
-    if (e.elevated || e.cls === 'highway' || e.cls === 'mountain') continue;
+    if (e.elevated || e.cls === 'highway' || (e.cls === 'mountain' && !(e.district === 'valley' && pass === 0))) continue;
     const r = ROADS[e.cls];
     for (const side of [1, -1]) {
       const rng = new Rng(seed * 31 + e.id * 7 + (side > 0 ? 1 : 0) + pass * 9999);
@@ -164,16 +202,32 @@ function placeLots(net: RoadNetwork, seed: number): Lot[] {
         else if (dis === 'harbor') { const u = rng.next(); kind = u < 0.5 ? 'warehouse' : u < 0.76 ? 'yard' : u < 0.88 ? 'tank' : 'midrise'; w = rng.range(34, 62); d = rng.range(28, 46); h = kind === 'warehouse' ? rng.range(9, 15) : kind === 'tank' ? rng.range(10, 17) : 14; if (kind === 'tank') w = d = rng.range(18, 26); if (kind === 'midrise') { w = rng.range(20, 30); d = rng.range(16, 24); h = rng.range(9, 18); } back = rng.range(2, 7); gap = 5; }
         else if (dis === 'heights') { kind = 'house'; w = rng.range(14, 23); d = rng.range(11, 16); h = rng.range(5.8, 9.4); back = rng.range(7, 13); gap = 5; }
         else if (dis === 'oceanfront') { const u = rng.next(); kind = u < 0.42 ? 'hotel' : u < 0.8 ? 'midrise' : 'shop'; w = kind === 'hotel' ? rng.range(32, 58) : rng.range(18, 30); d = kind === 'hotel' ? rng.range(17, 23) : rng.range(15, 24); h = kind === 'hotel' ? rng.range(24, 68) : kind === 'midrise' ? rng.range(10, 21) : 6; back = rng.range(2, 8); gap = 4; if (e.cls === 'coastal' && side * p.tx > 0) { if (rng.next() < 0.8) { s += 60; continue; } kind = 'shop'; h = 5; w = 14; d = 10; back = 3; } }
+        else if (dis === 'oldtown') { const u = rng.next(), sea = e.cls === 'coastal' && side * p.tx > 0; if (Math.hypot(p.x - p.tz * side * 26 - OLDTOWN.x, p.z + p.tx * side * 26 - OLDTOWN.z) < 118) { s += 20; continue; } kind = u < 0.68 ? 'midrise' : u < 0.9 ? 'shop' : 'parking'; w = kind === 'parking' ? rng.range(26, 32) : rng.range(11, 19); d = kind === 'parking' ? rng.range(26, 30) : rng.range(12, 17); h = kind === 'midrise' ? rng.range(7.5, 14.5) : kind === 'shop' ? rng.range(5, 6.5) : 0; gap = rng.next() < 0.75 ? 0.05 : 3; if (sea) { if (rng.next() < 0.75) { s += 45; continue; } kind = 'shop'; h = 5; w = 13; d = 10; back = 3; } }
+        else if (dis === 'valley') { const u = rng.next(), farm = e.cls === 'mountain'; if (e.cls === 'coastal' && side * p.tx > 0) { s += 60; continue; } kind = u < 0.55 || e.cls === 'coastal' ? 'house' : u < 0.82 ? 'warehouse' : 'tank'; w = kind === 'house' ? rng.range(13, 20) : kind === 'warehouse' ? rng.range(20, 32) : 11; d = kind === 'house' ? rng.range(10, 14) : kind === 'warehouse' ? rng.range(14, 20) : 11; h = kind === 'house' ? rng.range(5.6, 8.6) : kind === 'warehouse' ? rng.range(7, 10) : rng.range(9, 14); back = rng.range(9, 15); gap = kind === 'tank' ? 5 : farm ? rng.range(30, 120) : rng.range(8, 34); if (rng.next() < 0.3) { s += farm ? 60 : 25; continue; } }
         else { s += 40; continue; }
-        if (pass === 1) { if (dis !== 'central') { s += w; continue; } back += 36 + rng.range(0, 8); kind = rng.next() < 0.5 ? 'midrise' : 'parking'; h = kind === 'midrise' ? rng.range(12, 40) : 0; gap = 3; }
-        net.pointAt(e.id, Math.min(s + w / 2, e.length), p);
+        if (pass === 1 && dis === 'oldtown' && e.cls !== 'coastal') { back += 24 + rng.range(0, 7); const q = rng.next(); kind = q < 0.55 ? 'midrise' : q < 0.72 ? 'shop' : 'parking'; if (kind === 'parking') { w = 27; d = 27; h = 0; } else { w = rng.range(13, 20); d = rng.range(12, 17); h = kind === 'shop' ? 5.5 : rng.range(7, 12); } gap = 3; }
+        else if (pass === 1) { if (dis !== 'central') { s += w; continue; } back += 36 + rng.range(0, 8); kind = rng.next() < 0.5 ? 'midrise' : 'parking'; h = kind === 'midrise' ? rng.range(12, 40) : 0; gap = 3; }
+        net.pointAt(e.id, Math.min(s, e.length), T); const y0 = T.y; net.pointAt(e.id, Math.min(s + w, e.length), T); const y1 = T.y; net.pointAt(e.id, Math.min(s + w / 2, e.length), p);
+        if (!r.walk && kind !== 'house' && Math.abs(y1 - y0) > 0.36) { s += 12; continue; } // sin acera de por medio, una explanada plana junto a una cuesta deja un escalón en el arcén
         const off = (r.half + r.walk + back + 0.6 + d / 2) * side, l: Lot = { x: p.x - p.tz * off, z: p.z + p.tx * off, y: 0, a: Math.atan2(p.tz * side, -p.tx * side) + Math.PI, w, d, h, kind, seed: Math.floor(hash2(e.id * 131 + Math.floor(s), side + 5, seed) * 1e6), district: dis };
-        // a: el frente (-Z local) mira a la calle
-        s += tryAdd(l, gap) ? w + gap * 1.2 : 7;
+        // a: el frente (-Z local) mira a la calle. Asiento: la cota sale de la acera, no de la ladera.
+        const seat = (): void => {
+          const walk = p.y + (r.walk ? WALK_H : 0) + p.bank * (r.half * side), c = Math.cos(l.a), n = Math.sin(l.a), H = (u: number, v: number): number => net.terrainHeight(l.x + u * w * c + v * d * n, l.z - u * w * n + v * d * c);
+          const b = (l.b = back + 0.6 - (r.walk ? 0 : 0.1)), mean = (H(-0.5, -0.5) + H(0.5, -0.5) + H(-0.5, 0.5) + H(0.5, 0.5) + 2 * H(0, 0)) / 6, along = p.tx * c - p.tz * n > 0 ? 1 : -1, grade = ((y1 - y0) / w) * along;
+          if (kind === 'parking' || kind === 'yard') {
+            const deep = back > 20, lim = kind === 'yard' ? 0.02 : 0.07; l.sx = deep ? clamp((H(0.5, 0) - H(-0.5, 0)) / w, -0.04, 0.04) : clamp(grade, -lim, lim);
+            l.sz = clamp((deep ? H(0, 0.5) - H(0, -0.5) : H(0, 0.5) - walk) / d, -0.03, 0.03); l.y = deep ? mean : walk - 0.05 + (l.sz * d) / 2;
+          } else if (kind === 'house') l.y = clamp(mean, walk - Math.min(1.1, b * 0.11), walk + Math.min(1.7, b * 0.16));
+          else { l.y = walk - 0.02 + Math.min(0.55, Math.abs(y1 - y0) * 0.3); if (kind === 'warehouse') l.sx = 0; }
+          if (kind === 'house') l.f = walk + grade * w * DRIVE_U - l.y; else l.f = walk - (l.y - ((l.sz ?? 0) * d) / 2);
+        };
+        s += tryAdd(l, gap, seat) || (pass === 1 && kind === 'parking' && ((l.kind = kind = 'midrise'), (l.h = 12 + (l.seed % 26)), delete l.sx, delete l.sz, tryAdd(l, gap, seat))) ? w + gap * 1.2 : 7;
       }
     }
   }
   // Grúas pórtico sobre el muelle.
   for (let x = 930; x < 1820; x += 118) { const z = 982; if (net.clearance(x, z) > 14) lots.push({ x, z, y: Math.max(4.6, net.terrainHeight(x, z)), a: 0, w: 26, d: 16, h: 48, kind: 'crane', seed: x, district: 'harbor' }); }
+  { const x = 4560, z = Math.round(coastZ(4560) - 40); lots.push({ x, z, y: net.terrainHeight(x, z), a: 0, w: 13, d: 13, h: 34, kind: 'lighthouse', seed: 7, district: 'valley' }); } // Faro de la Punta
+  lots.push({ x: OLDTOWN.x, z: OLDTOWN.z, y: net.terrainHeight(OLDTOWN.x, OLDTOWN.z) + 0.1, a: 0.12, w: 16, d: 16, h: 38, kind: 'lighthouse', seed: 8, district: 'oldtown' }); // Torre del Reloj
   return lots;
 }

@@ -4,10 +4,7 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "garage",
-      "-g",
-      "no congela",
-      "--repeat-each=4"
+      "tests/visual"
     ],
     "configFile": "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\playwright.config.ts",
     "rootDir": "C:/GENERAL/PERSONAL/APEX — HYPERCAR EXPERIENCE/tests",
@@ -27,7 +24,7 @@
     "projects": [
       {
         "outputDir": "C:/GENERAL/PERSONAL/APEX — HYPERCAR EXPERIENCE/test-results",
-        "repeatEach": 4,
+        "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
@@ -47,7 +44,7 @@
         "grep": {},
         "grepInvert": null,
         "outputDir": "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\test-results",
-        "repeatEach": 4,
+        "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
@@ -115,13 +112,81 @@
   },
   "suites": [
     {
-      "title": "e2e\\garage.spec.ts",
-      "file": "e2e/garage.spec.ts",
+      "title": "visual\\capture.spec.ts",
+      "file": "visual/capture.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "garaje: cambiar de auto no congela el juego y el modelo queda guardado en el navegador",
+          "title": "menú, garaje y los Koenigsegg por dentro y por fuera",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 63434,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:54:55.544Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6622108930cdcf329802-c30a694e4535db979f44",
+          "file": "visual/capture.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "los veintiún autos de otras marcas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 48425,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:55:59.213Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6622108930cdcf329802-bda2a54e1a6fd1bad159",
+          "file": "visual/capture.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "mundo: hora, clima y lugares",
           "ok": true,
           "tags": [],
           "tests": [
@@ -136,81 +201,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 20027,
+                  "duration": 19789,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T19:26:29.420Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            },
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 20059,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-28T19:26:50.464Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            },
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 2,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 20061,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-28T19:27:11.532Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            },
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 3,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 19939,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-28T19:27:32.550Z",
+                  "startTime": "2026-12-28T21:56:47.650Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -218,9 +214,43 @@
               "status": "expected"
             }
           ],
-          "id": "fe2723c83c4965e82b0c-33dca0d31124dbac5e10",
-          "file": "e2e/garage.spec.ts",
-          "line": 17,
+          "id": "6622108930cdcf329802-b269c189b2966bdcc1df",
+          "file": "visual/capture.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "carrera y persecución",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7415,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T21:57:07.447Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6622108930cdcf329802-1b8bb5c089e5fa2abf09",
+          "file": "visual/capture.spec.ts",
+          "line": 28,
           "column": 1
         }
       ]
@@ -228,8 +258,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-28T19:26:28.863Z",
-    "duration": 84111.294,
+    "startTime": "2026-12-28T21:54:54.837Z",
+    "duration": 140348.408,
     "expected": 4,
     "skipped": 0,
     "unexpected": 0,

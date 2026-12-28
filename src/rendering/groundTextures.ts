@@ -20,7 +20,8 @@ void main(){
   vec2 q = u + w2 * .16; vec3 v1 = voro(q * 7., 7.), v2 = voro((u + w2 * .1) * 19., 19.); float blocks = v1.z * .5 + v2.z * .22, crack = smoothstep(.0, .13, v1.y - v1.x) * mix(.72, 1., smoothstep(.0, .16, v2.y - v2.x));
   float rock = clamp((blocks + ridge(u + w2 * .08, 6.) * .55 + (fbm(u, 24.) - .5) * .5 - .12) * mix(.35, 1., crack), 0., 1.);
   vec3 p1 = voro(u * 46., 46.), p2 = voro(u * 97., 97.); float gravel = max((1. - p1.x * 1.5) * (.55 + .45 * p1.z), (1. - p2.x * 1.6) * .62 * (.5 + .5 * p2.z));
-  vec3 l = voro((u + w * .02) * 38., 38.); float litter = smoothstep(.55, .2, l.x) * step(.45, l.z) * (.5 + .5 * l.z);
+  // Hojarasca: hojas chicas, rotas y agrupadas; nunca círculos.
+  vec3 l = voro(u * 74., 74.); float litter = smoothstep(.5, .3, l.x + (fbm(u, 60.) - .5) * 1.1) * step(.5, l.z) * (.35 + .65 * l.z) * smoothstep(.42, .62, fbm(u, 9.));
   gl_FragColor = vec4(grass, rock, clamp(gravel, 0., 1.), litter);
 }`;
 /** RG normal de roca, BA normal de césped. */

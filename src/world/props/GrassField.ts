@@ -51,7 +51,7 @@ float gust = sin(uTime * 1.7 + aPos.x * .21 + aPos.z * .17) * .5 + sin(uTime * 3
     for (let q = 0; q < PER_TILE; q++) {
       const x = x0 + hash2(q, i, 201 + (j & 1023)) * TILE, z = z0 + hash2(q, j, 733 + (i & 1023)) * TILE, u = Math.min((x - sx) / 4, GRID - 1.001), v = Math.min((z - sz) / 4, GRID - 1.001); if (u < 0 || v < 0) continue; const a = Math.floor(u), b = Math.floor(v), fu = u - a, fv = v - b, k = (b * GRID + a) * 4;
       const at = (M: ArrayLike<number>, c: number): number => (M[k + c]! * (1 - fu) + M[k + 4 + c]! * fu) * (1 - fv) + (M[k + GRID * 4 + c]! * (1 - fu) + M[k + GRID * 4 + 4 + c]! * fu) * fv;
-      if (at(T, 3) < 36 + 34 * hash2(q, i + j, 5) || at(T, 0) > 60 || at(D, 1) > 90 || at(D, 3) > 60) continue; if (slot < 0) { const f = this.free.pop(); if (f === undefined) return null; slot = f; }
+      if (at(T, 3) < 36 + 34 * hash2(q, i + j, 5) || at(T, 0) > 60 || at(D, 1) > 90 || at(D, 3) > 60 || this.net.slabAt(x, z, 0.3) > -1e8) continue; if (slot < 0) { const f = this.free.pop(); if (f === undefined) return null; slot = f; }
       const o = (slot * PER_TILE + n++) * 4; A[o] = x; A[o + 1] = this.net.terrainHeight(x, z); A[o + 2] = z; A[o + 3] = Math.floor(hash2(q, i * 7 + j, 9) * 255) + Math.min(0.99, at(D, 0) / 255);
     }
     if (slot >= 0) { this.attr.addUpdateRange(slot * PER_TILE * 4, PER_TILE * 4); this.attr.needsUpdate = true; } return slot;

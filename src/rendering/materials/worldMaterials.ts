@@ -180,9 +180,9 @@ vec3 nature(vec3 P, vec3 N, float dryness, float rock, float sand, float gravel,
   vec2 xz = P.xz; vec4 m = texture2D(uNoise, xz / 410.), a = texture2D(uNoise, xz / 67.), b = texture2D(uNoise, xz / 13.7);
   vec3 w = pow(abs(N), vec3(5.)); w /= w.x + w.y + w.z;
   // Césped: tres tonos por zona, matas y hojarasca.
-  vec4 g1 = texture2D(uGround, xz / 3.1), g2 = texture2D(uGround, mat2(.8, .6, -.6, .8) * xz / 11.3); float dry = clamp(dryness * .8 + (a.r - .5) * .9, 0., 1.), tuft = mix(g2.r, g1.r * .65 + g2.r * .35, k);
+  vec4 g1 = texture2D(uGround, xz / 3.1), g2 = texture2D(uGround, mat2(.8, .6, -.6, .8) * xz / 11.3); float dry = clamp(dryness * .8 + (a.r - .5) * .9, 0., 1.), tuft = mix(g2.r, g1.r * .65 + g2.r * .35, k); float kn = smoothstep(.72, 1., k); vec4 g0 = kn > .01 ? texture2D(uGround, mat2(.28, .96, -.96, .28) * xz / .83) : vec4(.5); tuft *= 1. + (g0.r - .45) * .8 * kn;
   vec3 grass = mix(mix(vec3(.042, .082, .017), vec3(.085, .112, .028), smoothstep(0., .5, dry)), vec3(.215, .172, .074), smoothstep(.45, 1., dry)); grass *= (.42 + 1.05 * tuft) * (.8 + .45 * m.r);
-  vec3 soil = mix(vec3(.13, .09, .055), vec3(.2, .15, .1), b.r) * (.6 + .7 * g2.b); float bare = smoothstep(.56, .74, b.a * .55 + a.a * .45 + (g1.r - .5) * -.25 * k); grass = mix(grass, soil, bare * .75); grass = mix(grass, vec3(.17, .09, .035) * (.6 + g1.a), g1.a * k * .5 * smoothstep(.4, .7, a.a));
+  vec3 soil = mix(vec3(.13, .09, .055), vec3(.2, .15, .1), b.r) * (.6 + .7 * g2.b); float bare = smoothstep(.56, .74, b.a * .55 + a.a * .45 + (g1.r - .5) * -.25 * k); grass = mix(grass, soil, bare * .75); grass = mix(grass, mix(vec3(.075, .058, .022), vec3(.15, .092, .035), g0.b) * (.6 + .6 * g1.a), g1.a * k * .55 * smoothstep(.4, .7, a.a));
   // Roca: proyección triplanar en dos escalas, estratos inclinados y liquen.
   vec4 r1 = tri(uGround, P, w, 1. / 27.), r2 = tri(uGround, P + 5., w, 1. / 6.3); float rh = r1.g * .62 + r2.g * .38, warp = (a.r - .5) * 34. + (b.r - .5) * 7., band = P.y + P.x * .12 + warp, st = texture2D(uNoise, vec2(band / 61., .3)).r * .6 + texture2D(uNoise, vec2(band / 17., .7)).g * .15 + .1;
   vec3 stone = mix(vec3(.105, .1, .098), vec3(.21, .178, .145), st); stone = mix(stone, vec3(.165, .12, .088), smoothstep(.5, .68, a.a) * .55); stone *= .32 + 1.25 * rh; stone = mix(stone, vec3(.1, .115, .05), smoothstep(.52, .75, b.a + N.y * .25 - .1) * .45 * (1. - smoothstep(150., 230., P.y)));
@@ -191,7 +191,7 @@ vec3 nature(vec3 P, vec3 N, float dryness, float rock, float sand, float gravel,
   vec3 T = normalize(vec3(N.z, 0., -N.x) + vec3(1e-3, 0., 0.)), B = vec3(0., 1., 0.) - N * N.y;
   natN = mix(N + vec3(gn.x, 0., gn.y) * .55, N + T * rn.x + B * rn.y + vec3(rn.x, 0., rn.y) * w.y, rk); natR = mix(.95, .84, rk);
   // Grava del acotamiento y tierra pisada junto a la vía.
-  float gv = smoothstep(.62, .3, gravel + (b.r - .5) * .5 + (g2.r - .5) * .25); c = mix(c, mix(vec3(.2, .185, .165), vec3(.3, .275, .24), g2.b) * (.45 + .85 * mix(g2.b, g1.b, k)), gv * (1. - rk));
+  float gv = smoothstep(.62, .3, gravel + (b.r - .5) * .5 + (g2.r - .5) * .25); c = mix(c, mix(vec3(.2, .185, .165), vec3(.3, .275, .24), g2.b) * (.45 + .85 * mix(g2.b, g1.b, k)) * (1. + (g0.b - .4) * .6 * kn), gv * (1. - rk));
   c = mix(c, mix(vec3(.44, .36, .25), vec3(.56, .475, .345), a.r) * (.86 + .2 * g2.r + .12 * (g1.b - .4) * k), sand); if (sand > .5) natN = mix(natN, N, .6);
   // Nieve en cumbres: se acumula en lo plano y deja ver la roca en lo vertical.
   float sn = smoothstep(150., 235., P.y + (a.r - .5) * 95. + (b.r - .5) * 30.) * smoothstep(.42, .74, N.y + (r1.g - .5) * .5); c = mix(c, vec3(.66, .7, .76) * (.9 + .14 * g2.r), sn); natR = mix(natR, .72, sn); natN = normalize(mix(natN, N, sn * .75)); return c;

@@ -5,7 +5,7 @@ export type CameraMode = 'near' | 'far' | 'hood' | 'bumper' | 'cockpit' | 'cinem
 export type WeatherKind = 'clear' | 'cloudy' | 'rain' | 'storm' | 'fog';
 export type QualityPreset = 'low' | 'medium' | 'high' | 'ultra' | 'custom' | 'auto';
 export type RaceKind = 'circuit' | 'sprint' | 'timetrial' | 'elimination' | 'speedtrap' | 'drift' | 'evasion' | 'drag' | 'toll';
-export type DistrictId = 'central' | 'harbor' | 'heights' | 'ridge' | 'expressway' | 'oceanfront';
+export type DistrictId = 'central' | 'harbor' | 'heights' | 'ridge' | 'expressway' | 'oceanfront' | 'oldtown' | 'valley';
 
 /** Escrito por la simulación, leído por HUD y audio cada fotograma SIN pasar por React. */
 export interface Telemetry {

@@ -22,9 +22,9 @@ export function ghosts(net: RoadNetwork, c: NearChunk): { total: number; bad: Gh
   for (let i = 0; i < c.colliders.length; i += 8) {
     const [x, y, z, hx, hy, hz, a, kind] = c.colliders.subarray(i, i + 8) as unknown as [number, number, number, number, number, number, number, number]; if (kind === CK.Prop) continue; total++;
     if (kind === CK.Tree) { if (!props(TREES, x, z, 0.05)) bad.push({ kind: KIND[kind]!, x, y, z, share: 1, hx, hz }); continue; }
-    if (props(['container'], x, z, 0.3)) continue;
+    if (props(['container', 'parked'], x, z, 0.3)) continue;
     let n = 0, miss = 0; const s = Math.sin(a), o = Math.cos(a), thin = Math.min(hx, hz) < 0.4;
-    const probe = (u: number, v: number): void => { const px = x + u * o + v * s, pz = z - u * s + v * o, g = thin ? y : net.ground(px, pz, y, hit).y + 0.6; if (g < y - hy || g > y + hy || inside(px, g, pz, i)) return; n++; if (!drawn(px, g, pz)) miss++; };
+    const probe = (u: number, v: number): void => { const px = x + u * o + v * s, pz = z - u * s + v * o, g = thin ? y : net.ground(px, pz, y, hit).y + 0.6; if (g < y - hy || g > y + hy || inside(px, g, pz, i)) return; n++; /* un riel en cuesta sube o baja a lo largo de su caja: vale verlo a cualquier altura dentro de ella */ if (!(thin ? [0, 0.2, -0.2, 0.4, -0.4] : [0]).some((o) => drawn(px, g + o, pz))) miss++; };
     for (let u = -hx; u <= hx + 0.01 && !thin; u += Math.max(0.5, hx / 12)) { probe(u, -hz); probe(u, hz); } for (let v = -hz * 0.9; v <= hz * 0.9 + 0.01; v += Math.max(0.4, hz / 12)) { if (thin) probe(0, v); else { probe(-hx, v); probe(hx, v); } }
     if (n && miss / n > 0.12) bad.push({ kind: KIND[kind]!, x, y, z, share: miss / n, hx, hz });
   }
