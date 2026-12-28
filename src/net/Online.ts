@@ -18,7 +18,7 @@ export interface OwnState { x: number; y: number; z: number; qx: number; qy: num
 const r3 = (v: number): number => Math.round(v * 1000) / 1000, r5 = (v: number): number => Math.round(v * 1e5) / 1e5;
 
 export class Online {
-  readonly remotes = new Map<number, RemoteCar>(); readonly group = new THREE.Group(); /** En pista (o entrando) con la sala. */ active = false; config: RoomConfig | null = null; grid: number[] = []; private ws: WebSocket | null = null; private next: WebSocket | null = null; private old: WebSocket | null = null; private seat: { id: number; key: string } | null = null; private tries = 0; private renewAt = 0; private timer = 0; private sent = 0; private pingAt = 0; private pinger = 0; private chatN = 0;
+  readonly remotes = new Map<number, RemoteCar>(); readonly group = new THREE.Group(); /** En pista (o entrando) con la sala. */ active = false; config: RoomConfig | null = null; grid: number[] = []; private ws: WebSocket | null = null; private next: WebSocket | null = null; private old: WebSocket | null = null; private seat: { id: number; key: string } | null = null; private tries = 0; private misses = 0; private lastCode = ''; private hosted = false; private renewAt = 0; private timer = 0; private sent = 0; private pingAt = 0; private pinger = 0; private chatN = 0;
   constructor(private readonly lib: VehicleLibrary, private readonly physics: () => PhysicsWorld, private readonly on: OnlineEvents) {}
   private get room(): RoomState | null { return useNet.getState().room; }
   get me(): Member | undefined { const s = useNet.getState(); return s.room?.members.find((m) => m.id === s.me); }
@@ -28,12 +28,21 @@ export class Online {
     this.close(); useNet.setState({ status: 'connecting', name: clean, error: '', rooms: [], room: null, chat: [] }); this.open();
     this.pinger = window.setInterval(() => { this.pingAt = performance.now(); this.send({ t: 'ping', at: this.pingAt }); if (!this.room) this.send({ t: 'list' }); if (this.renewAt && this.pingAt > this.renewAt) this.renew(); }, 2500);
   }
-  /** Abre una conexión. Si ya había jugador, lo retoma; la anterior sigue viva hasta que el servidor confirma. */
-  private open(): void {
-    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${WS_PATH}`), room = this.room; this.next = ws;
-    ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', v: PROTOCOL, name: useNet.getState().name, ...this.on.vehicle(), ...(this.seat && { resume: this.seat }), ...(room && { restore: { code: room.code, config: room.config } }) } satisfies ClientMsg));
-    ws.onmessage = (e) => { if (typeof e.data !== 'string' || (this.next !== ws && this.ws !== ws && this.old !== ws)) return; const m = JSON.parse(e.data) as ServerMsg; if (this.next === ws) { this.old = this.ws; this.ws = ws; this.next = null; this.tries = 0; } this.receive(m); };
-    ws.onclose = () => { if (this.old === ws) { this.old = null; return; } if (this.next === ws) { this.next = null; if (this.ws) { this.renewAt = performance.now() + 5000; return; } } else if (this.ws === ws) this.ws = null; else return; this.retry(); };
+  /** Abre una conexión: retoma al jugador, o entra a la sala `find`. La anterior sigue viva hasta que la nueva sirve. */
+  private open(find = '', soft = true): void {
+    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${WS_PATH}`), room = this.room, seat = find ? null : this.seat; this.next = ws;
+    ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', v: PROTOCOL, name: useNet.getState().name, ...this.on.vehicle(), ...(seat && { resume: seat }), ...(find ? { find } : room && { find: room.code, restore: { code: room.code, config: room.config } }), soft: soft && (find !== '' || (seat !== null && room !== null)) } satisfies ClientMsg));
+    ws.onmessage = (e) => {
+      if (typeof e.data !== 'string' || (this.next !== ws && this.ws !== ws && this.old !== ws)) return; const m = JSON.parse(e.data) as ServerMsg;
+      if (this.next === ws) { this.next = null; if (m.t === 'miss') { ws.close(1000); this.missed(find); return; } this.old = this.ws; this.ws = ws; this.tries = this.misses = 0; this.old?.close(1000); }
+      this.receive(m);
+    };
+    ws.onclose = () => { if (this.old === ws) { this.old = null; return; } if (this.next === ws) { this.next = null; if (find) { this.missed(find); return; } if (this.ws) { this.renewAt = performance.now() + 5000; return; } } else if (this.ws === ws) { this.ws = null; if (this.next) return; } else return; this.retry(); };
+  }
+  /** El alojamiento reparte las conexiones entre copias del servidor y esta no era: se vuelve a marcar. */
+  private missed(find: string): void {
+    if (++this.misses < 12) { clearTimeout(this.timer); this.timer = window.setTimeout(() => this.open(find), 80 + Math.random() * 60 * this.misses); return; } this.misses = 0;
+    if (find) { useNet.setState({ error: 'No existe una sala con ese código.' }); if (!this.ws) this.retry(); } else if (this.ws) this.renewAt = performance.now() + 5000; else this.open('', false);
   }
   private retry(): void {
     if (this.seat && this.tries < 6) { useNet.setState({ status: 'connecting', ping: null }); this.timer = window.setTimeout(() => this.open(), [100, 600, 1500, 3000, 4000, 5000][this.tries++]); return; }
@@ -41,19 +50,20 @@ export class Online {
   }
   /** Antes de que el alojamiento corte por tiempo. Una pestaña olvidada fuera de una sala no se renueva: gastaría para nada. */
   private renew(): void { this.renewAt = 0; if (!this.room && document.hidden) { this.close(); return; } if (!this.next) this.open(); }
-  close(): void { const all = [this.ws, this.next, this.old]; this.ws = this.next = this.old = null; this.seat = null; this.tries = this.renewAt = 0; clearInterval(this.pinger); clearTimeout(this.timer); for (const w of all) w?.close(1000); useNet.setState({ status: 'off', room: null, rooms: [], ping: null, error: '' }); }
+  close(): void { const all = [this.ws, this.next, this.old]; this.ws = this.next = this.old = null; this.seat = null; this.tries = this.misses = this.renewAt = 0; clearInterval(this.pinger); clearTimeout(this.timer); for (const w of all) w?.close(1000); useNet.setState({ status: 'off', room: null, rooms: [], ping: null, error: '' }); }
   send(m: ClientMsg): void { if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(m)); }
-  join(code: string): void { useNet.setState({ error: '' }); this.send({ t: 'join', code: cleanCode(code) }); }
+  join(code: string): void { useNet.setState({ error: '' }); this.lastCode = cleanCode(code); this.send({ t: 'join', code: this.lastCode }); }
 
   private receive(m: ServerMsg): void {
     switch (m.t) {
       case 'welcome': {
-        const moved = this.seat !== null && this.seat.id !== m.id || this.seat !== null && this.seat.key !== m.key; this.seat = { id: m.id, key: m.key }; this.renewAt = m.ttl ? performance.now() + m.ttl * 1000 : 0; useNet.setState({ status: 'on', me: m.id, urls: m.urls });
+        const moved = this.seat !== null && this.seat.id !== m.id || this.seat !== null && this.seat.key !== m.key; this.seat = { id: m.id, key: m.key }; this.hosted = m.ttl > 0; this.renewAt = m.ttl ? performance.now() + m.ttl * 1000 : 0; useNet.setState({ status: 'on', me: m.id, urls: m.urls });
         if (moved && this.active) this.on.end('El servidor de salas se reinició. Volviste a la sala.'); break;
       }
       case 'rooms': useNet.setState({ rooms: m.rooms }); break;
       case 'room': { const fresh = !this.room; useNet.setState((s) => ({ room: m.room, error: '', chat: fresh ? [] : s.chat })); this.sync(); break; }
       case 'out': if (!this.room) this.seat = null; useNet.setState({ room: null, chat: [], error: m.reason }); if (this.active) this.on.end(m.reason || 'Saliste de la sala.'); break;
+      case 'miss': if (!this.hosted) useNet.setState({ error: 'No existe una sala con ese código.' }); else if (!this.next && !this.misses) this.missed(this.lastCode); break;
       case 'error': useNet.setState({ error: m.text }); break;
       case 'launch': if (this.room) { this.grid = m.grid; this.config = this.room.config; this.active = true; this.on.launch(m.grid, this.config); } break;
       case 'go': this.on.go(); break;

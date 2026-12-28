@@ -155,7 +155,7 @@ var Hub = class {
 		if (!raw || typeof raw !== "object") return;
 		const m = raw;
 		if (m.t === "hello") {
-			if (m.v !== 2) {
+			if (m.v !== 3) {
 				c.peer.send({
 					t: "out",
 					reason: "Tu versión del juego es distinta a la del servidor. Actualicen los dos."
@@ -171,10 +171,28 @@ var Hub = class {
 				if (back.room) this.publish(back.room);
 				return;
 			}
+			const found = this.rooms.get(cleanCode(m.find));
+			if (m.soft === true && !found) {
+				c.peer.send({ t: "miss" });
+				c.peer.close();
+				this.disconnect(conn);
+				return;
+			}
 			c.greeted = true;
 			c.member.name = cleanName(m.name);
 			this.car(c, m);
 			this.welcome(c);
+			if (found) {
+				if (found.clients.length < 8) this.join(c, found);
+				else {
+					c.peer.send({
+						t: "error",
+						text: "La sala está llena."
+					});
+					this.list(c);
+				}
+				return;
+			}
 			const code = cleanCode(m.restore?.code);
 			if (code.length === 5) {
 				const r = this.rooms.get(code) ?? this.open(code, mergeConfig(defaultConfig(), m.restore?.config));
@@ -206,10 +224,7 @@ var Hub = class {
 		if (m.t === "join") {
 			if (c.room) return;
 			const r = this.rooms.get(cleanCode(m.code));
-			if (!r) c.peer.send({
-				t: "error",
-				text: "No existe una sala con ese código."
-			});
+			if (!r) c.peer.send({ t: "miss" });
 			else if (r.clients.length >= 8) c.peer.send({
 				t: "error",
 				text: "La sala está llena."

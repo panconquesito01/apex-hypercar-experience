@@ -29,12 +29,13 @@ export class Hub {
     const n = this.now(); c.tokens = Math.min(BURST, c.tokens + ((n - c.refill) / 1000) * RATE); c.refill = n; if (--c.tokens < 0) { c.peer.send({ t: 'out', reason: 'Demasiados mensajes seguidos.' }); c.peer.close(); this.disconnect(conn); return; }
     if (!raw || typeof raw !== 'object') return; const m = raw as ClientMsg;
     if (m.t === 'hello') { if (m.v !== PROTOCOL) { c.peer.send({ t: 'out', reason: 'Tu versión del juego es distinta a la del servidor. Actualicen los dos.' }); c.peer.close(); this.disconnect(conn); return; } if (c.greeted) return; const back = this.resume(conn, c, m.resume); if (back) { this.welcome(back); if (back.room) this.publish(back.room); return; }
-      c.greeted = true; c.member.name = cleanName(m.name); this.car(c, m); this.welcome(c); const code = cleanCode(m.restore?.code); if (code.length === 5) { const r = this.rooms.get(code) ?? this.open(code, mergeConfig(defaultConfig(), m.restore?.config)); if (r.clients.length < MAX_PLAYERS) { this.join(c, r); return; } } this.list(c); return; }
+      const found = this.rooms.get(cleanCode(m.find)); if (m.soft === true && !found) { c.peer.send({ t: 'miss' }); c.peer.close(); this.disconnect(conn); return; }
+      c.greeted = true; c.member.name = cleanName(m.name); this.car(c, m); this.welcome(c); if (found) { if (found.clients.length < MAX_PLAYERS) this.join(c, found); else { c.peer.send({ t: 'error', text: 'La sala está llena.' }); this.list(c); } return; } const code = cleanCode(m.restore?.code); if (code.length === 5) { const r = this.rooms.get(code) ?? this.open(code, mergeConfig(defaultConfig(), m.restore?.config)); if (r.clients.length < MAX_PLAYERS) { this.join(c, r); return; } } this.list(c); return; }
     if (!c.greeted) return;
     if (m.t === 'ping') { c.peer.send({ t: 'pong', at: Number(m.at) || 0 }); return; }
     if (m.t === 'list') { this.list(c); return; }
     if (m.t === 'create') { if (c.room) return; this.join(c, this.open(this.code(), defaultConfig())); return; }
-    if (m.t === 'join') { if (c.room) return; const r = this.rooms.get(cleanCode(m.code)); if (!r) c.peer.send({ t: 'error', text: 'No existe una sala con ese código.' }); else if (r.clients.length >= MAX_PLAYERS) c.peer.send({ t: 'error', text: 'La sala está llena.' }); else this.join(c, r); return; }
+    if (m.t === 'join') { if (c.room) return; const r = this.rooms.get(cleanCode(m.code)); if (!r) c.peer.send({ t: 'miss' }); else if (r.clients.length >= MAX_PLAYERS) c.peer.send({ t: 'error', text: 'La sala está llena.' }); else this.join(c, r); return; }
     const r = c.room; if (!r) return; const me = c.member, host = me.host, lobby = r.phase === 'lobby';
     switch (m.t) {
       case 's': if (me.where === 'track' && validState(m.s)) for (const o of r.clients) if (o !== c && o.member.where !== 'room') o.peer.send({ t: 's', id, s: m.s }); return;

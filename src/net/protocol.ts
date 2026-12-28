@@ -1,7 +1,7 @@
 /** Mensajes entre el juego y el servidor de salas. Lo comparten ambos lados: sin dependencias de navegador ni de Node. */
 import type { VehicleBuild, WeatherKind } from '@/shared/contracts';
 
-export const PROTOCOL = 2, WS_PATH = '/api/salas' /* la misma ruta en el servidor local y en Vercel (api/salas.js) */, MAX_PLAYERS = 8, SEND_MS = 50, NAME_MAX = 16, CHAT_MAX = 120;
+export const PROTOCOL = 3, WS_PATH = '/api/salas' /* la misma ruta en el servidor local y en Vercel (api/salas.js) */, MAX_PLAYERS = 8, SEND_MS = 50, NAME_MAX = 16, CHAT_MAX = 120;
 export type RoomPhase = 'lobby' | 'loading' | 'race' | 'roam';
 export interface RoomConfig { mode: 'roam' | 'race'; event: string; hour: number; weather: WeatherKind; equal: boolean; collisions: boolean; open: boolean }
 export interface Member { id: number; name: string; vehicle: string; build: VehicleBuild; ready: boolean; host: boolean; where: 'room' | 'loading' | 'track' }
@@ -11,13 +11,13 @@ export interface RoomState { code: string; phase: RoomPhase; members: Member[]; 
 export interface RoomSummary { code: string; host: string; players: number; phase: RoomPhase; mode: RoomConfig['mode']; event: string }
 
 export type ClientMsg =
-  | { t: 'hello'; v: number; name: string; vehicle: string; build: VehicleBuild; /** Retoma el mismo jugador tras un corte. */ resume?: { id: number; key: string }; /** Si el servidor ya no lo recuerda, vuelve a levantar la sala. */ restore?: { code: string; config: RoomConfig } }
+  | { t: 'hello'; v: number; name: string; vehicle: string; build: VehicleBuild; /** Retoma el mismo jugador tras un corte. */ resume?: { id: number; key: string }; /** Si el servidor ya no lo recuerda, vuelve a levantar la sala. */ restore?: { code: string; config: RoomConfig }; /** Entra directo a esta sala. */ find?: string; /** Si esta copia del servidor no tiene al jugador ni la sala, responde `miss` y se vuelve a marcar: el alojamiento reparte entre varias. */ soft?: boolean }
   | { t: 'list' } | { t: 'create' } | { t: 'join'; code: string } | { t: 'leave' }
   | { t: 'ready'; on: boolean } | { t: 'car'; vehicle: string; build: VehicleBuild } | { t: 'config'; patch: Partial<RoomConfig> } | { t: 'kick'; id: number } | { t: 'chat'; text: string }
   | { t: 'start' } | { t: 'enter' } | { t: 'loaded' } | { t: 'finish'; time: number } | { t: 'back' } | { t: 'end' }
   | { t: 's'; s: number[] } | { t: 'ping'; at: number };
 export type ServerMsg =
-  | { t: 'welcome'; id: number; key: string; urls: string[]; /** Segundos tras los que conviene renovar la conexión; 0 = nunca. */ ttl: number } | { t: 'rooms'; rooms: RoomSummary[] } | { t: 'room'; room: RoomState } | { t: 'out'; reason: string } | { t: 'error'; text: string }
+  | { t: 'welcome'; id: number; key: string; urls: string[]; /** Segundos tras los que conviene renovar la conexión; 0 = nunca. */ ttl: number } | { t: 'rooms'; rooms: RoomSummary[] } | { t: 'room'; room: RoomState } | { t: 'out'; reason: string } | { t: 'error'; text: string } | { t: 'miss' }
   | { t: 'launch'; grid: number[] } | { t: 'go' } | { t: 'end'; reason: string } | { t: 'chat'; from: string; text: string } | { t: 's'; id: number; s: number[] } | { t: 'pong'; at: number };
 
 /** Estado de un auto en un arreglo plano: es lo que más se repite. */
