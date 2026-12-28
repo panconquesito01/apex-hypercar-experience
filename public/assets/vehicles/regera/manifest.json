@@ -1,0 +1,242 @@
+{
+ "id": "regera",
+ "pipelineKey": "ee3ae15eeb731ee488772d57328a34f1a764af8ff07cf343b01e099f0e3867e1",
+ "sourceFile": "2015_koenigsegg_regera.glb",
+ "sourceSha256": "62ebae5a0990403ab1d5276040b1e00c7860110b02f0dc1541d75ba9d29df704",
+ "sourceBytes": 13138888,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2015-koenigsegg-regera-da2a656bf0714c1caac0863786764729",
+  "title": "2015 Koenigsegg Regera"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 164373,
+ "sourceDrawCalls": 631,
+ "dimensions": {
+  "length": 4.577,
+  "width": 2.209,
+  "height": 1.127,
+  "wheelbase": 2.658,
+  "trackFront": 1.71,
+  "trackRear": 1.626,
+  "boundsMin": [
+   -1.104,
+   0,
+   -2.292
+  ],
+  "boundsMax": [
+   1.104,
+   1.127,
+   2.285
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8551,
+    0.3374,
+    1.329
+   ],
+   "radius": 0.3374,
+   "width": 0.3034
+  },
+  "FR": {
+   "position": [
+    -0.8551,
+    0.3374,
+    1.329
+   ],
+   "radius": 0.3374,
+   "width": 0.3034
+  },
+  "RL": {
+   "position": [
+    0.8131,
+    0.3576,
+    -1.329
+   ],
+   "radius": 0.3572,
+   "width": 0.3717
+  },
+  "RR": {
+   "position": [
+    -0.8131,
+    0.3576,
+    -1.329
+   ],
+   "radius": 0.3572,
+   "width": 0.3717
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.428,
+ "cockpitCamera": [
+  0.34,
+  0.922,
+  -0.081
+ ],
+ "lights": {
+  "head": [
+   [
+    0.75,
+    0.615,
+    1.719
+   ],
+   [
+    -0.75,
+    0.615,
+    1.719
+   ]
+  ],
+  "tail": [
+   [
+    0.532,
+    0.593,
+    -2.102
+   ],
+   [
+    -0.533,
+    0.593,
+    -2.102
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 876,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016BadgeA_Material",
+    "Koenigsegg_RegeraRewardRecycled_2016Grille1A_Material",
+    "Koenigsegg_RegeraRewardRecycled_2016ManufacturerPlateA_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 36260,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 24231,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 30553,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016InteriorTillingColourZoneA_Material",
+    "Koenigsegg_RegeraRewardRecycled_2016InteriorA_Material",
+    "Koenigsegg_RegeraRewardRecycled_2016SeatBelt_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 16741,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016Base_Material",
+    "NEGO"
+   ]
+  },
+  "glass": {
+   "triangles": 1618,
+   "materials": [
+    "WINDOW"
+   ]
+  },
+  "glassRed": {
+   "triangles": 580,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "lightRear": {
+   "triangles": 950,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8240,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016LightA_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 22204,
+   "materials": [
+    "PAINT"
+   ]
+  },
+  "rim": {
+   "triangles": 3546,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016_Wheel2A_3D_3DWheel1A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 4170,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016_Wheel2A_3D_3DWheel1A_Material"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 13152,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016Carbon1_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 1252,
+   "materials": [
+    "Koenigsegg_RegeraRewardRecycled_2016CalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2161456,
+   "triangles": 164373,
+   "drawCalls": 35,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1292012,
+   "triangles": 73422,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0473
+  },
+  {
+   "id": "lod2",
+   "bytes": 442812,
+   "triangles": 24378,
+   "drawCalls": 27,
+   "maxErrorMeters": 0.1166
+  },
+  {
+   "id": "lod3",
+   "bytes": 78164,
+   "triangles": 6221,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.4511
+  }
+ ]
+}

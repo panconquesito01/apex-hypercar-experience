@@ -1,0 +1,9630 @@
+{
+ "scanVersion": 1,
+ "id": "ccx",
+ "file": "2006_koenigsegg_ccx.glb",
+ "sizeBytes": 32944780,
+ "sha256": "706e0d4009b6c9976e581e046e05f257bce03e46cd619eaeefc3f321e7e6d18e",
+ "scannedAt": "2026-12-28T05:08:21.295Z",
+ "asset": {
+  "extras": {
+   "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+   "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+   "source": "https://sketchfab.com/3d-models/2006-koenigsegg-ccx-10efe5c94dd747b4a5157cfd229a8049",
+   "title": "2006 Koenigsegg CCX"
+  },
+  "generator": "Sketchfab-16.62.0",
+  "version": "2.0"
+ },
+ "extensionsUsed": [
+  "KHR_materials_specular",
+  "KHR_materials_clearcoat",
+  "KHR_materials_transmission"
+ ],
+ "extensionsRequired": [],
+ "counts": {
+  "scenes": 1,
+  "nodes": 666,
+  "meshes": 332,
+  "primitives": 332,
+  "materials": 32,
+  "textures": 16,
+  "skins": 0,
+  "animations": 0,
+  "morphTargets": 0,
+  "vertices": 586512,
+  "triangles": 771205,
+  "sceneTriangles": 771205,
+  "estimatedDrawCalls": 332,
+  "doubleSidedMaterials": 32,
+  "transparentMaterials": 8
+ },
+ "missing": {
+  "normals": 0,
+  "uv": 0,
+  "tangents": 328
+ },
+ "duplicates": {
+  "geometries": 11,
+  "materials": 1
+ },
+ "externalResources": [],
+ "bounds": {
+  "min": [
+   -0.0099,
+   -0.0011,
+   -0.0214
+  ],
+  "max": [
+   0.0099,
+   0.01,
+   0.0215
+  ],
+  "size": [
+   0.0199,
+   0.0111,
+   0.0429
+  ],
+  "sphereRadius": 0.0243
+ },
+ "memoryEstimate": {
+  "note": "Estimación: accesores + RGBA8 con mipmaps",
+  "geometryBytes": 28485412,
+  "textureGpuBytes": 59004245
+ },
+ "validation": {
+  "errors": 0,
+  "warnings": 0,
+  "infos": 50,
+  "codes": [
+   "NODE_MATRIX_DEFAULT"
+  ]
+ },
+ "materials": [
+  {
+   "name": "ccxtire3",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.7055,
+   "roughness": 0.48,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "INTE_PLAS",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.5044,
+   "roughness": 0.4008,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "INT_METAL_2",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6811,
+   "roughness": 0.3398,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "TELA",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.1509,
+   "roughness": 0.3032,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "CARBON",
+   "base": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "metallic": 0.4,
+   "roughness": 0.48,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "COSTURA_2",
+   "base": [
+    0.0382,
+    0.0382,
+    0.0382,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.6263,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "BADGE_TRANSP",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.2971,
+   "roughness": 0.096,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "CLOTH",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.2301,
+   "roughness": 0.5044,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "BELT",
+   "base": [
+    0.0201,
+    0.0201,
+    0.0201,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.9615,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "TELA_INT",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.6019,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "COSTURA",
+   "base": [
+    0.2517,
+    0.2517,
+    0.2517,
+    0.8152
+   ],
+   "metallic": 0.413,
+   "roughness": 0.9798,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "INTERIOR_BADGE_TRANS",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.5775,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "LIGHTS_MET",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6933,
+   "roughness": 0.2606,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "PLASTIC_MOTOR",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.291,
+   "roughness": 0.4983,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "BADGE_PLAST",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6568,
+   "roughness": 0.2545,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "MIRROR",
+   "base": [
+    0.8,
+    0.8,
+    0.8,
+    1
+   ],
+   "metallic": 1,
+   "roughness": 0,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "GLASS_LIGHTS",
+   "base": [
+    1,
+    1,
+    1,
+    0.4617
+   ],
+   "metallic": 0,
+   "roughness": 0,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "MAIN_COLOR",
+   "base": [
+    1,
+    0.1139,
+    0,
+    1
+   ],
+   "metallic": 0.096,
+   "roughness": 0.0411,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "GOMA",
+   "base": [
+    0.7482,
+    0.7482,
+    0.7482,
+    1
+   ],
+   "metallic": 0.5653,
+   "roughness": 0.6872,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "MISING_MATERIAL",
+   "base": [
+    0.8,
+    0.8,
+    0.8,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.8943,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": []
+  },
+  {
+   "name": "INTERIOR_METAL",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.7116,
+   "roughness": 0.2545,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "BADGE_METAL",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.541,
+   "roughness": 0.0716,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "CHASSIS",
+   "base": [
+    0.035,
+    0.035,
+    0.035,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.5897,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "GLASS",
+   "base": [
+    0,
+    0,
+    0,
+    0.25
+   ],
+   "metallic": 0,
+   "roughness": 0,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_transmission"
+   ]
+  },
+  {
+   "name": "material",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.608,
+   "roughness": 0.413,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "CALIP_BREAK",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6994,
+   "roughness": 0.2179,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "METAL_MOTOR",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.7238,
+   "roughness": 0.1752,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "GRILLA_2",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6872,
+   "roughness": 0.3215,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "BLACK_GLASS",
+   "base": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "metallic": 0.2484,
+   "roughness": 0.0716,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "LIGHT_PLAST",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.2971,
+   "roughness": 0.3886,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "RED_GLASS",
+   "base": [
+    0.563,
+    0,
+    0,
+    0.25
+   ],
+   "metallic": 0,
+   "roughness": 0,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular",
+    "KHR_materials_transmission"
+   ]
+  },
+  {
+   "name": "MISSING_2",
+   "base": [
+    0.8,
+    0.8,
+    0.8,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.8943,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": []
+  }
+ ],
+ "textures": [
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 88973
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 117439
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 476421
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 10079
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 367236
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 7327
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 230383
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 6650
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 333728
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 446981
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 436759
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 294949
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 520882
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 363760
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    1024,
+    1024
+   ],
+   "bytes": 341760
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 2321
+  }
+ ],
+ "nodes": [
+  {
+   "name": "ccx:WHEEL_RF_SUB4_ccx:tire3_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/ccx:WHEEL_RF_SUB4",
+   "mesh": "ccx:WHEEL_RF_SUB4_ccx:tire3_0",
+   "triangles": 1110,
+   "materials": [
+    "ccxtire3"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     -0.0009,
+     0.0095
+    ],
+    "max": [
+     -0.0068,
+     0.0053,
+     0.0158
+    ],
+    "size": [
+     0.0027,
+     0.0062,
+     0.0062
+    ]
+   }
+  },
+  {
+   "name": "ccx:WHEEL_RR_SUB4_ccx:tire3_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/ccx:WHEEL_RR_SUB4",
+   "mesh": "ccx:WHEEL_RR_SUB4_ccx:tire3_0",
+   "triangles": 1110,
+   "materials": [
+    "ccxtire3"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     -0.0011,
+     -0.0173
+    ],
+    "max": [
+     -0.0067,
+     0.0056,
+     -0.0105
+    ],
+    "size": [
+     0.0031,
+     0.0067,
+     0.0067
+    ]
+   }
+  },
+  {
+   "name": "ccx:WHEEL_LR_SUB4_ccx:tire3_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/ccx:WHEEL_LR_SUB4",
+   "mesh": "ccx:WHEEL_LR_SUB4_ccx:tire3_0",
+   "triangles": 1110,
+   "materials": [
+    "ccxtire3"
+   ],
+   "bounds": {
+    "min": [
+     0.0067,
+     -0.0011,
+     -0.0173
+    ],
+    "max": [
+     0.0097,
+     0.0056,
+     -0.0105
+    ],
+    "size": [
+     0.0031,
+     0.0067,
+     0.0067
+    ]
+   }
+  },
+  {
+   "name": "ccx:WHEEL_LF_SUB4_ccx:tire3_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/ccx:WHEEL_LF_SUB4",
+   "mesh": "ccx:WHEEL_LF_SUB4_ccx:tire3_0",
+   "triangles": 1035,
+   "materials": [
+    "ccxtire3"
+   ],
+   "bounds": {
+    "min": [
+     0.0068,
+     -0.0009,
+     0.0095
+    ],
+    "max": [
+     0.0096,
+     0.0053,
+     0.0158
+    ],
+    "size": [
+     0.0028,
+     0.0062,
+     0.0062
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:tach_min_gauge_needle_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:tach_min_gauge_needle",
+   "mesh": "koe_ccx_06_cockpit_s:tach_min_gauge_needle_INTE_PLAS_0",
+   "triangles": 213,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     0.003,
+     0.0062,
+     0.0058
+    ],
+    "max": [
+     0.0034,
+     0.0064,
+     0.0059
+    ],
+    "size": [
+     0.0004,
+     0.0002,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:steering_wheel_smooth_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:steering_wheel_smooth_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:steering_wheel_smooth_plastic_INTE_PLAS_0",
+   "triangles": 288,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     0.0029,
+     0.0045,
+     0.0034
+    ],
+    "max": [
+     0.0033,
+     0.0046,
+     0.0035
+    ],
+    "size": [
+     0.0004,
+     0.0001,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:steering_wheel_smooth_metal_INT_METAL_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:steering_wheel_smooth_metal",
+   "mesh": "koe_ccx_06_cockpit_s:steering_wheel_smooth_metal_INT_METAL_2_0",
+   "triangles": 748,
+   "materials": [
+    "INT_METAL_2"
+   ],
+   "bounds": {
+    "min": [
+     0.0019,
+     0.0056,
+     0.0036
+    ],
+    "max": [
+     0.0043,
+     0.0058,
+     0.0037
+    ],
+    "size": [
+     0.0024,
+     0.0002,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:steering_wheel_embossed_leather_TELA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:steering_wheel_embossed_leather",
+   "mesh": "koe_ccx_06_cockpit_s:steering_wheel_embossed_leather_TELA_0",
+   "triangles": 48,
+   "materials": [
+    "TELA"
+   ],
+   "bounds": {
+    "min": [
+     0.0029,
+     0.0048,
+     0.0035
+    ],
+    "max": [
+     0.0033,
+     0.005,
+     0.0035
+    ],
+    "size": [
+     0.0004,
+     0.0002,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:steering_wheel_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:steering_wheel_carbon_fiber",
+   "mesh": "koe_ccx_06_cockpit_s:steering_wheel_carbon_fiber_CARBON_0",
+   "triangles": 4614,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     0.0017,
+     0.0044,
+     0.0034
+    ],
+    "max": [
+     0.0045,
+     0.0073,
+     0.0043
+    ],
+    "size": [
+     0.0028,
+     0.0029,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:steering_wheel_bump_stitchingE_COSTURA_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:steering_wheel_bump_stitchingE",
+   "mesh": "koe_ccx_06_cockpit_s:steering_wheel_bump_stitchingE_COSTURA_2_0",
+   "triangles": 288,
+   "materials": [
+    "COSTURA_2"
+   ],
+   "bounds": {
+    "min": [
+     0.0019,
+     0.0046,
+     0.0036
+    ],
+    "max": [
+     0.0043,
+     0.0067,
+     0.0041
+    ],
+    "size": [
+     0.0025,
+     0.0021,
+     0.0005
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:steering_wheel_bump_leather2_TELA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:steering_wheel_bump_leather2",
+   "mesh": "koe_ccx_06_cockpit_s:steering_wheel_bump_leather2_TELA_0",
+   "triangles": 8220,
+   "materials": [
+    "TELA"
+   ],
+   "bounds": {
+    "min": [
+     0.0015,
+     0.005,
+     0.0036
+    ],
+    "max": [
+     0.0046,
+     0.0067,
+     0.0043
+    ],
+    "size": [
+     0.0031,
+     0.0017,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:steering_wheel_bump_leather_TELA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:steering_wheel_bump_leather",
+   "mesh": "koe_ccx_06_cockpit_s:steering_wheel_bump_leather_TELA_0",
+   "triangles": 8537,
+   "materials": [
+    "TELA"
+   ],
+   "bounds": {
+    "min": [
+     0.0022,
+     0.0042,
+     0.0034
+    ],
+    "max": [
+     0.004,
+     0.0062,
+     0.0047
+    ],
+    "size": [
+     0.0019,
+     0.002,
+     0.0013
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:steering_wheel_badge_BADGE_TRANSP_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:steering_wheel_badge",
+   "mesh": "koe_ccx_06_cockpit_s:steering_wheel_badge_BADGE_TRANSP_0",
+   "triangles": 134,
+   "materials": [
+    "BADGE_TRANSP"
+   ],
+   "bounds": {
+    "min": [
+     0.0019,
+     0.0045,
+     0.0034
+    ],
+    "max": [
+     0.0043,
+     0.0058,
+     0.0037
+    ],
+    "size": [
+     0.0023,
+     0.0013,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatR_tiling_cloth2_CLOTH_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatR_tiling_cloth2",
+   "mesh": "koe_ccx_06_cockpit_s:seatR_tiling_cloth2_CLOTH_0",
+   "triangles": 1806,
+   "materials": [
+    "CLOTH"
+   ],
+   "bounds": {
+    "min": [
+     -0.0047,
+     0.001,
+     -0.0021
+    ],
+    "max": [
+     -0.0015,
+     0.0041,
+     0.0031
+    ],
+    "size": [
+     0.0032,
+     0.0031,
+     0.0052
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatR_tiling_cloth_BELT_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatR_tiling_cloth",
+   "mesh": "koe_ccx_06_cockpit_s:seatR_tiling_cloth_BELT_0",
+   "triangles": 144,
+   "materials": [
+    "BELT"
+   ],
+   "bounds": {
+    "min": [
+     -0.0058,
+     -0.0001,
+     -0.0047
+    ],
+    "max": [
+     -0.0046,
+     0.0076,
+     0
+    ],
+    "size": [
+     0.0012,
+     0.0077,
+     0.0047
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatR_smooth_metal_INT_METAL_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatR_smooth_metal",
+   "mesh": "koe_ccx_06_cockpit_s:seatR_smooth_metal_INT_METAL_2_0",
+   "triangles": 84,
+   "materials": [
+    "INT_METAL_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0055,
+     0.0064,
+     -0.0023
+    ],
+    "max": [
+     -0.0054,
+     0.0065,
+     -0.0022
+    ],
+    "size": [
+     0,
+     0.0001,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatR_mottled_TELA_INT_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatR_mottled",
+   "mesh": "koe_ccx_06_cockpit_s:seatR_mottled_TELA_INT_0",
+   "triangles": 1584,
+   "materials": [
+    "TELA_INT"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0.0014,
+     -0.0029
+    ],
+    "max": [
+     -0.0007,
+     0.0072,
+     -0.0008
+    ],
+    "size": [
+     0.0049,
+     0.0058,
+     0.0021
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatR_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatR_carbon_fiber",
+   "mesh": "koe_ccx_06_cockpit_s:seatR_carbon_fiber_CARBON_0",
+   "triangles": 812,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0053,
+     0.0009,
+     -0.0035
+    ],
+    "max": [
+     -0.001,
+     0.0086,
+     -0.001
+    ],
+    "size": [
+     0.0043,
+     0.0077,
+     0.0025
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatR_bump_stitchingA_COSTURA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatR_bump_stitchingA",
+   "mesh": "koe_ccx_06_cockpit_s:seatR_bump_stitchingA_COSTURA_0",
+   "triangles": 830,
+   "materials": [
+    "COSTURA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0,
+     -0.0031
+    ],
+    "max": [
+     -0.0007,
+     0.0088,
+     0.0039
+    ],
+    "size": [
+     0.0049,
+     0.0088,
+     0.007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatR_bump_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatR_bump_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:seatR_bump_plastic_INTE_PLAS_0",
+   "triangles": 200,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0008,
+     0.0012,
+     -0.0004
+    ],
+    "max": [
+     -0.0006,
+     0.0016,
+     0
+    ],
+    "size": [
+     0.0002,
+     0.0004,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatR_bump_leather_TELA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatR_bump_leather",
+   "mesh": "koe_ccx_06_cockpit_s:seatR_bump_leather_TELA_0",
+   "triangles": 6461,
+   "materials": [
+    "TELA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0,
+     -0.0036
+    ],
+    "max": [
+     -0.0007,
+     0.0088,
+     0.0039
+    ],
+    "size": [
+     0.005,
+     0.0088,
+     0.0075
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatR_badge_INTERIOR_BADGE_TRANS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatR_badge",
+   "mesh": "koe_ccx_06_cockpit_s:seatR_badge_INTERIOR_BADGE_TRANS_0",
+   "triangles": 10,
+   "materials": [
+    "INTERIOR_BADGE_TRANS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0037,
+     0.0018,
+     -0.0028
+    ],
+    "max": [
+     -0.0026,
+     0.0077,
+     0.0038
+    ],
+    "size": [
+     0.0011,
+     0.0059,
+     0.0065
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatL_tiling_cloth2_CLOTH_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatL_tiling_cloth2",
+   "mesh": "koe_ccx_06_cockpit_s:seatL_tiling_cloth2_CLOTH_0",
+   "triangles": 1806,
+   "materials": [
+    "CLOTH"
+   ],
+   "bounds": {
+    "min": [
+     0.0015,
+     0.001,
+     -0.0021
+    ],
+    "max": [
+     0.0047,
+     0.0041,
+     0.0031
+    ],
+    "size": [
+     0.0032,
+     0.0031,
+     0.0052
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatL_tiling_cloth_BELT_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatL_tiling_cloth",
+   "mesh": "koe_ccx_06_cockpit_s:seatL_tiling_cloth_BELT_0",
+   "triangles": 144,
+   "materials": [
+    "BELT"
+   ],
+   "bounds": {
+    "min": [
+     0.0046,
+     -0.0001,
+     -0.0047
+    ],
+    "max": [
+     0.0058,
+     0.0076,
+     0
+    ],
+    "size": [
+     0.0012,
+     0.0077,
+     0.0047
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatL_smooth_metal_INT_METAL_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatL_smooth_metal",
+   "mesh": "koe_ccx_06_cockpit_s:seatL_smooth_metal_INT_METAL_2_0",
+   "triangles": 84,
+   "materials": [
+    "INT_METAL_2"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0064,
+     -0.0023
+    ],
+    "max": [
+     0.0055,
+     0.0065,
+     -0.0022
+    ],
+    "size": [
+     0,
+     0.0001,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatL_mottled_TELA_INT_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatL_mottled",
+   "mesh": "koe_ccx_06_cockpit_s:seatL_mottled_TELA_INT_0",
+   "triangles": 1584,
+   "materials": [
+    "TELA_INT"
+   ],
+   "bounds": {
+    "min": [
+     0.0007,
+     0.0014,
+     -0.0029
+    ],
+    "max": [
+     0.0056,
+     0.0072,
+     -0.0008
+    ],
+    "size": [
+     0.0049,
+     0.0058,
+     0.0021
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatL_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatL_carbon_fiber",
+   "mesh": "koe_ccx_06_cockpit_s:seatL_carbon_fiber_CARBON_0",
+   "triangles": 812,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     0.001,
+     0.0009,
+     -0.0035
+    ],
+    "max": [
+     0.0053,
+     0.0086,
+     -0.001
+    ],
+    "size": [
+     0.0043,
+     0.0077,
+     0.0025
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatL_bump_stitchingA_COSTURA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatL_bump_stitchingA",
+   "mesh": "koe_ccx_06_cockpit_s:seatL_bump_stitchingA_COSTURA_0",
+   "triangles": 830,
+   "materials": [
+    "COSTURA"
+   ],
+   "bounds": {
+    "min": [
+     0.0007,
+     0,
+     -0.0031
+    ],
+    "max": [
+     0.0056,
+     0.0088,
+     0.0039
+    ],
+    "size": [
+     0.0049,
+     0.0088,
+     0.007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatL_bump_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatL_bump_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:seatL_bump_plastic_INTE_PLAS_0",
+   "triangles": 200,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     0.0006,
+     0.0012,
+     -0.0004
+    ],
+    "max": [
+     0.0008,
+     0.0016,
+     0
+    ],
+    "size": [
+     0.0002,
+     0.0004,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatL_bump_leather_TELA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatL_bump_leather",
+   "mesh": "koe_ccx_06_cockpit_s:seatL_bump_leather_TELA_0",
+   "triangles": 6461,
+   "materials": [
+    "TELA"
+   ],
+   "bounds": {
+    "min": [
+     0.0007,
+     0,
+     -0.0036
+    ],
+    "max": [
+     0.0056,
+     0.0088,
+     0.0039
+    ],
+    "size": [
+     0.005,
+     0.0088,
+     0.0075
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:seatL_badge_INTERIOR_BADGE_TRANS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:seatL_badge",
+   "mesh": "koe_ccx_06_cockpit_s:seatL_badge_INTERIOR_BADGE_TRANS_0",
+   "triangles": 10,
+   "materials": [
+    "INTERIOR_BADGE_TRANS"
+   ],
+   "bounds": {
+    "min": [
+     0.0026,
+     0.0018,
+     -0.0028
+    ],
+    "max": [
+     0.0037,
+     0.0077,
+     0.0038
+    ],
+    "size": [
+     0.0011,
+     0.0059,
+     0.0065
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorR_textured_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorR_textured_reflector",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorR_textured_reflector_LIGHTS_MET_0",
+   "triangles": 96,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0085,
+     0.0065,
+     0.0034
+    ],
+    "max": [
+     -0.0085,
+     0.0068,
+     0.0041
+    ],
+    "size": [
+     0,
+     0.0003,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorR_rubber_trim_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorR_rubber_trim",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorR_rubber_trim_PLASTIC_MOTOR_0",
+   "triangles": 299,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0086,
+     0.0064,
+     0.0033
+    ],
+    "max": [
+     -0.008,
+     0.0066,
+     0.0042
+    ],
+    "size": [
+     0.0006,
+     0.0002,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorR_plastic_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorR_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorR_plastic_BADGE_PLAST_0",
+   "triangles": 96,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0072,
+     0.0029
+    ],
+    "max": [
+     -0.0079,
+     0.0082,
+     0.0036
+    ],
+    "size": [
+     0.0016,
+     0.0009,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorR_mirrorRight_MIRROR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorR_mirrorRight",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorR_mirrorRight_MIRROR_0",
+   "triangles": 46,
+   "materials": [
+    "MIRROR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0072,
+     0.0029
+    ],
+    "max": [
+     -0.0079,
+     0.0082,
+     0.0036
+    ],
+    "size": [
+     0.0016,
+     0.0009,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorR_detail_glass_clear_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorR_detail_glass_clear",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorR_detail_glass_clear_GLASS_LIGHTS_0",
+   "triangles": 2594,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0086,
+     0.0065,
+     0.0034
+    ],
+    "max": [
+     -0.0085,
+     0.0068,
+     0.0041
+    ],
+    "size": [
+     0.0001,
+     0.0003,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorR_detail_glass_amber_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorR_detail_glass_amber",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorR_detail_glass_amber_LIGHTS_MET_0",
+   "triangles": 176,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0086,
+     0.0066,
+     0.0037
+    ],
+    "max": [
+     -0.0085,
+     0.0067,
+     0.0038
+    ],
+    "size": [
+     0.0001,
+     0.0001,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorR_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorR_body",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorR_body_MAIN_COLOR_0",
+   "triangles": 2437,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0064,
+     0.0028
+    ],
+    "max": [
+     -0.0079,
+     0.0082,
+     0.0044
+    ],
+    "size": [
+     0.0017,
+     0.0018,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorL_textured_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorL_textured_reflector",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorL_textured_reflector_LIGHTS_MET_0",
+   "triangles": 96,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     0.0085,
+     0.0065,
+     0.0035
+    ],
+    "max": [
+     0.0085,
+     0.0068,
+     0.0041
+    ],
+    "size": [
+     0,
+     0.0003,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorL_rubber_trim_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorL_rubber_trim",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorL_rubber_trim_PLASTIC_MOTOR_0",
+   "triangles": 299,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     0.008,
+     0.0064,
+     0.0034
+    ],
+    "max": [
+     0.0086,
+     0.0066,
+     0.0043
+    ],
+    "size": [
+     0.0006,
+     0.0002,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorL_plastic_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorL_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorL_plastic_BADGE_PLAST_0",
+   "triangles": 96,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     0.0079,
+     0.0072,
+     0.003
+    ],
+    "max": [
+     0.0095,
+     0.0082,
+     0.0036
+    ],
+    "size": [
+     0.0016,
+     0.0009,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorL_mirrorLeft_MIRROR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorL_mirrorLeft",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorL_mirrorLeft_MIRROR_0",
+   "triangles": 46,
+   "materials": [
+    "MIRROR"
+   ],
+   "bounds": {
+    "min": [
+     0.0079,
+     0.0072,
+     0.003
+    ],
+    "max": [
+     0.0095,
+     0.0082,
+     0.0036
+    ],
+    "size": [
+     0.0016,
+     0.0009,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorL_detail_glass_clear_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorL_detail_glass_clear",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorL_detail_glass_clear_GLASS_LIGHTS_0",
+   "triangles": 2594,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     0.0085,
+     0.0065,
+     0.0035
+    ],
+    "max": [
+     0.0086,
+     0.0068,
+     0.0041
+    ],
+    "size": [
+     0.0001,
+     0.0003,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorL_detail_glass_amber_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorL_detail_glass_amber",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorL_detail_glass_amber_LIGHTS_MET_0",
+   "triangles": 176,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     0.0085,
+     0.0067,
+     0.0038
+    ],
+    "max": [
+     0.0086,
+     0.0067,
+     0.0038
+    ],
+    "size": [
+     0.0001,
+     0.0001,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:mirrorL_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:mirrorL_body",
+   "mesh": "koe_ccx_06_cockpit_s:mirrorL_body_MAIN_COLOR_0",
+   "triangles": 2437,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     0.0079,
+     0.0064,
+     0.0028
+    ],
+    "max": [
+     0.0096,
+     0.0082,
+     0.0045
+    ],
+    "size": [
+     0.0017,
+     0.0018,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_tiling_cloth2_CLOTH_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_tiling_cloth2",
+   "mesh": "koe_ccx_06_cockpit_s:interior_tiling_cloth2_CLOTH_0",
+   "triangles": 196,
+   "materials": [
+    "CLOTH"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0.0001,
+     -0.0046
+    ],
+    "max": [
+     0.0056,
+     0.0091,
+     0.0104
+    ],
+    "size": [
+     0.0113,
+     0.009,
+     0.015
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_smooth_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_smooth_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:interior_smooth_plastic_INTE_PLAS_0",
+   "triangles": 26808,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0069,
+     0.0002,
+     -0.0047
+    ],
+    "max": [
+     0.0069,
+     0.0096,
+     0.0124
+    ],
+    "size": [
+     0.0138,
+     0.0094,
+     0.0171
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_smooth_metal_INT_METAL_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_smooth_metal",
+   "mesh": "koe_ccx_06_cockpit_s:interior_smooth_metal_INT_METAL_2_0",
+   "triangles": 10706,
+   "materials": [
+    "INT_METAL_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0061,
+     0.0001,
+     -0.0044
+    ],
+    "max": [
+     0.0061,
+     0.0094,
+     0.0105
+    ],
+    "size": [
+     0.0122,
+     0.0093,
+     0.0148
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_rubber_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_rubber",
+   "mesh": "koe_ccx_06_cockpit_s:interior_rubber_GOMA_0",
+   "triangles": 3158,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0075,
+     0.0001,
+     -0.0046
+    ],
+    "max": [
+     0.0075,
+     0.0092,
+     0.0066
+    ],
+    "size": [
+     0.0149,
+     0.0091,
+     0.0111
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_reflector_INT_METAL_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_reflector",
+   "mesh": "koe_ccx_06_cockpit_s:interior_reflector_INT_METAL_2_0",
+   "triangles": 712,
+   "materials": [
+    "INT_METAL_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0007,
+     0.0033,
+     0.0042
+    ],
+    "max": [
+     0.0042,
+     0.0067,
+     0.006
+    ],
+    "size": [
+     0.0049,
+     0.0035,
+     0.0018
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_mottled_TELA_INT_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_mottled",
+   "mesh": "koe_ccx_06_cockpit_s:interior_mottled_TELA_INT_0",
+   "triangles": 8148,
+   "materials": [
+    "TELA_INT"
+   ],
+   "bounds": {
+    "min": [
+     -0.0058,
+     0.0001,
+     -0.0076
+    ],
+    "max": [
+     0.0058,
+     0.0093,
+     0.0114
+    ],
+    "size": [
+     0.0116,
+     0.0091,
+     0.019
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_mirrorMiddle_MIRROR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_mirrorMiddle",
+   "mesh": "koe_ccx_06_cockpit_s:interior_mirrorMiddle_MIRROR_0",
+   "triangles": 86,
+   "materials": [
+    "MIRROR"
+   ],
+   "bounds": {
+    "min": [
+     -0.001,
+     0.0082,
+     0.0057
+    ],
+    "max": [
+     0.001,
+     0.0088,
+     0.0057
+    ],
+    "size": [
+     0.0021,
+     0.0006,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_gauge_emissive_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_gauge_emissive",
+   "mesh": "koe_ccx_06_cockpit_s:interior_gauge_emissive_INTE_PLAS_0",
+   "triangles": 90,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     0.0028,
+     0.0061,
+     0.0059
+    ],
+    "max": [
+     0.0035,
+     0.0066,
+     0.0061
+    ],
+    "size": [
+     0.0007,
+     0.0005,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_embossed_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_embossed_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:interior_embossed_plastic_INTE_PLAS_0",
+   "triangles": 644,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.007,
+     0.0051,
+     -0.0045
+    ],
+    "max": [
+     0.007,
+     0.0072,
+     0.0059
+    ],
+    "size": [
+     0.014,
+     0.0021,
+     0.0104
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_embossed_metal_INT_METAL_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_embossed_metal",
+   "mesh": "koe_ccx_06_cockpit_s:interior_embossed_metal_INT_METAL_2_0",
+   "triangles": 1518,
+   "materials": [
+    "INT_METAL_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0008,
+     0.0015,
+     0.003
+    ],
+    "max": [
+     0.0036,
+     0.0046,
+     0.0079
+    ],
+    "size": [
+     0.0044,
+     0.0032,
+     0.005
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_digital_gauge_MISING_MATERIAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_digital_gauge",
+   "mesh": "koe_ccx_06_cockpit_s:interior_digital_gauge_MISING_MATERIAL_0",
+   "triangles": 20,
+   "materials": [
+    "MISING_MATERIAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0024,
+     0.0059,
+     0.0058
+    ],
+    "max": [
+     0.0038,
+     0.0062,
+     0.0059
+    ],
+    "size": [
+     0.0014,
+     0.0002,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_chrome_INTERIOR_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_chrome",
+   "mesh": "koe_ccx_06_cockpit_s:interior_chrome_INTERIOR_METAL_0",
+   "triangles": 2772,
+   "materials": [
+    "INTERIOR_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0058,
+     0.0026,
+     0.0031
+    ],
+    "max": [
+     0.0058,
+     0.0063,
+     0.0058
+    ],
+    "size": [
+     0.0115,
+     0.0037,
+     0.0027
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_carbon_fiber3_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_carbon_fiber3",
+   "mesh": "koe_ccx_06_cockpit_s:interior_carbon_fiber3_CARBON_0",
+   "triangles": 1960,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0062,
+     0.0034,
+     0.0058
+    ],
+    "max": [
+     0.0062,
+     0.0062,
+     0.0115
+    ],
+    "size": [
+     0.0124,
+     0.0028,
+     0.0057
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_carbon_fiber",
+   "mesh": "koe_ccx_06_cockpit_s:interior_carbon_fiber_CARBON_0",
+   "triangles": 9485,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0089,
+     0.0001,
+     -0.0047
+    ],
+    "max": [
+     0.0089,
+     0.0095,
+     0.0104
+    ],
+    "size": [
+     0.0178,
+     0.0094,
+     0.0151
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_bump_stitchingE_COSTURA_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_bump_stitchingE",
+   "mesh": "koe_ccx_06_cockpit_s:interior_bump_stitchingE_COSTURA_2_0",
+   "triangles": 144,
+   "materials": [
+    "COSTURA_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0001,
+     0.0022,
+     -0.0013
+    ],
+    "max": [
+     0.0001,
+     0.0025,
+     0.0021
+    ],
+    "size": [
+     0.0003,
+     0.0003,
+     0.0034
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_bump_stitchingA_COSTURA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_bump_stitchingA",
+   "mesh": "koe_ccx_06_cockpit_s:interior_bump_stitchingA_COSTURA_0",
+   "triangles": 2336,
+   "materials": [
+    "COSTURA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0072,
+     0.0016,
+     -0.0045
+    ],
+    "max": [
+     0.0072,
+     0.009,
+     0.0117
+    ],
+    "size": [
+     0.0145,
+     0.0074,
+     0.0163
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_bump_plastic4_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_bump_plastic4",
+   "mesh": "koe_ccx_06_cockpit_s:interior_bump_plastic4_INTE_PLAS_0",
+   "triangles": 2962,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0009,
+     0.0003,
+     -0.0045
+    ],
+    "max": [
+     0.005,
+     0.0065,
+     0.0104
+    ],
+    "size": [
+     0.0059,
+     0.0062,
+     0.0148
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_bump_metal3_INTERIOR_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_bump_metal3",
+   "mesh": "koe_ccx_06_cockpit_s:interior_bump_metal3_INTERIOR_METAL_0",
+   "triangles": 25328,
+   "materials": [
+    "INTERIOR_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0061,
+     0.0024,
+     -0.0045
+    ],
+    "max": [
+     0.0061,
+     0.0074,
+     0.0061
+    ],
+    "size": [
+     0.0122,
+     0.005,
+     0.0106
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_bump_leather_TELA_INT_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_bump_leather",
+   "mesh": "koe_ccx_06_cockpit_s:interior_bump_leather_TELA_INT_0",
+   "triangles": 26954,
+   "materials": [
+    "TELA_INT"
+   ],
+   "bounds": {
+    "min": [
+     -0.0092,
+     0.0001,
+     -0.0047
+    ],
+    "max": [
+     0.0092,
+     0.0092,
+     0.0128
+    ],
+    "size": [
+     0.0184,
+     0.0091,
+     0.0175
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:interior_badge_INTERIOR_BADGE_TRANS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:interior_badge",
+   "mesh": "koe_ccx_06_cockpit_s:interior_badge_INTERIOR_BADGE_TRANS_0",
+   "triangles": 664,
+   "materials": [
+    "INTERIOR_BADGE_TRANS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0058,
+     0.0028,
+     -0.0045
+    ],
+    "max": [
+     0.0058,
+     0.0067,
+     0.0061
+    ],
+    "size": [
+     0.0115,
+     0.0039,
+     0.0105
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm6_rubber_trim_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm6_rubber_trim",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm6_rubber_trim_PLASTIC_MOTOR_0",
+   "triangles": 192,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0079,
+     0.0058,
+     0.0076
+    ],
+    "max": [
+     0.0079,
+     0.006,
+     0.0078
+    ],
+    "size": [
+     0.0159,
+     0.0002,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm6_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm6_metal",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm6_metal_BADGE_METAL_0",
+   "triangles": 914,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0079,
+     0.0058,
+     0.0066
+    ],
+    "max": [
+     0.0079,
+     0.0063,
+     0.0086
+    ],
+    "size": [
+     0.0158,
+     0.0005,
+     0.002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm5_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm5_metal",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm5_metal_BADGE_METAL_0",
+   "triangles": 1000,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0077,
+     0.0056,
+     0.0063
+    ],
+    "max": [
+     0.0077,
+     0.0063,
+     0.0075
+    ],
+    "size": [
+     0.0154,
+     0.0008,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm4_plastic_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm4_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm4_plastic_BADGE_PLAST_0",
+   "triangles": 188,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     0.0045,
+     0.0043,
+     0.0131
+    ],
+    "max": [
+     0.0056,
+     0.0054,
+     0.0166
+    ],
+    "size": [
+     0.001,
+     0.001,
+     0.0036
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm4_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm4_metal",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm4_metal_BADGE_METAL_0",
+   "triangles": 140,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0045,
+     0.0043,
+     0.0165
+    ],
+    "max": [
+     0.0048,
+     0.0045,
+     0.0169
+    ],
+    "size": [
+     0.0003,
+     0.0003,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm3_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm3_metal",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm3_metal_BADGE_METAL_0",
+   "triangles": 168,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0049,
+     0.0046,
+     0.0118
+    ],
+    "max": [
+     0.0059,
+     0.0056,
+     0.0155
+    ],
+    "size": [
+     0.0011,
+     0.001,
+     0.0037
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm3_chrome_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm3_chrome",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm3_chrome_BADGE_METAL_0",
+   "triangles": 24,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0049,
+     0.0046,
+     0.0119
+    ],
+    "max": [
+     0.0058,
+     0.0056,
+     0.0155
+    ],
+    "size": [
+     0.0009,
+     0.0009,
+     0.0035
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm2_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm2_metal",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm2_metal_BADGE_METAL_0",
+   "triangles": 168,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0059,
+     0.0046,
+     0.0118
+    ],
+    "max": [
+     -0.0048,
+     0.0056,
+     0.0155
+    ],
+    "size": [
+     0.0011,
+     0.001,
+     0.0037
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm2_chrome_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm2_chrome",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm2_chrome_BADGE_METAL_0",
+   "triangles": 24,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0058,
+     0.0046,
+     0.0119
+    ],
+    "max": [
+     -0.0048,
+     0.0056,
+     0.0155
+    ],
+    "size": [
+     0.0009,
+     0.0009,
+     0.0035
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm1_plastic_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm1_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm1_plastic_BADGE_PLAST_0",
+   "triangles": 188,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0.0043,
+     0.0131
+    ],
+    "max": [
+     -0.0045,
+     0.0054,
+     0.0166
+    ],
+    "size": [
+     0.001,
+     0.001,
+     0.0036
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_arm1_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_arm1_metal",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_arm1_metal_BADGE_METAL_0",
+   "triangles": 140,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0048,
+     0.0043,
+     0.0165
+    ],
+    "max": [
+     -0.0045,
+     0.0045,
+     0.0169
+    ],
+    "size": [
+     0.0003,
+     0.0003,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_rubber_trim_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_rubber_trim",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_rubber_trim_GOMA_0",
+   "triangles": 3332,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0032,
+     0.0092
+    ],
+    "max": [
+     0.0094,
+     0.0059,
+     0.0206
+    ],
+    "size": [
+     0.0188,
+     0.0028,
+     0.0114
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_plastic_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_plastic",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_plastic_BADGE_PLAST_0",
+   "triangles": 1400,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.008,
+     0.0041,
+     0.0066
+    ],
+    "max": [
+     0.008,
+     0.0063,
+     0.016
+    ],
+    "size": [
+     0.016,
+     0.0022,
+     0.0094
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_misc_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_misc",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_misc_BADGE_PLAST_0",
+   "triangles": 780,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0047,
+     0.0081
+    ],
+    "max": [
+     0.0096,
+     0.0059,
+     0.0151
+    ],
+    "size": [
+     0.0192,
+     0.0012,
+     0.007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_metal",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_metal_BADGE_METAL_0",
+   "triangles": 6100,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0081,
+     0.0029,
+     0.0063
+    ],
+    "max": [
+     0.0081,
+     0.0064,
+     0.0198
+    ],
+    "size": [
+     0.0162,
+     0.0036,
+     0.0136
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_carbon_fiber",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_carbon_fiber_CARBON_0",
+   "triangles": 5794,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0032,
+     0.005
+    ],
+    "max": [
+     0.0095,
+     0.0064,
+     0.0208
+    ],
+    "size": [
+     0.019,
+     0.0032,
+     0.0159
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_bump_metal_CHASSIS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_bump_metal",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_bump_metal_CHASSIS_0",
+   "triangles": 301,
+   "materials": [
+    "CHASSIS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0039,
+     0.0093
+    ],
+    "max": [
+     0.0096,
+     0.0059,
+     0.0162
+    ],
+    "size": [
+     0.0191,
+     0.002,
+     0.0069
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_body_2_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_body_2",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_body_2_BADGE_PLAST_0",
+   "triangles": 408,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0034,
+     0.0085
+    ],
+    "max": [
+     0.0096,
+     0.0054,
+     0.0208
+    ],
+    "size": [
+     0.0192,
+     0.0021,
+     0.0123
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_body",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_body_MAIN_COLOR_0",
+   "triangles": 7628,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0034,
+     0.005
+    ],
+    "max": [
+     0.0096,
+     0.0066,
+     0.0209
+    ],
+    "size": [
+     0.0193,
+     0.0032,
+     0.0159
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_black_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_black",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_black_PLASTIC_MOTOR_0",
+   "triangles": 18,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     0.0012,
+     0.0053,
+     0.0127
+    ],
+    "max": [
+     0.0026,
+     0.0058,
+     0.0146
+    ],
+    "size": [
+     0.0015,
+     0.0005,
+     0.0019
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:hooda_badge_BADGE_TRANSP_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:hooda_badge",
+   "mesh": "koe_ccx_06_cockpit_s:hooda_badge_BADGE_TRANSP_0",
+   "triangles": 330,
+   "materials": [
+    "BADGE_TRANSP"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0035,
+     0.0088
+    ],
+    "max": [
+     0.0096,
+     0.0059,
+     0.0207
+    ],
+    "size": [
+     0.0192,
+     0.0024,
+     0.0119
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:glassRF_window_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:glassRF_window",
+   "mesh": "koe_ccx_06_cockpit_s:glassRF_window_GLASS_0",
+   "triangles": 160,
+   "materials": [
+    "GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0074,
+     0.0067,
+     -0.0038
+    ],
+    "max": [
+     -0.0053,
+     0.0088,
+     0.0043
+    ],
+    "size": [
+     0.0021,
+     0.0021,
+     0.0082
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:glassLF_window_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:glassLF_window",
+   "mesh": "koe_ccx_06_cockpit_s:glassLF_window_GLASS_0",
+   "triangles": 160,
+   "materials": [
+    "GLASS"
+   ],
+   "bounds": {
+    "min": [
+     0.0053,
+     0.0067,
+     -0.0039
+    ],
+    "max": [
+     0.0074,
+     0.0088,
+     0.0043
+    ],
+    "size": [
+     0.0021,
+     0.0021,
+     0.0082
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_cockpit_s:glassF_window_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_cockpit_s:glassF_window",
+   "mesh": "koe_ccx_06_cockpit_s:glassF_window_GLASS_0",
+   "triangles": 428,
+   "materials": [
+    "GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.007,
+     0.0062,
+     0.0032
+    ],
+    "max": [
+     0.007,
+     0.009,
+     0.0125
+    ],
+    "size": [
+     0.014,
+     0.0028,
+     0.0093
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:winga_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:winga_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:winga_carbon_fiber_CARBON_0",
+   "triangles": 2850,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0055,
+     0.0067,
+     -0.0206
+    ],
+    "max": [
+     0.0055,
+     0.0076,
+     -0.0171
+    ],
+    "size": [
+     0.011,
+     0.0008,
+     0.0036
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:wheel_wheel_black_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:wheel_wheel_black",
+   "mesh": "koe_ccx_06_s_lod0:wheel_wheel_black_RIM_0",
+   "triangles": 324,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.0095,
+     -0.0003,
+     0.0101
+    ],
+    "max": [
+     0.0095,
+     0.0048,
+     0.0152
+    ],
+    "size": [
+     0,
+     0.0051,
+     0.0051
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:wheel_rim_bump_metal2_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:wheel_rim_bump_metal2",
+   "mesh": "koe_ccx_06_s_lod0:wheel_rim_bump_metal2_RIM_0",
+   "triangles": 1182,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.0093,
+     0.0018,
+     0.0123
+    ],
+    "max": [
+     0.0096,
+     0.0026,
+     0.0131
+    ],
+    "size": [
+     0.0003,
+     0.0009,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:wheel_rim_bump_metal_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:wheel_rim_bump_metal",
+   "mesh": "koe_ccx_06_s_lod0:wheel_rim_bump_metal_RIM_0",
+   "triangles": 17785,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.009,
+     -0.0003,
+     0.0101
+    ],
+    "max": [
+     0.0096,
+     0.0048,
+     0.0152
+    ],
+    "size": [
+     0.0006,
+     0.0051,
+     0.0051
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperlf_s_lod0:caliperLF_brake_bump_metal2_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:wheel_rim_bump_metal/koe_ccx_06_caliperlf_s_lod0:caliperLF_brake_bump_metal2",
+   "mesh": "koe_ccx_06_caliperlf_s_lod0:caliperLF_brake_bump_metal2_CALIP_BREAK_0",
+   "triangles": 5360,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     0.0073,
+     0.0003,
+     0.0105
+    ],
+    "max": [
+     0.0084,
+     0.0037,
+     0.0117
+    ],
+    "size": [
+     0.0012,
+     0.0033,
+     0.0013
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperlf_s_lod0:caliperLF_brake_smooth_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:wheel_rim_bump_metal/koe_ccx_06_caliperlf_s_lod0:caliperLF_brake_smooth_metal",
+   "mesh": "koe_ccx_06_caliperlf_s_lod0:caliperLF_brake_smooth_metal_CALIP_BREAK_0",
+   "triangles": 1564,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     0.0073,
+     0.0003,
+     0.0106
+    ],
+    "max": [
+     0.0085,
+     0.0033,
+     0.0117
+    ],
+    "size": [
+     0.0011,
+     0.003,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_rotorlf_s_lod0:rotorLF_brake_chrome_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:wheel_rim_bump_metal/koe_ccx_06_rotorlf_s_lod0:rotorLF_brake_chrome",
+   "mesh": "koe_ccx_06_rotorlf_s_lod0:rotorLF_brake_chrome_CALIP_BREAK_0",
+   "triangles": 2576,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     0.008,
+     0.0011,
+     0.0116
+    ],
+    "max": [
+     0.0081,
+     0.0034,
+     0.0138
+    ],
+    "size": [
+     0.0001,
+     0.0023,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_rotorlf_s_lod0:rotorLF_brake_smooth_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:wheel_rim_bump_metal/koe_ccx_06_rotorlf_s_lod0:rotorLF_brake_smooth_metal",
+   "mesh": "koe_ccx_06_rotorlf_s_lod0:rotorLF_brake_smooth_metal_CALIP_BREAK_0",
+   "triangles": 2240,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     0.0077,
+     0.0003,
+     0.0108
+    ],
+    "max": [
+     0.0081,
+     0.0041,
+     0.0146
+    ],
+    "size": [
+     0.0004,
+     0.0038,
+     0.0038
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:wheel_outer_rim_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:wheel_outer_rim",
+   "mesh": "koe_ccx_06_s_lod0:wheel_outer_rim_RIM_0",
+   "triangles": 567,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.0068,
+     -0.0003,
+     0.0101
+    ],
+    "max": [
+     0.0095,
+     0.0048,
+     0.0152
+    ],
+    "size": [
+     0.0027,
+     0.0051,
+     0.0051
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:wheel_inner_rim_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:wheel_inner_rim",
+   "mesh": "koe_ccx_06_s_lod0:wheel_inner_rim_RIM_0",
+   "triangles": 4070,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.0068,
+     -0.0003,
+     0.0101
+    ],
+    "max": [
+     0.0094,
+     0.0048,
+     0.0152
+    ],
+    "size": [
+     0.0026,
+     0.0051,
+     0.0051
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm6_plastic_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm6_plastic",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm6_plastic_PLASTIC_MOTOR_0",
+   "triangles": 188,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0023,
+     0.0053,
+     -0.0143
+    ],
+    "max": [
+     -0.0019,
+     0.0075,
+     -0.0104
+    ],
+    "size": [
+     0.0004,
+     0.0022,
+     0.0039
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm6_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm6_metal",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm6_metal_BADGE_METAL_0",
+   "triangles": 160,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0021,
+     0.0074,
+     -0.0105
+    ],
+    "max": [
+     -0.0018,
+     0.0076,
+     -0.0102
+    ],
+    "size": [
+     0.0003,
+     0.0003,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm5_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm5_metal",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm5_metal_BADGE_METAL_0",
+   "triangles": 182,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0024,
+     0.0044,
+     -0.016
+    ],
+    "max": [
+     -0.002,
+     0.0047,
+     -0.0157
+    ],
+    "size": [
+     0.0003,
+     0.0003,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm5_chrome_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm5_chrome",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm5_chrome_METAL_MOTOR_0",
+   "triangles": 24,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0023,
+     0.0046,
+     -0.0158
+    ],
+    "max": [
+     -0.002,
+     0.0064,
+     -0.0125
+    ],
+    "size": [
+     0.0003,
+     0.0018,
+     0.0033
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm4_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm4_metal",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm4_metal_BADGE_METAL_0",
+   "triangles": 182,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.002,
+     0.0044,
+     -0.016
+    ],
+    "max": [
+     0.0024,
+     0.0047,
+     -0.0157
+    ],
+    "size": [
+     0.0003,
+     0.0003,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm4_chrome_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm4_chrome",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm4_chrome_METAL_MOTOR_0",
+   "triangles": 24,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     0.002,
+     0.0046,
+     -0.0158
+    ],
+    "max": [
+     0.0023,
+     0.0064,
+     -0.0125
+    ],
+    "size": [
+     0.0003,
+     0.0018,
+     0.0033
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm3_plastic_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm3_plastic",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm3_plastic_PLASTIC_MOTOR_0",
+   "triangles": 188,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     0.0019,
+     0.0053,
+     -0.0143
+    ],
+    "max": [
+     0.0023,
+     0.0075,
+     -0.0104
+    ],
+    "size": [
+     0.0004,
+     0.0022,
+     0.0039
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm3_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm3_metal",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm3_metal_BADGE_METAL_0",
+   "triangles": 160,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0018,
+     0.0074,
+     -0.0105
+    ],
+    "max": [
+     0.0021,
+     0.0076,
+     -0.0102
+    ],
+    "size": [
+     0.0003,
+     0.0003,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm2_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm2_metal",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm2_metal_BADGE_METAL_0",
+   "triangles": 704,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0038,
+     0.008,
+     -0.0064
+    ],
+    "max": [
+     0.0038,
+     0.0092,
+     -0.005
+    ],
+    "size": [
+     0.0076,
+     0.0012,
+     0.0014
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_arm1_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_arm1_metal",
+   "mesh": "koe_ccx_06_s_lod0:trunk_arm1_metal_BADGE_METAL_0",
+   "triangles": 936,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0039,
+     0.0086,
+     -0.0056
+    ],
+    "max": [
+     0.0039,
+     0.0093,
+     -0.0045
+    ],
+    "size": [
+     0.0079,
+     0.0007,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_rubber_trim_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_rubber_trim",
+   "mesh": "koe_ccx_06_s_lod0:trunk_rubber_trim_GOMA_0",
+   "triangles": 870,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0089,
+     0.0035,
+     -0.0209
+    ],
+    "max": [
+     0.0089,
+     0.0078,
+     -0.0055
+    ],
+    "size": [
+     0.0178,
+     0.0043,
+     0.0154
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_plastic_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_plastic",
+   "mesh": "koe_ccx_06_s_lod0:trunk_plastic_LIGHTS_MET_0",
+   "triangles": 138,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0004,
+     0.0056,
+     -0.0204
+    ],
+    "max": [
+     0.0004,
+     0.0057,
+     -0.0201
+    ],
+    "size": [
+     0.0009,
+     0.0001,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_plastic_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_plastic",
+   "mesh": "koe_ccx_06_s_lod0:trunk_plastic_PLASTIC_MOTOR_0",
+   "triangles": 1808,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0081,
+     0.0052,
+     -0.0189
+    ],
+    "max": [
+     0.0081,
+     0.0061,
+     -0.0153
+    ],
+    "size": [
+     0.0163,
+     0.0009,
+     0.0036
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_misc_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_misc",
+   "mesh": "koe_ccx_06_s_lod0:trunk_misc_BADGE_PLAST_0",
+   "triangles": 4973,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0033,
+     -0.0211
+    ],
+    "max": [
+     0.0099,
+     0.0059,
+     -0.0073
+    ],
+    "size": [
+     0.0199,
+     0.0026,
+     0.0138
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_metal",
+   "mesh": "koe_ccx_06_s_lod0:trunk_metal_METAL_MOTOR_0",
+   "triangles": 10354,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0087,
+     0.0031,
+     -0.0206
+    ],
+    "max": [
+     0.0087,
+     0.0094,
+     -0.0045
+    ],
+    "size": [
+     0.0173,
+     0.0063,
+     0.0161
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_lights_metal_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_lights_metal",
+   "mesh": "koe_ccx_06_s_lod0:trunk_lights_metal_LIGHTS_MET_0",
+   "triangles": 72,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0004,
+     0.0055,
+     -0.0203
+    ],
+    "max": [
+     0.0004,
+     0.0056,
+     -0.0203
+    ],
+    "size": [
+     0.0007,
+     0,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_grille1_GRILLA_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_grille1",
+   "mesh": "koe_ccx_06_s_lod0:trunk_grille1_GRILLA_2_0",
+   "triangles": 1118,
+   "materials": [
+    "GRILLA_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0084,
+     0.0039,
+     -0.0205
+    ],
+    "max": [
+     0.0084,
+     0.0059,
+     -0.0154
+    ],
+    "size": [
+     0.0168,
+     0.0021,
+     0.0052
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_detail_glass_clear_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_detail_glass_clear",
+   "mesh": "koe_ccx_06_s_lod0:trunk_detail_glass_clear_GLASS_LIGHTS_0",
+   "triangles": 140,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0004,
+     0.0055,
+     -0.0204
+    ],
+    "max": [
+     0.0004,
+     0.0056,
+     -0.0202
+    ],
+    "size": [
+     0.0008,
+     0,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_chrome2_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_chrome2",
+   "mesh": "koe_ccx_06_s_lod0:trunk_chrome2_LIGHTS_MET_0",
+   "triangles": 11544,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0084,
+     0.0056,
+     -0.0198
+    ],
+    "max": [
+     0.0084,
+     0.0065,
+     -0.0185
+    ],
+    "size": [
+     0.0169,
+     0.0009,
+     0.0013
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:trunk_carbon_fiber_CARBON_0",
+   "triangles": 9428,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0033,
+     -0.021
+    ],
+    "max": [
+     0.0099,
+     0.0096,
+     -0.003
+    ],
+    "size": [
+     0.0197,
+     0.0063,
+     0.0181
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_bump_metal_CHASSIS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_bump_metal",
+   "mesh": "koe_ccx_06_s_lod0:trunk_bump_metal_CHASSIS_0",
+   "triangles": 878,
+   "materials": [
+    "CHASSIS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0036,
+     -0.0179
+    ],
+    "max": [
+     0.0099,
+     0.0064,
+     -0.0101
+    ],
+    "size": [
+     0.0197,
+     0.0028,
+     0.0077
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_body_2_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_body_2",
+   "mesh": "koe_ccx_06_s_lod0:trunk_body_2_BADGE_METAL_0",
+   "triangles": 335,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0036,
+     -0.0174
+    ],
+    "max": [
+     0.0099,
+     0.0077,
+     -0.003
+    ],
+    "size": [
+     0.0198,
+     0.0041,
+     0.0144
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_body",
+   "mesh": "koe_ccx_06_s_lod0:trunk_body_MAIN_COLOR_0",
+   "triangles": 13241,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0038,
+     -0.0204
+    ],
+    "max": [
+     0.0099,
+     0.0097,
+     -0.003
+    ],
+    "size": [
+     0.0199,
+     0.006,
+     0.0174
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_black_glass_BLACK_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_black_glass",
+   "mesh": "koe_ccx_06_s_lod0:trunk_black_glass_BLACK_GLASS_0",
+   "triangles": 150,
+   "materials": [
+    "BLACK_GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0018,
+     0.0066,
+     -0.0145
+    ],
+    "max": [
+     0.0018,
+     0.0078,
+     -0.0094
+    ],
+    "size": [
+     0.0037,
+     0.0012,
+     0.0051
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_black_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_black",
+   "mesh": "koe_ccx_06_s_lod0:trunk_black_PLASTIC_MOTOR_0",
+   "triangles": 372,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0084,
+     0.0053,
+     -0.0193
+    ],
+    "max": [
+     0.0084,
+     0.0064,
+     -0.0153
+    ],
+    "size": [
+     0.0168,
+     0.0011,
+     0.0039
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:trunk_badge_BADGE_TRANSP_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:trunk_badge",
+   "mesh": "koe_ccx_06_s_lod0:trunk_badge_BADGE_TRANSP_0",
+   "triangles": 4,
+   "materials": [
+    "BADGE_TRANSP"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0036,
+     -0.0101
+    ],
+    "max": [
+     0.0099,
+     0.0043,
+     -0.0081
+    ],
+    "size": [
+     0.0199,
+     0.0008,
+     0.0019
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:taillightR_tail_light_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:taillightR_tail_light",
+   "mesh": "koe_ccx_06_s_lod0:taillightR_tail_light_LIGHTS_MET_0",
+   "triangles": 36,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0058,
+     -0.0194
+    ],
+    "max": [
+     -0.0055,
+     0.0062,
+     -0.0187
+    ],
+    "size": [
+     0.0027,
+     0.0004,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:taillightR_lights_plastic_LIGHT_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:taillightR_lights_plastic",
+   "mesh": "koe_ccx_06_s_lod0:taillightR_lights_plastic_LIGHT_PLAST_0",
+   "triangles": 432,
+   "materials": [
+    "LIGHT_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0083,
+     0.0057,
+     -0.0197
+    ],
+    "max": [
+     -0.0054,
+     0.0064,
+     -0.0186
+    ],
+    "size": [
+     0.003,
+     0.0007,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:taillightR_lights_glass_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:taillightR_lights_glass",
+   "mesh": "koe_ccx_06_s_lod0:taillightR_lights_glass_GLASS_LIGHTS_0",
+   "triangles": 420,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     -0.007,
+     0.0059,
+     -0.0196
+    ],
+    "max": [
+     -0.0056,
+     0.0061,
+     -0.0191
+    ],
+    "size": [
+     0.0014,
+     0.0003,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:taillightR_lights_chrome_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:taillightR_lights_chrome",
+   "mesh": "koe_ccx_06_s_lod0:taillightR_lights_chrome_LIGHTS_MET_0",
+   "triangles": 2814,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0083,
+     0.0057,
+     -0.0197
+    ],
+    "max": [
+     -0.0054,
+     0.0064,
+     -0.0186
+    ],
+    "size": [
+     0.003,
+     0.0007,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:taillightL_tail_light_LIGHT_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:taillightL_tail_light",
+   "mesh": "koe_ccx_06_s_lod0:taillightL_tail_light_LIGHT_PLAST_0",
+   "triangles": 48,
+   "materials": [
+    "LIGHT_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     0.0055,
+     0.0058,
+     -0.0194
+    ],
+    "max": [
+     0.0082,
+     0.0062,
+     -0.0187
+    ],
+    "size": [
+     0.0027,
+     0.0004,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:taillightL_lights_plastic_LIGHT_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:taillightL_lights_plastic",
+   "mesh": "koe_ccx_06_s_lod0:taillightL_lights_plastic_LIGHT_PLAST_0",
+   "triangles": 432,
+   "materials": [
+    "LIGHT_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0057,
+     -0.0197
+    ],
+    "max": [
+     0.0083,
+     0.0064,
+     -0.0186
+    ],
+    "size": [
+     0.003,
+     0.0007,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:taillightL_lights_glass_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:taillightL_lights_glass",
+   "mesh": "koe_ccx_06_s_lod0:taillightL_lights_glass_GLASS_LIGHTS_0",
+   "triangles": 420,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     0.0056,
+     0.0059,
+     -0.0196
+    ],
+    "max": [
+     0.007,
+     0.0061,
+     -0.0191
+    ],
+    "size": [
+     0.0014,
+     0.0003,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:taillightL_lights_chrome_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:taillightL_lights_chrome",
+   "mesh": "koe_ccx_06_s_lod0:taillightL_lights_chrome_LIGHTS_MET_0",
+   "triangles": 2802,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0057,
+     -0.0197
+    ],
+    "max": [
+     0.0083,
+     0.0064,
+     -0.0186
+    ],
+    "size": [
+     0.003,
+     0.0007,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:roof1_window_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:roof1_window",
+   "mesh": "koe_ccx_06_s_lod0:roof1_window_GLASS_0",
+   "triangles": 144,
+   "materials": [
+    "GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0012,
+     0.0095,
+     -0.0028
+    ],
+    "max": [
+     0.0012,
+     0.0099,
+     0.0027
+    ],
+    "size": [
+     0.0024,
+     0.0004,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:roof1_tiling_cloth2_CLOTH_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:roof1_tiling_cloth2",
+   "mesh": "koe_ccx_06_s_lod0:roof1_tiling_cloth2_CLOTH_0",
+   "triangles": 2620,
+   "materials": [
+    "CLOTH"
+   ],
+   "bounds": {
+    "min": [
+     -0.0051,
+     0.009,
+     -0.0033
+    ],
+    "max": [
+     0.0051,
+     0.0097,
+     0.0056
+    ],
+    "size": [
+     0.0101,
+     0.0007,
+     0.0088
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:roof1_rubber_trim_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:roof1_rubber_trim",
+   "mesh": "koe_ccx_06_s_lod0:roof1_rubber_trim_GOMA_0",
+   "triangles": 1354,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0.0083,
+     -0.0041
+    ],
+    "max": [
+     0.0056,
+     0.0098,
+     0.003
+    ],
+    "size": [
+     0.0111,
+     0.0015,
+     0.0071
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:roof1_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:roof1_plastic",
+   "mesh": "koe_ccx_06_s_lod0:roof1_plastic_INTE_PLAS_0",
+   "triangles": 138,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0013,
+     0.0094,
+     -0.0029
+    ],
+    "max": [
+     0.0013,
+     0.0098,
+     0.0028
+    ],
+    "size": [
+     0.0025,
+     0.0004,
+     0.0056
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:roof1_metal2_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:roof1_metal2",
+   "mesh": "koe_ccx_06_s_lod0:roof1_metal2_PLASTIC_MOTOR_0",
+   "triangles": 1836,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0044,
+     0.009,
+     0.0034
+    ],
+    "max": [
+     0.0044,
+     0.0093,
+     0.0061
+    ],
+    "size": [
+     0.0089,
+     0.0003,
+     0.0026
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:roof1_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:roof1_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:roof1_carbon_fiber_CARBON_0",
+   "triangles": 3426,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0.0083,
+     -0.0041
+    ],
+    "max": [
+     0.0056,
+     0.0097,
+     0.0066
+    ],
+    "size": [
+     0.0111,
+     0.0013,
+     0.0107
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:roof1_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:roof1_body",
+   "mesh": "koe_ccx_06_s_lod0:roof1_body_MAIN_COLOR_0",
+   "triangles": 2980,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0055,
+     0.0085,
+     -0.0041
+    ],
+    "max": [
+     0.0055,
+     0.01,
+     0.0066
+    ],
+    "size": [
+     0.0109,
+     0.0015,
+     0.0107
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:roof1_black_glass_BLACK_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:roof1_black_glass",
+   "mesh": "koe_ccx_06_s_lod0:roof1_black_glass_BLACK_GLASS_0",
+   "triangles": 232,
+   "materials": [
+    "BLACK_GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0015,
+     0.0093,
+     -0.0041
+    ],
+    "max": [
+     0.0015,
+     0.0098,
+     0.003
+    ],
+    "size": [
+     0.0029,
+     0.0006,
+     0.0071
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:roof1_badge_BADGE_TRANSP_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:roof1_badge",
+   "mesh": "koe_ccx_06_s_lod0:roof1_badge_BADGE_TRANSP_0",
+   "triangles": 2,
+   "materials": [
+    "BADGE_TRANSP"
+   ],
+   "bounds": {
+    "min": [
+     -0.0003,
+     0.0096,
+     -0.0023
+    ],
+    "max": [
+     0.0003,
+     0.0097,
+     -0.0021
+    ],
+    "size": [
+     0.0005,
+     0.0001,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightR_textured_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightR_textured_reflector",
+   "mesh": "koe_ccx_06_s_lod0:headlightR_textured_reflector_LIGHTS_MET_0",
+   "triangles": 376,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0039,
+     0.0169
+    ],
+    "max": [
+     -0.0053,
+     0.0051,
+     0.0178
+    ],
+    "size": [
+     0.0029,
+     0.0012,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightR_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightR_reflector",
+   "mesh": "koe_ccx_06_s_lod0:headlightR_reflector_LIGHTS_MET_0",
+   "triangles": 40,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0058,
+     0.0042,
+     0.0177
+    ],
+    "max": [
+     -0.0056,
+     0.0044,
+     0.0177
+    ],
+    "size": [
+     0.0002,
+     0.0002,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightR_lights_metal_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightR_lights_metal",
+   "mesh": "koe_ccx_06_s_lod0:headlightR_lights_metal_LIGHTS_MET_0",
+   "triangles": 2160,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0083,
+     0.0038,
+     0.0166
+    ],
+    "max": [
+     -0.0052,
+     0.0052,
+     0.0181
+    ],
+    "size": [
+     0.0031,
+     0.0014,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightR_lights_glass_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightR_lights_glass",
+   "mesh": "koe_ccx_06_s_lod0:headlightR_lights_glass_GLASS_LIGHTS_0",
+   "triangles": 472,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0072,
+     0.0042,
+     0.0172
+    ],
+    "max": [
+     -0.0056,
+     0.0048,
+     0.0182
+    ],
+    "size": [
+     0.0016,
+     0.0006,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightR_lights_chrome_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightR_lights_chrome",
+   "mesh": "koe_ccx_06_s_lod0:headlightR_lights_chrome_LIGHTS_MET_0",
+   "triangles": 800,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0039,
+     0.0168
+    ],
+    "max": [
+     -0.0053,
+     0.0051,
+     0.0181
+    ],
+    "size": [
+     0.0029,
+     0.0012,
+     0.0013
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightR_head_light_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightR_head_light",
+   "mesh": "koe_ccx_06_s_lod0:headlightR_head_light_LIGHTS_MET_0",
+   "triangles": 120,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0071,
+     0.0043,
+     0.0171
+    ],
+    "max": [
+     -0.0067,
+     0.0048,
+     0.0172
+    ],
+    "size": [
+     0.0004,
+     0.0004,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightR_detail_glass_clear_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightR_detail_glass_clear",
+   "mesh": "koe_ccx_06_s_lod0:headlightR_detail_glass_clear_GLASS_LIGHTS_0",
+   "triangles": 2858,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0039,
+     0.0171
+    ],
+    "max": [
+     -0.0053,
+     0.0051,
+     0.0183
+    ],
+    "size": [
+     0.0029,
+     0.0012,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightR_carbon_fiber3_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightR_carbon_fiber3",
+   "mesh": "koe_ccx_06_s_lod0:headlightR_carbon_fiber3_CARBON_0",
+   "triangles": 1652,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0087,
+     0.0036,
+     0.016
+    ],
+    "max": [
+     -0.0046,
+     0.0055,
+     0.0203
+    ],
+    "size": [
+     0.0041,
+     0.0019,
+     0.0043
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightR_black_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightR_black",
+   "mesh": "koe_ccx_06_s_lod0:headlightR_black_PLASTIC_MOTOR_0",
+   "triangles": 80,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0072,
+     0.0043,
+     0.0172
+    ],
+    "max": [
+     -0.0067,
+     0.0048,
+     0.0172
+    ],
+    "size": [
+     0.0005,
+     0.0005,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightL_textured_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightL_textured_reflector",
+   "mesh": "koe_ccx_06_s_lod0:headlightL_textured_reflector_LIGHTS_MET_0",
+   "triangles": 376,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     0.0053,
+     0.0039,
+     0.0169
+    ],
+    "max": [
+     0.0082,
+     0.0051,
+     0.0178
+    ],
+    "size": [
+     0.0029,
+     0.0012,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightL_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightL_reflector",
+   "mesh": "koe_ccx_06_s_lod0:headlightL_reflector_LIGHTS_MET_0",
+   "triangles": 40,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     0.0056,
+     0.0042,
+     0.0177
+    ],
+    "max": [
+     0.0058,
+     0.0044,
+     0.0177
+    ],
+    "size": [
+     0.0002,
+     0.0002,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightL_lights_metal_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightL_lights_metal",
+   "mesh": "koe_ccx_06_s_lod0:headlightL_lights_metal_LIGHTS_MET_0",
+   "triangles": 2160,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     0.0052,
+     0.0038,
+     0.0166
+    ],
+    "max": [
+     0.0083,
+     0.0052,
+     0.0181
+    ],
+    "size": [
+     0.0031,
+     0.0014,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightL_lights_glass_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightL_lights_glass",
+   "mesh": "koe_ccx_06_s_lod0:headlightL_lights_glass_GLASS_LIGHTS_0",
+   "triangles": 472,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     0.0056,
+     0.0042,
+     0.0172
+    ],
+    "max": [
+     0.0072,
+     0.0048,
+     0.0182
+    ],
+    "size": [
+     0.0016,
+     0.0006,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightL_lights_chrome_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightL_lights_chrome",
+   "mesh": "koe_ccx_06_s_lod0:headlightL_lights_chrome_LIGHTS_MET_0",
+   "triangles": 800,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     0.0053,
+     0.0039,
+     0.0168
+    ],
+    "max": [
+     0.0082,
+     0.0051,
+     0.0181
+    ],
+    "size": [
+     0.0029,
+     0.0012,
+     0.0013
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightL_head_light_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightL_head_light",
+   "mesh": "koe_ccx_06_s_lod0:headlightL_head_light_LIGHTS_MET_0",
+   "triangles": 120,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     0.0067,
+     0.0043,
+     0.0171
+    ],
+    "max": [
+     0.0071,
+     0.0048,
+     0.0172
+    ],
+    "size": [
+     0.0004,
+     0.0004,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightL_detail_glass_clear_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightL_detail_glass_clear",
+   "mesh": "koe_ccx_06_s_lod0:headlightL_detail_glass_clear_GLASS_LIGHTS_0",
+   "triangles": 2858,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     0.0053,
+     0.0039,
+     0.0171
+    ],
+    "max": [
+     0.0082,
+     0.0051,
+     0.0183
+    ],
+    "size": [
+     0.0029,
+     0.0012,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightL_carbon_fiber3_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightL_carbon_fiber3",
+   "mesh": "koe_ccx_06_s_lod0:headlightL_carbon_fiber3_CARBON_0",
+   "triangles": 1652,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     0.0046,
+     0.0036,
+     0.016
+    ],
+    "max": [
+     0.0087,
+     0.0055,
+     0.0203
+    ],
+    "size": [
+     0.0041,
+     0.0019,
+     0.0043
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:headlightL_black_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:headlightL_black",
+   "mesh": "koe_ccx_06_s_lod0:headlightL_black_PLASTIC_MOTOR_0",
+   "triangles": 80,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     0.0067,
+     0.0043,
+     0.0172
+    ],
+    "max": [
+     0.0072,
+     0.0048,
+     0.0172
+    ],
+    "size": [
+     0.0005,
+     0.0005,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassRTL_lights_glass_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassRTL_lights_glass",
+   "mesh": "koe_ccx_06_s_lod0:glassRTL_lights_glass_GLASS_LIGHTS_0",
+   "triangles": 100,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0062,
+     -0.0198
+    ],
+    "max": [
+     -0.0055,
+     0.0063,
+     -0.019
+    ],
+    "size": [
+     0.0028,
+     0.0002,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassRTL_detail_glass_red_RED_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassRTL_detail_glass_red",
+   "mesh": "koe_ccx_06_s_lod0:glassRTL_detail_glass_red_RED_GLASS_0",
+   "triangles": 1152,
+   "materials": [
+    "RED_GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0072,
+     0.0057,
+     -0.0198
+    ],
+    "max": [
+     -0.0054,
+     0.0064,
+     -0.0194
+    ],
+    "size": [
+     0.0018,
+     0.0007,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassRTL_detail_glass_clear_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassRTL_detail_glass_clear",
+   "mesh": "koe_ccx_06_s_lod0:glassRTL_detail_glass_clear_GLASS_LIGHTS_0",
+   "triangles": 432,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0083,
+     0.0057,
+     -0.0191
+    ],
+    "max": [
+     -0.0077,
+     0.0064,
+     -0.019
+    ],
+    "size": [
+     0.0007,
+     0.0007,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassRHL_glass_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassRHL_glass",
+   "mesh": "koe_ccx_06_s_lod0:glassRHL_glass_GLASS_0",
+   "triangles": 521,
+   "materials": [
+    "GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0087,
+     0.0036,
+     0.0161
+    ],
+    "max": [
+     -0.0047,
+     0.0054,
+     0.0203
+    ],
+    "size": [
+     0.004,
+     0.0018,
+     0.0042
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassRHL_black_glass_BLACK_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassRHL_black_glass",
+   "mesh": "koe_ccx_06_s_lod0:glassRHL_black_glass_BLACK_GLASS_0",
+   "triangles": 102,
+   "materials": [
+    "BLACK_GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0087,
+     0.0036,
+     0.016
+    ],
+    "max": [
+     -0.0046,
+     0.0055,
+     0.0203
+    ],
+    "size": [
+     0.0041,
+     0.0019,
+     0.0043
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassR_window_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassR_window",
+   "mesh": "koe_ccx_06_s_lod0:glassR_window_GLASS_0",
+   "triangles": 94,
+   "materials": [
+    "GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.001,
+     0.0074,
+     -0.0076
+    ],
+    "max": [
+     0.001,
+     0.0091,
+     -0.0045
+    ],
+    "size": [
+     0.0021,
+     0.0017,
+     0.0031
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassR_glass_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassR_glass",
+   "mesh": "koe_ccx_06_s_lod0:glassR_glass_GLASS_0",
+   "triangles": 186,
+   "materials": [
+    "GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0015,
+     0.0067,
+     -0.014
+    ],
+    "max": [
+     0.0015,
+     0.0077,
+     -0.0098
+    ],
+    "size": [
+     0.003,
+     0.001,
+     0.0042
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassR_badge_BADGE_TRANSP_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassR_badge",
+   "mesh": "koe_ccx_06_s_lod0:glassR_badge_BADGE_TRANSP_0",
+   "triangles": 14,
+   "materials": [
+    "BADGE_TRANSP"
+   ],
+   "bounds": {
+    "min": [
+     -0.007,
+     0.0068,
+     -0.0127
+    ],
+    "max": [
+     0.0005,
+     0.0078,
+     -0.0053
+    ],
+    "size": [
+     0.0076,
+     0.001,
+     0.0074
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassLTL_lights_glass_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassLTL_lights_glass",
+   "mesh": "koe_ccx_06_s_lod0:glassLTL_lights_glass_GLASS_LIGHTS_0",
+   "triangles": 100,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     0.0055,
+     0.0062,
+     -0.0198
+    ],
+    "max": [
+     0.0082,
+     0.0063,
+     -0.019
+    ],
+    "size": [
+     0.0028,
+     0.0002,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassLTL_detail_glass_red_RED_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassLTL_detail_glass_red",
+   "mesh": "koe_ccx_06_s_lod0:glassLTL_detail_glass_red_RED_GLASS_0",
+   "triangles": 1152,
+   "materials": [
+    "RED_GLASS"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0057,
+     -0.0198
+    ],
+    "max": [
+     0.0072,
+     0.0064,
+     -0.0194
+    ],
+    "size": [
+     0.0018,
+     0.0007,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassLTL_detail_glass_clear_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassLTL_detail_glass_clear",
+   "mesh": "koe_ccx_06_s_lod0:glassLTL_detail_glass_clear_GLASS_LIGHTS_0",
+   "triangles": 432,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     0.0077,
+     0.0057,
+     -0.0191
+    ],
+    "max": [
+     0.0083,
+     0.0064,
+     -0.019
+    ],
+    "size": [
+     0.0007,
+     0.0007,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassLHL_glass_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassLHL_glass",
+   "mesh": "koe_ccx_06_s_lod0:glassLHL_glass_GLASS_0",
+   "triangles": 521,
+   "materials": [
+    "GLASS"
+   ],
+   "bounds": {
+    "min": [
+     0.0047,
+     0.0036,
+     0.0161
+    ],
+    "max": [
+     0.0087,
+     0.0054,
+     0.0203
+    ],
+    "size": [
+     0.004,
+     0.0018,
+     0.0042
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:glassLHL_black_glass_BLACK_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:glassLHL_black_glass",
+   "mesh": "koe_ccx_06_s_lod0:glassLHL_black_glass_BLACK_GLASS_0",
+   "triangles": 102,
+   "materials": [
+    "BLACK_GLASS"
+   ],
+   "bounds": {
+    "min": [
+     0.0046,
+     0.0036,
+     0.016
+    ],
+    "max": [
+     0.0087,
+     0.0055,
+     0.0203
+    ],
+    "size": [
+     0.0041,
+     0.0019,
+     0.0043
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:exhaustLa_frame_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:exhaustLa_frame",
+   "mesh": "koe_ccx_06_s_lod0:exhaustLa_frame_METAL_MOTOR_0",
+   "triangles": 82,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0012,
+     0.0013,
+     -0.0209
+    ],
+    "max": [
+     0.0012,
+     0.0033,
+     -0.0199
+    ],
+    "size": [
+     0.0024,
+     0.002,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:exhaustLa_chrome_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:exhaustLa_chrome",
+   "mesh": "koe_ccx_06_s_lod0:exhaustLa_chrome_METAL_MOTOR_0",
+   "triangles": 1064,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0012,
+     0.0012,
+     -0.021
+    ],
+    "max": [
+     0.0012,
+     0.0028,
+     -0.02
+    ],
+    "size": [
+     0.0025,
+     0.0016,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:exhaustLa_black_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:exhaustLa_black",
+   "mesh": "koe_ccx_06_s_lod0:exhaustLa_black_PLASTIC_MOTOR_0",
+   "triangles": 18,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.001,
+     0.0026,
+     -0.0206
+    ],
+    "max": [
+     0.001,
+     0.0028,
+     -0.02
+    ],
+    "size": [
+     0.0021,
+     0.0002,
+     0.0005
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:enginebay_smooth_plastic_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:enginebay_smooth_plastic",
+   "mesh": "koe_ccx_06_s_lod0:enginebay_smooth_plastic_PLASTIC_MOTOR_0",
+   "triangles": 652,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0085,
+     0.0049,
+     -0.0067
+    ],
+    "max": [
+     -0.0074,
+     0.0064,
+     -0.0053
+    ],
+    "size": [
+     0.0011,
+     0.0016,
+     0.0014
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:enginebay_smooth_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:enginebay_smooth_metal",
+   "mesh": "koe_ccx_06_s_lod0:enginebay_smooth_metal_METAL_MOTOR_0",
+   "triangles": 880,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0071,
+     0.0066,
+     -0.0066
+    ],
+    "max": [
+     0.0064,
+     0.0091,
+     -0.0049
+    ],
+    "size": [
+     0.0136,
+     0.0026,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:enginebay_rubber_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:enginebay_rubber",
+   "mesh": "koe_ccx_06_s_lod0:enginebay_rubber_GOMA_0",
+   "triangles": 200,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0088,
+     0.0051,
+     -0.007
+    ],
+    "max": [
+     -0.0082,
+     0.0063,
+     -0.0064
+    ],
+    "size": [
+     0.0006,
+     0.0012,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:enginebay_embossed_plastic_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:enginebay_embossed_plastic",
+   "mesh": "koe_ccx_06_s_lod0:enginebay_embossed_plastic_PLASTIC_MOTOR_0",
+   "triangles": 5388,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0084,
+     0.0064,
+     -0.0064
+    ],
+    "max": [
+     0.0084,
+     0.0068,
+     -0.0052
+    ],
+    "size": [
+     0.0168,
+     0.0003,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:enginebay_chrome_INT_METAL_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:enginebay_chrome",
+   "mesh": "koe_ccx_06_s_lod0:enginebay_chrome_INT_METAL_2_0",
+   "triangles": 943,
+   "materials": [
+    "INT_METAL_2"
+   ],
+   "bounds": {
+    "min": [
+     0.0075,
+     0.0066,
+     -0.0062
+    ],
+    "max": [
+     0.0083,
+     0.0068,
+     -0.0054
+    ],
+    "size": [
+     0.0008,
+     0.0001,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:enginebay_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:enginebay_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:enginebay_carbon_fiber_CARBON_0",
+   "triangles": 7187,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     -0.0001,
+     -0.0174
+    ],
+    "max": [
+     0.0096,
+     0.0096,
+     -0.0041
+    ],
+    "size": [
+     0.0192,
+     0.0097,
+     0.0133
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:enginebay_bump_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:enginebay_bump_metal",
+   "mesh": "koe_ccx_06_s_lod0:enginebay_bump_metal_METAL_MOTOR_0",
+   "triangles": 2196,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0093,
+     -0.0001,
+     -0.0168
+    ],
+    "max": [
+     0.0084,
+     0.0094,
+     -0.0046
+    ],
+    "size": [
+     0.0176,
+     0.0094,
+     0.0122
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:enginebay_badge_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:enginebay_badge",
+   "mesh": "koe_ccx_06_s_lod0:enginebay_badge_METAL_MOTOR_0",
+   "triangles": 2,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     0.001,
+     0.0061,
+     -0.0067
+    ],
+    "max": [
+     0.0021,
+     0.0062,
+     -0.0067
+    ],
+    "size": [
+     0.0011,
+     0.0001,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_solid_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_solid",
+   "mesh": "koe_ccx_06_s_lod0:engine_solid_METAL_MOTOR_0",
+   "triangles": 21,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0019,
+     0.0059,
+     -0.0124
+    ],
+    "max": [
+     -0.0013,
+     0.0069,
+     -0.0097
+    ],
+    "size": [
+     0.0005,
+     0.0011,
+     0.0027
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_smooth_plastic_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_smooth_plastic",
+   "mesh": "koe_ccx_06_s_lod0:engine_smooth_plastic_PLASTIC_MOTOR_0",
+   "triangles": 24,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0.005,
+     -0.0076
+    ],
+    "max": [
+     -0.0048,
+     0.0062,
+     -0.0068
+    ],
+    "size": [
+     0.0007,
+     0.0011,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_smooth_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_smooth_metal",
+   "mesh": "koe_ccx_06_s_lod0:engine_smooth_metal_METAL_MOTOR_0",
+   "triangles": 23994,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.008,
+     0.0002,
+     -0.0182
+    ],
+    "max": [
+     0.009,
+     0.0077,
+     -0.0059
+    ],
+    "size": [
+     0.0171,
+     0.0076,
+     0.0124
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_rubber_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_rubber",
+   "mesh": "koe_ccx_06_s_lod0:engine_rubber_GOMA_0",
+   "triangles": 12484,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0079,
+     0.0025,
+     -0.0201
+    ],
+    "max": [
+     0.0079,
+     0.0069,
+     -0.0058
+    ],
+    "size": [
+     0.0157,
+     0.0043,
+     0.0142
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_embossed_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_embossed_metal",
+   "mesh": "koe_ccx_06_s_lod0:engine_embossed_metal_METAL_MOTOR_0",
+   "triangles": 154,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0016,
+     0.0025,
+     -0.0201
+    ],
+    "max": [
+     0.0002,
+     0.0036,
+     -0.0149
+    ],
+    "size": [
+     0.0018,
+     0.0011,
+     0.0052
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_embossed_CF_MISSING_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_embossed_CF",
+   "mesh": "koe_ccx_06_s_lod0:engine_embossed_CF_MISSING_2_0",
+   "triangles": 80,
+   "materials": [
+    "MISSING_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.005,
+     0.0061,
+     -0.0126
+    ],
+    "max": [
+     -0.0028,
+     0.0068,
+     -0.0104
+    ],
+    "size": [
+     0.0022,
+     0.0007,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_chrome_bump_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_chrome_bump",
+   "mesh": "koe_ccx_06_s_lod0:engine_chrome_bump_METAL_MOTOR_0",
+   "triangles": 44,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0013,
+     0.0039,
+     -0.014
+    ],
+    "max": [
+     0.0013,
+     0.004,
+     -0.014
+    ],
+    "size": [
+     0.0026,
+     0.0001,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_chrome_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_chrome",
+   "mesh": "koe_ccx_06_s_lod0:engine_chrome_METAL_MOTOR_0",
+   "triangles": 2777,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.009,
+     0.0027,
+     -0.0204
+    ],
+    "max": [
+     0.0046,
+     0.0069,
+     -0.0063
+    ],
+    "size": [
+     0.0137,
+     0.0042,
+     0.0142
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:engine_carbon_fiber_CARBON_0",
+   "triangles": 13095,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0054,
+     -0.0001,
+     -0.0138
+    ],
+    "max": [
+     0.0094,
+     0.0076,
+     -0.0055
+    ],
+    "size": [
+     0.0148,
+     0.0077,
+     0.0083
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_bump_plastic4_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_bump_plastic4",
+   "mesh": "koe_ccx_06_s_lod0:engine_bump_plastic4_PLASTIC_MOTOR_0",
+   "triangles": 10189,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0069,
+     0.0003,
+     -0.0159
+    ],
+    "max": [
+     0.0093,
+     0.0066,
+     -0.0067
+    ],
+    "size": [
+     0.0162,
+     0.0063,
+     0.0091
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_bump_plastic3_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_bump_plastic3",
+   "mesh": "koe_ccx_06_s_lod0:engine_bump_plastic3_PLASTIC_MOTOR_0",
+   "triangles": 8576,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0043,
+     0.0038,
+     -0.014
+    ],
+    "max": [
+     0.0043,
+     0.0055,
+     -0.0132
+    ],
+    "size": [
+     0.0085,
+     0.0017,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_bump_metal5_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_bump_metal5",
+   "mesh": "koe_ccx_06_s_lod0:engine_bump_metal5_METAL_MOTOR_0",
+   "triangles": 1916,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0019,
+     0.0018,
+     -0.0167
+    ],
+    "max": [
+     0.0065,
+     0.0056,
+     -0.0055
+    ],
+    "size": [
+     0.0083,
+     0.0039,
+     0.0111
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_bump_metal4_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_bump_metal4",
+   "mesh": "koe_ccx_06_s_lod0:engine_bump_metal4_METAL_MOTOR_0",
+   "triangles": 988,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.008,
+     0.0009,
+     -0.0204
+    ],
+    "max": [
+     0.008,
+     0.0037,
+     -0.006
+    ],
+    "size": [
+     0.016,
+     0.0027,
+     0.0144
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_bump_metal3_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_bump_metal3",
+   "mesh": "koe_ccx_06_s_lod0:engine_bump_metal3_METAL_MOTOR_0",
+   "triangles": 2761,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0047,
+     0.0003,
+     -0.0202
+    ],
+    "max": [
+     0.0047,
+     0.0054,
+     -0.0113
+    ],
+    "size": [
+     0.0095,
+     0.0051,
+     0.0089
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_bump_metal2_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_bump_metal2",
+   "mesh": "koe_ccx_06_s_lod0:engine_bump_metal2_METAL_MOTOR_0",
+   "triangles": 11902,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0067,
+     0.0019,
+     -0.0167
+    ],
+    "max": [
+     0.0091,
+     0.0061,
+     -0.0066
+    ],
+    "size": [
+     0.0158,
+     0.0042,
+     0.0101
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_bump_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_bump_metal",
+   "mesh": "koe_ccx_06_s_lod0:engine_bump_metal_METAL_MOTOR_0",
+   "triangles": 24206,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0091,
+     0,
+     -0.0187
+    ],
+    "max": [
+     0.0095,
+     0.0068,
+     -0.0055
+    ],
+    "size": [
+     0.0186,
+     0.0068,
+     0.0132
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_badge_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_badge",
+   "mesh": "koe_ccx_06_s_lod0:engine_badge_METAL_MOTOR_0",
+   "triangles": 50,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0029,
+     0.0049,
+     -0.0138
+    ],
+    "max": [
+     0.0082,
+     0.0075,
+     -0.0065
+    ],
+    "size": [
+     0.0111,
+     0.0026,
+     0.0074
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:engine_anodized_aluminum_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:engine_anodized_aluminum",
+   "mesh": "koe_ccx_06_s_lod0:engine_anodized_aluminum_METAL_MOTOR_0",
+   "triangles": 9400,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0037,
+     0.0041,
+     -0.014
+    ],
+    "max": [
+     0.0037,
+     0.0051,
+     -0.0132
+    ],
+    "size": [
+     0.0074,
+     0.001,
+     0.0008
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm4_rubber_trim_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm4_rubber_trim",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm4_rubber_trim_GOMA_0",
+   "triangles": 454,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0083,
+     0.0023,
+     0.0042
+    ],
+    "max": [
+     -0.0078,
+     0.0025,
+     0.0051
+    ],
+    "size": [
+     0.0005,
+     0.0002,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm4_plastic_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm4_plastic",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm4_plastic_BADGE_METAL_0",
+   "triangles": 386,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0088,
+     0.0024,
+     0.0038
+    ],
+    "max": [
+     -0.0076,
+     0.0034,
+     0.0072
+    ],
+    "size": [
+     0.0012,
+     0.0009,
+     0.0034
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm4_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm4_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm4_metal_BADGE_METAL_0",
+   "triangles": 744,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0088,
+     0.0023,
+     0.004
+    ],
+    "max": [
+     -0.0077,
+     0.0036,
+     0.0071
+    ],
+    "size": [
+     0.0011,
+     0.0013,
+     0.0031
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm4_chrome_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm4_chrome",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm4_chrome_BADGE_METAL_0",
+   "triangles": 38,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0081,
+     0.0025,
+     0.0057
+    ],
+    "max": [
+     -0.0078,
+     0.0026,
+     0.008
+    ],
+    "size": [
+     0.0003,
+     0.0001,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm3_metal2_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm3_metal2",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm3_metal2_BADGE_METAL_0",
+   "triangles": 120,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0078,
+     0.0029,
+     0.003
+    ],
+    "max": [
+     -0.0075,
+     0.0031,
+     0.0064
+    ],
+    "size": [
+     0.0003,
+     0.0002,
+     0.0034
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm3_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm3_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm3_metal_BADGE_METAL_0",
+   "triangles": 228,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0078,
+     0.0029,
+     0.0027
+    ],
+    "max": [
+     -0.0075,
+     0.0031,
+     0.0069
+    ],
+    "size": [
+     0.0003,
+     0.0002,
+     0.0042
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm2_plastic_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm2_plastic",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm2_plastic_BADGE_METAL_0",
+   "triangles": 76,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0083,
+     0.0022,
+     0.0054
+    ],
+    "max": [
+     -0.008,
+     0.0023,
+     0.0065
+    ],
+    "size": [
+     0.0002,
+     0.0001,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm2_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm2_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm2_metal_BADGE_METAL_0",
+   "triangles": 174,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0083,
+     0.0022,
+     0.0052
+    ],
+    "max": [
+     -0.0082,
+     0.0023,
+     0.0054
+    ],
+    "size": [
+     0.0001,
+     0.0001,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm1_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm1_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm1_metal_BADGE_METAL_0",
+   "triangles": 196,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.008,
+     0.0022,
+     0.0071
+    ],
+    "max": [
+     -0.0079,
+     0.0023,
+     0.0073
+    ],
+    "size": [
+     0.0001,
+     0.0001,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_arm1_chrome_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_arm1_chrome",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_arm1_chrome_BADGE_METAL_0",
+   "triangles": 16,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0023,
+     0.006
+    ],
+    "max": [
+     -0.0079,
+     0.0023,
+     0.0072
+    ],
+    "size": [
+     0.0002,
+     0.0001,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_rubber_trim_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_rubber_trim",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_rubber_trim_GOMA_0",
+   "triangles": 2227,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0015,
+     -0.0046
+    ],
+    "max": [
+     -0.0054,
+     0.0086,
+     0.0071
+    ],
+    "size": [
+     0.004,
+     0.007,
+     0.0117
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_reflector",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_reflector_LIGHTS_MET_0",
+   "triangles": 138,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0087,
+     0.0019,
+     0.0023
+    ],
+    "max": [
+     -0.0085,
+     0.002,
+     0.003
+    ],
+    "size": [
+     0.0003,
+     0.0001,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_plastic_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_plastic",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_plastic_BADGE_PLAST_0",
+   "triangles": 4,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0087,
+     0.002,
+     0
+    ],
+    "max": [
+     -0.0077,
+     0.002,
+     0.0012
+    ],
+    "size": [
+     0.001,
+     0.0001,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_metal_BADGE_METAL_0",
+   "triangles": 1138,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0035,
+     -0.0037
+    ],
+    "max": [
+     -0.0079,
+     0.006,
+     0.0067
+    ],
+    "size": [
+     0.0017,
+     0.0026,
+     0.0105
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_carbon_fiber_CARBON_0",
+   "triangles": 3233,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0016,
+     -0.0046
+    ],
+    "max": [
+     -0.0053,
+     0.0085,
+     0.007
+    ],
+    "size": [
+     0.0041,
+     0.0069,
+     0.0116
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_body_2_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_body_2",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_body_2_MAIN_COLOR_0",
+   "triangles": 899,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     0.0015,
+     -0.0047
+    ],
+    "max": [
+     -0.0054,
+     0.0086,
+     0.0071
+    ],
+    "size": [
+     0.0042,
+     0.0071,
+     0.0118
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_body",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_body_MAIN_COLOR_0",
+   "triangles": 2589,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     0.0015,
+     -0.0047
+    ],
+    "max": [
+     -0.0054,
+     0.0086,
+     0.0071
+    ],
+    "size": [
+     0.0043,
+     0.0071,
+     0.0118
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorRF_black_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorRF_black",
+   "mesh": "koe_ccx_06_s_lod0:doorRF_black_BADGE_PLAST_0",
+   "triangles": 44,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0041,
+     0.0049
+    ],
+    "max": [
+     -0.0075,
+     0.0065,
+     0.0072
+    ],
+    "size": [
+     0.0021,
+     0.0024,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm4_rubber_trim_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm4_rubber_trim",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm4_rubber_trim_GOMA_0",
+   "triangles": 454,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     0.0078,
+     0.0023,
+     0.0042
+    ],
+    "max": [
+     0.0083,
+     0.0025,
+     0.0051
+    ],
+    "size": [
+     0.0005,
+     0.0002,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm4_metal2_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm4_metal2",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm4_metal2_BADGE_METAL_0",
+   "triangles": 850,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0076,
+     0.0023,
+     0.0038
+    ],
+    "max": [
+     0.0088,
+     0.0036,
+     0.0072
+    ],
+    "size": [
+     0.0012,
+     0.0013,
+     0.0034
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm4_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm4_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm4_metal_BADGE_METAL_0",
+   "triangles": 280,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0079,
+     0.0024,
+     0.0068
+    ],
+    "max": [
+     0.0081,
+     0.0027,
+     0.0071
+    ],
+    "size": [
+     0.0002,
+     0.0002,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm4_chrome_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm4_chrome",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm4_chrome_BADGE_METAL_0",
+   "triangles": 38,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0078,
+     0.0025,
+     0.0057
+    ],
+    "max": [
+     0.0081,
+     0.0026,
+     0.008
+    ],
+    "size": [
+     0.0003,
+     0.0001,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm3_metal2_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm3_metal2",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm3_metal2_BADGE_METAL_0",
+   "triangles": 100,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0075,
+     0.0029,
+     0.003
+    ],
+    "max": [
+     0.0078,
+     0.0031,
+     0.0064
+    ],
+    "size": [
+     0.0003,
+     0.0003,
+     0.0034
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm3_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm3_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm3_metal_BADGE_METAL_0",
+   "triangles": 248,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0075,
+     0.0029,
+     0.0027
+    ],
+    "max": [
+     0.0079,
+     0.0032,
+     0.0069
+    ],
+    "size": [
+     0.0004,
+     0.0002,
+     0.0042
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm2_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm2_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm2_metal_BADGE_METAL_0",
+   "triangles": 196,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0079,
+     0.0022,
+     0.0072
+    ],
+    "max": [
+     0.008,
+     0.0023,
+     0.0073
+    ],
+    "size": [
+     0.0001,
+     0.0001,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm2_chrome_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm2_chrome",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm2_chrome_BADGE_METAL_0",
+   "triangles": 16,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0079,
+     0.0023,
+     0.0061
+    ],
+    "max": [
+     0.0082,
+     0.0023,
+     0.0072
+    ],
+    "size": [
+     0.0002,
+     0.0001,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm1_metal2_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm1_metal2",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm1_metal2_BADGE_METAL_0",
+   "triangles": 76,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.008,
+     0.0022,
+     0.0054
+    ],
+    "max": [
+     0.0083,
+     0.0023,
+     0.0065
+    ],
+    "size": [
+     0.0002,
+     0.0001,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_arm1_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_arm1_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_arm1_metal_BADGE_METAL_0",
+   "triangles": 174,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0082,
+     0.0022,
+     0.0052
+    ],
+    "max": [
+     0.0083,
+     0.0023,
+     0.0054
+    ],
+    "size": [
+     0.0001,
+     0.0001,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_rubber_trim_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_rubber_trim",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_rubber_trim_GOMA_0",
+   "triangles": 2227,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0015,
+     -0.0046
+    ],
+    "max": [
+     0.0094,
+     0.0086,
+     0.0071
+    ],
+    "size": [
+     0.004,
+     0.007,
+     0.0117
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_reflector",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_reflector_LIGHTS_MET_0",
+   "triangles": 138,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     0.0085,
+     0.0019,
+     0.0023
+    ],
+    "max": [
+     0.0087,
+     0.002,
+     0.003
+    ],
+    "size": [
+     0.0003,
+     0.0001,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_plastic",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_plastic_INTE_PLAS_0",
+   "triangles": 4,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     0.0077,
+     0.002,
+     0
+    ],
+    "max": [
+     0.0087,
+     0.002,
+     0.0012
+    ],
+    "size": [
+     0.001,
+     0.0001,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_metal_BADGE_METAL_0",
+   "triangles": 1140,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0079,
+     0.0035,
+     -0.0037
+    ],
+    "max": [
+     0.0096,
+     0.006,
+     0.0067
+    ],
+    "size": [
+     0.0017,
+     0.0026,
+     0.0105
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_carbon_fiber_CARBON_0",
+   "triangles": 3233,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     0.0053,
+     0.0016,
+     -0.0046
+    ],
+    "max": [
+     0.0094,
+     0.0085,
+     0.007
+    ],
+    "size": [
+     0.0041,
+     0.0069,
+     0.0116
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_body_2_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_body_2",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_body_2_BADGE_METAL_0",
+   "triangles": 899,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0015,
+     -0.0047
+    ],
+    "max": [
+     0.0097,
+     0.0086,
+     0.0071
+    ],
+    "size": [
+     0.0042,
+     0.0071,
+     0.0118
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_body",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_body_MAIN_COLOR_0",
+   "triangles": 2589,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0015,
+     -0.0047
+    ],
+    "max": [
+     0.0097,
+     0.0086,
+     0.0071
+    ],
+    "size": [
+     0.0043,
+     0.0071,
+     0.0118
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorLF_black_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorLF_black",
+   "mesh": "koe_ccx_06_s_lod0:doorLF_black_BADGE_PLAST_0",
+   "triangles": 44,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     0.0075,
+     0.0041,
+     0.0049
+    ],
+    "max": [
+     0.0095,
+     0.0065,
+     0.0072
+    ],
+    "size": [
+     0.0021,
+     0.0024,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardRF_smooth_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardRF_smooth_plastic",
+   "mesh": "koe_ccx_06_s_lod0:doorcardRF_smooth_plastic_INTE_PLAS_0",
+   "triangles": 1019,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0069,
+     0.0041,
+     -0.0039
+    ],
+    "max": [
+     -0.0054,
+     0.0085,
+     0.003
+    ],
+    "size": [
+     0.0015,
+     0.0044,
+     0.007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardRF_smooth_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardRF_smooth_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorcardRF_smooth_metal_METAL_MOTOR_0",
+   "triangles": 2138,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0076,
+     0.0019,
+     -0.0034
+    ],
+    "max": [
+     -0.0067,
+     0.0061,
+     0.0033
+    ],
+    "size": [
+     0.0009,
+     0.0042,
+     0.0067
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardRF_rubber_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardRF_rubber",
+   "mesh": "koe_ccx_06_s_lod0:doorcardRF_rubber_GOMA_0",
+   "triangles": 105,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0074,
+     0.0065,
+     -0.0039
+    ],
+    "max": [
+     -0.0054,
+     0.0085,
+     0.0044
+    ],
+    "size": [
+     0.002,
+     0.002,
+     0.0083
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardRF_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardRF_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:doorcardRF_carbon_fiber_CARBON_0",
+   "triangles": 501,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0067,
+     0.0056,
+     0.0013
+    ],
+    "max": [
+     -0.0066,
+     0.0061,
+     0.0018
+    ],
+    "size": [
+     0.0001,
+     0.0004,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardRF_bump_stitchingA_COSTURA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardRF_bump_stitchingA",
+   "mesh": "koe_ccx_06_s_lod0:doorcardRF_bump_stitchingA_COSTURA_0",
+   "triangles": 216,
+   "materials": [
+    "COSTURA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0074,
+     0.0031,
+     -0.004
+    ],
+    "max": [
+     -0.0053,
+     0.0082,
+     0.0037
+    ],
+    "size": [
+     0.0022,
+     0.005,
+     0.0077
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardRF_bump_leather_INTERIOR_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardRF_bump_leather",
+   "mesh": "koe_ccx_06_s_lod0:doorcardRF_bump_leather_INTERIOR_METAL_0",
+   "triangles": 4260,
+   "materials": [
+    "INTERIOR_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0077,
+     0.0019,
+     -0.0043
+    ],
+    "max": [
+     -0.0053,
+     0.0084,
+     0.0048
+    ],
+    "size": [
+     0.0024,
+     0.0065,
+     0.0091
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardLF_smooth_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardLF_smooth_plastic",
+   "mesh": "koe_ccx_06_s_lod0:doorcardLF_smooth_plastic_INTE_PLAS_0",
+   "triangles": 1019,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0041,
+     -0.0039
+    ],
+    "max": [
+     0.0069,
+     0.0085,
+     0.003
+    ],
+    "size": [
+     0.0015,
+     0.0044,
+     0.007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardLF_smooth_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardLF_smooth_metal",
+   "mesh": "koe_ccx_06_s_lod0:doorcardLF_smooth_metal_METAL_MOTOR_0",
+   "triangles": 2138,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     0.0067,
+     0.0019,
+     -0.0034
+    ],
+    "max": [
+     0.0076,
+     0.0061,
+     0.0033
+    ],
+    "size": [
+     0.0009,
+     0.0042,
+     0.0067
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardLF_rubber_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardLF_rubber",
+   "mesh": "koe_ccx_06_s_lod0:doorcardLF_rubber_GOMA_0",
+   "triangles": 105,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0065,
+     -0.0039
+    ],
+    "max": [
+     0.0074,
+     0.0085,
+     0.0044
+    ],
+    "size": [
+     0.002,
+     0.002,
+     0.0083
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardLF_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardLF_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:doorcardLF_carbon_fiber_CARBON_0",
+   "triangles": 501,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     0.0066,
+     0.0056,
+     0.0013
+    ],
+    "max": [
+     0.0067,
+     0.0061,
+     0.0018
+    ],
+    "size": [
+     0.0001,
+     0.0004,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardLF_bump_stitchingA_COSTURA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardLF_bump_stitchingA",
+   "mesh": "koe_ccx_06_s_lod0:doorcardLF_bump_stitchingA_COSTURA_0",
+   "triangles": 216,
+   "materials": [
+    "COSTURA"
+   ],
+   "bounds": {
+    "min": [
+     0.0053,
+     0.0031,
+     -0.004
+    ],
+    "max": [
+     0.0074,
+     0.0082,
+     0.0037
+    ],
+    "size": [
+     0.0022,
+     0.005,
+     0.0077
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:doorcardLF_bump_leather_INTERIOR_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:doorcardLF_bump_leather",
+   "mesh": "koe_ccx_06_s_lod0:doorcardLF_bump_leather_INTERIOR_METAL_0",
+   "triangles": 4260,
+   "materials": [
+    "INTERIOR_METAL"
+   ],
+   "bounds": {
+    "min": [
+     0.0053,
+     0.0019,
+     -0.0043
+    ],
+    "max": [
+     0.0077,
+     0.0084,
+     0.0048
+    ],
+    "size": [
+     0.0024,
+     0.0065,
+     0.0091
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_textured_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_textured_reflector",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_textured_reflector_LIGHTS_MET_0",
+   "triangles": 784,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0.0025,
+     -0.0207
+    ],
+    "max": [
+     0.0098,
+     0.0032,
+     -0.0178
+    ],
+    "size": [
+     0.0197,
+     0.0007,
+     0.0029
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_rubber_trim_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_rubber_trim",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_rubber_trim_GOMA_0",
+   "triangles": 972,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0035,
+     -0.0203
+    ],
+    "max": [
+     0.0095,
+     0.0037,
+     -0.0162
+    ],
+    "size": [
+     0.019,
+     0.0002,
+     0.004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_reverse_light_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_reverse_light",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_reverse_light_LIGHTS_MET_0",
+   "triangles": 282,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0072,
+     0.0027,
+     -0.0206
+    ],
+    "max": [
+     0.0072,
+     0.003,
+     -0.0204
+    ],
+    "size": [
+     0.0144,
+     0.0003,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_reflector",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_reflector_LIGHTS_MET_0",
+   "triangles": 10634,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0086,
+     0.0025,
+     -0.0208
+    ],
+    "max": [
+     0.0086,
+     0.0031,
+     -0.02
+    ],
+    "size": [
+     0.0172,
+     0.0006,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_misc_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_misc",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_misc_BADGE_PLAST_0",
+   "triangles": 1064,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0018,
+     0.0009,
+     -0.0214
+    ],
+    "max": [
+     0.0018,
+     0.0029,
+     -0.0196
+    ],
+    "size": [
+     0.0035,
+     0.0021,
+     0.0019
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_metal",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_metal_BADGE_METAL_0",
+   "triangles": 1844,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0033,
+     -0.0196
+    ],
+    "max": [
+     0.0082,
+     0.0036,
+     -0.0189
+    ],
+    "size": [
+     0.0164,
+     0.0003,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_matte_colors_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_matte_colors",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_matte_colors_PLASTIC_MOTOR_0",
+   "triangles": 864,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0061,
+     0.0031,
+     -0.0213
+    ],
+    "max": [
+     0.0061,
+     0.0033,
+     -0.0208
+    ],
+    "size": [
+     0.0121,
+     0.0002,
+     0.0005
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_detail_glass_red_RED_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_detail_glass_red",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_detail_glass_red_RED_GLASS_0",
+   "triangles": 1470,
+   "materials": [
+    "RED_GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0086,
+     0.0025,
+     -0.0208
+    ],
+    "max": [
+     0.0086,
+     0.0031,
+     -0.02
+    ],
+    "size": [
+     0.0173,
+     0.0006,
+     0.0008
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_detail_glass_clear_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_detail_glass_clear",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_detail_glass_clear_GLASS_LIGHTS_0",
+   "triangles": 10724,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0027,
+     -0.0207
+    ],
+    "max": [
+     0.0099,
+     0.0032,
+     -0.0178
+    ],
+    "size": [
+     0.0197,
+     0.0006,
+     0.0029
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_bump_metal_CHASSIS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_bump_metal",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_bump_metal_CHASSIS_0",
+   "triangles": 241,
+   "materials": [
+    "CHASSIS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     0.0002,
+     -0.018
+    ],
+    "max": [
+     0.0097,
+     0.0036,
+     -0.0162
+    ],
+    "size": [
+     0.0194,
+     0.0034,
+     0.0018
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_body_2_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_body_2",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_body_2_MAIN_COLOR_0",
+   "triangles": 1455,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0.0001,
+     -0.021
+    ],
+    "max": [
+     0.0098,
+     0.0036,
+     -0.0162
+    ],
+    "size": [
+     0.0196,
+     0.0035,
+     0.0048
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_body",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_body_MAIN_COLOR_0",
+   "triangles": 5186,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0001,
+     -0.0213
+    ],
+    "max": [
+     0.0099,
+     0.0036,
+     -0.0173
+    ],
+    "size": [
+     0.0198,
+     0.0035,
+     0.004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperRa_black_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperRa_black",
+   "mesh": "koe_ccx_06_s_lod0:bumperRa_black_PLASTIC_MOTOR_0",
+   "triangles": 56,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0016,
+     0.001,
+     -0.0205
+    ],
+    "max": [
+     0.0016,
+     0.0031,
+     -0.0189
+    ],
+    "size": [
+     0.0031,
+     0.0021,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_textured_reflector_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_textured_reflector",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_textured_reflector_LIGHTS_MET_0",
+   "triangles": 1074,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0017,
+     0.0162
+    ],
+    "max": [
+     0.0095,
+     0.0039,
+     0.0202
+    ],
+    "size": [
+     0.019,
+     0.0023,
+     0.004
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_plastic_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_plastic",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_plastic_PLASTIC_MOTOR_0",
+   "triangles": 3580,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0086,
+     0.0006,
+     0.0173
+    ],
+    "max": [
+     0.0086,
+     0.0029,
+     0.0202
+    ],
+    "size": [
+     0.0171,
+     0.0024,
+     0.0029
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_misc_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_misc",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_misc_BADGE_PLAST_0",
+   "triangles": 142,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0079,
+     0.0018,
+     0.0173
+    ],
+    "max": [
+     0.0079,
+     0.0027,
+     0.0192
+    ],
+    "size": [
+     0.0159,
+     0.001,
+     0.0019
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_metal2_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_metal2",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_metal2_METAL_MOTOR_0",
+   "triangles": 364,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.008,
+     0.0024,
+     0.0184
+    ],
+    "max": [
+     0.008,
+     0.0027,
+     0.0185
+    ],
+    "size": [
+     0.0159,
+     0.0003,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_metal",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_metal_METAL_MOTOR_0",
+   "triangles": 144,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0079,
+     0.0018,
+     0.0184
+    ],
+    "max": [
+     0.0079,
+     0.0027,
+     0.0186
+    ],
+    "size": [
+     0.0158,
+     0.0009,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_matte_colors_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_matte_colors",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_matte_colors_PLASTIC_MOTOR_0",
+   "triangles": 420,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0093,
+     -0.0001,
+     0.0159
+    ],
+    "max": [
+     0.0093,
+     0.0029,
+     0.0214
+    ],
+    "size": [
+     0.0185,
+     0.003,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_lights_plastic_LIGHT_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_lights_plastic",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_lights_plastic_LIGHT_PLAST_0",
+   "triangles": 576,
+   "materials": [
+    "LIGHT_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0064,
+     0.0016,
+     0.0202
+    ],
+    "max": [
+     0.0064,
+     0.0022,
+     0.0202
+    ],
+    "size": [
+     0.0127,
+     0.0005,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_frame_PLASTIC_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_frame",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_frame_PLASTIC_MOTOR_0",
+   "triangles": 142,
+   "materials": [
+    "PLASTIC_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0047,
+     0.0005,
+     0.0178
+    ],
+    "max": [
+     0.0047,
+     0.0017,
+     0.02
+    ],
+    "size": [
+     0.0094,
+     0.0013,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_detail_glass_clear_GLASS_LIGHTS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_detail_glass_clear",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_detail_glass_clear_GLASS_LIGHTS_0",
+   "triangles": 16940,
+   "materials": [
+    "GLASS_LIGHTS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0017,
+     0.0162
+    ],
+    "max": [
+     0.0095,
+     0.0039,
+     0.0203
+    ],
+    "size": [
+     0.0191,
+     0.0023,
+     0.0041
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_carbon_fiber_CARBON_0",
+   "triangles": 1740,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0,
+     0.0159
+    ],
+    "max": [
+     0.0094,
+     0.0016,
+     0.0215
+    ],
+    "size": [
+     0.0187,
+     0.0016,
+     0.0056
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_body_2_INT_METAL_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_body_2",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_body_2_INT_METAL_2_0",
+   "triangles": 3258,
+   "materials": [
+    "INT_METAL_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0006,
+     0.0071
+    ],
+    "max": [
+     0.0096,
+     0.0054,
+     0.0208
+    ],
+    "size": [
+     0.0191,
+     0.0048,
+     0.0137
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:bumperFa_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:bumperFa_body",
+   "mesh": "koe_ccx_06_s_lod0:bumperFa_body_MAIN_COLOR_0",
+   "triangles": 8170,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0002,
+     0.015
+    ],
+    "max": [
+     0.0096,
+     0.0055,
+     0.0213
+    ],
+    "size": [
+     0.0192,
+     0.0053,
+     0.0063
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_solid_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_solid",
+   "mesh": "koe_ccx_06_s_lod0:boot_solid_INTE_PLAS_0",
+   "triangles": 34,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0004,
+     0.0028,
+     0.0196
+    ],
+    "max": [
+     0.0004,
+     0.0029,
+     0.0199
+    ],
+    "size": [
+     0.0009,
+     0,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_smooth_plastic_INT_METAL_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_smooth_plastic",
+   "mesh": "koe_ccx_06_s_lod0:boot_smooth_plastic_INT_METAL_2_0",
+   "triangles": 15,
+   "materials": [
+    "INT_METAL_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0.0035,
+     0.0146
+    ],
+    "max": [
+     0.0006,
+     0.0053,
+     0.0153
+    ],
+    "size": [
+     0.0062,
+     0.0018,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_smooth_metal_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_smooth_metal",
+   "mesh": "koe_ccx_06_s_lod0:boot_smooth_metal_METAL_MOTOR_0",
+   "triangles": 4938,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0092,
+     0.0028,
+     0.006
+    ],
+    "max": [
+     0.0092,
+     0.0063,
+     0.0197
+    ],
+    "size": [
+     0.0183,
+     0.0035,
+     0.0137
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_rubber_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_rubber",
+   "mesh": "koe_ccx_06_s_lod0:boot_rubber_INTE_PLAS_0",
+   "triangles": 1910,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.009,
+     0.003,
+     0.0061
+    ],
+    "max": [
+     0.009,
+     0.0064,
+     0.0192
+    ],
+    "size": [
+     0.018,
+     0.0033,
+     0.0132
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_mottled2_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_mottled2",
+   "mesh": "koe_ccx_06_s_lod0:boot_mottled2_INTE_PLAS_0",
+   "triangles": 376,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0047,
+     0.0034,
+     0.0091
+    ],
+    "max": [
+     0.0047,
+     0.0057,
+     0.0138
+    ],
+    "size": [
+     0.0095,
+     0.0023,
+     0.0047
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_embossed_plastic2_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_embossed_plastic2",
+   "mesh": "koe_ccx_06_s_lod0:boot_embossed_plastic2_INTE_PLAS_0",
+   "triangles": 8,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0007,
+     0.0029,
+     0.0176
+    ],
+    "max": [
+     0.0007,
+     0.003,
+     0.0192
+    ],
+    "size": [
+     0.0014,
+     0.0001,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_embossed_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_embossed_plastic",
+   "mesh": "koe_ccx_06_s_lod0:boot_embossed_plastic_INTE_PLAS_0",
+   "triangles": 294,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     0.0066,
+     0.0039,
+     0.0169
+    ],
+    "max": [
+     0.0074,
+     0.0041,
+     0.0176
+    ],
+    "size": [
+     0.0008,
+     0.0002,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:boot_carbon_fiber_CARBON_0",
+   "triangles": 6160,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0093,
+     0.0035,
+     0.0033
+    ],
+    "max": [
+     0.0093,
+     0.0066,
+     0.0153
+    ],
+    "size": [
+     0.0186,
+     0.0031,
+     0.012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_bump_stitchingA_CLOTH_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_bump_stitchingA",
+   "mesh": "koe_ccx_06_s_lod0:boot_bump_stitchingA_CLOTH_0",
+   "triangles": 420,
+   "materials": [
+    "CLOTH"
+   ],
+   "bounds": {
+    "min": [
+     -0.0051,
+     0.0028,
+     0.009
+    ],
+    "max": [
+     0.0051,
+     0.004,
+     0.0204
+    ],
+    "size": [
+     0.0101,
+     0.0011,
+     0.0114
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_bump_plastic4_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_bump_plastic4",
+   "mesh": "koe_ccx_06_s_lod0:boot_bump_plastic4_INTE_PLAS_0",
+   "triangles": 1248,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0053,
+     0.003,
+     0.0109
+    ],
+    "max": [
+     0.0053,
+     0.0037,
+     0.0193
+    ],
+    "size": [
+     0.0106,
+     0.0007,
+     0.0084
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_bump_plastic2_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_bump_plastic2",
+   "mesh": "koe_ccx_06_s_lod0:boot_bump_plastic2_INTE_PLAS_0",
+   "triangles": 3918,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.006,
+     0.0028,
+     0.009
+    ],
+    "max": [
+     0.006,
+     0.0051,
+     0.0204
+    ],
+    "size": [
+     0.012,
+     0.0023,
+     0.0114
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:boot_bump_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:boot_bump_plastic",
+   "mesh": "koe_ccx_06_s_lod0:boot_bump_plastic_INTE_PLAS_0",
+   "triangles": 1238,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0066,
+     0.0033,
+     0.0129
+    ],
+    "max": [
+     0.0074,
+     0.0059,
+     0.0196
+    ],
+    "size": [
+     0.014,
+     0.0026,
+     0.0067
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_tail_light_LIGHTS_MET_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_tail_light",
+   "mesh": "koe_ccx_06_s_lod0:body_tail_light_LIGHTS_MET_0",
+   "triangles": 42,
+   "materials": [
+    "LIGHTS_MET"
+   ],
+   "bounds": {
+    "min": [
+     -0.001,
+     0.0087,
+     -0.0046
+    ],
+    "max": [
+     0.001,
+     0.0089,
+     -0.0046
+    ],
+    "size": [
+     0.002,
+     0.0002,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_rubber_trim_GOMA_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_rubber_trim",
+   "mesh": "koe_ccx_06_s_lod0:body_rubber_trim_GOMA_0",
+   "triangles": 1551,
+   "materials": [
+    "GOMA"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     0.004,
+     -0.0114
+    ],
+    "max": [
+     0.0097,
+     0.0092,
+     0.0123
+    ],
+    "size": [
+     0.0194,
+     0.0051,
+     0.0237
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_plastic_INTE_PLAS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_plastic",
+   "mesh": "koe_ccx_06_s_lod0:body_plastic_INTE_PLAS_0",
+   "triangles": 888,
+   "materials": [
+    "INTE_PLAS"
+   ],
+   "bounds": {
+    "min": [
+     -0.001,
+     0.0042,
+     -0.0046
+    ],
+    "max": [
+     0.0089,
+     0.0089,
+     -0.003
+    ],
+    "size": [
+     0.0099,
+     0.0047,
+     0.0017
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_misc_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_misc",
+   "mesh": "koe_ccx_06_s_lod0:body_misc_BADGE_PLAST_0",
+   "triangles": 3610,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0077,
+     0.0014,
+     0.0045
+    ],
+    "max": [
+     0.0076,
+     0.0089,
+     0.0144
+    ],
+    "size": [
+     0.0153,
+     0.0075,
+     0.0099
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_metal2_METAL_MOTOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_metal2",
+   "mesh": "koe_ccx_06_s_lod0:body_metal2_METAL_MOTOR_0",
+   "triangles": 6700,
+   "materials": [
+    "METAL_MOTOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0007,
+     -0.0198
+    ],
+    "max": [
+     0.0095,
+     0.0092,
+     0.0157
+    ],
+    "size": [
+     0.0191,
+     0.0085,
+     0.0355
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_metal_BADGE_METAL_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_metal",
+   "mesh": "koe_ccx_06_s_lod0:body_metal_BADGE_METAL_0",
+   "triangles": 2901,
+   "materials": [
+    "BADGE_METAL"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     0.0016,
+     -0.0081
+    ],
+    "max": [
+     0.0097,
+     0.005,
+     0.0074
+    ],
+    "size": [
+     0.0193,
+     0.0034,
+     0.0155
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_grille1_GRILLA_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_grille1",
+   "mesh": "koe_ccx_06_s_lod0:body_grille1_GRILLA_2_0",
+   "triangles": 58,
+   "materials": [
+    "GRILLA_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0093,
+     0.0014,
+     -0.0088
+    ],
+    "max": [
+     0.0093,
+     0.0048,
+     -0.0058
+    ],
+    "size": [
+     0.0187,
+     0.0033,
+     0.0029
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_detail_glass_red_RED_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_detail_glass_red",
+   "mesh": "koe_ccx_06_s_lod0:body_detail_glass_red_RED_GLASS_0",
+   "triangles": 22,
+   "materials": [
+    "RED_GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.001,
+     0.0087,
+     -0.0046
+    ],
+    "max": [
+     0.001,
+     0.0089,
+     -0.0046
+    ],
+    "size": [
+     0.002,
+     0.0002,
+     0
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_carbon_fiber2_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_carbon_fiber2",
+   "mesh": "koe_ccx_06_s_lod0:body_carbon_fiber2_CARBON_0",
+   "triangles": 2032,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0064,
+     -0.0001,
+     -0.0205
+    ],
+    "max": [
+     0.0064,
+     0.0013,
+     -0.0142
+    ],
+    "size": [
+     0.0127,
+     0.0014,
+     0.0063
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_carbon_fiber_CARBON_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_carbon_fiber",
+   "mesh": "koe_ccx_06_s_lod0:body_carbon_fiber_CARBON_0",
+   "triangles": 1364,
+   "materials": [
+    "CARBON"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     -0.0001,
+     -0.0106
+    ],
+    "max": [
+     0.0099,
+     0.0063,
+     0.0096
+    ],
+    "size": [
+     0.0198,
+     0.0064,
+     0.0202
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_bump_metal_CHASSIS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_bump_metal",
+   "mesh": "koe_ccx_06_s_lod0:body_bump_metal_CHASSIS_0",
+   "triangles": 856,
+   "materials": [
+    "CHASSIS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     -0.0001,
+     -0.0117
+    ],
+    "max": [
+     0.0099,
+     0.0059,
+     0.0164
+    ],
+    "size": [
+     0.0198,
+     0.006,
+     0.0281
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_body_2_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_body_2",
+   "mesh": "koe_ccx_06_s_lod0:body_body_2_BADGE_PLAST_0",
+   "triangles": 4384,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     -0.0001,
+     -0.0117
+    ],
+    "max": [
+     0.0099,
+     0.0067,
+     0.0075
+    ],
+    "size": [
+     0.0198,
+     0.0068,
+     0.0192
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_body_BADGE_PLAST_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_body",
+   "mesh": "koe_ccx_06_s_lod0:body_body_BADGE_PLAST_0",
+   "triangles": 1015,
+   "materials": [
+    "BADGE_PLAST"
+   ],
+   "bounds": {
+    "min": [
+     -0.0016,
+     0.009,
+     -0.0043
+    ],
+    "max": [
+     0.0016,
+     0.0093,
+     -0.0041
+    ],
+    "size": [
+     0.0031,
+     0.0003,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_body_MAIN_COLOR_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_body",
+   "mesh": "koe_ccx_06_s_lod0:body_body_MAIN_COLOR_0",
+   "triangles": 3282,
+   "materials": [
+    "MAIN_COLOR"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0001,
+     -0.0104
+    ],
+    "max": [
+     0.0099,
+     0.0048,
+     0.0096
+    ],
+    "size": [
+     0.0199,
+     0.0047,
+     0.0201
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_black_glass_BLACK_GLASS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_black_glass",
+   "mesh": "koe_ccx_06_s_lod0:body_black_glass_BLACK_GLASS_0",
+   "triangles": 396,
+   "materials": [
+    "BLACK_GLASS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0074,
+     0.006,
+     -0.0079
+    ],
+    "max": [
+     0.0074,
+     0.0092,
+     0.0129
+    ],
+    "size": [
+     0.0148,
+     0.0032,
+     0.0208
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_s_lod0:body_black_CHASSIS_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/koe_ccx_06_s_lod0:body_black",
+   "mesh": "koe_ccx_06_s_lod0:body_black_CHASSIS_0",
+   "triangles": 222,
+   "materials": [
+    "CHASSIS"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     -0.0001,
+     -0.0174
+    ],
+    "max": [
+     0.0098,
+     0.005,
+     0.0179
+    ],
+    "size": [
+     0.0197,
+     0.0052,
+     0.0353
+    ]
+   }
+  },
+  {
+   "name": "wheel_wheel_black_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_wheel_black",
+   "mesh": "wheel_wheel_black_RIM_0",
+   "triangles": 324,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     -0.0003,
+     0.0101
+    ],
+    "max": [
+     -0.0095,
+     0.0048,
+     0.0152
+    ],
+    "size": [
+     0,
+     0.0051,
+     0.0051
+    ]
+   }
+  },
+  {
+   "name": "wheel_rim_bump_metal2_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal2",
+   "mesh": "wheel_rim_bump_metal2_RIM_0",
+   "triangles": 1182,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0018,
+     0.0123
+    ],
+    "max": [
+     -0.0093,
+     0.0026,
+     0.0131
+    ],
+    "size": [
+     0.0003,
+     0.0009,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "wheel_rim_bump_metal_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal",
+   "mesh": "wheel_rim_bump_metal_RIM_0",
+   "triangles": 17785,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     -0.0003,
+     0.0101
+    ],
+    "max": [
+     -0.009,
+     0.0048,
+     0.0152
+    ],
+    "size": [
+     0.0006,
+     0.0051,
+     0.0051
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_rotorrf_s_lod0:rotorRF_brake_smooth_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal/koe_ccx_06_rotorrf_s_lod0:rotorRF_brake_smooth_metal",
+   "mesh": "koe_ccx_06_rotorrf_s_lod0:rotorRF_brake_smooth_metal_CALIP_BREAK_0",
+   "triangles": 2240,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     -0.0081,
+     0.0003,
+     0.0108
+    ],
+    "max": [
+     -0.0077,
+     0.0041,
+     0.0146
+    ],
+    "size": [
+     0.0004,
+     0.0038,
+     0.0038
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_rotorrf_s_lod0:rotorRF_brake_chrome_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal/koe_ccx_06_rotorrf_s_lod0:rotorRF_brake_chrome",
+   "mesh": "koe_ccx_06_rotorrf_s_lod0:rotorRF_brake_chrome_CALIP_BREAK_0",
+   "triangles": 2576,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     -0.0081,
+     0.0011,
+     0.0116
+    ],
+    "max": [
+     -0.008,
+     0.0034,
+     0.0138
+    ],
+    "size": [
+     0.0001,
+     0.0023,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperrf_s_lod0:caliperRF_brake_smooth_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal/koe_ccx_06_caliperrf_s_lod0:caliperRF_brake_smooth_metal",
+   "mesh": "koe_ccx_06_caliperrf_s_lod0:caliperRF_brake_smooth_metal_CALIP_BREAK_0",
+   "triangles": 1564,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     -0.0085,
+     0.0003,
+     0.0106
+    ],
+    "max": [
+     -0.0073,
+     0.0033,
+     0.0117
+    ],
+    "size": [
+     0.0011,
+     0.003,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperrf_s_lod0:caliperRF_brake_bump_metal2_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal/koe_ccx_06_caliperrf_s_lod0:caliperRF_brake_bump_metal2",
+   "mesh": "koe_ccx_06_caliperrf_s_lod0:caliperRF_brake_bump_metal2_CALIP_BREAK_0",
+   "triangles": 5360,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     -0.0084,
+     0.0003,
+     0.0105
+    ],
+    "max": [
+     -0.0073,
+     0.0037,
+     0.0117
+    ],
+    "size": [
+     0.0012,
+     0.0033,
+     0.0013
+    ]
+   }
+  },
+  {
+   "name": "wheel_outer_rim_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_outer_rim",
+   "mesh": "wheel_outer_rim_RIM_0",
+   "triangles": 567,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     -0.0003,
+     0.0101
+    ],
+    "max": [
+     -0.0068,
+     0.0048,
+     0.0152
+    ],
+    "size": [
+     0.0027,
+     0.0051,
+     0.0051
+    ]
+   }
+  },
+  {
+   "name": "wheel_inner_rim_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_inner_rim",
+   "mesh": "wheel_inner_rim_RIM_0",
+   "triangles": 4070,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     -0.0003,
+     0.0101
+    ],
+    "max": [
+     -0.0068,
+     0.0048,
+     0.0152
+    ],
+    "size": [
+     0.0026,
+     0.0051,
+     0.0051
+    ]
+   }
+  },
+  {
+   "name": "wheel_wheel_black1_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_wheel_black1",
+   "mesh": "wheel_wheel_black1_RIM_0",
+   "triangles": 324,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.0097,
+     -0.0005,
+     -0.0167
+    ],
+    "max": [
+     0.0097,
+     0.005,
+     -0.0112
+    ],
+    "size": [
+     0,
+     0.0055,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "wheel_rim_bump_metal3_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal3",
+   "mesh": "wheel_rim_bump_metal3_RIM_0",
+   "triangles": 1182,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.0095,
+     0.0018,
+     -0.0144
+    ],
+    "max": [
+     0.0098,
+     0.0027,
+     -0.0135
+    ],
+    "size": [
+     0.0003,
+     0.0009,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "wheel_rim_bump_metal4_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal4",
+   "mesh": "wheel_rim_bump_metal4_RIM_0",
+   "triangles": 17785,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.0092,
+     -0.0005,
+     -0.0167
+    ],
+    "max": [
+     0.0098,
+     0.005,
+     -0.0112
+    ],
+    "size": [
+     0.0006,
+     0.0055,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperlr_s_lod0:caliperLR_brake_bump_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal4/koe_ccx_06_caliperlr_s_lod0:caliperLR_brake_bump_metal",
+   "mesh": "koe_ccx_06_caliperlr_s_lod0:caliperLR_brake_bump_metal_CALIP_BREAK_0",
+   "triangles": 1504,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     0.0076,
+     0.0015,
+     -0.0126
+    ],
+    "max": [
+     0.0083,
+     0.0029,
+     -0.012
+    ],
+    "size": [
+     0.0007,
+     0.0014,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperlr_s_lod0:caliperLR_brake_bump_metal2_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal4/koe_ccx_06_caliperlr_s_lod0:caliperLR_brake_bump_metal2",
+   "mesh": "koe_ccx_06_caliperlr_s_lod0:caliperLR_brake_bump_metal2_CALIP_BREAK_0",
+   "triangles": 5708,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     0.0072,
+     0.0008,
+     -0.0158
+    ],
+    "max": [
+     0.0086,
+     0.0036,
+     -0.0123
+    ],
+    "size": [
+     0.0014,
+     0.0028,
+     0.0036
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperlr_s_lod0:caliperLR_brake_smooth_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal4/koe_ccx_06_caliperlr_s_lod0:caliperLR_brake_smooth_metal",
+   "mesh": "koe_ccx_06_caliperlr_s_lod0:caliperLR_brake_smooth_metal_CALIP_BREAK_0",
+   "triangles": 1250,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     0.0074,
+     0.0007,
+     -0.0158
+    ],
+    "max": [
+     0.0085,
+     0.0032,
+     -0.0122
+    ],
+    "size": [
+     0.0012,
+     0.0025,
+     0.0037
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_rotorlr_s_lod0:rotorLR_brake_chrome_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal4/koe_ccx_06_rotorlr_s_lod0:rotorLR_brake_chrome",
+   "mesh": "koe_ccx_06_rotorlr_s_lod0:rotorLR_brake_chrome_CALIP_BREAK_0",
+   "triangles": 2580,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     0.0081,
+     0.0011,
+     -0.015
+    ],
+    "max": [
+     0.0082,
+     0.0033,
+     -0.0128
+    ],
+    "size": [
+     0.0001,
+     0.0022,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_rotorlr_s_lod0:rotorLR_brake_smooth_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal4/koe_ccx_06_rotorlr_s_lod0:rotorLR_brake_smooth_metal",
+   "mesh": "koe_ccx_06_rotorlr_s_lod0:rotorLR_brake_smooth_metal_CALIP_BREAK_0",
+   "triangles": 2048,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     0.0078,
+     0.0005,
+     -0.0157
+    ],
+    "max": [
+     0.0082,
+     0.004,
+     -0.0122
+    ],
+    "size": [
+     0.0004,
+     0.0035,
+     0.0035
+    ]
+   }
+  },
+  {
+   "name": "wheel_outer_rim1_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_outer_rim1",
+   "mesh": "wheel_outer_rim1_RIM_0",
+   "triangles": 567,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.0067,
+     -0.0005,
+     -0.0167
+    ],
+    "max": [
+     0.0097,
+     0.005,
+     -0.0112
+    ],
+    "size": [
+     0.003,
+     0.0055,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "wheel_inner_rim1_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_inner_rim1",
+   "mesh": "wheel_inner_rim1_RIM_0",
+   "triangles": 4070,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     0.0067,
+     -0.0005,
+     -0.0167
+    ],
+    "max": [
+     0.0096,
+     0.005,
+     -0.0112
+    ],
+    "size": [
+     0.0029,
+     0.0055,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "wheel_inner_rim2_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_inner_rim2",
+   "mesh": "wheel_inner_rim2_RIM_0",
+   "triangles": 4070,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     -0.0005,
+     -0.0167
+    ],
+    "max": [
+     -0.0067,
+     0.005,
+     -0.0112
+    ],
+    "size": [
+     0.0029,
+     0.0055,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "wheel_outer_rim2_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_outer_rim2",
+   "mesh": "wheel_outer_rim2_RIM_0",
+   "triangles": 567,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     -0.0005,
+     -0.0167
+    ],
+    "max": [
+     -0.0067,
+     0.005,
+     -0.0112
+    ],
+    "size": [
+     0.003,
+     0.0055,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "wheel_rim_bump_metal5_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal5",
+   "mesh": "wheel_rim_bump_metal5_RIM_0",
+   "triangles": 17785,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     -0.0005,
+     -0.0167
+    ],
+    "max": [
+     -0.0092,
+     0.005,
+     -0.0112
+    ],
+    "size": [
+     0.0006,
+     0.0055,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "wheel_rim_bump_metal6_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal6",
+   "mesh": "wheel_rim_bump_metal6_RIM_0",
+   "triangles": 1182,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0.0018,
+     -0.0144
+    ],
+    "max": [
+     -0.0095,
+     0.0027,
+     -0.0135
+    ],
+    "size": [
+     0.0003,
+     0.0009,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_rotorrr_s_lod0:rotorRR_brake_chrome_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal6/koe_ccx_06_rotorrr_s_lod0:rotorRR_brake_chrome",
+   "mesh": "koe_ccx_06_rotorrr_s_lod0:rotorRR_brake_chrome_CALIP_BREAK_0",
+   "triangles": 2580,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0011,
+     -0.015
+    ],
+    "max": [
+     -0.0081,
+     0.0033,
+     -0.0128
+    ],
+    "size": [
+     0.0001,
+     0.0022,
+     0.0022
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_rotorrr_s_lod0:rotorRR_brake_smooth_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal6/koe_ccx_06_rotorrr_s_lod0:rotorRR_brake_smooth_metal",
+   "mesh": "koe_ccx_06_rotorrr_s_lod0:rotorRR_brake_smooth_metal_CALIP_BREAK_0",
+   "triangles": 2048,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0005,
+     -0.0157
+    ],
+    "max": [
+     -0.0078,
+     0.004,
+     -0.0122
+    ],
+    "size": [
+     0.0004,
+     0.0035,
+     0.0035
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperrr_s_lod0:caliperRR_brake_bump_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal6/koe_ccx_06_caliperrr_s_lod0:caliperRR_brake_bump_metal",
+   "mesh": "koe_ccx_06_caliperrr_s_lod0:caliperRR_brake_bump_metal_CALIP_BREAK_0",
+   "triangles": 1504,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     -0.0083,
+     0.0015,
+     -0.0126
+    ],
+    "max": [
+     -0.0076,
+     0.0029,
+     -0.012
+    ],
+    "size": [
+     0.0007,
+     0.0014,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperrr_s_lod0:caliperRR_brake_bump_metal2_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal6/koe_ccx_06_caliperrr_s_lod0:caliperRR_brake_bump_metal2",
+   "mesh": "koe_ccx_06_caliperrr_s_lod0:caliperRR_brake_bump_metal2_CALIP_BREAK_0",
+   "triangles": 5708,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     -0.0086,
+     0.0008,
+     -0.0158
+    ],
+    "max": [
+     -0.0072,
+     0.0036,
+     -0.0123
+    ],
+    "size": [
+     0.0014,
+     0.0028,
+     0.0036
+    ]
+   }
+  },
+  {
+   "name": "koe_ccx_06_caliperrr_s_lod0:caliperRR_brake_smooth_metal_CALIP_BREAK_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_rim_bump_metal6/koe_ccx_06_caliperrr_s_lod0:caliperRR_brake_smooth_metal",
+   "mesh": "koe_ccx_06_caliperrr_s_lod0:caliperRR_brake_smooth_metal_CALIP_BREAK_0",
+   "triangles": 1250,
+   "materials": [
+    "CALIP_BREAK"
+   ],
+   "bounds": {
+    "min": [
+     -0.0085,
+     0.0007,
+     -0.0158
+    ],
+    "max": [
+     -0.0074,
+     0.0032,
+     -0.0122
+    ],
+    "size": [
+     0.0012,
+     0.0025,
+     0.0037
+    ]
+   }
+  },
+  {
+   "name": "wheel_wheel_black2_RIM_0",
+   "path": "Sketchfab_model/FINAL_MODEL.fbx/RootNode/group1/wheel_wheel_black2",
+   "mesh": "wheel_wheel_black2_RIM_0",
+   "triangles": 324,
+   "materials": [
+    "material"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     -0.0005,
+     -0.0167
+    ],
+    "max": [
+     -0.0097,
+     0.005,
+     -0.0112
+    ],
+    "size": [
+     0,
+     0.0055,
+     0.0055
+    ]
+   }
+  }
+ ]
+}

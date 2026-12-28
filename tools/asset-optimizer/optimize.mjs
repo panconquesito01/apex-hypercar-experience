@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SOURCE_DIR, OUT_DIR } from '../shared/config.mjs';
+import { runPool } from '../shared/pool.mjs';
+const only = process.argv.slice(2);
+const files = fs.readdirSync(SOURCE_DIR, { recursive: true }).filter((f) => f.toLowerCase().endsWith('.glb') && (!only.length || only.some((o) => f.includes(o)))).map((f) => [path.join(SOURCE_DIR, f)]);
+const failed = await runPool(fileURLToPath(new URL('./optimize-one.mjs', import.meta.url)), files, 4);
+const index = fs.readdirSync(OUT_DIR).filter((d) => fs.existsSync(path.join(OUT_DIR, d, 'manifest.json'))).map((d) => JSON.parse(fs.readFileSync(path.join(OUT_DIR, d, 'manifest.json'))));
+fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify(index));
+process.exitCode = failed ? 1 : 0;

@@ -1,0 +1,243 @@
+{
+ "id": "jesko-absolut",
+ "pipelineKey": "02172c8766c1566f94cc844c7e6747220d1d165710cf3862aacff351506bb7a2",
+ "sourceFile": "2021_koenigsegg_jesko_absolut.glb",
+ "sourceSha256": "4222a91d71eacb182334fdaa39965debd9760656066d2d7307253ccf3bc7eb67",
+ "sourceBytes": 20194008,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2021-koenigsegg-jesko-absolut-f93822254a23482e9113df079b6d6475",
+  "title": "2021 Koenigsegg Jesko Absolut"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 243563,
+ "sourceDrawCalls": 1471,
+ "dimensions": {
+  "length": 4.557,
+  "width": 2.219,
+  "height": 1.138,
+  "wheelbase": 2.701,
+  "trackFront": 1.719,
+  "trackRear": 1.654,
+  "boundsMin": [
+   -1.109,
+   0,
+   -2.26
+  ],
+  "boundsMax": [
+   1.109,
+   1.138,
+   2.296
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8593,
+    0.3457,
+    1.3503
+   ],
+   "radius": 0.3457,
+   "width": 0.2922
+  },
+  "FR": {
+   "position": [
+    -0.8593,
+    0.3457,
+    1.3503
+   ],
+   "radius": 0.3457,
+   "width": 0.2922
+  },
+  "RL": {
+   "position": [
+    0.827,
+    0.3651,
+    -1.3503
+   ],
+   "radius": 0.3643,
+   "width": 0.3479
+  },
+  "RR": {
+   "position": [
+    -0.827,
+    0.3651,
+    -1.3503
+   ],
+   "radius": 0.3643,
+   "width": 0.3479
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.432,
+ "cockpitCamera": [
+  0.34,
+  0.945,
+  -0.087
+ ],
+ "lights": {
+  "head": [
+   [
+    0.79,
+    0.602,
+    1.768
+   ],
+   [
+    -0.789,
+    0.6,
+    1.77
+   ]
+  ],
+  "tail": [
+   [
+    0.753,
+    0.682,
+    -2.018
+   ],
+   [
+    -0.753,
+    0.683,
+    -2.018
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 3636,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021Grille1A_Material",
+    "Koenigsegg_JeskoAbsolut_2021Grille4A_Material",
+    "Koenigsegg_JeskoAbsolut_2021Grille6A_Material",
+    "Koenigsegg_JeskoAbsolut_2021Grille7A_Material",
+    "Koenigsegg_JeskoAbsolut_2021BadgeB_Material",
+    "Koenigsegg_JeskoAbsolut_2021Grille3A_Material",
+    "Koenigsegg_JeskoAbsolut_2021Grille5A_Material",
+    "Koenigsegg_JeskoAbsolut_2021Grille8A_Material",
+    "Koenigsegg_JeskoAbsolut_2021ManufacturerPlateB_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 25739,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021Base_Material",
+    "Koenigsegg_JeskoAbsolut_2021Coloured_Material",
+    "Koenigsegg_JeskoAbsolut_2021SpecularTintA_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 55426,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 34975,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021EngineB_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 44773,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021InteriorTillingColourZoneA_Material",
+    "Koenigsegg_JeskoAbsolut_2021InteriorB_Material",
+    "Koenigsegg_JeskoAbsolut_2021SeatBelt_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1340,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021LightB_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 6414,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021LightB_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 3844,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021Window_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 3348,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021_Wheel1A_3D_3DWheel3A_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 21080,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021_Wheel1A_3D_3DWheel3A_Material"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 16020,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021Carbon1_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 984,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021_CallipersCalliperGloss_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 25984,
+   "materials": [
+    "Koenigsegg_JeskoAbsolut_2021Paint_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3217244,
+   "triangles": 243563,
+   "drawCalls": 37,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1388032,
+   "triangles": 72279,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0864
+  },
+  {
+   "id": "lod2",
+   "bytes": 565204,
+   "triangles": 26252,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.277
+  },
+  {
+   "id": "lod3",
+   "bytes": 61720,
+   "triangles": 5689,
+   "drawCalls": 10,
+   "maxErrorMeters": 1.4578
+  }
+ ]
+}

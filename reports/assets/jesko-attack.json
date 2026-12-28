@@ -1,0 +1,5531 @@
+{
+ "scanVersion": 1,
+ "id": "jesko-attack",
+ "file": "2023_koenigsegg_jesko_attack.glb",
+ "sizeBytes": 21572488,
+ "sha256": "8b47b972395308a2e981b5548000f1d9de526f4981f58189e7702f25bcc3faf5",
+ "scannedAt": "2026-12-28T05:08:24.330Z",
+ "asset": {
+  "extras": {
+   "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+   "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+   "source": "https://sketchfab.com/3d-models/2023-koenigsegg-jesko-attack-18240b21b4d747c7b7e86a404c3a195a",
+   "title": "2023 Koenigsegg Jesko Attack"
+  },
+  "generator": "Sketchfab-16.95.0",
+  "version": "2.0"
+ },
+ "extensionsUsed": [
+  "KHR_materials_clearcoat",
+  "KHR_materials_specular",
+  "KHR_materials_transmission",
+  "KHR_materials_emissive_strength"
+ ],
+ "extensionsRequired": [],
+ "counts": {
+  "scenes": 1,
+  "nodes": 305,
+  "meshes": 169,
+  "primitives": 169,
+  "materials": 30,
+  "textures": 37,
+  "skins": 0,
+  "animations": 0,
+  "morphTargets": 0,
+  "vertices": 284447,
+  "triangles": 375148,
+  "sceneTriangles": 375148,
+  "estimatedDrawCalls": 169,
+  "doubleSidedMaterials": 30,
+  "transparentMaterials": 10
+ },
+ "missing": {
+  "normals": 0,
+  "uv": 0,
+  "tangents": 54
+ },
+ "duplicates": {
+  "geometries": 0,
+  "materials": 0
+ },
+ "externalResources": [],
+ "bounds": {
+  "min": [
+   -0.0111,
+   -0.0001,
+   -0.0232
+  ],
+  "max": [
+   0.0111,
+   0.0122,
+   0.0231
+  ],
+  "size": [
+   0.0222,
+   0.0123,
+   0.0463
+  ],
+  "sphereRadius": 0.0264
+ },
+ "memoryEstimate": {
+  "note": "Estimación: accesores + RGBA8 con mipmaps",
+  "geometryBytes": 19094392,
+  "textureGpuBytes": 26826069
+ },
+ "validation": {
+  "errors": 0,
+  "warnings": 0,
+  "infos": 50,
+  "codes": [
+   "UNUSED_OBJECT"
+  ]
+ },
+ "materials": [
+  {
+   "name": "AttackMI_Cabin1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.9432,
+   "roughness": 0.0583,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": []
+  },
+  {
+   "name": "AttackMI_Carbon_A1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.4,
+   "roughness": 0.48,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Cabin_Leather_A1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.3093,
+   "roughness": 0.4678,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackStitch",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.5836,
+   "roughness": 0.3337,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Dashboard1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 1,
+   "roughness": 0,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    1,
+    1,
+    1
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Cabin_A1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.5227,
+   "roughness": 0.4312,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Cabin_Leather_B1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.2971,
+   "roughness": 0.3886,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Exhaust1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.938,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": []
+  },
+  {
+   "name": "AttackMI_Cabin_Plastic_A1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.4922,
+   "roughness": 0.5531,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Glass1",
+   "base": [
+    0,
+    0,
+    0,
+    0.25
+   ],
+   "metallic": 0,
+   "roughness": 0,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_transmission"
+   ]
+  },
+  {
+   "name": "AttackMI_Logo1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.7421,
+   "roughness": 0.1935,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_1361040001_002",
+   "base": [
+    0.9214,
+    0.1056,
+    0,
+    1
+   ],
+   "metallic": 0.0533,
+   "roughness": 0.035,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Engine_Grid_C1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.9067,
+   "roughness": 0.2789,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Paint1",
+   "base": [
+    0.492,
+    0.492,
+    0.492,
+    1
+   ],
+   "metallic": 0.6507,
+   "roughness": 0.1935,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Engine1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.8152,
+   "roughness": 0.163,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Glass_Light1",
+   "base": [
+    0,
+    0,
+    0,
+    0.6202
+   ],
+   "metallic": 0,
+   "roughness": 0,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Light1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.541,
+   "roughness": 0.1143,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    1,
+    1,
+    1
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_emissive_strength",
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Engine_Plastic_A1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6811,
+   "roughness": 0.4251,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Engine_A1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6933,
+   "roughness": 0.285,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Cabin_Suede_A1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.3947,
+   "roughness": 0.5897,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Cabin_Leather_C1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.3398,
+   "roughness": 0.4069,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Cabin_Grid_A1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6385,
+   "roughness": 0.2118,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Mirror1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 1,
+   "roughness": 0,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": []
+  },
+  {
+   "name": "AttackMI_Engine_Tinfoil_A1",
+   "base": [
+    0.629,
+    0.5599,
+    0.2698,
+    1
+   ],
+   "metallic": 0.8884,
+   "roughness": 0.0595,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": []
+  },
+  {
+   "name": "AttackMI_Engine_Grid_B1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.8335,
+   "roughness": 0.2971,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "Attackgruid_alt",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.675,
+   "roughness": 0.3215,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Engine_Grid_A1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.8884,
+   "roughness": 0.3215,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_Change_Brake1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 1,
+   "roughness": 0.163,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": true,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_ChangeA_Rim1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.413,
+   "roughness": 0.2301,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "AttackMI_ChangeA_Tyre1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 1,
+   "roughness": 0.3398,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": true,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 77066
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 213209
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 757
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 15555
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 213345
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 42548
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 37684
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 69884
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 69884
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 124153
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 6080
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 27206
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 69595
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 5216
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 9510
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 47636
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 210390
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 65761
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 62178
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 76646
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 94577
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 17840
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 78617
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 1032
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 2049
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 1075
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 2790
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 9251
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 9658
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 31286
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 4576
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 24347
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 1575
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 32327
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 116810
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 83996
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 269434
+  }
+ ],
+ "nodes": [
+  {
+   "name": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Cabin1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin",
+   "mesh": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Cabin1_0",
+   "triangles": 3290,
+   "materials": [
+    "AttackMI_Cabin1"
+   ],
+   "bounds": {
+    "min": [
+     0.0017,
+     0.0055,
+     0.0036
+    ],
+    "max": [
+     0.0046,
+     0.0081,
+     0.0053
+    ],
+    "size": [
+     0.0029,
+     0.0026,
+     0.0017
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin",
+   "mesh": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Carbon_A1_0",
+   "triangles": 5614,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0014,
+     0.0054,
+     0.0036
+    ],
+    "max": [
+     0.0048,
+     0.0085,
+     0.005
+    ],
+    "size": [
+     0.0034,
+     0.0031,
+     0.0014
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Cabin_Leather_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin",
+   "mesh": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Cabin_Leather_A1_0",
+   "triangles": 2500,
+   "materials": [
+    "AttackMI_Cabin_Leather_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0013,
+     0.0056,
+     0.0036
+    ],
+    "max": [
+     0.0049,
+     0.0085,
+     0.0047
+    ],
+    "size": [
+     0.0036,
+     0.003,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:Stitch_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin",
+   "mesh": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:Stitch_0",
+   "triangles": 84,
+   "materials": [
+    "AttackStitch"
+   ],
+   "bounds": {
+    "min": [
+     0.0017,
+     0.0071,
+     0.0042
+    ],
+    "max": [
+     0.0046,
+     0.0082,
+     0.0045
+    ],
+    "size": [
+     0.0029,
+     0.0011,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Dashboard1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin",
+   "mesh": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Dashboard1_0",
+   "triangles": 66,
+   "materials": [
+    "AttackMI_Dashboard1"
+   ],
+   "bounds": {
+    "min": [
+     0.0017,
+     0.0066,
+     0.004
+    ],
+    "max": [
+     0.0046,
+     0.008,
+     0.005
+    ],
+    "size": [
+     0.0028,
+     0.0015,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Cabin_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin",
+   "mesh": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Cabin_A1_0",
+   "triangles": 64,
+   "materials": [
+    "AttackMI_Cabin_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0019,
+     0.0056,
+     0.0036
+    ],
+    "max": [
+     0.0044,
+     0.0075,
+     0.0048
+    ],
+    "size": [
+     0.0025,
+     0.0019,
+     0.0013
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Cabin_Leather_B1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin",
+   "mesh": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Cabin_Leather_B1_0",
+   "triangles": 638,
+   "materials": [
+    "AttackMI_Cabin_Leather_B1"
+   ],
+   "bounds": {
+    "min": [
+     0.0025,
+     0.0062,
+     0.0037
+    ],
+    "max": [
+     0.0038,
+     0.0074,
+     0.004
+    ],
+    "size": [
+     0.0012,
+     0.0012,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin",
+   "mesh": "Attack:SK_Body_Bones_101_SK_Body_Bones_101_MI_Cabin_Attack:MI_Exhaust1_0",
+   "triangles": 2,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     0,
+     0.008,
+     0.0095
+    ],
+    "max": [
+     0.0003,
+     0.0093,
+     0.0121
+    ],
+    "size": [
+     0.0003,
+     0.0013,
+     0.0025
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2_Attack:MI_Exhaust1_0",
+   "triangles": 908,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0024,
+     -0.0049
+    ],
+    "max": [
+     0.0096,
+     0.0099,
+     0.0074
+    ],
+    "size": [
+     0.0042,
+     0.0075,
+     0.0123
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2_Attack:MI_Cabin_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2_Attack:MI_Cabin_A1_0",
+   "triangles": 78,
+   "materials": [
+    "AttackMI_Cabin_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0067,
+     0.0069,
+     -0.004
+    ],
+    "max": [
+     0.0085,
+     0.0074,
+     0.0028
+    ],
+    "size": [
+     0.0019,
+     0.0005,
+     0.0068
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2_Attack:MI_Cabin_Plastic_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2_Attack:MI_Cabin_Plastic_A1_0",
+   "triangles": 266,
+   "materials": [
+    "AttackMI_Cabin_Plastic_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.006,
+     0.0074,
+     -0.0032
+    ],
+    "max": [
+     0.0067,
+     0.0082,
+     -0.0005
+    ],
+    "size": [
+     0.0007,
+     0.0008,
+     0.0026
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2_Attack:MI_Cabin1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In2_Attack:MI_Cabin1_0",
+   "triangles": 9,
+   "materials": [
+    "AttackMI_Cabin1"
+   ],
+   "bounds": {
+    "min": [
+     0.0066,
+     0.004,
+     -0.0005
+    ],
+    "max": [
+     0.0083,
+     0.005,
+     0.0049
+    ],
+    "size": [
+     0.0017,
+     0.0011,
+     0.0053
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In3_Attack:MI_Cabin_Leather_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In3",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In3_Attack:MI_Cabin_Leather_A1_0",
+   "triangles": 556,
+   "materials": [
+    "AttackMI_Cabin_Leather_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0063,
+     0.0048,
+     -0.0036
+    ],
+    "max": [
+     0.0072,
+     0.0072,
+     0.0032
+    ],
+    "size": [
+     0.0009,
+     0.0024,
+     0.0067
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In3_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In3",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In3_Attack:MI_Glass1_0",
+   "triangles": 2,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     0.0075,
+     0.0078,
+     0.0015
+    ],
+    "max": [
+     0.0076,
+     0.0079,
+     0.0029
+    ],
+    "size": [
+     0.0001,
+     0.0001,
+     0.0015
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In4_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In4",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In4_Attack:MI_Logo1_0",
+   "triangles": 18,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     0.0094,
+     0.0049,
+     -0.0032
+    ],
+    "max": [
+     0.0095,
+     0.005,
+     -0.003
+    ],
+    "size": [
+     0.0001,
+     0.0001,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In4_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In4",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In4_Attack:MI_1361040001_002_0",
+   "triangles": 2314,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0024,
+     -0.0049
+    ],
+    "max": [
+     0.0096,
+     0.0099,
+     0.0074
+    ],
+    "size": [
+     0.0042,
+     0.0075,
+     0.0123
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In4_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In4",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In4_Attack:MI_Carbon_A1_0",
+   "triangles": 227,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0093,
+     0.0048,
+     -0.0036
+    ],
+    "max": [
+     0.0096,
+     0.0053,
+     -0.0013
+    ],
+    "size": [
+     0.0003,
+     0.0005,
+     0.0024
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_003_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_003",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_003_Attack:MI_Logo1_0",
+   "triangles": 18,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0049,
+     -0.0032
+    ],
+    "max": [
+     -0.0094,
+     0.005,
+     -0.003
+    ],
+    "size": [
+     0.0001,
+     0.0001,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_004_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_004",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_004_Attack:MI_Carbon_A1_0",
+   "triangles": 227,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0048,
+     -0.0036
+    ],
+    "max": [
+     -0.0093,
+     0.0053,
+     -0.0013
+    ],
+    "size": [
+     0.0003,
+     0.0005,
+     0.0024
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_005_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_005",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_005_Attack:MI_1361040001_002_0",
+   "triangles": 2307,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0024,
+     -0.0049
+    ],
+    "max": [
+     -0.0054,
+     0.0099,
+     0.0074
+    ],
+    "size": [
+     0.0042,
+     0.0075,
+     0.0123
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_007_Attack:MI_Cabin_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_007",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_007_Attack:MI_Cabin_A1_0",
+   "triangles": 78,
+   "materials": [
+    "AttackMI_Cabin_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0085,
+     0.0069,
+     -0.004
+    ],
+    "max": [
+     -0.0067,
+     0.0074,
+     0.0028
+    ],
+    "size": [
+     0.0019,
+     0.0005,
+     0.0068
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_010_Attack:MI_Cabin_Plastic_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_010",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_010_Attack:MI_Cabin_Plastic_A1_0",
+   "triangles": 266,
+   "materials": [
+    "AttackMI_Cabin_Plastic_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0067,
+     0.0074,
+     -0.0032
+    ],
+    "max": [
+     -0.006,
+     0.0082,
+     -0.0005
+    ],
+    "size": [
+     0.0007,
+     0.0008,
+     0.0026
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_012_Attack:MI_Cabin_Leather_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_012",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_012_Attack:MI_Cabin_Leather_A1_0",
+   "triangles": 556,
+   "materials": [
+    "AttackMI_Cabin_Leather_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0072,
+     0.0048,
+     -0.0036
+    ],
+    "max": [
+     -0.0063,
+     0.0072,
+     0.0032
+    ],
+    "size": [
+     0.0009,
+     0.0024,
+     0.0067
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Exhaust_101_SK_Exhaust_101_MI_Exhaust_004_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Exhaust_101_SK_Exhaust_101_MI_Exhaust_004",
+   "mesh": "Attack:SK_Exhaust_101_SK_Exhaust_101_MI_Exhaust_004_Attack:MI_Logo1_0",
+   "triangles": 12,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0019,
+     0.0056,
+     -0.0229
+    ],
+    "max": [
+     0.0019,
+     0.006,
+     -0.0222
+    ],
+    "size": [
+     0.0038,
+     0.0005,
+     0.0008
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B",
+   "mesh": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 46,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0031,
+     0.006,
+     0.0158
+    ],
+    "max": [
+     0.0031,
+     0.0062,
+     0.017
+    ],
+    "size": [
+     0.0063,
+     0.0002,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B",
+   "mesh": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Logo1_0",
+   "triangles": 596,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0002,
+     0.0046,
+     0.0203
+    ],
+    "max": [
+     0.0002,
+     0.005,
+     0.0209
+    ],
+    "size": [
+     0.0005,
+     0.0003,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B",
+   "mesh": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_1361040001_002_0",
+   "triangles": 2864,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     -0.0077,
+     0.0044,
+     0.0084
+    ],
+    "max": [
+     0.0077,
+     0.0077,
+     0.0211
+    ],
+    "size": [
+     0.0153,
+     0.0033,
+     0.0128
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B",
+   "mesh": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Carbon_A1_0",
+   "triangles": 6866,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0077,
+     0.0044,
+     0.0084
+    ],
+    "max": [
+     0.0077,
+     0.0077,
+     0.0211
+    ],
+    "size": [
+     0.0153,
+     0.0032,
+     0.0128
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Paint1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B",
+   "mesh": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Paint1_0",
+   "triangles": 234,
+   "materials": [
+    "AttackMI_Paint1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0049,
+     0.0065,
+     0.0125
+    ],
+    "max": [
+     0.0049,
+     0.0074,
+     0.0172
+    ],
+    "size": [
+     0.0098,
+     0.001,
+     0.0047
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B",
+   "mesh": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B_Attack:MI_Exhaust1_0",
+   "triangles": 24,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0056,
+     0.0051,
+     0.0111
+    ],
+    "max": [
+     -0.0053,
+     0.006,
+     0.0159
+    ],
+    "size": [
+     0.0002,
+     0.0009,
+     0.0047
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B1_Attack:MI_Engine1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B1",
+   "mesh": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B1_Attack:MI_Engine1_0",
+   "triangles": 682,
+   "materials": [
+    "AttackMI_Engine1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0044,
+     0.0043,
+     0.0155
+    ],
+    "max": [
+     0.0044,
+     0.0063,
+     0.0194
+    ],
+    "size": [
+     0.0088,
+     0.002,
+     0.0039
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B1_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B1",
+   "mesh": "Attack:SK_Hood_101_SK_Hood_101_MI_Grid_B1_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 46,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0032,
+     0.006,
+     0.0158
+    ],
+    "max": [
+     0.0032,
+     0.0062,
+     0.017
+    ],
+    "size": [
+     0.0063,
+     0.0002,
+     0.0012
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_005_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_005",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_005_Attack:MI_Exhaust1_0",
+   "triangles": 1981,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0055,
+     0.0096,
+     -0.0044
+    ],
+    "max": [
+     0.0055,
+     0.0114,
+     0.0026
+    ],
+    "size": [
+     0.011,
+     0.0018,
+     0.007
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_006_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_006",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_006_Attack:MI_1361040001_002_0",
+   "triangles": 1216,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     -0.0054,
+     0.0098,
+     -0.0044
+    ],
+    "max": [
+     0.0054,
+     0.0115,
+     0.0063
+    ],
+    "size": [
+     0.0108,
+     0.0016,
+     0.0107
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_007_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_007",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_007_Attack:MI_Carbon_A1_0",
+   "triangles": 664,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0034,
+     0.0106,
+     -0.0044
+    ],
+    "max": [
+     0.0034,
+     0.0115,
+     0.0063
+    ],
+    "size": [
+     0.0068,
+     0.0009,
+     0.0107
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_008_Attack:MI_Paint1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_008",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_008_Attack:MI_Paint1_0",
+   "triangles": 110,
+   "materials": [
+    "AttackMI_Paint1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0054,
+     0.0099,
+     -0.0044
+    ],
+    "max": [
+     0.0054,
+     0.0114,
+     0.0044
+    ],
+    "size": [
+     0.0108,
+     0.0015,
+     0.0087
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_009_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_009",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_009_Attack:MI_Glass1_0",
+   "triangles": 396,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0018,
+     0.0107,
+     -0.0043
+    ],
+    "max": [
+     0.0018,
+     0.0115,
+     0.0026
+    ],
+    "size": [
+     0.0036,
+     0.0007,
+     0.007
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_010_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_010",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_010_Attack:MI_Carbon_A1_0",
+   "triangles": 1078,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0054,
+     0.0096,
+     -0.0039
+    ],
+    "max": [
+     0.0054,
+     0.0111,
+     0.0057
+    ],
+    "size": [
+     0.0108,
+     0.0015,
+     0.0096
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_011_Attack:MI_Cabin1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_011",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_011_Attack:MI_Cabin1_0",
+   "triangles": 688,
+   "materials": [
+    "AttackMI_Cabin1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0049,
+     0.0104,
+     0.0019
+    ],
+    "max": [
+     0.0049,
+     0.0108,
+     0.0063
+    ],
+    "size": [
+     0.0097,
+     0.0003,
+     0.0044
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_012_Attack:MI_Cabin_Leather_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_012",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_012_Attack:MI_Cabin_Leather_A1_0",
+   "triangles": 1460,
+   "materials": [
+    "AttackMI_Cabin_Leather_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0052,
+     0.0101,
+     -0.0034
+    ],
+    "max": [
+     0.0052,
+     0.0113,
+     0.005
+    ],
+    "size": [
+     0.0103,
+     0.0012,
+     0.0084
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_012_Attack:Stitch_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_012",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_012_Attack:Stitch_0",
+   "triangles": 224,
+   "materials": [
+    "AttackStitch"
+   ],
+   "bounds": {
+    "min": [
+     -0.005,
+     0.0102,
+     -0.0033
+    ],
+    "max": [
+     0.005,
+     0.0113,
+     0.0049
+    ],
+    "size": [
+     0.01,
+     0.0011,
+     0.0082
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_013_Attack:MI_Cabin_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_013",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_013_Attack:MI_Cabin_A1_0",
+   "triangles": 24,
+   "materials": [
+    "AttackMI_Cabin_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.004,
+     0.0105,
+     0.003
+    ],
+    "max": [
+     0.004,
+     0.0107,
+     0.0055
+    ],
+    "size": [
+     0.008,
+     0.0002,
+     0.0026
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_014_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_014",
+   "mesh": "Attack:SK_Roof_101_SK_Roof_101_MI_Exhaust_014_Attack:MI_Glass1_0",
+   "triangles": 156,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0018,
+     0.0107,
+     -0.0043
+    ],
+    "max": [
+     0.0018,
+     0.0114,
+     0.0026
+    ],
+    "size": [
+     0.0036,
+     0.0006,
+     0.0069
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_007_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_007",
+   "mesh": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_007_Attack:MI_Logo1_0",
+   "triangles": 632,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0025,
+     0.0094,
+     -0.0146
+    ],
+    "max": [
+     0.0025,
+     0.0101,
+     -0.014
+    ],
+    "size": [
+     0.005,
+     0.0008,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_008_Attack:MI_Glass_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_008",
+   "mesh": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_008_Attack:MI_Glass_Light1_0",
+   "triangles": 78,
+   "materials": [
+    "AttackMI_Glass_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0013,
+     0.0081,
+     -0.0149
+    ],
+    "max": [
+     0.0013,
+     0.0082,
+     -0.0149
+    ],
+    "size": [
+     0.0026,
+     0.0001,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_011_Attack:MI_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_011",
+   "mesh": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_011_Attack:MI_Light1_0",
+   "triangles": 30,
+   "materials": [
+    "AttackMI_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0013,
+     0.0081,
+     -0.0149
+    ],
+    "max": [
+     0.0013,
+     0.0082,
+     -0.0149
+    ],
+    "size": [
+     0.0026,
+     0.0001,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_008_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_008",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_008_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 98,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.004,
+     0.0062,
+     -0.0207
+    ],
+    "max": [
+     0.004,
+     0.0085,
+     -0.0106
+    ],
+    "size": [
+     0.008,
+     0.0023,
+     0.0101
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_009_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_009",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_009_Attack:MI_1361040001_002_0",
+   "triangles": 6144,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0062,
+     -0.0224
+    ],
+    "max": [
+     0.0099,
+     0.0111,
+     -0.0042
+    ],
+    "size": [
+     0.0199,
+     0.0049,
+     0.0182
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_010_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_010",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_010_Attack:MI_Carbon_A1_0",
+   "triangles": 2540,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0051,
+     0.0063,
+     -0.0222
+    ],
+    "max": [
+     0.0051,
+     0.0111,
+     -0.0043
+    ],
+    "size": [
+     0.0102,
+     0.0048,
+     0.0179
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_011_Attack:MI_Paint1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_011",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_011_Attack:MI_Paint1_0",
+   "triangles": 362,
+   "materials": [
+    "AttackMI_Paint1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0054,
+     0.0063,
+     -0.022
+    ],
+    "max": [
+     0.0054,
+     0.011,
+     -0.0042
+    ],
+    "size": [
+     0.0108,
+     0.0047,
+     0.0178
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_013_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_013",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_013_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 50,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.004,
+     0.0062,
+     -0.0207
+    ],
+    "max": [
+     0.004,
+     0.0063,
+     -0.0193
+    ],
+    "size": [
+     0.008,
+     0.0001,
+     0.0015
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_014_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_014",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_014_Attack:MI_Carbon_A1_0",
+   "triangles": 12540,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0051,
+     -0.0221
+    ],
+    "max": [
+     0.0099,
+     0.011,
+     -0.0042
+    ],
+    "size": [
+     0.0198,
+     0.006,
+     0.0179
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_015_Attack:MI_Engine_Plastic_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_015",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_015_Attack:MI_Engine_Plastic_A1_0",
+   "triangles": 626,
+   "materials": [
+    "AttackMI_Engine_Plastic_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0.0054,
+     -0.017
+    ],
+    "max": [
+     0.0098,
+     0.0081,
+     -0.0103
+    ],
+    "size": [
+     0.0197,
+     0.0027,
+     0.0067
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_016_Attack:MI_Engine_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_016",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_016_Attack:MI_Engine_A1_0",
+   "triangles": 80,
+   "materials": [
+    "AttackMI_Engine_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0054,
+     -0.0216
+    ],
+    "max": [
+     0.0094,
+     0.0079,
+     -0.0047
+    ],
+    "size": [
+     0.0188,
+     0.0025,
+     0.0169
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Car115_Attack:MI_Engine_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Car115",
+   "mesh": "Attack:Ani_Car115_Attack:MI_Engine_A1_0",
+   "triangles": 12,
+   "materials": [
+    "AttackMI_Engine_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0069,
+     -0.0051
+    ],
+    "max": [
+     0.0094,
+     0.0072,
+     -0.0049
+    ],
+    "size": [
+     0.0189,
+     0.0003,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Trunk41_Attack:MI_Engine_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Trunk41",
+   "mesh": "Attack:Ani_Trunk41_Attack:MI_Engine_A1_0",
+   "triangles": 78,
+   "materials": [
+    "AttackMI_Engine_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0052,
+     0.0055,
+     -0.019
+    ],
+    "max": [
+     0.0052,
+     0.0072,
+     -0.0114
+    ],
+    "size": [
+     0.0104,
+     0.0017,
+     0.0076
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_017_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_017",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_017_Attack:MI_Glass1_0",
+   "triangles": 62,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0014,
+     0.007,
+     -0.016
+    ],
+    "max": [
+     0.0014,
+     0.0085,
+     -0.0118
+    ],
+    "size": [
+     0.0028,
+     0.0016,
+     0.0042
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_018_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_018",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_018_Attack:MI_Glass1_0",
+   "triangles": 134,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0014,
+     0.007,
+     -0.016
+    ],
+    "max": [
+     0.0014,
+     0.0086,
+     -0.0118
+    ],
+    "size": [
+     0.0028,
+     0.0016,
+     0.0042
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_001_Attack:MI_Dashboard1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_001",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_001_Attack:MI_Dashboard1_0",
+   "triangles": 28,
+   "materials": [
+    "AttackMI_Dashboard1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0007,
+     0.0053,
+     0.0051
+    ],
+    "max": [
+     0.0007,
+     0.0068,
+     0.0061
+    ],
+    "size": [
+     0.0013,
+     0.0015,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_002_Attack:MI_Cabin1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_002",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_002_Attack:MI_Cabin1_0",
+   "triangles": 28652,
+   "materials": [
+    "AttackMI_Cabin1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0089,
+     0.0012,
+     -0.0113
+    ],
+    "max": [
+     0.0089,
+     0.011,
+     0.0122
+    ],
+    "size": [
+     0.0178,
+     0.0097,
+     0.0235
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_003_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_003",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_003_Attack:MI_Exhaust1_0",
+   "triangles": 8520,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.001,
+     -0.0155
+    ],
+    "max": [
+     0.0099,
+     0.0111,
+     0.02
+    ],
+    "size": [
+     0.0199,
+     0.01,
+     0.0355
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_004_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_004",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_004_Attack:MI_Carbon_A1_0",
+   "triangles": 20469,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0012,
+     -0.0056
+    ],
+    "max": [
+     0.0096,
+     0.011,
+     0.0127
+    ],
+    "size": [
+     0.0191,
+     0.0098,
+     0.0183
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_005_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_005",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_005_Attack:MI_Carbon_A1_0",
+   "triangles": 106,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0049,
+     -0.0036
+    ],
+    "max": [
+     0.0096,
+     0.0075,
+     0.0078
+    ],
+    "size": [
+     0.0192,
+     0.0025,
+     0.0114
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_006_Attack:MI_Cabin_Plastic_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_006",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_006_Attack:MI_Cabin_Plastic_A1_0",
+   "triangles": 2230,
+   "materials": [
+    "AttackMI_Cabin_Plastic_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0064,
+     0.0034,
+     0.0018
+    ],
+    "max": [
+     0.0064,
+     0.0105,
+     0.0073
+    ],
+    "size": [
+     0.0128,
+     0.007,
+     0.0055
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_007_Attack:MI_Cabin_Leather_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_007",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_007_Attack:MI_Cabin_Leather_A1_0",
+   "triangles": 15406,
+   "materials": [
+    "AttackMI_Cabin_Leather_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0059,
+     0.0018,
+     -0.0113
+    ],
+    "max": [
+     0.0059,
+     0.0105,
+     0.0077
+    ],
+    "size": [
+     0.0118,
+     0.0086,
+     0.019
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_007_Attack:Stitch_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_007",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_007_Attack:Stitch_0",
+   "triangles": 3080,
+   "materials": [
+    "AttackStitch"
+   ],
+   "bounds": {
+    "min": [
+     -0.0058,
+     0.0018,
+     -0.0048
+    ],
+    "max": [
+     0.0058,
+     0.0104,
+     0.0043
+    ],
+    "size": [
+     0.0117,
+     0.0086,
+     0.0091
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_008_Attack:MI_Cabin_Suede_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_008",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_008_Attack:MI_Cabin_Suede_A1_0",
+   "triangles": 638,
+   "materials": [
+    "AttackMI_Cabin_Suede_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0055,
+     0.0014,
+     0.0014
+    ],
+    "max": [
+     0.0055,
+     0.0046,
+     0.0109
+    ],
+    "size": [
+     0.011,
+     0.0032,
+     0.0094
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_009_Attack:MI_Cabin_Leather_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_009",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_009_Attack:MI_Cabin_Leather_C1_0",
+   "triangles": 1536,
+   "materials": [
+    "AttackMI_Cabin_Leather_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0002,
+     0.0049,
+     0.0036
+    ],
+    "max": [
+     0.0055,
+     0.0066,
+     0.006
+    ],
+    "size": [
+     0.0057,
+     0.0017,
+     0.0024
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_009_Attack:Stitch_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_009",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_009_Attack:Stitch_0",
+   "triangles": 251,
+   "materials": [
+    "AttackStitch"
+   ],
+   "bounds": {
+    "min": [
+     -0.0002,
+     0.0049,
+     0.0036
+    ],
+    "max": [
+     0.0002,
+     0.0054,
+     0.0042
+    ],
+    "size": [
+     0.0004,
+     0.0005,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_010_Attack:MI_Cabin_Leather_B1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_010",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_010_Attack:MI_Cabin_Leather_B1_0",
+   "triangles": 800,
+   "materials": [
+    "AttackMI_Cabin_Leather_B1"
+   ],
+   "bounds": {
+    "min": [
+     -0.004,
+     0.0058,
+     -0.0034
+    ],
+    "max": [
+     0.0055,
+     0.0098,
+     0.0059
+    ],
+    "size": [
+     0.0095,
+     0.0041,
+     0.0093
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_010_Attack:MI_Cabin_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_010",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_010_Attack:MI_Cabin_A1_0",
+   "triangles": 8,
+   "materials": [
+    "AttackMI_Cabin_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0044,
+     0.0062,
+     0.0059
+    ],
+    "max": [
+     -0.0035,
+     0.0068,
+     0.0062
+    ],
+    "size": [
+     0.0009,
+     0.0006,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_011_Attack:MI_Cabin_Grid_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_011",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_011_Attack:MI_Cabin_Grid_A1_0",
+   "triangles": 268,
+   "materials": [
+    "AttackMI_Cabin_Grid_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0066,
+     0.0064,
+     0.0042
+    ],
+    "max": [
+     0.0066,
+     0.0104,
+     0.0056
+    ],
+    "size": [
+     0.0132,
+     0.0039,
+     0.0014
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_012_Attack:MI_Cabin_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_012",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_012_Attack:MI_Cabin_A1_0",
+   "triangles": 842,
+   "materials": [
+    "AttackMI_Cabin_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0088,
+     0.0014,
+     -0.0041
+    ],
+    "max": [
+     0.0088,
+     0.0079,
+     0.0119
+    ],
+    "size": [
+     0.0177,
+     0.0065,
+     0.0161
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_013_Attack:MI_Cabin_Suede_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_013",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_013_Attack:MI_Cabin_Suede_A1_0",
+   "triangles": 416,
+   "materials": [
+    "AttackMI_Cabin_Suede_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0057,
+     0.0013,
+     -0.0049
+    ],
+    "max": [
+     0.0057,
+     0.0082,
+     0.001
+    ],
+    "size": [
+     0.0114,
+     0.0069,
+     0.0058
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_014_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_014",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_014_Attack:MI_Glass1_0",
+   "triangles": 996,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0077,
+     0.0073,
+     -0.0118
+    ],
+    "max": [
+     0.0077,
+     0.0107,
+     0.013
+    ],
+    "size": [
+     0.0154,
+     0.0034,
+     0.0248
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_015_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_015",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_015_Attack:MI_Glass1_0",
+   "triangles": 604,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0077,
+     0.0073,
+     -0.0118
+    ],
+    "max": [
+     0.0077,
+     0.0106,
+     0.013
+    ],
+    "size": [
+     0.0154,
+     0.0033,
+     0.0248
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_016_Attack:MI_Mirror1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_016",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_016_Attack:MI_Mirror1_0",
+   "triangles": 64,
+   "materials": [
+    "AttackMI_Mirror1"
+   ],
+   "bounds": {
+    "min": [
+     -0.001,
+     0.0095,
+     0.0054
+    ],
+    "max": [
+     0.001,
+     0.01,
+     0.0055
+    ],
+    "size": [
+     0.002,
+     0.0005,
+     0.0001
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_017_Attack:MI_Engine1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_017",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_017_Attack:MI_Engine1_0",
+   "triangles": 46311,
+   "materials": [
+    "AttackMI_Engine1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0.0015,
+     -0.0203
+    ],
+    "max": [
+     0.0098,
+     0.0088,
+     -0.005
+    ],
+    "size": [
+     0.0196,
+     0.0073,
+     0.0153
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_018_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_018",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_018_Attack:MI_Carbon_A1_0",
+   "triangles": 12160,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0011,
+     -0.0217
+    ],
+    "max": [
+     0.0099,
+     0.011,
+     -0.0042
+    ],
+    "size": [
+     0.0197,
+     0.0098,
+     0.0176
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_019_Attack:MI_Engine_Tinfoil_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_019",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_019_Attack:MI_Engine_Tinfoil_A1_0",
+   "triangles": 2916,
+   "materials": [
+    "AttackMI_Engine_Tinfoil_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0055,
+     0.0019,
+     -0.0203
+    ],
+    "max": [
+     0.0055,
+     0.0057,
+     -0.0066
+    ],
+    "size": [
+     0.0109,
+     0.0038,
+     0.0137
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_020_Attack:MI_Engine_Plastic_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_020",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_020_Attack:MI_Engine_Plastic_A1_0",
+   "triangles": 888,
+   "materials": [
+    "AttackMI_Engine_Plastic_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0011,
+     -0.0182
+    ],
+    "max": [
+     0.0099,
+     0.007,
+     -0.0101
+    ],
+    "size": [
+     0.0197,
+     0.0059,
+     0.0082
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_021_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_021",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_021_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 66,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.004,
+     0.0081,
+     -0.0123
+    ],
+    "max": [
+     0.004,
+     0.0085,
+     -0.0105
+    ],
+    "size": [
+     0.008,
+     0.0004,
+     0.0018
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_022_Attack:MI_Engine_Grid_B1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_022",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_022_Attack:MI_Engine_Grid_B1_0",
+   "triangles": 4,
+   "materials": [
+    "AttackMI_Engine_Grid_B1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0013,
+     0.005,
+     -0.0165
+    ],
+    "max": [
+     0.0008,
+     0.005,
+     -0.0159
+    ],
+    "size": [
+     0.0021,
+     0,
+     0.0006
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_023_Attack:MI_Engine_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_023",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_023_Attack:MI_Engine_A1_0",
+   "triangles": 2358,
+   "materials": [
+    "AttackMI_Engine_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0081,
+     0.0015,
+     -0.0198
+    ],
+    "max": [
+     0.0078,
+     0.0105,
+     -0.0053
+    ],
+    "size": [
+     0.0159,
+     0.009,
+     0.0145
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_024_Attack:gruid_alt_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Body_101_SM_Body_101_MI_Dashboard_024",
+   "mesh": "Attack:SM_Body_101_SM_Body_101_MI_Dashboard_024_Attack:gruid_alt_0",
+   "triangles": 32,
+   "materials": [
+    "Attackgruid_alt"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.002,
+     -0.0092
+    ],
+    "max": [
+     0.0094,
+     0.0058,
+     -0.0063
+    ],
+    "size": [
+     0.0188,
+     0.0038,
+     0.0029
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_009_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_009",
+   "mesh": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_009_Attack:MI_Exhaust1_0",
+   "triangles": 4730,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.009,
+     0.0011,
+     -0.0231
+    ],
+    "max": [
+     0.009,
+     0.0068,
+     -0.0135
+    ],
+    "size": [
+     0.018,
+     0.0057,
+     0.0095
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_010_Attack:MI_Glass_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_010",
+   "mesh": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_010_Attack:MI_Glass_Light1_0",
+   "triangles": 222,
+   "materials": [
+    "AttackMI_Glass_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0053,
+     0.0039,
+     -0.0225
+    ],
+    "max": [
+     0.0053,
+     0.0063,
+     -0.0218
+    ],
+    "size": [
+     0.0106,
+     0.0023,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_011_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_011",
+   "mesh": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_011_Attack:MI_Logo1_0",
+   "triangles": 46,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0061,
+     0.0019,
+     -0.0231
+    ],
+    "max": [
+     0.0061,
+     0.0063,
+     -0.0189
+    ],
+    "size": [
+     0.0123,
+     0.0045,
+     0.0042
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_012_Attack:gruid_alt_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_012",
+   "mesh": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_012_Attack:gruid_alt_0",
+   "triangles": 64,
+   "materials": [
+    "Attackgruid_alt"
+   ],
+   "bounds": {
+    "min": [
+     -0.0089,
+     0.0024,
+     -0.0182
+    ],
+    "max": [
+     0.0089,
+     0.0065,
+     -0.0174
+    ],
+    "size": [
+     0.0178,
+     0.0041,
+     0.0008
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_012_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_012",
+   "mesh": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_012_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 64,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0089,
+     0.0024,
+     -0.0182
+    ],
+    "max": [
+     0.0089,
+     0.0065,
+     -0.0174
+    ],
+    "size": [
+     0.0178,
+     0.0041,
+     0.0008
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_013_Attack:MI_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_013",
+   "mesh": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_013_Attack:MI_Light1_0",
+   "triangles": 114,
+   "materials": [
+    "AttackMI_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0053,
+     0.004,
+     -0.0227
+    ],
+    "max": [
+     0.0053,
+     0.0063,
+     -0.0217
+    ],
+    "size": [
+     0.0106,
+     0.0023,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_014_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_014",
+   "mesh": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_014_Attack:MI_Carbon_A1_0",
+   "triangles": 7290,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0089,
+     0.0011,
+     -0.0231
+    ],
+    "max": [
+     0.0089,
+     0.0065,
+     -0.0135
+    ],
+    "size": [
+     0.0178,
+     0.0054,
+     0.0095
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_015_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_015",
+   "mesh": "Attack:SM_Bumper_B_101_SM_Bumper_B_101_MI_Exhaust_015_Attack:MI_1361040001_002_0",
+   "triangles": 3790,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0014,
+     -0.0225
+    ],
+    "max": [
+     0.0099,
+     0.0071,
+     -0.0164
+    ],
+    "size": [
+     0.0199,
+     0.0058,
+     0.0061
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_010_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_010",
+   "mesh": "Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_010_Attack:MI_Exhaust1_0",
+   "triangles": 1462,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0012,
+     0.016
+    ],
+    "max": [
+     0.0096,
+     0.0033,
+     0.022
+    ],
+    "size": [
+     0.0193,
+     0.0021,
+     0.0061
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_011_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_011",
+   "mesh": "Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_011_Attack:MI_Carbon_A1_0",
+   "triangles": 6422,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0103,
+     0.001,
+     0.0162
+    ],
+    "max": [
+     0.0103,
+     0.0037,
+     0.0231
+    ],
+    "size": [
+     0.0206,
+     0.0027,
+     0.0069
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_012_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_012",
+   "mesh": "Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_012_Attack:MI_Logo1_0",
+   "triangles": 60,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0001,
+     0.0029,
+     0.022
+    ],
+    "max": [
+     0.0001,
+     0.003,
+     0.022
+    ],
+    "size": [
+     0.0002,
+     0.0002,
+     0
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_013_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_013",
+   "mesh": "Attack:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_013_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 66,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0071,
+     0.0022,
+     0.0182
+    ],
+    "max": [
+     0.0071,
+     0.0033,
+     0.0188
+    ],
+    "size": [
+     0.0143,
+     0.0011,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_011_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_011",
+   "mesh": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_011_Attack:MI_Exhaust1_0",
+   "triangles": 3086,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0052,
+     0.0034,
+     0.0136
+    ],
+    "max": [
+     0.0052,
+     0.005,
+     0.02
+    ],
+    "size": [
+     0.0103,
+     0.0016,
+     0.0064
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_012_Attack:MI_Engine1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_012",
+   "mesh": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_012_Attack:MI_Engine1_0",
+   "triangles": 34,
+   "materials": [
+    "AttackMI_Engine1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0003,
+     0.0058,
+     0.0151
+    ],
+    "max": [
+     0.0003,
+     0.0065,
+     0.0154
+    ],
+    "size": [
+     0.0007,
+     0.0007,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_013_Attack:MI_Engine_Grid_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_013",
+   "mesh": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_013_Attack:MI_Engine_Grid_A1_0",
+   "triangles": 55,
+   "materials": [
+    "AttackMI_Engine_Grid_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0015,
+     0.0066,
+     0.0131
+    ],
+    "max": [
+     0.0031,
+     0.007,
+     0.0147
+    ],
+    "size": [
+     0.0015,
+     0.0004,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_014_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_014",
+   "mesh": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_014_Attack:MI_Carbon_A1_0",
+   "triangles": 7492,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0077,
+     0.0033,
+     0.0083
+    ],
+    "max": [
+     0.0077,
+     0.0077,
+     0.0211
+    ],
+    "size": [
+     0.0153,
+     0.0043,
+     0.0129
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_015_Attack:MI_Engine_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_015",
+   "mesh": "Attack:SM_Engine_101_SM_Engine_101_MI_Exhaust_015_Attack:MI_Engine_A1_0",
+   "triangles": 118,
+   "materials": [
+    "AttackMI_Engine_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0072,
+     0.004,
+     0.0109
+    ],
+    "max": [
+     0.0072,
+     0.0075,
+     0.0179
+    ],
+    "size": [
+     0.0145,
+     0.0035,
+     0.0069
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_012_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_012",
+   "mesh": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_012_Attack:MI_Exhaust1_0",
+   "triangles": 3598,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0.0023,
+     0.0067
+    ],
+    "max": [
+     0.0098,
+     0.0078,
+     0.0221
+    ],
+    "size": [
+     0.0197,
+     0.0055,
+     0.0155
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_013_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_013",
+   "mesh": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_013_Attack:MI_Logo1_0",
+   "triangles": 12,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0.0041,
+     0.008
+    ],
+    "max": [
+     0.0098,
+     0.0043,
+     0.0089
+    ],
+    "size": [
+     0.0196,
+     0.0003,
+     0.0009
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_014_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_014",
+   "mesh": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_014_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 132,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0085,
+     0.0069,
+     0.0101
+    ],
+    "max": [
+     0.0085,
+     0.0077,
+     0.0153
+    ],
+    "size": [
+     0.017,
+     0.0007,
+     0.0052
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_015_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_015",
+   "mesh": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_015_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 256,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     0.0043,
+     0.0073
+    ],
+    "max": [
+     0.0097,
+     0.0075,
+     0.0092
+    ],
+    "size": [
+     0.0193,
+     0.0032,
+     0.0019
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_016_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_016",
+   "mesh": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_016_Attack:MI_1361040001_002_0",
+   "triangles": 8842,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0023,
+     0.0061
+    ],
+    "max": [
+     0.0099,
+     0.0078,
+     0.0221
+    ],
+    "size": [
+     0.0197,
+     0.0055,
+     0.0161
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_017_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_017",
+   "mesh": "Attack:SM_Fender_F_101_SM_Fender_F_101_MI_Exhaust_017_Attack:MI_Carbon_A1_0",
+   "triangles": 3960,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0102,
+     0.003,
+     0.0095
+    ],
+    "max": [
+     0.0102,
+     0.0078,
+     0.019
+    ],
+    "size": [
+     0.0205,
+     0.0048,
+     0.0095
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Light_B_101_SM_Light_B_101_MI_Light_002_Attack:MI_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Light_B_101_SM_Light_B_101_MI_Light_002",
+   "mesh": "Attack:SM_Light_B_101_SM_Light_B_101_MI_Light_002_Attack:MI_Light1_0",
+   "triangles": 2282,
+   "materials": [
+    "AttackMI_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0093,
+     0.0067,
+     -0.0207
+    ],
+    "max": [
+     0.0093,
+     0.0077,
+     -0.0173
+    ],
+    "size": [
+     0.0186,
+     0.001,
+     0.0034
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Light_B_101_SM_Light_B_101_MI_Light_003_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Light_B_101_SM_Light_B_101_MI_Light_003",
+   "mesh": "Attack:SM_Light_B_101_SM_Light_B_101_MI_Light_003_Attack:MI_Carbon_A1_0",
+   "triangles": 508,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0091,
+     0.007,
+     -0.0197
+    ],
+    "max": [
+     0.0091,
+     0.0076,
+     -0.0173
+    ],
+    "size": [
+     0.0182,
+     0.0006,
+     0.0024
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Light_B_101_SM_Light_B_101_MI_Light_004_Attack:MI_Glass_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Light_B_101_SM_Light_B_101_MI_Light_004",
+   "mesh": "Attack:SM_Light_B_101_SM_Light_B_101_MI_Light_004_Attack:MI_Glass_Light1_0",
+   "triangles": 1168,
+   "materials": [
+    "AttackMI_Glass_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0093,
+     0.0066,
+     -0.0207
+    ],
+    "max": [
+     0.0093,
+     0.0076,
+     -0.0174
+    ],
+    "size": [
+     0.0186,
+     0.001,
+     0.0033
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Light_F_101_SM_Light_F_101_MI_Light_003_Attack:MI_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Light_F_101_SM_Light_F_101_MI_Light_003",
+   "mesh": "Attack:SM_Light_F_101_SM_Light_F_101_MI_Light_003_Attack:MI_Light1_0",
+   "triangles": 5190,
+   "materials": [
+    "AttackMI_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0088,
+     0.0053,
+     0.015
+    ],
+    "max": [
+     0.0088,
+     0.0073,
+     0.0188
+    ],
+    "size": [
+     0.0175,
+     0.002,
+     0.0038
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_Light_F_101_SM_Light_F_101_MI_Light_004_Attack:MI_Glass_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_Light_F_101_SM_Light_F_101_MI_Light_004",
+   "mesh": "Attack:SM_Light_F_101_SM_Light_F_101_MI_Light_004_Attack:MI_Glass_Light1_0",
+   "triangles": 964,
+   "materials": [
+    "AttackMI_Glass_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0087,
+     0.0053,
+     0.015
+    ],
+    "max": [
+     0.0087,
+     0.0074,
+     0.0188
+    ],
+    "size": [
+     0.0175,
+     0.002,
+     0.0038
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_001_Attack:MI_Mirror1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_001",
+   "mesh": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_001_Attack:MI_Mirror1_0",
+   "triangles": 121,
+   "materials": [
+    "AttackMI_Mirror1"
+   ],
+   "bounds": {
+    "min": [
+     0.0096,
+     0.0086,
+     0.0029
+    ],
+    "max": [
+     0.0109,
+     0.0096,
+     0.0037
+    ],
+    "size": [
+     0.0014,
+     0.001,
+     0.0008
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_002_Attack:MI_Glass_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_002",
+   "mesh": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_002_Attack:MI_Glass_Light1_0",
+   "triangles": 196,
+   "materials": [
+    "AttackMI_Glass_Light1"
+   ],
+   "bounds": {
+    "min": [
+     0.0109,
+     0.0088,
+     0.0029
+    ],
+    "max": [
+     0.0111,
+     0.009,
+     0.0032
+    ],
+    "size": [
+     0.0002,
+     0.0002,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_003_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_003",
+   "mesh": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_003_Attack:MI_Exhaust1_0",
+   "triangles": 263,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     0.011,
+     0.0088,
+     0.0028
+    ],
+    "max": [
+     0.0111,
+     0.009,
+     0.0032
+    ],
+    "size": [
+     0.0001,
+     0.0002,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_004_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_004",
+   "mesh": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_004_Attack:MI_Logo1_0",
+   "triangles": 74,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     0.0099,
+     0.0084,
+     0.0037
+    ],
+    "max": [
+     0.0105,
+     0.0086,
+     0.0044
+    ],
+    "size": [
+     0.0006,
+     0.0002,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_005_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_005",
+   "mesh": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_005_Attack:MI_Carbon_A1_0",
+   "triangles": 864,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0083,
+     0.0072,
+     0.0031
+    ],
+    "max": [
+     0.0109,
+     0.0087,
+     0.0055
+    ],
+    "size": [
+     0.0026,
+     0.0014,
+     0.0024
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_006_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_006",
+   "mesh": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_006_Attack:MI_1361040001_002_0",
+   "triangles": 1248,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     0.0095,
+     0.0084,
+     0.0028
+    ],
+    "max": [
+     0.011,
+     0.0096,
+     0.0045
+    ],
+    "size": [
+     0.0016,
+     0.0012,
+     0.0017
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_007_Attack:MI_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_007",
+   "mesh": "Attack:SM_SideMirror_L_101_SM_SideMirror_L_101_MI_Mirror_007_Attack:MI_Light1_0",
+   "triangles": 48,
+   "materials": [
+    "AttackMI_Light1"
+   ],
+   "bounds": {
+    "min": [
+     0.011,
+     0.0088,
+     0.0029
+    ],
+    "max": [
+     0.0111,
+     0.009,
+     0.0032
+    ],
+    "size": [
+     0.0001,
+     0.0002,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_002_Attack:MI_Mirror1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_002",
+   "mesh": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_002_Attack:MI_Mirror1_0",
+   "triangles": 121,
+   "materials": [
+    "AttackMI_Mirror1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0109,
+     0.0086,
+     0.0029
+    ],
+    "max": [
+     -0.0096,
+     0.0096,
+     0.0037
+    ],
+    "size": [
+     0.0014,
+     0.001,
+     0.0008
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_003_Attack:MI_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_003",
+   "mesh": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_003_Attack:MI_Light1_0",
+   "triangles": 48,
+   "materials": [
+    "AttackMI_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0111,
+     0.0088,
+     0.0029
+    ],
+    "max": [
+     -0.011,
+     0.009,
+     0.0032
+    ],
+    "size": [
+     0.0001,
+     0.0002,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_004_Attack:MI_Glass_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_004",
+   "mesh": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_004_Attack:MI_Glass_Light1_0",
+   "triangles": 196,
+   "materials": [
+    "AttackMI_Glass_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0111,
+     0.0088,
+     0.0029
+    ],
+    "max": [
+     -0.0109,
+     0.009,
+     0.0032
+    ],
+    "size": [
+     0.0002,
+     0.0002,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_005_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_005",
+   "mesh": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_005_Attack:MI_Exhaust1_0",
+   "triangles": 263,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0111,
+     0.0088,
+     0.0028
+    ],
+    "max": [
+     -0.011,
+     0.009,
+     0.0032
+    ],
+    "size": [
+     0.0001,
+     0.0002,
+     0.0003
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_006_Attack:MI_Logo1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_006",
+   "mesh": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_006_Attack:MI_Logo1_0",
+   "triangles": 74,
+   "materials": [
+    "AttackMI_Logo1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0105,
+     0.0084,
+     0.0037
+    ],
+    "max": [
+     -0.0099,
+     0.0086,
+     0.0044
+    ],
+    "size": [
+     0.0006,
+     0.0002,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_007_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_007",
+   "mesh": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_007_Attack:MI_Carbon_A1_0",
+   "triangles": 864,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0109,
+     0.0072,
+     0.0031
+    ],
+    "max": [
+     -0.0083,
+     0.0087,
+     0.0055
+    ],
+    "size": [
+     0.0026,
+     0.0014,
+     0.0024
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_008_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_008",
+   "mesh": "Attack:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_008_Attack:MI_1361040001_002_0",
+   "triangles": 1248,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     -0.011,
+     0.0084,
+     0.0028
+    ],
+    "max": [
+     -0.0095,
+     0.0096,
+     0.0045
+    ],
+    "size": [
+     0.0016,
+     0.0012,
+     0.0017
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_015_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_015",
+   "mesh": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_015_Attack:MI_Exhaust1_0",
+   "triangles": 248,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     0.0012,
+     0.0076
+    ],
+    "max": [
+     0.0097,
+     0.0042,
+     0.0087
+    ],
+    "size": [
+     0.0194,
+     0.003,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_016_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_016",
+   "mesh": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_016_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 76,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0025,
+     -0.0091
+    ],
+    "max": [
+     0.0094,
+     0.006,
+     -0.0052
+    ],
+    "size": [
+     0.0188,
+     0.0035,
+     0.0039
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_017_Attack:MI_Engine_Grid_C1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_017",
+   "mesh": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_017_Attack:MI_Engine_Grid_C1_0",
+   "triangles": 124,
+   "materials": [
+    "AttackMI_Engine_Grid_C1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     0.0012,
+     0.0086
+    ],
+    "max": [
+     0.0097,
+     0.0042,
+     0.0088
+    ],
+    "size": [
+     0.0194,
+     0.003,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_018_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_018",
+   "mesh": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_018_Attack:MI_1361040001_002_0",
+   "triangles": 5942,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0011,
+     -0.0125
+    ],
+    "max": [
+     0.0099,
+     0.0072,
+     0.0112
+    ],
+    "size": [
+     0.0199,
+     0.0061,
+     0.0237
+    ]
+   }
+  },
+  {
+   "name": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_019_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_019",
+   "mesh": "Attack:SM_SideSkirts_101_SM_SideSkirts_101_MI_Exhaust_019_Attack:MI_Carbon_A1_0",
+   "triangles": 4590,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0103,
+     0.0011,
+     -0.0125
+    ],
+    "max": [
+     0.0103,
+     0.0072,
+     0.0096
+    ],
+    "size": [
+     0.0206,
+     0.0061,
+     0.0221
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wiper_FL_87_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wiper_FL_87",
+   "mesh": "Attack:Ani_Wiper_FL_87_Attack:MI_Exhaust1_0",
+   "triangles": 909,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0006,
+     0.0066,
+     0.0068
+    ],
+    "max": [
+     0.0007,
+     0.0105,
+     0.0148
+    ],
+    "size": [
+     0.0013,
+     0.0039,
+     0.008
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_Caliper_FL19_Attack:MI_Change_Brake1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_Caliper_FL19",
+   "mesh": "Attack:Ani_Wheel_Caliper_FL19_Attack:MI_Change_Brake1_0",
+   "triangles": 2211,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ],
+   "bounds": {
+    "min": [
+     0.0078,
+     0.0012,
+     0.0106
+    ],
+    "max": [
+     0.0094,
+     0.0044,
+     0.0126
+    ],
+    "size": [
+     0.0016,
+     0.0033,
+     0.002
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_Caliper_FR18_Attack:MI_Change_Brake1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_Caliper_FR18",
+   "mesh": "Attack:Ani_Wheel_Caliper_FR18_Attack:MI_Change_Brake1_0",
+   "triangles": 2211,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0012,
+     0.0106
+    ],
+    "max": [
+     -0.0078,
+     0.0044,
+     0.0126
+    ],
+    "size": [
+     0.0016,
+     0.0033,
+     0.002
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_Caliper_BR16_Attack:MI_Change_Brake1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_Caliper_BR16",
+   "mesh": "Attack:Ani_Wheel_Caliper_BR16_Attack:MI_Change_Brake1_0",
+   "triangles": 2761,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0013,
+     -0.0163
+    ],
+    "max": [
+     -0.0075,
+     0.0043,
+     -0.0118
+    ],
+    "size": [
+     0.0018,
+     0.003,
+     0.0044
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Brake_101_SK_Brake_101_MI_Change_Brake1_Attack:MI_Change_Brake1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Brake_101_SK_Brake_101_MI_Change_Brake1",
+   "mesh": "Attack:SK_Brake_101_SK_Brake_101_MI_Change_Brake1_Attack:MI_Change_Brake1_0",
+   "triangles": 2761,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ],
+   "bounds": {
+    "min": [
+     0.0075,
+     0.0013,
+     -0.0163
+    ],
+    "max": [
+     0.0094,
+     0.0043,
+     -0.0118
+    ],
+    "size": [
+     0.0018,
+     0.003,
+     0.0044
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3",
+   "mesh": "Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3_Attack:MI_Carbon_A1_0",
+   "triangles": 4310,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0066,
+     0.0008,
+     -0.0169
+    ],
+    "max": [
+     0.0099,
+     0.0064,
+     -0.0112
+    ],
+    "size": [
+     0.0033,
+     0.0057,
+     0.0057
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3_Attack:MI_ChangeA_Rim1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3",
+   "mesh": "Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3_Attack:MI_ChangeA_Rim1_0",
+   "triangles": 1260,
+   "materials": [
+    "AttackMI_ChangeA_Rim1"
+   ],
+   "bounds": {
+    "min": [
+     0.0094,
+     0.0032,
+     -0.0145
+    ],
+    "max": [
+     0.0099,
+     0.0057,
+     -0.0125
+    ],
+    "size": [
+     0.0005,
+     0.0025,
+     0.002
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3_Attack:MI_ChangeA_Tyre1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3",
+   "mesh": "Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3_Attack:MI_ChangeA_Tyre1_0",
+   "triangles": 1720,
+   "materials": [
+    "AttackMI_ChangeA_Tyre1"
+   ],
+   "bounds": {
+    "min": [
+     0.0066,
+     -0.0001,
+     -0.0177
+    ],
+    "max": [
+     0.0098,
+     0.0072,
+     -0.0104
+    ],
+    "size": [
+     0.0033,
+     0.0073,
+     0.0073
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3_Attack:MI_Change_Brake1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3",
+   "mesh": "Attack:SK_Rim_101_SK_Rim_101_MI_ChangeA_Rim3_Attack:MI_Change_Brake1_0",
+   "triangles": 920,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ],
+   "bounds": {
+    "min": [
+     0.0083,
+     0.0016,
+     -0.016
+    ],
+    "max": [
+     0.0088,
+     0.0056,
+     -0.0121
+    ],
+    "size": [
+     0.0005,
+     0.0039,
+     0.0039
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_FL133_Attack:MI_ChangeA_Tyre1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_FL133",
+   "mesh": "Attack:Ani_Wheel_FL133_Attack:MI_ChangeA_Tyre1_0",
+   "triangles": 1640,
+   "materials": [
+    "AttackMI_ChangeA_Tyre1"
+   ],
+   "bounds": {
+    "min": [
+     0.0072,
+     0,
+     0.0094
+    ],
+    "max": [
+     0.0098,
+     0.0069,
+     0.0164
+    ],
+    "size": [
+     0.0027,
+     0.0069,
+     0.0069
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_FL133_Attack:MI_Change_Brake1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_FL133",
+   "mesh": "Attack:Ani_Wheel_FL133_Attack:MI_Change_Brake1_0",
+   "triangles": 920,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ],
+   "bounds": {
+    "min": [
+     0.0084,
+     0.0014,
+     0.0109
+    ],
+    "max": [
+     0.0089,
+     0.0055,
+     0.015
+    ],
+    "size": [
+     0.0005,
+     0.0041,
+     0.0041
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_FL133_Attack:MI_ChangeA_Rim1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_FL133",
+   "mesh": "Attack:Ani_Wheel_FL133_Attack:MI_ChangeA_Rim1_0",
+   "triangles": 1260,
+   "materials": [
+    "AttackMI_ChangeA_Rim1"
+   ],
+   "bounds": {
+    "min": [
+     0.0094,
+     0.003,
+     0.0125
+    ],
+    "max": [
+     0.0099,
+     0.0054,
+     0.0144
+    ],
+    "size": [
+     0.0004,
+     0.0024,
+     0.0019
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_FL133_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_FL133",
+   "mesh": "Attack:Ani_Wheel_FL133_Attack:MI_Carbon_A1_0",
+   "triangles": 4310,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0072,
+     0.0007,
+     0.0102
+    ],
+    "max": [
+     0.0099,
+     0.0061,
+     0.0156
+    ],
+    "size": [
+     0.0027,
+     0.0054,
+     0.0054
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Disc_Scale_FR9_Attack:MI_Change_Brake1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Disc_Scale_FR9",
+   "mesh": "Attack:Ani_Disc_Scale_FR9_Attack:MI_Change_Brake1_0",
+   "triangles": 920,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0089,
+     0.0014,
+     0.0108
+    ],
+    "max": [
+     -0.0084,
+     0.0055,
+     0.0149
+    ],
+    "size": [
+     0.0005,
+     0.0041,
+     0.0041
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Disc_Scale_FR9_Attack:MI_ChangeA_Rim1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Disc_Scale_FR9",
+   "mesh": "Attack:Ani_Disc_Scale_FR9_Attack:MI_ChangeA_Rim1_0",
+   "triangles": 1260,
+   "materials": [
+    "AttackMI_ChangeA_Rim1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.003,
+     0.0125
+    ],
+    "max": [
+     -0.0094,
+     0.0054,
+     0.0144
+    ],
+    "size": [
+     0.0004,
+     0.0024,
+     0.0019
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Disc_Scale_FR9_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Disc_Scale_FR9",
+   "mesh": "Attack:Ani_Disc_Scale_FR9_Attack:MI_Carbon_A1_0",
+   "triangles": 4310,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0007,
+     0.0102
+    ],
+    "max": [
+     -0.0072,
+     0.0061,
+     0.0156
+    ],
+    "size": [
+     0.0027,
+     0.0054,
+     0.0054
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Disc_Scale_FR9_Attack:MI_ChangeA_Tyre1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Disc_Scale_FR9",
+   "mesh": "Attack:Ani_Disc_Scale_FR9_Attack:MI_ChangeA_Tyre1_0",
+   "triangles": 1640,
+   "materials": [
+    "AttackMI_ChangeA_Tyre1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0,
+     0.0094
+    ],
+    "max": [
+     -0.0072,
+     0.0069,
+     0.0164
+    ],
+    "size": [
+     0.0026,
+     0.0069,
+     0.0069
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_BR152_Attack:MI_ChangeA_Tyre1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_BR152",
+   "mesh": "Attack:Ani_Wheel_BR152_Attack:MI_ChangeA_Tyre1_0",
+   "triangles": 1720,
+   "materials": [
+    "AttackMI_ChangeA_Tyre1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     -0.0001,
+     -0.0177
+    ],
+    "max": [
+     -0.0066,
+     0.0072,
+     -0.0104
+    ],
+    "size": [
+     0.0033,
+     0.0073,
+     0.0073
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_BR152_Attack:MI_Change_Brake1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_BR152",
+   "mesh": "Attack:Ani_Wheel_BR152_Attack:MI_Change_Brake1_0",
+   "triangles": 920,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0088,
+     0.0016,
+     -0.016
+    ],
+    "max": [
+     -0.0083,
+     0.0056,
+     -0.0121
+    ],
+    "size": [
+     0.0005,
+     0.0039,
+     0.0039
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_BR152_Attack:MI_ChangeA_Rim1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_BR152",
+   "mesh": "Attack:Ani_Wheel_BR152_Attack:MI_ChangeA_Rim1_0",
+   "triangles": 1260,
+   "materials": [
+    "AttackMI_ChangeA_Rim1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0032,
+     -0.0145
+    ],
+    "max": [
+     -0.0094,
+     0.0057,
+     -0.0125
+    ],
+    "size": [
+     0.0005,
+     0.0025,
+     0.002
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Wheel_BR152_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Wheel_BR152",
+   "mesh": "Attack:Ani_Wheel_BR152_Attack:MI_Carbon_A1_0",
+   "triangles": 4310,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0008,
+     -0.0169
+    ],
+    "max": [
+     -0.0066,
+     0.0064,
+     -0.0112
+    ],
+    "size": [
+     0.0033,
+     0.0057,
+     0.0057
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In5_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In5",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In5_Attack:MI_Glass1_0",
+   "triangles": 94,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     0.0049,
+     0.0076,
+     -0.0042
+    ],
+    "max": [
+     0.0076,
+     0.0103,
+     0.0048
+    ],
+    "size": [
+     0.0026,
+     0.0027,
+     0.009
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In6_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In6",
+   "mesh": "Attack:SK_Door_FL_101_SK_Door_FL_101_MI_Glass_In6_Attack:MI_Carbon_A1_0",
+   "triangles": 3562,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     0.0054,
+     0.0025,
+     -0.0048
+    ],
+    "max": [
+     0.0093,
+     0.0098,
+     0.0073
+    ],
+    "size": [
+     0.0039,
+     0.0072,
+     0.0121
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Door_Lifting_FL_114_Attack:MI_Cabin1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Door_Lifting_FL_114",
+   "mesh": "Attack:Ani_Door_Lifting_FL_114_Attack:MI_Cabin1_0",
+   "triangles": 4473,
+   "materials": [
+    "AttackMI_Cabin1"
+   ],
+   "bounds": {
+    "min": [
+     0.0063,
+     0.0033,
+     -0.0007
+    ],
+    "max": [
+     0.0089,
+     0.0073,
+     0.008
+    ],
+    "size": [
+     0.0025,
+     0.0041,
+     0.0087
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Carwindow_FL_45_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Carwindow_FL_45",
+   "mesh": "Attack:Ani_Carwindow_FL_45_Attack:MI_Glass1_0",
+   "triangles": 182,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     0.0049,
+     0.0076,
+     -0.0042
+    ],
+    "max": [
+     0.0076,
+     0.0103,
+     0.0048
+    ],
+    "size": [
+     0.0027,
+     0.0027,
+     0.009
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_013_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_013",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_013_Attack:MI_Glass1_0",
+   "triangles": 94,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0076,
+     0.0076,
+     -0.0042
+    ],
+    "max": [
+     -0.0049,
+     0.0103,
+     0.0048
+    ],
+    "size": [
+     0.0026,
+     0.0027,
+     0.009
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_014_Attack:MI_Glass1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_014",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_014_Attack:MI_Glass1_0",
+   "triangles": 184,
+   "materials": [
+    "AttackMI_Glass1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0076,
+     0.0076,
+     -0.0042
+    ],
+    "max": [
+     -0.0049,
+     0.0103,
+     0.0048
+    ],
+    "size": [
+     0.0027,
+     0.0027,
+     0.009
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_015_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_015",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_015_Attack:MI_Carbon_A1_0",
+   "triangles": 3562,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0093,
+     0.0025,
+     -0.0048
+    ],
+    "max": [
+     -0.0054,
+     0.0098,
+     0.0073
+    ],
+    "size": [
+     0.0039,
+     0.0072,
+     0.0121
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_016_Attack:MI_Cabin1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_016",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_016_Attack:MI_Cabin1_0",
+   "triangles": 4482,
+   "materials": [
+    "AttackMI_Cabin1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0089,
+     0.0033,
+     -0.0007
+    ],
+    "max": [
+     -0.0063,
+     0.0073,
+     0.008
+    ],
+    "size": [
+     0.0025,
+     0.0041,
+     0.0087
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Exhaust_101_SK_Exhaust_101_MI_Exhaust_005_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Exhaust_101_SK_Exhaust_101_MI_Exhaust_005",
+   "mesh": "Attack:SK_Exhaust_101_SK_Exhaust_101_MI_Exhaust_005_Attack:MI_Exhaust1_0",
+   "triangles": 2708,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.002,
+     0.0033,
+     -0.0232
+    ],
+    "max": [
+     0.002,
+     0.006,
+     -0.0178
+    ],
+    "size": [
+     0.0039,
+     0.0027,
+     0.0053
+    ]
+   }
+  },
+  {
+   "name": "Attack:Ani_Hood11_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:Ani_Hood11",
+   "mesh": "Attack:Ani_Hood11_Attack:MI_Exhaust1_0",
+   "triangles": 2668,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0078,
+     0.0044,
+     0.0078
+    ],
+    "max": [
+     0.0078,
+     0.0074,
+     0.0209
+    ],
+    "size": [
+     0.0156,
+     0.003,
+     0.0131
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_012_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_012",
+   "mesh": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_012_Attack:MI_Exhaust1_0",
+   "triangles": 1954,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0093,
+     -0.0222
+    ],
+    "max": [
+     0.0094,
+     0.0109,
+     -0.0166
+    ],
+    "size": [
+     0.0188,
+     0.0016,
+     0.0056
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_013_Attack:MI_Carbon_A1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_013",
+   "mesh": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_013_Attack:MI_Carbon_A1_0",
+   "triangles": 7150,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0078,
+     -0.0224
+    ],
+    "max": [
+     0.0095,
+     0.0122,
+     -0.0076
+    ],
+    "size": [
+     0.0191,
+     0.0044,
+     0.0148
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_014_Attack:MI_1361040001_002_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_014",
+   "mesh": "Attack:SK_Spoiler_101_SK_Spoiler_101_MI_Exhaust_014_Attack:MI_1361040001_002_0",
+   "triangles": 1034,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ],
+   "bounds": {
+    "min": [
+     -0.0092,
+     0.0095,
+     -0.0228
+    ],
+    "max": [
+     0.0092,
+     0.0111,
+     -0.0182
+    ],
+    "size": [
+     0.0184,
+     0.0016,
+     0.0046
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_019_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_019",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_019_Attack:MI_Exhaust1_0",
+   "triangles": 4559,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0018,
+     -0.0224
+    ],
+    "max": [
+     0.0095,
+     0.0105,
+     -0.0046
+    ],
+    "size": [
+     0.019,
+     0.0086,
+     0.0178
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_020_Attack:MI_Engine1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_020",
+   "mesh": "Attack:SK_Trunk_101_SK_Trunk_101_MI_Exhaust_020_Attack:MI_Engine1_0",
+   "triangles": 2796,
+   "materials": [
+    "AttackMI_Engine1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0048,
+     0.0055,
+     -0.022
+    ],
+    "max": [
+     0.0048,
+     0.0099,
+     -0.0072
+    ],
+    "size": [
+     0.0095,
+     0.0044,
+     0.0149
+    ]
+   }
+  },
+  {
+   "name": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_017_Attack:MI_Exhaust1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_AT.fbx/RootNode/Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_017",
+   "mesh": "Attack:SK_Door_FR_101_SK_Door_FR_101_MI_Exhaust_017_Attack:MI_Exhaust1_0",
+   "triangles": 908,
+   "materials": [
+    "AttackMI_Exhaust1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0024,
+     -0.0049
+    ],
+    "max": [
+     -0.0054,
+     0.0099,
+     0.0074
+    ],
+    "size": [
+     0.0042,
+     0.0075,
+     0.0123
+    ]
+   }
+  }
+ ]
+}

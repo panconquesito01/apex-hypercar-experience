@@ -1,0 +1,91 @@
+import type RAPIER from '@dimforge/rapier3d-compat';
+import { clamp, damp, lerp, smoothstep } from '@/shared/random';
+import type { DriveSpec } from '@/vehicles/config/specs';
+import { Surface, newHit, type GroundHit, type RoadNetwork } from '@/world/roads/RoadNetwork';
+import type { PhysicsWorld } from './PhysicsWorld';
+
+export interface VehicleShape { wheels: { x: number; y: number; z: number; radius: number }[]; half: { x: number; y: number; z: number }; centerZ: number; wheelbase: number; track: number }
+export interface DriveInput { throttle: number; brake: number; steer: number; handbrake: boolean; nitro: boolean }
+export interface Assists { tc: boolean; abs: boolean; stability: number; auto: boolean }
+export const DEFAULT_ASSISTS: Assists = { tc: true, abs: true, stability: 0.6, auto: true };
+export interface WheelState { comp: number; ground: boolean; slip: number; spin: number; omega: number; x: number; y: number; z: number; load: number; surface: Surface; hit: GroundHit }
+const G = 9.81, SURF: Record<number, { mu: number; drag: number }> = { [Surface.Asphalt]: { mu: 1, drag: 0 }, [Surface.Walk]: { mu: 0.94, drag: 0 }, [Surface.Terrain]: { mu: 0.62, drag: 0.55 } };
+
+/** Vehículo de cuatro ruedas con suspensión, elipse de fricción, transferencia de carga y ayudas. Determinista a paso fijo. */
+export class VehicleBody {
+  readonly body: RAPIER.RigidBody; readonly input: DriveInput = { throttle: 0, brake: 0, steer: 0, handbrake: false, nitro: false }; assists: Assists = { ...DEFAULT_ASSISTS };
+  readonly wheels: WheelState[]; spec: DriveSpec; wetness = 0; gripScale = 1; powerScale = 1;
+  gear = 1; rpm = 900; nitro = 1; nitroActive = false; boost = 0; steerAngle = 0; speed = 0; forward = 0; lateral = 0; slip = 0; drifting = false; driftAngle = 0; steerLimit = 0.5; airborne = false; airTime = 0; shifting = 0; upright = 1; surface: Surface = Surface.Asphalt; throttleOut = 0;
+  readonly pos = { x: 0, y: 0, z: 0 }; readonly rot = { x: 0, y: 0, z: 0, w: 1 }; readonly prevPos = { x: 0, y: 0, z: 0 }; readonly prevRot = { x: 0, y: 0, z: 0, w: 1 }; readonly vel = { x: 0, y: 0, z: 0 }; readonly ang = { x: 0, y: 0, z: 0 }; heading = 0;
+  private readonly corner = newHit(); private reverseHold = 0;
+  constructor(private readonly physics: PhysicsWorld, private readonly net: RoadNetwork, readonly shape: VehicleShape, spec: DriveSpec) {
+    this.spec = spec; const h = shape.half, m = spec.mass; this.body = physics.createCar(m, { x: 0, y: spec.comHeight, z: 0 }, { x: (m / 12) * (4 * h.y * h.y + 4 * h.z * h.z) * 1.05, y: (m / 12) * (4 * h.x * h.x + 4 * h.z * h.z) * 1.05, z: (m / 12) * (4 * h.x * h.x + 4 * h.y * h.y) * 1.5 }, { x: h.x, y: h.y - 0.1, z: h.z }, { y: h.y + 0.12, z: shape.centerZ });
+    this.wheels = shape.wheels.map(() => ({ comp: 0, ground: false, slip: 0, spin: 0, omega: 0, x: 0, y: 0, z: 0, load: 0, surface: Surface.Asphalt, hit: newHit() }));
+  }
+  get mass(): number { return this.spec.mass; }
+  teleport(x: number, y: number, z: number, heading: number, speed = 0): void {
+    const s = Math.sin(heading / 2), c = Math.cos(heading / 2), b = this.body; b.setTranslation({ x, y: y + 0.02, z }, true); b.setRotation({ x: 0, y: s, z: 0, w: c }, true); b.setLinvel({ x: Math.sin(heading) * speed, y: 0, z: Math.cos(heading) * speed }, true); b.setAngvel({ x: 0, y: 0, z: 0 }, true); b.resetForces(true); b.resetTorques(true); this.gear = 1; this.steerAngle = 0; this.slip = 0; this.drifting = false; this.airTime = 0; for (const w of this.wheels) { w.comp = 0; w.slip = 0; } this.read(); Object.assign(this.prevPos, this.pos); Object.assign(this.prevRot, this.rot);
+  }
+  read(): void { const b = this.body, p = b.translation(), r = b.rotation(), v = b.linvel(), w = b.angvel(); Object.assign(this.pos, { x: p.x, y: p.y, z: p.z }); Object.assign(this.rot, { x: r.x, y: r.y, z: r.z, w: r.w }); Object.assign(this.vel, { x: v.x, y: v.y, z: v.z }); Object.assign(this.ang, { x: w.x, y: w.y, z: w.z }); }
+  savePrevious(): void { Object.assign(this.prevPos, this.pos); Object.assign(this.prevRot, this.rot); }
+  /** Fuerza motriz máxima a una velocidad dada (N), antes del límite de adherencia. */
+  private engineForce(v: number, dt: number): number {
+    const s = this.spec, top = s.gears[clamp(this.gear, 1, s.gears.length) - 1]!, r = clamp(v / top, 0, 1.2), one = s.gears.length === 1; const target = s.idle + (s.maxRpm - s.idle) * Math.min(1, Math.max(r, this.input.throttle * (this.airborne ? 0.9 : 0.24 * (1 - r)))); this.rpm = damp(this.rpm, target, this.shifting > 0 ? 9 : 16, dt);
+    this.boost = damp(this.boost, this.throttleOut * smoothstep(0.18, 0.5, this.rpm / s.maxRpm), this.throttleOut > 0.1 ? 3.2 : 7, dt); const x = this.rpm / s.maxRpm, curve = one ? 1 : clamp(0.62 + 0.55 * Math.sin(Math.PI * clamp(x / (s.torquePeak * 2), 0, 1)) - 0.25 * smoothstep(0.93, 1.02, x), 0.3, 1.05);
+    const p = s.power * curve * (0.86 + 0.14 * this.boost) * this.powerScale * (this.nitroActive ? 1.42 : 1); return Math.min(p / Math.max(v, 9), s.mass * 14);
+  }
+  private transmission(v: number, dt: number): void {
+    const s = this.spec, n = s.gears.length; if (this.shifting > 0) { this.shifting -= dt; return; } if (!this.assists.auto || this.gear < 1) return;
+    if (this.gear < n && v > s.gears[this.gear - 1]! * 0.965) this.shift(1); else if (this.gear > 1 && v < s.gears[this.gear - 2]! * (this.throttleOut > 0.85 ? 0.74 : 0.58)) this.shift(-1);
+  }
+  shift(d: 1 | -1): void { const g = this.gear + d; if (g < 1 || g > this.spec.gears.length || this.shifting > 0) return; if (d < 0 && this.forward > this.spec.gears[g - 1]! * 1.02) return; this.gear = g; this.shifting = this.spec.shiftTime; }
+
+  /** Aplica fuerzas para un paso fijo. Llamar antes de PhysicsWorld.step(). */
+  update(dt: number): void {
+    this.read(); const b = this.body, s = this.spec, I = this.input, q = this.rot, m = s.mass, P = this.pos, V = this.vel, W = this.ang; b.resetForces(true); b.resetTorques(true);
+    const rx = 1 - 2 * (q.y * q.y + q.z * q.z), ry = 2 * (q.x * q.y + q.w * q.z), rz = 2 * (q.x * q.z - q.w * q.y), ux = 2 * (q.x * q.y - q.w * q.z), uy = 1 - 2 * (q.x * q.x + q.z * q.z), uz = 2 * (q.y * q.z + q.w * q.x), fx = 2 * (q.x * q.z + q.w * q.y), fy = 2 * (q.y * q.z - q.w * q.x), fz = 1 - 2 * (q.x * q.x + q.y * q.y);
+    const cx = P.x + ux * s.comHeight, cy = P.y + uy * s.comHeight, cz = P.z + uz * s.comHeight; this.upright = uy; this.heading = Math.atan2(fx, fz); const v = V.x * fx + V.y * fy + V.z * fz, vl = V.x * rx + V.y * ry + V.z * rz; this.forward = v; this.lateral = vl; this.speed = Math.hypot(V.x, V.y, V.z); const av = Math.abs(v);
+    let FX = 0, FY = 0, FZ = 0, TX = 0, TY = 0, TZ = 0; const add = (ax: number, ay: number, az: number, px: number, py: number, pz: number): void => { FX += ax; FY += ay; FZ += az; const ox = px - cx, oy = py - cy, oz = pz - cz; TX += oy * az - oz * ay; TY += oz * ax - ox * az; TZ += ox * ay - oy * ax; };
+    // Mandos: freno sostenido casi detenido engrana reversa.
+    let throttle = I.throttle, brake = I.brake; if (this.gear === -1) { if (I.throttle > 0.05 && v > -1.5) { this.gear = 1; this.reverseHold = 0; } else { throttle = I.brake; brake = I.throttle; } } else if (I.brake > 0.3 && I.throttle < 0.05 && v < 0.8) { this.reverseHold += dt; if (this.reverseHold > 0.12) this.gear = -1; } else this.reverseHold = 0; const rev = this.gear === -1; if (this.assists.auto && this.gear === 0) this.gear = 1;
+    this.nitroActive = I.nitro && this.nitro > 0.01 && throttle > 0.3 && !rev && !this.airborne; this.nitro = this.nitroActive ? Math.max(0, this.nitro - (dt * 0.19) / s.nitro) : Math.min(1, this.nitro + dt * (0.022 + (this.drifting ? 0.075 : 0) + (av > 55 ? 0.018 : 0)));
+    const muBase = s.grip * this.gripScale * lerp(1, 0.76, this.wetness);
+    // Dirección limitada por la adherencia disponible + contravolante asistido.
+    const L = this.shape.wheelbase, geff = G + (s.downforce * v * v) / m, want = I.steer, lim = clamp(Math.atan((L * muBase * geff) / Math.max(v * v, 20)) * 1.12 + 0.068, 0.07, s.steer), _ = (this.steerLimit = lim), beta = av > 6 ? Math.atan2(vl, av) : 0; void _; this.driftAngle = beta; const counter = rev ? 0 : clamp(beta, -0.62, 0.62) * smoothstep(0.1, 0.3, Math.abs(beta)) * 0.85;
+    this.steerAngle = damp(this.steerAngle, clamp(want * lim + counter, -s.steer * 1.15, s.steer * 1.15), Math.abs(want) > 0.02 ? lerp(13, 8, smoothstep(10, 70, av)) : 14, dt);
+    const cs = Math.cos(this.steerAngle), sn = Math.sin(this.steerAngle), sfx = fx * cs + rx * sn, sfy = fy * cs + ry * sn, sfz = fz * cs + rz * sn;
+    if (!rev) this.transmission(Math.max(0, v), dt); this.throttleOut = this.shifting > 0 ? 0 : throttle; let drive = rev ? -Math.min((s.power * 0.25) / Math.max(av, 5), m * 5) * throttle * (v < -14 ? 0 : 1) : this.engineForce(Math.max(0, v), dt) * this.throttleOut; if (rev) this.rpm = damp(this.rpm, s.idle + av * 240, 10, dt);
+    if (!rev && v > s.topSpeed * (this.nitroActive ? 1.07 : 1)) drive = 0; const engineBrake = throttle < 0.05 && av > 2 ? m * 0.55 * Math.sign(v) : 0, brakeF = brake * m * G * s.brake * 0.92;
+    const stat = (m * G) / 4, k = (stat / (s.travel * 0.36)) * s.spring, c = 2 * 0.62 * Math.sqrt(k * (m / 4)) * s.damping; let grounded = 0, slipMax = 0, roughAny: Surface = Surface.Asphalt; const rest = s.travel;
+    const n = this.wheels, prevComp = [n[0]!.comp, n[1]!.comp, n[2]!.comp, n[3]!.comp];
+    // Pase 1: suspensión.
+    for (let i = 0; i < 4; i++) {
+      const w = n[i]!, a = this.shape.wheels[i]!, top = a.y + 0.64 * rest; const wx = P.x + rx * a.x + ux * top + fx * a.z, wy = P.y + ry * a.x + uy * top + fy * a.z, wz = P.z + rz * a.x + uz * top + fz * a.z; w.x = wx; w.z = wz; this.net.ground(wx, wz, wy - a.radius, w.hit); const gap = (wy - w.hit.y) * Math.max(uy, 0.3) - a.radius, comp = clamp(rest - gap, 0, rest * 2.2); w.ground = gap < rest && uy > 0.25; w.surface = w.hit.kind;
+      if (!w.ground) { w.comp = damp(w.comp, 0, 12, dt); w.load = 0; w.y = wy - Math.max(0, rest - w.comp); w.omega = damp(w.omega, i > 1 ? (this.throttleOut * 120 + v) / a.radius : v / a.radius, 3, dt); w.spin = (w.spin + w.omega * dt) % 6.2831853; w.slip *= 0.9; continue; }
+      const rate = clamp((comp - prevComp[i]!) / dt, -4, 4), roll = (prevComp[i ^ 1]! - comp) * k * 0.42, bump = comp > rest * 1.25 ? (comp - rest * 1.25) * k * 5 : 0; const N = clamp(k * comp + c * rate + bump - roll, 0, m * G * 3.4); w.comp = comp; w.load = N; grounded++; const h = w.hit; add(h.nx * N, h.ny * N, h.nz * N, wx - ux * (rest - comp), wy - uy * (rest - comp), wz - uz * (rest - comp)); w.y = w.hit.y; if (w.surface > roughAny) roughAny = w.surface;
+    }
+    this.airborne = grounded === 0; this.airTime = this.airborne ? this.airTime + dt : 0; this.surface = roughAny; const rearSlide = I.handbrake && av > 4;
+    // Pase 2: neumáticos.
+    for (let i = 0; i < 4; i++) {
+      const w = n[i]!; if (!w.ground) continue; const h = w.hit, front = i < 2, a = this.shape.wheels[i]!, dx0 = front ? sfx : fx, dy0 = front ? sfy : fy, dz0 = front ? sfz : fz, dn = dx0 * h.nx + dy0 * h.ny + dz0 * h.nz; let dx = dx0 - h.nx * dn, dy = dy0 - h.ny * dn, dz = dz0 - h.nz * dn; const dl = Math.hypot(dx, dy, dz) || 1; dx /= dl; dy /= dl; dz /= dl;
+      const lx = h.ny * dz - h.nz * dy, ly = h.nz * dx - h.nx * dz, lz = h.nx * dy - h.ny * dx; const px = w.x, py = w.hit.y, pz = w.z, ox = px - cx, oy = py - cy, oz = pz - cz, vx = V.x + W.y * oz - W.z * oy, vy = V.y + W.z * ox - W.x * oz, vz = V.z + W.x * oy - W.y * ox; const vf = vx * dx + vy * dy + vz * dz, vs = vx * lx + vy * ly + vz * lz;
+      const sf = SURF[w.surface]!, down = (s.downforce * v * v) / 4, N = w.load + down * 0.9, mu = muBase * sf.mu * (front ? 1 : 1.04), cap = mu * N; const share = front ? s.frontDrive / 2 : (1 - s.frontDrive) / 2; let fl = drive * share; const bb = brakeF * (front ? 0.31 : 0.19) + Math.abs(engineBrake) * (front ? 0 : 0.5); const stop = (Math.abs(vf) * m) / 4 / dt; let br = Math.min(bb, stop); let locked = false;
+      if (!front && rearSlide) { br = Math.min(cap * 0.62, stop); locked = true; fl *= 0.55; } if (this.assists.abs || !brake) br = Math.min(br, cap * 0.96); else if (br > cap) { br = cap * 0.8; locked = true; } if (this.assists.tc && !this.drifting && !rearSlide && fl > cap * 0.94) fl = cap * 0.94;
+      const spin = Math.max(0, Math.abs(fl) / Math.max(cap, 1) - 1); fl -= br * Math.sign(vf); // Curva lateral: pico ~7.5° y caída suave.
+      const alpha = Math.atan2(vs, Math.max(Math.abs(vf), 2.5)), x = Math.abs(alpha) / 0.13, curve = x < 1 ? x * (1.5 - 0.5 * x * x) : Math.max(0.8, 1 - 0.085 * (x - 1)); let mlat = curve; if (!front && rearSlide) mlat *= 0.42; if (!front && this.drifting) mlat *= 0.94; let fs = -Math.sign(vs) * Math.min(mlat * cap, (Math.abs(vs) * m) / 4 / dt * 0.62); if (locked && front) fs *= 0.4;
+      const tot = Math.hypot(fl, fs); if (tot > cap) { const keep = Math.max(0, cap * cap - Math.min(fs * fs, cap * cap * 0.9)); const flc = clamp(fl, -Math.sqrt(keep), Math.sqrt(keep)); if (Math.abs(fl) > Math.abs(flc) && !this.assists.tc && !front) fs *= 0.86; fl = flc; }
+      fl -= vf * sf.drag * (m / 1000) * 55 * 0.25; const sl = clamp((Math.abs(alpha) - 0.13) * 2.6, 0, 1) * smoothstep(3, 9, Math.hypot(vf, vs)) + clamp(spin, 0, 1) * 0.9 + (locked ? smoothstep(2, 8, Math.abs(vf)) * 0.8 : 0); w.slip = damp(w.slip, clamp(sl, 0, 1), 14, dt); slipMax = Math.max(slipMax, w.slip); w.omega = locked ? 0 : (vf / a.radius) * (1 + spin * 0.6) + (spin > 0 ? spin * 18 : 0); w.spin = (w.spin + w.omega * dt) % 6.2831853;
+      add(dx * fl + lx * fs, dy * fl + ly * fs, dz * fl + lz * fs, px + ux * s.comHeight * 0.42, py + uy * s.comHeight * 0.42, pz + uz * s.comHeight * 0.42); // punto elevado: menos vuelco, estilo arcade
+    }
+    this.slip = slipMax; const ab = Math.abs(beta); this.drifting = grounded > 1 && av > 9 && (this.drifting ? ab > 0.11 : ab > 0.2 || (rearSlide && ab > 0.12)) && !rev;
+    // Aerodinámica: arrastre calibrado para que potencia = arrastre a velocidad punta.
+    const drag = (s.power * 0.92) / s.topSpeed ** 3, sp = this.speed; FX -= V.x * sp * drag; FY -= V.y * sp * drag * 0.4; FZ -= V.z * sp * drag; if (grounded) { const d = s.downforce * v * v * 0.55; FX -= ux * d; FY -= uy * d; FZ -= uz * d; }
+    // Asistencias de guiñada: amortigua y, en derrape, permite sostener el ángulo.
+    if (grounded > 1) { const yaw = W.x * ux + W.y * uy + W.z * uz, Iy = b.principalInertia().y, targetYaw = (v * Math.tan(this.steerAngle - (this.drifting ? counter * 0.55 : 0))) / L, limY = (muBase * geff) / Math.max(av, 5), ty = clamp(targetYaw, -limY * 1.12, limY * 1.12), g = this.drifting ? 1.3 : lerp(0.8, 4.2, this.assists.stability) * smoothstep(3, 14, av); const t = clamp((ty - yaw) * g, -5, 5) * Iy; TX += ux * t; TY += uy * t; TZ += uz * t; if (this.drifting && ab > 0.75) { const r = (ab - 0.75) * 6 * Math.sign(beta) * Iy; TX += ux * r; TY += uy * r; TZ += uz * r; } }
+    if (this.airborne) { TX -= W.x * m * 0.7; TZ -= W.z * m * 0.7; TY -= W.y * m * 0.25; const lvl = m * 1.6; TX += -uz * lvl; TZ += ux * lvl; }
+    // Esquinas del chasis contra el suelo analítico: vuelcos y bajos.
+    const H = this.shape.half; for (let i = 0; i < 8; i++) { const lx = (i & 1 ? 1 : -1) * H.x * 0.9, ly = i & 2 ? H.y * 2 : 0.1, lz = (i & 4 ? 1 : -1) * H.z * 0.92 + this.shape.centerZ, px = P.x + rx * lx + ux * ly + fx * lz, py = P.y + ry * lx + uy * ly + fy * lz, pz = P.z + rz * lx + uz * ly + fz * lz; const g = this.net.ground(px, pz, py + 0.4, this.corner), pen = g.y - py; if (pen <= 0) continue; const ox = px - cx, oy = py - cy, oz = pz - cz, vx = V.x + W.y * oz - W.z * oy, vy = V.y + W.z * ox - W.x * oz, vz = V.z + W.x * oy - W.y * ox, N = clamp(pen * m * 190 - vy * m * 3.2, 0, m * 60), fr = Math.min(0.35 * N, Math.hypot(vx, vz) * m * 2), hv = Math.hypot(vx, vz) || 1; add((-vx / hv) * fr, N, (-vz / hv) * fr, px, py, pz); }
+    b.addForce({ x: FX, y: FY, z: FZ }, true); b.addTorque({ x: TX, y: TY, z: TZ }, true);
+  }
+  dispose(): void { this.physics.remove(this.body); }
+}

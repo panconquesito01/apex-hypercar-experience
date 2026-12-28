@@ -1,0 +1,266 @@
+{
+ "id": "jesko-attack",
+ "pipelineKey": "d0d852a7066e712100f35e2302f1e4e5826171a297081cb914765fdb341d7b03",
+ "sourceFile": "2023_koenigsegg_jesko_attack.glb",
+ "sourceSha256": "8b47b972395308a2e981b5548000f1d9de526f4981f58189e7702f25bcc3faf5",
+ "sourceBytes": 21572488,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-koenigsegg-jesko-attack-18240b21b4d747c7b7e86a404c3a195a",
+  "title": "2023 Koenigsegg Jesko Attack"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 375148,
+ "sourceDrawCalls": 169,
+ "dimensions": {
+  "length": 4.627,
+  "width": 2.22,
+  "height": 1.229,
+  "wheelbase": 2.697,
+  "trackFront": 1.708,
+  "trackRear": 1.642,
+  "boundsMin": [
+   -1.11,
+   0,
+   -2.258
+  ],
+  "boundsMax": [
+   1.11,
+   1.229,
+   2.369
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8539,
+    0.348,
+    1.3486
+   ],
+   "radius": 0.3467,
+   "width": 0.2696
+  },
+  "FR": {
+   "position": [
+    -0.8539,
+    0.3482,
+    1.3484
+   ],
+   "radius": 0.3467,
+   "width": 0.2696
+  },
+  "RL": {
+   "position": [
+    0.8214,
+    0.3645,
+    -1.3486
+   ],
+   "radius": 0.3642,
+   "width": 0.3315
+  },
+  "RR": {
+   "position": [
+    -0.8209,
+    0.3642,
+    -1.3486
+   ],
+   "radius": 0.3642,
+   "width": 0.3315
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.467,
+ "cockpitCamera": [
+  0.34,
+  0.964,
+  -0.042
+ ],
+ "lights": {
+  "head": [
+   [
+    0.809,
+    0.643,
+    1.759
+   ],
+   [
+    -0.809,
+    0.643,
+    1.759
+   ]
+  ],
+  "tail": [
+   [
+    0.717,
+    0.712,
+    -1.852
+   ],
+   [
+    -0.722,
+    0.712,
+    -1.853
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 70050,
+   "materials": [
+    "AttackMI_Cabin1",
+    "AttackMI_Cabin_Leather_A1",
+    "AttackMI_Dashboard1",
+    "AttackMI_Cabin_A1",
+    "AttackMI_Cabin_Leather_B1",
+    "AttackMI_Cabin_Plastic_A1",
+    "AttackMI_Cabin_Suede_A1",
+    "AttackMI_Cabin_Leather_C1"
+   ]
+  },
+  "carbon": {
+   "triangles": 108755,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ]
+  },
+  "detail": {
+   "triangles": 6628,
+   "materials": [
+    "AttackStitch",
+    "AttackMI_Logo1",
+    "AttackMI_Engine_Grid_C1",
+    "AttackMI_Cabin_Grid_A1",
+    "AttackMI_Engine_Grid_B1",
+    "Attackgruid_alt",
+    "AttackMI_Engine_Grid_A1"
+   ]
+  },
+  "engine": {
+   "triangles": 95690,
+   "materials": [
+    "AttackMI_Exhaust1",
+    "AttackMI_Engine1",
+    "AttackMI_Engine_Plastic_A1",
+    "AttackMI_Engine_A1",
+    "AttackMI_Engine_Tinfoil_A1"
+   ]
+  },
+  "glass": {
+   "triangles": 2904,
+   "materials": [
+    "AttackMI_Glass1"
+   ]
+  },
+  "paint": {
+   "triangles": 36949,
+   "materials": [
+    "AttackMI_1361040001_002"
+   ]
+  },
+  "trim": {
+   "triangles": 706,
+   "materials": [
+    "AttackMI_Paint1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 2824,
+   "materials": [
+    "AttackMI_Glass_Light1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2426,
+   "materials": [
+    "AttackMI_Light1"
+   ]
+  },
+  "mirror": {
+   "triangles": 306,
+   "materials": [
+    "AttackMI_Mirror1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 5286,
+   "materials": [
+    "AttackMI_Light1"
+   ]
+  },
+  "caliper": {
+   "triangles": 11224,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 17240,
+   "materials": [
+    "AttackMI_Carbon_A1"
+   ]
+  },
+  "rim": {
+   "triangles": 5040,
+   "materials": [
+    "AttackMI_ChangeA_Rim1"
+   ]
+  },
+  "tire": {
+   "triangles": 6720,
+   "materials": [
+    "AttackMI_ChangeA_Tyre1"
+   ]
+  },
+  "disc": {
+   "triangles": 2400,
+   "materials": [
+    "AttackMI_Change_Brake1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3640584,
+   "triangles": 269258,
+   "drawCalls": 50,
+   "maxErrorMeters": 0.0072
+  },
+  {
+   "id": "lod1",
+   "bytes": 1649452,
+   "triangles": 69925,
+   "drawCalls": 50,
+   "maxErrorMeters": 0.0486
+  },
+  {
+   "id": "lod2",
+   "bytes": 707196,
+   "triangles": 27292,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.1476
+  },
+  {
+   "id": "lod3",
+   "bytes": 84128,
+   "triangles": 6276,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.4546
+  }
+ ]
+}

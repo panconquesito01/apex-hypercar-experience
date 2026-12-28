@@ -1,0 +1,241 @@
+{
+ "id": "agera-rs",
+ "pipelineKey": "1b8d15c2375f5fe8734715413fd4467d1fb99fe95ec6605564e8f2e4ed455b94",
+ "sourceFile": "2015_koenigsegg_agera_rs.glb",
+ "sourceSha256": "ce8789353b535a31691c8872869f3f92f7e0679c9a1c1bf54d8219aed037ab4b",
+ "sourceBytes": 11150136,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2015-koenigsegg-agera-rs-1909b03f6f5041aba88426a4bde560b9",
+  "title": "2015 Koenigsegg Agera RS"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 38.9005,
+ "sourceTriangles": 175040,
+ "sourceDrawCalls": 660,
+ "dimensions": {
+  "length": 4.293,
+  "width": 2.189,
+  "height": 1.123,
+  "wheelbase": 2.626,
+  "trackFront": 1.685,
+  "trackRear": 1.613,
+  "boundsMin": [
+   -1.094,
+   0,
+   -2.079
+  ],
+  "boundsMax": [
+   1.094,
+   1.123,
+   2.214
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8423,
+    0.335,
+    1.3131
+   ],
+   "radius": 0.3303,
+   "width": 0.2833
+  },
+  "FR": {
+   "position": [
+    -0.8423,
+    0.3351,
+    1.3131
+   ],
+   "radius": 0.3304,
+   "width": 0.2833
+  },
+  "RL": {
+   "position": [
+    0.8067,
+    0.3538,
+    -1.3131
+   ],
+   "radius": 0.3517,
+   "width": 0.3639
+  },
+  "RR": {
+   "position": [
+    -0.8067,
+    0.3517,
+    -1.3131
+   ],
+   "radius": 0.3517,
+   "width": 0.3744
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.427,
+ "cockpitCamera": [
+  0.34,
+  0.917,
+  0.098
+ ],
+ "lights": {
+  "head": [
+   [
+    0.688,
+    0.569,
+    1.851
+   ],
+   [
+    -0.688,
+    0.569,
+    1.851
+   ]
+  ],
+  "tail": [
+   [
+    0.708,
+    0.703,
+    -1.833
+   ],
+   [
+    -0.708,
+    0.703,
+    -1.833
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 6419,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017_Wheel1A_3D_3DWheel1A_Material",
+    "Koenigsegg_AgeraRSRewardRecycled_2017Coloured_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 4033,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 5640,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017Carbon1_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 35166,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017SeatBelt_Material",
+    "Koenigsegg_AgeraRSRewardRecycled_2017InteriorA_Material",
+    "Koenigsegg_AgeraRSRewardRecycled_2017InteriorTillingA_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 1715,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017ManufacturerPlateA_Material",
+    "Koenigsegg_AgeraRSRewardRecycled_2017Grille1A_Material",
+    "Koenigsegg_AgeraRSRewardRecycled_2017Grille2A_Material",
+    "Koenigsegg_AgeraRSRewardRecycled_2017BadgeA_Material",
+    "Koenigsegg_AgeraRSRewardRecycled_2017Grille3A_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 46467,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017Carbon1_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 43707,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017Base_Material",
+    "Koenigsegg_AgeraRSRewardRecycled_2017Coloured_Material",
+    "bodyphong3SG1"
+   ]
+  },
+  "glass": {
+   "triangles": 2726,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017Window_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2814,
+   "materials": [
+    "phong1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1272,
+   "materials": [
+    "phong1"
+   ]
+  },
+  "engine": {
+   "triangles": 9523,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017EngineA_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 1252,
+   "materials": [
+    "Koenigsegg_AgeraRSRewardRecycled_2017CalliperGloss_Material",
+    "Koenigsegg_AgeraRSRewardRecycled_2017CalliperGloss_Material_0"
+   ]
+  },
+  "paint": {
+   "triangles": 14306,
+   "materials": [
+    "bodyKit1_Paint_Geo_lodASG1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2339236,
+   "triangles": 175040,
+   "drawCalls": 41,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1243432,
+   "triangles": 73161,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.0887
+  },
+  {
+   "id": "lod2",
+   "bytes": 512112,
+   "triangles": 25541,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.2993
+  },
+  {
+   "id": "lod3",
+   "bytes": 100420,
+   "triangles": 7988,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.3239
+  }
+ ]
+}

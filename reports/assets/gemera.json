@@ -1,0 +1,2249 @@
+{
+ "scanVersion": 1,
+ "id": "gemera",
+ "file": "2021_koenigsegg_gemera.glb",
+ "sizeBytes": 12762848,
+ "sha256": "9caacaa901ba532af6217fe102bd20324993cbcf9cd30d70d2e69883c548c42e",
+ "scannedAt": "2026-12-28T05:08:22.498Z",
+ "asset": {
+  "extras": {
+   "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+   "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+   "source": "https://sketchfab.com/3d-models/2021-koenigsegg-gemera-d4cfb0e550e1495ba60c5275d3ce03d7",
+   "title": "2021 Koenigsegg Gemera"
+  },
+  "generator": "Sketchfab-0.24.0",
+  "version": "2.0"
+ },
+ "extensionsUsed": [
+  "KHR_materials_emissive_strength",
+  "KHR_materials_specular",
+  "KHR_materials_clearcoat",
+  "KHR_materials_transmission"
+ ],
+ "extensionsRequired": [],
+ "counts": {
+  "scenes": 1,
+  "nodes": 125,
+  "meshes": 53,
+  "primitives": 53,
+  "materials": 23,
+  "textures": 25,
+  "skins": 0,
+  "animations": 0,
+  "morphTargets": 0,
+  "vertices": 162190,
+  "triangles": 217560,
+  "sceneTriangles": 217560,
+  "estimatedDrawCalls": 53,
+  "doubleSidedMaterials": 23,
+  "transparentMaterials": 11
+ },
+ "missing": {
+  "normals": 0,
+  "uv": 1,
+  "tangents": 27
+ },
+ "duplicates": {
+  "geometries": 3,
+  "materials": 1
+ },
+ "externalResources": [],
+ "bounds": {
+  "min": [
+   -0.01,
+   0,
+   -0.0249
+  ],
+  "max": [
+   0.01,
+   0.0129,
+   0.0248
+  ],
+  "size": [
+   0.02,
+   0.013,
+   0.0497
+  ],
+  "sphereRadius": 0.0276
+ },
+ "memoryEstimate": {
+  "note": "Estimación: accesores + RGBA8 con mipmaps",
+  "geometryBytes": 11160368,
+  "textureGpuBytes": 20010325
+ },
+ "validation": {
+  "errors": 0,
+  "warnings": 0,
+  "infos": 42,
+  "codes": [
+   "UNUSED_OBJECT"
+  ]
+ },
+ "materials": [
+  {
+   "name": "Interior",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.7543,
+   "roughness": 0.419,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    1,
+    1,
+    1
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_emissive_strength",
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "int_Color_2",
+   "base": [
+    0.8632,
+    0.521,
+    0,
+    1
+   ],
+   "metallic": 0.3032,
+   "roughness": 0.6446,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "int_color_1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.5592,
+   "roughness": 0.4069,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "uv2CSR2_Carbon2",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.3886,
+   "roughness": 0.413,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_Badge1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.8945,
+   "roughness": 0.3276,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_Base1",
+   "base": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 0.6446,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_Carbon1M1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.4,
+   "roughness": 0.48,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_Coloured1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6629,
+   "roughness": 0.1082,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_Grille6",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.5227,
+   "roughness": 0.3154,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_Grille5",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.8031,
+   "roughness": 0.3947,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_Grille4",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.8152,
+   "roughness": 0.4008,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_InteriorTillingColourZone1",
+   "base": [
+    0.8632,
+    0.521,
+    0,
+    1
+   ],
+   "metallic": 0.303,
+   "roughness": 0.645,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_Light1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.7421,
+   "roughness": 0.1143,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    1,
+    1,
+    1
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_emissive_strength",
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraCSR2_CarPaint1",
+   "base": [
+    0.1056,
+    0.1379,
+    0.127,
+    1
+   ],
+   "metallic": 0.4556,
+   "roughness": 0.0594,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": []
+  },
+  {
+   "name": "Paint",
+   "base": [
+    0.8632,
+    0.521,
+    0,
+    1
+   ],
+   "metallic": 0.4434,
+   "roughness": 0.3459,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "gemeraWindow1",
+   "base": [
+    0,
+    0,
+    0,
+    0.25
+   ],
+   "metallic": 0,
+   "roughness": 0,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular",
+    "KHR_materials_transmission"
+   ]
+  },
+  {
+   "name": "gemeraGlassRed1",
+   "base": [
+    0.1961,
+    0,
+    0,
+    0.25
+   ],
+   "metallic": 0,
+   "roughness": 0,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular",
+    "KHR_materials_transmission"
+   ]
+  },
+  {
+   "name": "gemeraWindowDark1",
+   "base": [
+    0,
+    0,
+    0,
+    0.25
+   ],
+   "metallic": 0,
+   "roughness": 0,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular",
+    "KHR_materials_transmission"
+   ]
+  },
+  {
+   "name": "gemeraGlassClear1",
+   "base": [
+    0,
+    0,
+    0,
+    0.4434
+   ],
+   "metallic": 0,
+   "roughness": 0,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "wheelKoenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6994,
+   "roughness": 0.352,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "wheelKoenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.669,
+   "roughness": 0.5288,
+   "alpha": "BLEND",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": false,
+   "mrMap": false,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "wheelKoenigsegg_Gemera_2021_CallipersCalliperGloss_Material1",
+   "base": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.547,
+   "roughness": 0.4739,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": "",
+   "normalMap": true,
+   "mrMap": true,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  },
+  {
+   "name": "caliper_color",
+   "base": [
+    0.8648,
+    0.518,
+    0,
+    1
+   ],
+   "metallic": 0.4008,
+   "roughness": 0.1509,
+   "alpha": "OPAQUE",
+   "doubleSided": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "map": null,
+   "normalMap": true,
+   "mrMap": true,
+   "extensions": [
+    "KHR_materials_specular"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 163323
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 59680
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 109127
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 44649
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 109127
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 16120
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 171548
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 45793
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 785
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 13211
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 3758
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 12195
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    128,
+    128
+   ],
+   "bytes": 13328
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 636
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 1570
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 71
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 3134
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 102877
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    256
+   ],
+   "bytes": 19691
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 124208
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 49069
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    256,
+    64
+   ],
+   "bytes": 10048
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 45307
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 106866
+  },
+  {
+   "name": "",
+   "mime": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 292965
+  }
+ ],
+ "nodes": [
+  {
+   "name": "gemera:Interior_Mesh_006_CSR2_Interior171_Interior_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Interior_Mesh_006_CSR2_Interior171",
+   "mesh": "gemera:Interior_Mesh_006_CSR2_Interior171_Interior_0",
+   "triangles": 41082,
+   "materials": [
+    "Interior"
+   ],
+   "bounds": {
+    "min": [
+     -0.0091,
+     0.0014,
+     -0.0227
+    ],
+    "max": [
+     0.0091,
+     0.0124,
+     0.0239
+    ],
+    "size": [
+     0.0182,
+     0.011,
+     0.0465
+    ]
+   }
+  },
+  {
+   "name": "gemera:Interior_Mesh_006_CSR2_Interior171_int_Color_2_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Interior_Mesh_006_CSR2_Interior171",
+   "mesh": "gemera:Interior_Mesh_006_CSR2_Interior171_int_Color_2_0",
+   "triangles": 17711,
+   "materials": [
+    "int_Color_2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0091,
+     0.0017,
+     -0.012
+    ],
+    "max": [
+     0.0091,
+     0.0129,
+     0.0097
+    ],
+    "size": [
+     0.0181,
+     0.0112,
+     0.0216
+    ]
+   }
+  },
+  {
+   "name": "gemera:Interior_Mesh_006_CSR2_Interior171_int_color_1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Interior_Mesh_006_CSR2_Interior171",
+   "mesh": "gemera:Interior_Mesh_006_CSR2_Interior171_int_color_1_0",
+   "triangles": 154,
+   "materials": [
+    "int_color_1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0073,
+     0.0061,
+     0.0034
+    ],
+    "max": [
+     0.0073,
+     0.0074,
+     0.0072
+    ],
+    "size": [
+     0.0146,
+     0.0012,
+     0.0038
+    ]
+   }
+  },
+  {
+   "name": "uv2:Carbon1Details_Mesh_014_CSR2_Carbon1_uv2:CSR2_Carbon2_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/uv2:Carbon1Details_Mesh_014_CSR2_Carbon1",
+   "mesh": "uv2:Carbon1Details_Mesh_014_CSR2_Carbon1_uv2:CSR2_Carbon2_0",
+   "triangles": 16,
+   "materials": [
+    "uv2CSR2_Carbon2"
+   ],
+   "bounds": {
+    "min": [
+     -0.0097,
+     0.0024,
+     -0.0102
+    ],
+    "max": [
+     0.0097,
+     0.0027,
+     -0.0084
+    ],
+    "size": [
+     0.0194,
+     0.0003,
+     0.0017
+    ]
+   }
+  },
+  {
+   "name": "gemera:Badge_Mesh_016_CSR2_Badge_gemera:CSR2_Badge1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Badge_Mesh_016_CSR2_Badge",
+   "mesh": "gemera:Badge_Mesh_016_CSR2_Badge_gemera:CSR2_Badge1_0",
+   "triangles": 658,
+   "materials": [
+    "gemeraCSR2_Badge1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0039,
+     0.0054,
+     -0.0237
+    ],
+    "max": [
+     0.0044,
+     0.0099,
+     0.0237
+    ],
+    "size": [
+     0.0083,
+     0.0045,
+     0.0474
+    ]
+   }
+  },
+  {
+   "name": "gemera:Base_Mesh_015_CSR2_Base_gemera:CSR2_Base1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Base_Mesh_015_CSR2_Base",
+   "mesh": "gemera:Base_Mesh_015_CSR2_Base_gemera:CSR2_Base1_0",
+   "triangles": 1540,
+   "materials": [
+    "gemeraCSR2_Base1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0011,
+     -0.0217
+    ],
+    "max": [
+     0.0099,
+     0.0129,
+     0.022
+    ],
+    "size": [
+     0.0198,
+     0.0118,
+     0.0437
+    ]
+   }
+  },
+  {
+   "name": "gemera:Carbon1Details_Mesh_014_CSR2_Carbon1_gemera:CSR2_Carbon1M1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Carbon1Details_Mesh_014_CSR2_Carbon1",
+   "mesh": "gemera:Carbon1Details_Mesh_014_CSR2_Carbon1_gemera:CSR2_Carbon1M1_0",
+   "triangles": 1714,
+   "materials": [
+    "gemeraCSR2_Carbon1M1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0.0011,
+     -0.0115
+    ],
+    "max": [
+     0.0098,
+     0.0032,
+     0.0115
+    ],
+    "size": [
+     0.0195,
+     0.002,
+     0.023
+    ]
+   }
+  },
+  {
+   "name": "gemera:Carbon1M_Mesh_013_CSR2_Carbon1M_gemera:CSR2_Carbon1M1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Carbon1M_Mesh_013_CSR2_Carbon1M",
+   "mesh": "gemera:Carbon1M_Mesh_013_CSR2_Carbon1M_gemera:CSR2_Carbon1M1_0",
+   "triangles": 34518,
+   "materials": [
+    "gemeraCSR2_Carbon1M1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0014,
+     -0.0225
+    ],
+    "max": [
+     0.0096,
+     0.0126,
+     0.0238
+    ],
+    "size": [
+     0.0193,
+     0.0112,
+     0.0464
+    ]
+   }
+  },
+  {
+   "name": "gemera:Carbon1_Mesh_012_CSR2_Carbon1_gemera:CSR2_Carbon1M1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Carbon1_Mesh_012_CSR2_Carbon1",
+   "mesh": "gemera:Carbon1_Mesh_012_CSR2_Carbon1_gemera:CSR2_Carbon1M1_0",
+   "triangles": 9990,
+   "materials": [
+    "gemeraCSR2_Carbon1M1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0099,
+     0.0011,
+     -0.0249
+    ],
+    "max": [
+     0.0099,
+     0.0118,
+     0.0248
+    ],
+    "size": [
+     0.0198,
+     0.0107,
+     0.0497
+    ]
+   }
+  },
+  {
+   "name": "gemera:Coloured_Mesh_011_CSR2_Coloured_gemera:CSR2_Coloured1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Coloured_Mesh_011_CSR2_Coloured",
+   "mesh": "gemera:Coloured_Mesh_011_CSR2_Coloured_gemera:CSR2_Coloured1_0",
+   "triangles": 27143,
+   "materials": [
+    "gemeraCSR2_Coloured1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0098,
+     0.0015,
+     -0.0245
+    ],
+    "max": [
+     0.0098,
+     0.0129,
+     0.0248
+    ],
+    "size": [
+     0.0195,
+     0.0114,
+     0.0494
+    ]
+   }
+  },
+  {
+   "name": "gemera:Grille1_Mesh_010_CSR2_Grille1_gemera:CSR2_Grille6_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Grille1_Mesh_010_CSR2_Grille1",
+   "mesh": "gemera:Grille1_Mesh_010_CSR2_Grille1_gemera:CSR2_Grille6_0",
+   "triangles": 768,
+   "materials": [
+    "gemeraCSR2_Grille6"
+   ],
+   "bounds": {
+    "min": [
+     -0.0092,
+     0.0016,
+     -0.0234
+    ],
+    "max": [
+     0.0092,
+     0.0084,
+     0.0237
+    ],
+    "size": [
+     0.0183,
+     0.0068,
+     0.0471
+    ]
+   }
+  },
+  {
+   "name": "gemera:Grille2_Mesh_009_CSR2_Grille2_gemera:CSR2_Grille5_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Grille2_Mesh_009_CSR2_Grille2",
+   "mesh": "gemera:Grille2_Mesh_009_CSR2_Grille2_gemera:CSR2_Grille5_0",
+   "triangles": 354,
+   "materials": [
+    "gemeraCSR2_Grille5"
+   ],
+   "bounds": {
+    "min": [
+     -0.0091,
+     0.0054,
+     -0.0236
+    ],
+    "max": [
+     0.0091,
+     0.0117,
+     0.0217
+    ],
+    "size": [
+     0.0183,
+     0.0063,
+     0.0452
+    ]
+   }
+  },
+  {
+   "name": "gemera:Grille3_Mesh_008_CSR2_Grille3_gemera:CSR2_Grille4_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Grille3_Mesh_008_CSR2_Grille3",
+   "mesh": "gemera:Grille3_Mesh_008_CSR2_Grille3_gemera:CSR2_Grille4_0",
+   "triangles": 216,
+   "materials": [
+    "gemeraCSR2_Grille4"
+   ],
+   "bounds": {
+    "min": [
+     -0.0071,
+     0.0065,
+     -0.0041
+    ],
+    "max": [
+     0.0071,
+     0.0078,
+     -0.0028
+    ],
+    "size": [
+     0.0141,
+     0.0013,
+     0.0013
+    ]
+   }
+  },
+  {
+   "name": "gemera:InteriorTillingColourZone_Mesh_007_CSR2_InteriorTillingColourZone_gemera:CSR2_InteriorTillingColourZone1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:InteriorTillingColourZone_Mesh_007_CSR2_InteriorTillingColourZone",
+   "mesh": "gemera:InteriorTillingColourZone_Mesh_007_CSR2_InteriorTillingColourZone_gemera:CSR2_InteriorTillingColourZone1_0",
+   "triangles": 1032,
+   "materials": [
+    "gemeraCSR2_InteriorTillingColourZone1"
+   ],
+   "bounds": {
+    "min": [
+     -0.008,
+     0.0035,
+     -0.0109
+    ],
+    "max": [
+     0.008,
+     0.0085,
+     0.0075
+    ],
+    "size": [
+     0.0161,
+     0.0049,
+     0.0184
+    ]
+   }
+  },
+  {
+   "name": "gemera:Light_001_Mesh_005_CSR2_Light_gemera:CSR2_Light1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Light_001_Mesh_005_CSR2_Light",
+   "mesh": "gemera:Light_001_Mesh_005_CSR2_Light_gemera:CSR2_Light1_0",
+   "triangles": 15728,
+   "materials": [
+    "gemeraCSR2_Light1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0091,
+     0.0056,
+     -0.0243
+    ],
+    "max": [
+     0.0091,
+     0.0119,
+     0.0217
+    ],
+    "size": [
+     0.0182,
+     0.0063,
+     0.046
+    ]
+   }
+  },
+  {
+   "name": "gemera:Paint_Mesh_004_CSR2_CarPaint_gemera:CSR2_CarPaint1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Paint_Mesh_004_CSR2_CarPaint",
+   "mesh": "gemera:Paint_Mesh_004_CSR2_CarPaint_gemera:CSR2_CarPaint1_0",
+   "triangles": 28117,
+   "materials": [
+    "gemeraCSR2_CarPaint1"
+   ],
+   "bounds": {
+    "min": [
+     -0.01,
+     0.0013,
+     -0.0245
+    ],
+    "max": [
+     0.01,
+     0.0129,
+     0.0248
+    ],
+    "size": [
+     0.0199,
+     0.0116,
+     0.0494
+    ]
+   }
+  },
+  {
+   "name": "gemera:Paint_Mesh_004_CSR2_CarPaint_Paint_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Paint_Mesh_004_CSR2_CarPaint",
+   "mesh": "gemera:Paint_Mesh_004_CSR2_CarPaint_Paint_0",
+   "triangles": 1369,
+   "materials": [
+    "Paint"
+   ],
+   "bounds": {
+    "min": [
+     -0.0096,
+     0.0027,
+     0.0065
+    ],
+    "max": [
+     0.0096,
+     0.0073,
+     0.0229
+    ],
+    "size": [
+     0.0192,
+     0.0046,
+     0.0164
+    ]
+   }
+  },
+  {
+   "name": "gemera:SeatBelt_Mesh_003_CSR2_Coloured_gemera:CSR2_Coloured1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:SeatBelt_Mesh_003_CSR2_Coloured",
+   "mesh": "gemera:SeatBelt_Mesh_003_CSR2_Coloured_gemera:CSR2_Coloured1_0",
+   "triangles": 604,
+   "materials": [
+    "gemeraCSR2_Coloured1"
+   ],
+   "bounds": {
+    "min": [
+     0.0049,
+     0.0026,
+     -0.0022
+    ],
+    "max": [
+     0.0063,
+     0.0088,
+     0.0019
+    ],
+    "size": [
+     0.0014,
+     0.0063,
+     0.0041
+    ]
+   }
+  },
+  {
+   "name": "gemera:GlassInside_Mesh_002_GlassClear6_gemera:Window1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:GlassInside_Mesh_002_GlassClear6",
+   "mesh": "gemera:GlassInside_Mesh_002_GlassClear6_gemera:Window1_0",
+   "triangles": 188,
+   "materials": [
+    "gemeraWindow1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0081,
+     0.0084,
+     -0.008
+    ],
+    "max": [
+     -0.0064,
+     0.0114,
+     0.0062
+    ],
+    "size": [
+     0.0017,
+     0.0029,
+     0.0143
+    ]
+   }
+  },
+  {
+   "name": "gemera:GlassInside_Mesh_002_GlassClear5_gemera:GlassRed1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:GlassInside_Mesh_002_GlassClear5",
+   "mesh": "gemera:GlassInside_Mesh_002_GlassClear5_gemera:GlassRed1_0",
+   "triangles": 820,
+   "materials": [
+    "gemeraGlassRed1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0088,
+     0.0083,
+     -0.0214
+    ],
+    "max": [
+     0.0088,
+     0.0086,
+     -0.0183
+    ],
+    "size": [
+     0.0177,
+     0.0003,
+     0.0032
+    ]
+   }
+  },
+  {
+   "name": "gemera:GlassInside_Mesh_002_GlassClear4_gemera:WindowDark1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:GlassInside_Mesh_002_GlassClear4",
+   "mesh": "gemera:GlassInside_Mesh_002_GlassClear4_gemera:WindowDark1_0",
+   "triangles": 84,
+   "materials": [
+    "gemeraWindowDark1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0024,
+     0.0098,
+     -0.0121
+    ],
+    "max": [
+     0.0024,
+     0.0114,
+     -0.0116
+    ],
+    "size": [
+     0.0049,
+     0.0017,
+     0.0004
+    ]
+   }
+  },
+  {
+   "name": "gemera:GlassInside_Mesh_002_GlassClear3_gemera:Window1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:GlassInside_Mesh_002_GlassClear3",
+   "mesh": "gemera:GlassInside_Mesh_002_GlassClear3_gemera:Window1_0",
+   "triangles": 316,
+   "materials": [
+    "gemeraWindow1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0072,
+     0.0084,
+     0.0039
+    ],
+    "max": [
+     0.0072,
+     0.0115,
+     0.0133
+    ],
+    "size": [
+     0.0145,
+     0.0031,
+     0.0094
+    ]
+   }
+  },
+  {
+   "name": "gemera:GlassInside_Mesh_002_GlassClear2_gemera:WindowDark1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:GlassInside_Mesh_002_GlassClear2",
+   "mesh": "gemera:GlassInside_Mesh_002_GlassClear2_gemera:WindowDark1_0",
+   "triangles": 178,
+   "materials": [
+    "gemeraWindowDark1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0019,
+     0.0122,
+     -0.0105
+    ],
+    "max": [
+     0.0019,
+     0.0129,
+     0.0023
+    ],
+    "size": [
+     0.0038,
+     0.0007,
+     0.0129
+    ]
+   }
+  },
+  {
+   "name": "gemera:GlassInside_Mesh_002_GlassClear1_gemera:Window1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:GlassInside_Mesh_002_GlassClear1",
+   "mesh": "gemera:GlassInside_Mesh_002_GlassClear1_gemera:Window1_0",
+   "triangles": 188,
+   "materials": [
+    "gemeraWindow1"
+   ],
+   "bounds": {
+    "min": [
+     0.0064,
+     0.0084,
+     -0.008
+    ],
+    "max": [
+     0.0081,
+     0.0114,
+     0.0062
+    ],
+    "size": [
+     0.0017,
+     0.0029,
+     0.0143
+    ]
+   }
+  },
+  {
+   "name": "gemera:GlassInside_Mesh_002_GlassClear_gemera:WindowDark1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:GlassInside_Mesh_002_GlassClear",
+   "mesh": "gemera:GlassInside_Mesh_002_GlassClear_gemera:WindowDark1_0",
+   "triangles": 120,
+   "materials": [
+    "gemeraWindowDark1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0026,
+     0.0098,
+     -0.0191
+    ],
+    "max": [
+     0.0026,
+     0.0117,
+     -0.0132
+    ],
+    "size": [
+     0.0051,
+     0.0019,
+     0.006
+    ]
+   }
+  },
+  {
+   "name": "gemera:Glass_Mesh_001_GlassClear7_gemera:GlassClear1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Glass_Mesh_001_GlassClear7",
+   "mesh": "gemera:Glass_Mesh_001_GlassClear7_gemera:GlassClear1_0",
+   "triangles": 838,
+   "materials": [
+    "gemeraGlassClear1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0091,
+     0.0063,
+     -0.0243
+    ],
+    "max": [
+     0.0091,
+     0.0088,
+     -0.0186
+    ],
+    "size": [
+     0.0183,
+     0.0024,
+     0.0057
+    ]
+   }
+  },
+  {
+   "name": "gemera:Glass_Mesh_001_GlassClear6_gemera:WindowDark1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Glass_Mesh_001_GlassClear6",
+   "mesh": "gemera:Glass_Mesh_001_GlassClear6_gemera:WindowDark1_0",
+   "triangles": 178,
+   "materials": [
+    "gemeraWindowDark1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0019,
+     0.0122,
+     -0.0105
+    ],
+    "max": [
+     0.0019,
+     0.0129,
+     0.0023
+    ],
+    "size": [
+     0.0038,
+     0.0007,
+     0.0129
+    ]
+   }
+  },
+  {
+   "name": "gemera:Glass_Mesh_001_GlassClear5_gemera:Window1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Glass_Mesh_001_GlassClear5",
+   "mesh": "gemera:Glass_Mesh_001_GlassClear5_gemera:Window1_0",
+   "triangles": 504,
+   "materials": [
+    "gemeraWindow1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0073,
+     0.0084,
+     -0.008
+    ],
+    "max": [
+     0.0082,
+     0.0115,
+     0.0133
+    ],
+    "size": [
+     0.0154,
+     0.0031,
+     0.0213
+    ]
+   }
+  },
+  {
+   "name": "gemera:Glass_Mesh_001_GlassClear4_gemera:GlassClear1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Glass_Mesh_001_GlassClear4",
+   "mesh": "gemera:Glass_Mesh_001_GlassClear4_gemera:GlassClear1_0",
+   "triangles": 775,
+   "materials": [
+    "gemeraGlassClear1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0088,
+     0.0056,
+     0.0029
+    ],
+    "max": [
+     0.009,
+     0.0094,
+     0.0218
+    ],
+    "size": [
+     0.0178,
+     0.0038,
+     0.019
+    ]
+   }
+  },
+  {
+   "name": "gemera:Glass_Mesh_001_GlassClear3_gemera:WindowDark1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Glass_Mesh_001_GlassClear3",
+   "mesh": "gemera:Glass_Mesh_001_GlassClear3_gemera:WindowDark1_0",
+   "triangles": 120,
+   "materials": [
+    "gemeraWindowDark1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0026,
+     0.0099,
+     -0.0192
+    ],
+    "max": [
+     0.0026,
+     0.0117,
+     -0.0132
+    ],
+    "size": [
+     0.0051,
+     0.0019,
+     0.006
+    ]
+   }
+  },
+  {
+   "name": "gemera:Glass_Mesh_001_GlassClear2_gemera:Window1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Glass_Mesh_001_GlassClear2",
+   "mesh": "gemera:Glass_Mesh_001_GlassClear2_gemera:Window1_0",
+   "triangles": 188,
+   "materials": [
+    "gemeraWindow1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0082,
+     0.0085,
+     -0.008
+    ],
+    "max": [
+     -0.0064,
+     0.0114,
+     0.0062
+    ],
+    "size": [
+     0.0017,
+     0.0029,
+     0.0143
+    ]
+   }
+  },
+  {
+   "name": "gemera:Glass_Mesh_001_GlassClear1_gemera:GlassClear1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Glass_Mesh_001_GlassClear1",
+   "mesh": "gemera:Glass_Mesh_001_GlassClear1_gemera:GlassClear1_0",
+   "triangles": 29,
+   "materials": [
+    "gemeraGlassClear1"
+   ],
+   "bounds": {
+    "min": [
+     -0.009,
+     0.009,
+     0.0029
+    ],
+    "max": [
+     -0.0087,
+     0.0094,
+     0.0029
+    ],
+    "size": [
+     0.0003,
+     0.0003,
+     0
+    ]
+   }
+  },
+  {
+   "name": "gemera:Glass_Mesh_001_GlassClear_gemera:WindowDark1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/group1/gemera:Glass_Mesh_001_GlassClear",
+   "mesh": "gemera:Glass_Mesh_001_GlassClear_gemera:WindowDark1_0",
+   "triangles": 40,
+   "materials": [
+    "gemeraWindowDark1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0016,
+     0.0118,
+     -0.0126
+    ],
+    "max": [
+     0.0016,
+     0.0119,
+     -0.012
+    ],
+    "size": [
+     0.0033,
+     0.0002,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "polySurface317_gemera:CSR2_Carbon1M1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/3DWheel Front L/Carbon1 Front L/polySurface317",
+   "mesh": "polySurface317_gemera:CSR2_Carbon1M1_0",
+   "triangles": 3705,
+   "materials": [
+    "gemeraCSR2_Carbon1M1"
+   ],
+   "bounds": {
+    "min": [
+     0.0068,
+     0.0006,
+     0.0121
+    ],
+    "max": [
+     0.01,
+     0.0066,
+     0.0179
+    ],
+    "size": [
+     0.0032,
+     0.006,
+     0.0058
+    ]
+   }
+  },
+  {
+   "name": "polySurface1_wheel:Koenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/3DWheel Front L/polySurface1",
+   "mesh": "polySurface1_wheel:Koenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1_0",
+   "triangles": 3617,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1"
+   ],
+   "bounds": {
+    "min": [
+     0.0068,
+     0,
+     0.0115
+    ],
+    "max": [
+     0.01,
+     0.0071,
+     0.0186
+    ],
+    "size": [
+     0.0032,
+     0.0071,
+     0.0071
+    ]
+   }
+  },
+  {
+   "name": "polySurface377_gemera:CSR2_Carbon1M1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/3DWheel Front R/Carbon1 Front R/polySurface377",
+   "mesh": "polySurface377_gemera:CSR2_Carbon1M1_0",
+   "triangles": 3705,
+   "materials": [
+    "gemeraCSR2_Carbon1M1"
+   ],
+   "bounds": {
+    "min": [
+     -0.01,
+     0.0006,
+     0.0121
+    ],
+    "max": [
+     -0.0068,
+     0.0066,
+     0.0179
+    ],
+    "size": [
+     0.0032,
+     0.006,
+     0.0058
+    ]
+   }
+  },
+  {
+   "name": "polySurface106_wheel:Koenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/3DWheel Front R/polySurface106",
+   "mesh": "polySurface106_wheel:Koenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1_0",
+   "triangles": 3617,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1"
+   ],
+   "bounds": {
+    "min": [
+     -0.01,
+     0,
+     0.0115
+    ],
+    "max": [
+     -0.0068,
+     0.0071,
+     0.0186
+    ],
+    "size": [
+     0.0032,
+     0.0071,
+     0.0071
+    ]
+   }
+  },
+  {
+   "name": "polySurface437_gemera:CSR2_Carbon1M1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/3DWheel Rear L/Carbon1 Rear L/polySurface437",
+   "mesh": "polySurface437_gemera:CSR2_Carbon1M1_0",
+   "triangles": 3705,
+   "materials": [
+    "gemeraCSR2_Carbon1M1"
+   ],
+   "bounds": {
+    "min": [
+     0.0066,
+     0.0007,
+     -0.018
+    ],
+    "max": [
+     0.01,
+     0.0068,
+     -0.012
+    ],
+    "size": [
+     0.0033,
+     0.0061,
+     0.006
+    ]
+   }
+  },
+  {
+   "name": "polySurface211_wheel:Koenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/3DWheel Rear L/polySurface211",
+   "mesh": "polySurface211_wheel:Koenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1_0",
+   "triangles": 3617,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1"
+   ],
+   "bounds": {
+    "min": [
+     0.0066,
+     0,
+     -0.0187
+    ],
+    "max": [
+     0.01,
+     0.0075,
+     -0.0113
+    ],
+    "size": [
+     0.0034,
+     0.0075,
+     0.0075
+    ]
+   }
+  },
+  {
+   "name": "polySurface497_gemera:CSR2_Carbon1M1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/3DWheel Rear R/Carbon1 Rear R/polySurface497",
+   "mesh": "polySurface497_gemera:CSR2_Carbon1M1_0",
+   "triangles": 3705,
+   "materials": [
+    "gemeraCSR2_Carbon1M1"
+   ],
+   "bounds": {
+    "min": [
+     -0.01,
+     0.0007,
+     -0.018
+    ],
+    "max": [
+     -0.0066,
+     0.0068,
+     -0.012
+    ],
+    "size": [
+     0.0033,
+     0.0061,
+     0.006
+    ]
+   }
+  },
+  {
+   "name": "polySurface316_wheel:Koenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/3DWheel Rear R/polySurface316",
+   "mesh": "polySurface316_wheel:Koenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1_0",
+   "triangles": 3617,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1"
+   ],
+   "bounds": {
+    "min": [
+     -0.01,
+     0,
+     -0.0187
+    ],
+    "max": [
+     -0.0066,
+     0.0075,
+     -0.0113
+    ],
+    "size": [
+     0.0034,
+     0.0075,
+     0.0075
+    ]
+   }
+  },
+  {
+   "name": "polySurface498_wheel:Koenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Front L/CalliperBadge Front L/polySurface498",
+   "mesh": "polySurface498_wheel:Koenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1_0",
+   "triangles": 2,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1"
+   ],
+   "bounds": {
+    "min": [
+     0.0094,
+     0.0031,
+     0.013
+    ],
+    "max": [
+     0.0094,
+     0.0041,
+     0.0132
+    ],
+    "size": [
+     0,
+     0.001,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "polySurface502_wheel:Koenigsegg_Gemera_2021_CallipersCalliperGloss_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Front L/CalliperExotic6 Front L/polySurface502",
+   "mesh": "polySurface502_wheel:Koenigsegg_Gemera_2021_CallipersCalliperGloss_Material1_0",
+   "triangles": 98,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperGloss_Material1"
+   ],
+   "bounds": {
+    "min": [
+     0.0083,
+     0.0017,
+     0.0125
+    ],
+    "max": [
+     0.0094,
+     0.0049,
+     0.0136
+    ],
+    "size": [
+     0.0011,
+     0.0032,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "polySurface502_caliper_color_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Front L/CalliperExotic6 Front L/polySurface502",
+   "mesh": "polySurface502_caliper_color_0",
+   "triangles": 146,
+   "materials": [
+    "caliper_color"
+   ],
+   "bounds": {
+    "min": [
+     0.0078,
+     0.0017,
+     0.0124
+    ],
+    "max": [
+     0.0094,
+     0.0053,
+     0.0134
+    ],
+    "size": [
+     0.0017,
+     0.0036,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "polySurface499_wheel:Koenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Front R/CalliperBadge Front R/polySurface499",
+   "mesh": "polySurface499_wheel:Koenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1_0",
+   "triangles": 2,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0031,
+     0.013
+    ],
+    "max": [
+     -0.0094,
+     0.0041,
+     0.0132
+    ],
+    "size": [
+     0,
+     0.001,
+     0.0002
+    ]
+   }
+  },
+  {
+   "name": "polySurface520_wheel:Koenigsegg_Gemera_2021_CallipersCalliperGloss_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Front R/CalliperExotic6 Front R/polySurface520",
+   "mesh": "polySurface520_wheel:Koenigsegg_Gemera_2021_CallipersCalliperGloss_Material1_0",
+   "triangles": 98,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperGloss_Material1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0017,
+     0.0125
+    ],
+    "max": [
+     -0.0083,
+     0.0049,
+     0.0136
+    ],
+    "size": [
+     0.0011,
+     0.0032,
+     0.0011
+    ]
+   }
+  },
+  {
+   "name": "polySurface520_caliper_color_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Front R/CalliperExotic6 Front R/polySurface520",
+   "mesh": "polySurface520_caliper_color_0",
+   "triangles": 146,
+   "materials": [
+    "caliper_color"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0017,
+     0.0124
+    ],
+    "max": [
+     -0.0078,
+     0.0053,
+     0.0134
+    ],
+    "size": [
+     0.0017,
+     0.0036,
+     0.001
+    ]
+   }
+  },
+  {
+   "name": "polySurface500_wheel:Koenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Rear L/CalliperBadge Rear L/polySurface500",
+   "mesh": "polySurface500_wheel:Koenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1_0",
+   "triangles": 2,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1"
+   ],
+   "bounds": {
+    "min": [
+     0.0094,
+     0.0041,
+     -0.0137
+    ],
+    "max": [
+     0.0095,
+     0.0051,
+     -0.013
+    ],
+    "size": [
+     0.0001,
+     0.0011,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "polySurface538_wheel:Koenigsegg_Gemera_2021_CallipersCalliperGloss_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Rear L/CalliperExotic4 Rear L/polySurface538",
+   "mesh": "polySurface538_wheel:Koenigsegg_Gemera_2021_CallipersCalliperGloss_Material1_0",
+   "triangles": 96,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperGloss_Material1"
+   ],
+   "bounds": {
+    "min": [
+     0.0082,
+     0.0029,
+     -0.0141
+    ],
+    "max": [
+     0.0094,
+     0.0058,
+     -0.0125
+    ],
+    "size": [
+     0.0012,
+     0.0029,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "polySurface538_caliper_color_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Rear L/CalliperExotic4 Rear L/polySurface538",
+   "mesh": "polySurface538_caliper_color_0",
+   "triangles": 152,
+   "materials": [
+    "caliper_color"
+   ],
+   "bounds": {
+    "min": [
+     0.0075,
+     0.0029,
+     -0.0143
+    ],
+    "max": [
+     0.0095,
+     0.0062,
+     -0.0124
+    ],
+    "size": [
+     0.002,
+     0.0032,
+     0.0019
+    ]
+   }
+  },
+  {
+   "name": "polySurface501_wheel:Koenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Rear R/CalliperBadge Rear R/polySurface501",
+   "mesh": "polySurface501_wheel:Koenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1_0",
+   "triangles": 2,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0041,
+     -0.0137
+    ],
+    "max": [
+     -0.0094,
+     0.0051,
+     -0.013
+    ],
+    "size": [
+     0,
+     0.0011,
+     0.0007
+    ]
+   }
+  },
+  {
+   "name": "polySurface558_wheel:Koenigsegg_Gemera_2021_CallipersCalliperGloss_Material1_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Rear R/CalliperExotic4 Rear R/polySurface558",
+   "mesh": "polySurface558_wheel:Koenigsegg_Gemera_2021_CallipersCalliperGloss_Material1_0",
+   "triangles": 96,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperGloss_Material1"
+   ],
+   "bounds": {
+    "min": [
+     -0.0094,
+     0.0029,
+     -0.0141
+    ],
+    "max": [
+     -0.0082,
+     0.0058,
+     -0.0125
+    ],
+    "size": [
+     0.0012,
+     0.0029,
+     0.0016
+    ]
+   }
+  },
+  {
+   "name": "polySurface558_caliper_color_0",
+   "path": "Sketchfab_model/FINAL_MODEL_GEMERA.fbx/RootNode/Wheel1A_3D/Calliper1_Gloss_A(Clone)/Calliper Rear R/CalliperExotic4 Rear R/polySurface558",
+   "mesh": "polySurface558_caliper_color_0",
+   "triangles": 152,
+   "materials": [
+    "caliper_color"
+   ],
+   "bounds": {
+    "min": [
+     -0.0095,
+     0.0029,
+     -0.0143
+    ],
+    "max": [
+     -0.0075,
+     0.0062,
+     -0.0124
+    ],
+    "size": [
+     0.002,
+     0.0032,
+     0.0019
+    ]
+   }
+  }
+ ]
+}

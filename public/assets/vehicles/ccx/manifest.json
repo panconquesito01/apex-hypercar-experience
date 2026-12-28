@@ -1,0 +1,267 @@
+{
+ "id": "ccx",
+ "pipelineKey": "616774caca8a4aa941c0141bf971493558be19e0f429ca18211be55858da3e96",
+ "sourceFile": "2006_koenigsegg_ccx.glb",
+ "sourceSha256": "706e0d4009b6c9976e581e046e05f257bce03e46cd619eaeefc3f321e7e6d18e",
+ "sourceBytes": 32944780,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2006-koenigsegg-ccx-10efe5c94dd747b4a5157cfd229a8049",
+  "title": "2006 Koenigsegg CCX"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 771205,
+ "sourceDrawCalls": 332,
+ "dimensions": {
+  "length": 4.29,
+  "width": 1.989,
+  "height": 1.113,
+  "wheelbase": 2.656,
+  "trackFront": 1.642,
+  "trackRear": 1.649,
+  "boundsMin": [
+   -0.993,
+   0,
+   -2.082
+  ],
+  "boundsMax": [
+   0.996,
+   1.113,
+   2.208
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8208,
+    0.3363,
+    1.3278
+   ],
+   "radius": 0.3121,
+   "width": 0.2844
+  },
+  "FR": {
+   "position": [
+    -0.8208,
+    0.3363,
+    1.3278
+   ],
+   "radius": 0.3121,
+   "width": 0.2796
+  },
+  "RL": {
+   "position": [
+    0.8253,
+    0.3365,
+    -1.3278
+   ],
+   "radius": 0.3365,
+   "width": 0.3153
+  },
+  "RR": {
+   "position": [
+    -0.8234,
+    0.3365,
+    -1.3278
+   ],
+   "radius": 0.3365,
+   "width": 0.3153
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.423,
+ "cockpitCamera": [
+  0.34,
+  0.912,
+  0.425
+ ],
+ "lights": {
+  "head": [
+   [
+    0.689,
+    0.553,
+    1.818
+   ],
+   [
+    -0.687,
+    0.552,
+    1.818
+   ]
+  ],
+  "tail": [
+   [
+    0.706,
+    0.548,
+    -1.928
+   ],
+   [
+    -0.703,
+    0.549,
+    -1.928
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 4365,
+   "materials": [
+    "ccxtire3"
+   ]
+  },
+  "interior": {
+   "triangles": 173320,
+   "materials": [
+    "INTE_PLAS",
+    "INT_METAL_2",
+    "TELA",
+    "CLOTH",
+    "BELT",
+    "TELA_INT",
+    "INTERIOR_METAL"
+   ]
+  },
+  "carbon": {
+   "triangles": 81531,
+   "materials": [
+    "CARBON"
+   ]
+  },
+  "detail": {
+   "triangles": 48855,
+   "materials": [
+    "COSTURA_2",
+    "BADGE_TRANSP",
+    "COSTURA",
+    "INTERIOR_BADGE_TRANS",
+    "BADGE_PLAST",
+    "BADGE_METAL",
+    "GRILLA_2"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8886,
+   "materials": [
+    "LIGHTS_MET"
+   ]
+  },
+  "engine": {
+   "triangles": 144530,
+   "materials": [
+    "PLASTIC_MOTOR",
+    "METAL_MOTOR"
+   ]
+  },
+  "mirror": {
+   "triangles": 178,
+   "materials": [
+    "MIRROR"
+   ]
+  },
+  "glassLight": {
+   "triangles": 41556,
+   "materials": [
+    "GLASS_LIGHTS"
+   ]
+  },
+  "paint": {
+   "triangles": 52893,
+   "materials": [
+    "MAIN_COLOR"
+   ]
+  },
+  "trim": {
+   "triangles": 34561,
+   "materials": [
+    "GOMA",
+    "MISING_MATERIAL",
+    "CHASSIS",
+    "BLACK_GLASS",
+    "LIGHT_PLAST",
+    "MISSING_2"
+   ]
+  },
+  "glass": {
+   "triangles": 2214,
+   "materials": [
+    "GLASS"
+   ]
+  },
+  "rim": {
+   "triangles": 95712,
+   "materials": [
+    "material"
+   ]
+  },
+  "caliper": {
+   "triangles": 35892,
+   "materials": [
+    "CALIP_BREAK"
+   ]
+  },
+  "disc": {
+   "triangles": 13768,
+   "materials": [
+    "CALIP_BREAK"
+   ]
+  },
+  "lightRear": {
+   "triangles": 29148,
+   "materials": [
+    "LIGHTS_MET"
+   ]
+  },
+  "glassRed": {
+   "triangles": 3796,
+   "materials": [
+    "RED_GLASS"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4567524,
+   "triangles": 283087,
+   "drawCalls": 50,
+   "maxErrorMeters": 0.0068
+  },
+  {
+   "id": "lod1",
+   "bytes": 1597056,
+   "triangles": 69487,
+   "drawCalls": 50,
+   "maxErrorMeters": 0.0806
+  },
+  {
+   "id": "lod2",
+   "bytes": 544840,
+   "triangles": 22083,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.2023
+  },
+  {
+   "id": "lod3",
+   "bytes": 56856,
+   "triangles": 4392,
+   "drawCalls": 11,
+   "maxErrorMeters": 1.348
+  }
+ ]
+}

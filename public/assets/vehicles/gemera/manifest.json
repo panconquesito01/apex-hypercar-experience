@@ -1,0 +1,254 @@
+{
+ "id": "gemera",
+ "pipelineKey": "24ea1f805b03eb0f2c8a3fa07c2b0fcc8f23e8a03031cdcdd8168a806fbd41e4",
+ "sourceFile": "2021_koenigsegg_gemera.glb",
+ "sourceSha256": "9caacaa901ba532af6217fe102bd20324993cbcf9cd30d70d2e69883c548c42e",
+ "sourceBytes": 12762848,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2021-koenigsegg-gemera-d4cfb0e550e1495ba60c5275d3ce03d7",
+  "title": "2021 Koenigsegg Gemera"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 217560,
+ "sourceDrawCalls": 53,
+ "dimensions": {
+  "length": 4.973,
+  "width": 2.003,
+  "height": 1.296,
+  "wheelbase": 3.003,
+  "trackFront": 1.678,
+  "trackRear": 1.662,
+  "boundsMin": [
+   -1.001,
+   0,
+   -2.49
+  ],
+  "boundsMax": [
+   1.001,
+   1.296,
+   2.483
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8391,
+    0.354,
+    1.5013
+   ],
+   "radius": 0.354,
+   "width": 0.3245
+  },
+  "FR": {
+   "position": [
+    -0.8391,
+    0.354,
+    1.5013
+   ],
+   "radius": 0.354,
+   "width": 0.3245
+  },
+  "RL": {
+   "position": [
+    0.8311,
+    0.3743,
+    -1.5013
+   ],
+   "radius": 0.3733,
+   "width": 0.3385
+  },
+  "RR": {
+   "position": [
+    -0.8311,
+    0.3743,
+    -1.5013
+   ],
+   "radius": 0.3733,
+   "width": 0.3385
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.492,
+ "cockpitCamera": [
+  0.34,
+  1.106,
+  -0.245
+ ],
+ "lights": {
+  "head": [
+   [
+    0.719,
+    0.613,
+    1.982
+   ],
+   [
+    -0.719,
+    0.613,
+    1.982
+   ]
+  ],
+  "tail": [
+   [
+    0.757,
+    0.834,
+    -1.99
+   ],
+   [
+    -0.758,
+    0.834,
+    -1.99
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 59979,
+   "materials": [
+    "Interior",
+    "int_Color_2",
+    "int_color_1",
+    "gemeraCSR2_InteriorTillingColourZone1"
+   ]
+  },
+  "carbon": {
+   "triangles": 46238,
+   "materials": [
+    "uv2CSR2_Carbon2",
+    "gemeraCSR2_Carbon1M1"
+   ]
+  },
+  "detail": {
+   "triangles": 1996,
+   "materials": [
+    "gemeraCSR2_Badge1",
+    "gemeraCSR2_Grille6",
+    "gemeraCSR2_Grille5",
+    "gemeraCSR2_Grille4"
+   ]
+  },
+  "trim": {
+   "triangles": 29287,
+   "materials": [
+    "gemeraCSR2_Base1",
+    "gemeraCSR2_Coloured1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 8244,
+   "materials": [
+    "gemeraCSR2_Light1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 7484,
+   "materials": [
+    "gemeraCSR2_Light1"
+   ]
+  },
+  "paint": {
+   "triangles": 28117,
+   "materials": [
+    "gemeraCSR2_CarPaint1"
+   ]
+  },
+  "accent": {
+   "triangles": 1369,
+   "materials": [
+    "Paint"
+   ]
+  },
+  "glass": {
+   "triangles": 2104,
+   "materials": [
+    "gemeraWindow1",
+    "gemeraWindowDark1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 820,
+   "materials": [
+    "gemeraGlassRed1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1642,
+   "materials": [
+    "gemeraGlassClear1"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 14820,
+   "materials": [
+    "gemeraCSR2_Carbon1M1"
+   ]
+  },
+  "rim": {
+   "triangles": 9010,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 5458,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_Wheel1A_3D_3DWheel1C_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 992,
+   "materials": [
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperBadgeA_Material1",
+    "wheelKoenigsegg_Gemera_2021_CallipersCalliperGloss_Material1",
+    "caliper_color"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2851308,
+   "triangles": 217560,
+   "drawCalls": 44,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1456512,
+   "triangles": 73921,
+   "drawCalls": 44,
+   "maxErrorMeters": 0.0213
+  },
+  {
+   "id": "lod2",
+   "bytes": 564772,
+   "triangles": 25229,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.1756
+  },
+  {
+   "id": "lod3",
+   "bytes": 74888,
+   "triangles": 6287,
+   "drawCalls": 11,
+   "maxErrorMeters": 1.5901
+  }
+ ]
+}

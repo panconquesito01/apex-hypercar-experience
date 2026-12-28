@@ -1,0 +1,131 @@
+/** Carga, menú principal, pausa y créditos. */
+import { useState } from 'react';
+import type { WeatherKind } from '@/shared/contracts';
+import { Btn, Confirm, H_BACK, H_MOVE, H_OK, Hints, Page, Slider, Stepper } from '../components';
+import { fmtClock, fmtCredits, fmtDistance, fmtInt } from '../format';
+import { KIND, WEATHER } from '../labels';
+import { useBack } from '../nav';
+import { garageEntry, openSub } from '../route';
+import { game, hudFrame, useUi } from '../store';
+
+export function Loading() {
+  const { progress, label, error } = useUi((s) => s.loading);
+  const pct = Math.floor(Math.min(1, Math.max(0, progress)) * 100);
+  return (
+    <main className="loading" data-layer aria-label="Cargando">
+      <Wordmark />
+      <div className="gantry" role="progressbar" aria-label="Progreso de carga" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} data-error={error ? '' : undefined}>
+        {[0, 1, 2, 3, 4].map((i) => <i key={i}><b style={{ opacity: Math.min(1, Math.max(0, progress * 5 - i)) }} /></i>)}
+      </div>
+      {error
+        ? <div className="load-err" role="alert"><h2>No se pudo cargar el juego</h2><p>{error}</p><Btn kind="primary" auto onClick={() => location.reload()}>Reintentar</Btn></div>
+        : <p className="load-line"><span aria-live="polite">{label}</span><b>{pct}<small>%</small></b></p>}
+    </main>
+  );
+}
+
+export const Wordmark = () => <div className="wordmark"><b>APEX</b><span>Hypercar Experience</span></div>;
+
+export function Menu() {
+  const { profile, vehicles, events, rivals, map, gpuWarning } = useUi();
+  const [warn, setWarn] = useState(true);
+  useBack(() => undefined);
+  const car = vehicles.find((v) => v.id === profile?.vehicle);
+  const started = !!profile && (profile.stats.playTime > 0 || profile.stats.distance > 0);
+  const next = rivals.filter((r) => !profile?.defeatedRivals.includes(r.id)).sort((a, b) => b.rank - a.rank)[0];
+  const units = useUi((s) => s.settings?.gameplay.units ?? 'kmh');
+  const items: { t: string; v: string; go: () => void; off?: boolean }[] = [
+    { t: 'Continuar', v: started ? 'Última partida' : 'Sin partida previa', go: () => game().continueGame(), off: !started },
+    { t: 'Conducción libre', v: map ? `${map.districts.length} distritos` : '', go: () => game().startFreeRoam() },
+    { t: 'Modo carrera', v: next ? `Rival n.º ${next.rank}: ${next.alias}` : `${events.length} eventos`, go: () => openSub('career') },
+    { t: 'Garaje', v: car?.name ?? '', go: () => { garageEntry.tab = 'apariencia'; game().enterGarage(); } },
+    { t: 'Selección de vehículo', v: `${profile?.owned.length ?? 0} de ${vehicles.length}`, go: () => { garageEntry.tab = 'ficha'; game().enterGarage(); } },
+    { t: 'Mapa', v: '', go: () => openSub('map') },
+    { t: 'Estadísticas', v: profile ? fmtDistance(profile.stats.distance, units) : '', go: () => openSub('stats') },
+    { t: 'Configuración', v: '', go: () => openSub('settings') },
+    { t: 'Créditos', v: '', go: () => openSub('credits') },
+  ];
+  const auto = started ? 0 : 1;
+  return (
+    <main className="menu" data-layer aria-label="Menú principal">
+      <Wordmark />
+      {profile && <p className="menu-driver"><b>{fmtCredits(profile.credits)}</b><b>{fmtInt(profile.reputation)} REP</b></p>}
+      <nav aria-label="Menú principal">
+        {items.map((m, i) => (
+          <button key={m.t} type="button" className="menu-row" aria-disabled={m.off || undefined} data-autofocus={i === auto || undefined} onClick={() => { if (!m.off) m.go(); }}>
+            <span>{m.t}</span><small>{m.v}</small>
+          </button>
+        ))}
+      </nav>
+      {gpuWarning && warn && <div className="warn" role="alert"><p>{gpuWarning}</p><Btn onClick={() => setWarn(false)}>Entendido</Btn></div>}
+      <Hints items={[{ ...H_MOVE, k: '↑ ↓' }, H_OK]} />
+    </main>
+  );
+}
+
+const WEATHERS = (Object.keys(WEATHER) as WeatherKind[]).map((v) => ({ v, t: WEATHER[v] }));
+export function Paused() {
+  // La simulación está detenida: basta con leer el fotograma una vez al montar.
+  const [race] = useState(() => (hudFrame.race ? { name: hudFrame.race.name, kind: hudFrame.race.kind } : null));
+  const [place] = useState(() => hudFrame.district);
+  const [hour, setHour] = useState(() => Math.round(hudFrame.clock * 2) / 2 % 24);
+  const [weather, setWeather] = useState<WeatherKind | ''>('');
+  const [ask, setAsk] = useState<'abandon' | 'menu' | null>(null);
+  const resume = (): void => game().resume();
+  useBack(resume);
+  return (
+    <>
+      <main className="paused" data-layer aria-label="Pausa">
+        <h1>Pausa</h1>
+        <p className="paused-at">{race ? `${race.name}, ${KIND[race.kind].toLowerCase()}` : place ? `Conducción libre en ${place}` : 'Conducción libre'}</p>
+        <nav aria-label="Pausa">
+          <button type="button" className="menu-row" data-autofocus onClick={resume}><span>Reanudar</span></button>
+          {race && <button type="button" className="menu-row" onClick={() => game().restartEvent()}><span>Reiniciar evento</span></button>}
+          {race && <button type="button" className="menu-row" onClick={() => setAsk('abandon')}><span>Abandonar evento</span></button>}
+          <button type="button" className="menu-row" onClick={() => openSub('map')}><span>Mapa</span></button>
+          {!race && <button type="button" className="menu-row" onClick={() => openSub('career')}><span>Modo carrera</span></button>}
+          {!race && <button type="button" className="menu-row" onClick={() => { garageEntry.tab = 'apariencia'; game().enterGarage(); }}><span>Garaje</span></button>}
+          <button type="button" className="menu-row" onClick={() => openSub('settings')}><span>Configuración</span></button>
+          <button type="button" className="menu-row" onClick={() => (race ? setAsk('menu') : game().toMenu())}><span>Menú principal</span></button>
+        </nav>
+        {!race && (
+          <section className="conditions" aria-label="Condiciones">
+            <Slider label="Hora" value={hour} min={0} max={23.5} step={0.5} format={fmtClock} onChange={(h) => { setHour(h); game().setTime(h); }} />
+            <Stepper label="Clima" value={weather} options={weather === '' ? [{ v: '' as const, t: 'Sin cambios' }, ...WEATHERS] : WEATHERS} onChange={(w) => { setWeather(w); if (w) game().setWeather(w); }} />
+          </section>
+        )}
+        <Hints items={[H_MOVE, H_OK, { ...H_BACK, t: 'Reanudar' }]} />
+      </main>
+      {ask && <Confirm title={ask === 'abandon' ? '¿Abandonar el evento?' : '¿Salir al menú?'} body="Perderás el avance de esta carrera. Tus créditos y tu reputación no cambian." ok={ask === 'abandon' ? 'Abandonar' : 'Salir al menú'} danger
+        onCancel={() => setAsk(null)} onOk={() => { setAsk(null); if (ask === 'abandon') game().abandonEvent(); else game().toMenu(); }} />}
+    </>
+  );
+}
+
+const FONTS = [
+  { name: 'Saira', by: 'Omnibus-Type', url: 'https://github.com/Omnibus-Type/Saira' },
+  { name: 'Atkinson Hyperlegible Next', by: 'Braille Institute', url: 'https://github.com/googlefonts/atkinson-hyperlegible-next' },
+];
+export function Credits({ onBack }: { onBack: () => void }) {
+  const vehicles = useUi((s) => s.vehicles);
+  return (
+    <Page title="Créditos" note="Los modelos 3D de los vehículos son obra de sus autores y se usan según la licencia indicada." onBack={onBack} hints={[H_MOVE, { ...H_OK, t: 'Abrir fuente' }, H_BACK]} className="credits">
+      <section>
+        <h2>Vehículos</h2>
+        <ul className="credit-list">
+          {vehicles.map((v) => (
+            <li key={v.id}><b>{v.name}</b><span>{v.author || 'Autor sin verificar'}</span><span>{v.license || 'Licencia sin verificar'}</span>
+              {/^https?:\/\//.test(v.sourceUrl) ? <a href={v.sourceUrl} target="_blank" rel="noreferrer">Ver fuente<span className="sr"> de {v.name}</span></a> : <em>Sin enlace</em>}</li>
+          ))}
+        </ul>
+        {vehicles.length === 0 && <p className="empty">Todavía no hay vehículos cargados.</p>}
+      </section>
+      <aside>
+        <h2>Tipografías</h2>
+        <ul className="credit-fonts">{FONTS.map((f) => <li key={f.name}><b>{f.name}</b><span>{f.by}, SIL Open Font License 1.1</span><a href={f.url} target="_blank" rel="noreferrer">Ver fuente<span className="sr"> de {f.name}</span></a></li>)}</ul>
+        <h2>Aviso</h2>
+        <p>Proyecto personal sin relación con los fabricantes. Las marcas y los nombres de los vehículos pertenecen a sus titulares. La ciudad, los rivales y los eventos son ficticios.</p>
+      </aside>
+    </Page>
+  );
+}

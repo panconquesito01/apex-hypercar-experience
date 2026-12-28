@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+*.log
+test-results/
+playwright-report/
+.vite/
+public/assets/vehicles/**/*.glb
+.apex/server.json
+.claude/settings.local.json
+.claude/worktrees/

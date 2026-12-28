@@ -1,0 +1,147 @@
+/** Contratos entre sistemas. Unidades SI salvo indicación. Sin dependencias de Three/React. */
+
+export type Screen = 'loading' | 'menu' | 'garage' | 'map' | 'career' | 'stats' | 'settings' | 'credits' | 'driving' | 'paused' | 'results' | 'busted';
+export type CameraMode = 'near' | 'far' | 'hood' | 'bumper' | 'cockpit' | 'cinematic' | 'free';
+export type WeatherKind = 'clear' | 'cloudy' | 'rain' | 'storm' | 'fog';
+export type QualityPreset = 'low' | 'medium' | 'high' | 'ultra' | 'custom' | 'auto';
+export type RaceKind = 'circuit' | 'sprint' | 'timetrial' | 'elimination' | 'speedtrap' | 'drift' | 'evasion';
+export type DistrictId = 'central' | 'harbor' | 'heights' | 'ridge' | 'expressway' | 'oceanfront';
+
+/** Escrito por la simulación, leído por HUD y audio cada fotograma SIN pasar por React. */
+export interface Telemetry {
+  speed: number; // m/s, siempre >= 0
+  rpm: number; idleRpm: number; maxRpm: number;
+  gear: number; // -1 reversa, 0 neutral, 1..n
+  gears: number;
+  throttle: number; brake: number; steer: number; handbrake: boolean;
+  nitro: number; nitroActive: boolean; // nitro 0..1
+  boost: number; // presión de turbo 0..1
+  slip: number; // chirrido de neumáticos 0..1
+  drifting: boolean; airborne: boolean;
+  surface: 'asphalt' | 'concrete' | 'dirt' | 'grass';
+  x: number; y: number; z: number; heading: number; // heading: rad, 0 = +Z, crece hacia +X
+}
+
+export interface MapBlip { kind: 'police' | 'rival' | 'event' | 'checkpoint' | 'garage'; x: number; z: number; heading?: number; label?: string }
+
+export interface RaceHud {
+  name: string; kind: RaceKind; position: number; racers: number; lap: number; laps: number;
+  time: number; remaining: number; // s, m
+  timeLimit: number; // 0 = sin límite
+  countdown: number; // 3,2,1,0(=YA); -1 = oculto
+  score: number; targetScore: number; // derrape / radar
+  standings: { name: string; gap: number; isPlayer: boolean }[]; // gap en metros respecto al jugador
+}
+export interface PursuitHud {
+  level: number; // 0..5
+  state: 'none' | 'pursuit' | 'searching' | 'cooldown';
+  evade: number; // 0..1 progreso de evasión
+  bust: number; // 0..1 progreso de captura
+  units: number; duration: number; bounty: number;
+}
+
+/** Objeto mutable único que comparte simulación -> HUD. */
+export interface HudFrame {
+  telemetry: Telemetry; race: RaceHud | null; pursuit: PursuitHud;
+  blips: MapBlip[]; route: Float32Array | null; // xz intercalado de la ruta GPS
+  prompt: string | null; // p. ej. "ENTER — Iniciar Costa Rápida"
+  district: string; clock: number; // hora 0..24
+}
+
+export interface Diagnostics {
+  fps: number; fpsAvg: number; frameMs: number; low1: number; p95: number; p99: number;
+  cpuMs: number; gpuMs: number | null; physicsMs: number; aiMs: number; streamingMs: number; visibilityMs: number;
+  drawCalls: number; triangles: number; textures: number; geometries: number; programs: number;
+  objectsVisible: number; culledFrustum: number; culledOcclusion: number; culledDistance: number;
+  sectorsLoaded: number; sectorsActive: number; sectorsPending: number; vehiclesActive: number; bodies: number;
+  lights: number; shadowMaps: number; estimatedGpuMB: number; jsHeapMB: number | null;
+  renderWidth: number; renderHeight: number; renderScale: number; renderer: string; preset: string;
+}
+
+export interface GraphicsSettings {
+  preset: QualityPreset; renderScale: number; dynamicResolution: boolean; maxFps: 0 | 30 | 60 | 120 | 144;
+  antialias: 'off' | 'fxaa' | 'msaa2' | 'msaa4'; shadows: 0 | 1 | 2 | 3; reflections: 0 | 1 | 2;
+  drawDistance: number; // m, 600..2400
+  traffic: number; vegetation: number; particles: number; // 0..1
+  motionBlur: number; bloom: number; // 0..1
+  ambientOcclusion: boolean; volumetrics: boolean; vehicleDetail: 0 | 1 | 2; anisotropy: 1 | 4 | 8 | 16;
+}
+export interface AudioSettings { master: number; engine: number; effects: number; ambient: number; ui: number; music: number }
+export interface GameplaySettings {
+  units: 'kmh' | 'mph'; difficulty: 'easy' | 'normal' | 'hard'; tractionControl: boolean; abs: boolean; stability: number; autoShift: boolean;
+  cameraShake: number; reducedMotion: boolean; highContrast: boolean; hudScale: number; timeFlow: boolean;
+}
+export type ActionId = 'throttle' | 'brake' | 'left' | 'right' | 'handbrake' | 'nitro' | 'camera' | 'lookBack' | 'reset' | 'lights' | 'map' | 'pause' | 'diagnostics' | 'interact' | 'shiftUp' | 'shiftDown' | 'horn';
+export type KeyBindings = Record<ActionId, string[]>; // KeyboardEvent.code
+export interface GamepadSettings { deadzone: number; steerCurve: number; vibration: number }
+export interface Settings { graphics: GraphicsSettings; audio: AudioSettings; gameplay: GameplaySettings; keys: KeyBindings; gamepad: GamepadSettings }
+
+export type UpgradeId = 'engine' | 'transmission' | 'tires' | 'brakes' | 'suspension' | 'nitro';
+export interface VehicleBuild {
+  paint: string; finish: 'gloss' | 'metallic' | 'matte' | 'satin'; clearcoat: number; // #rrggbb
+  rims: string; calipers: string; rideHeight: number; // -1..1
+  upgrades: Record<UpgradeId, 0 | 1 | 2 | 3>;
+}
+export interface Profile {
+  version: number; vehicle: string; owned: string[]; builds: Record<string, VehicleBuild>;
+  credits: number; reputation: number; completed: Record<string, { best: number; medal: 0 | 1 | 2 | 3; wins: number }>;
+  defeatedRivals: string[];
+  stats: { distance: number; topSpeed: number; races: number; wins: number; pursuits: number; escapes: number; busts: number; longestPursuit: number; bounty: number; driftScore: number; playTime: number };
+}
+
+export interface VehicleInfo {
+  id: string; name: string; year: number; price: number; requiredReputation: number; drivetrain: 'RWD' | 'AWD';
+  /** Cifras publicadas por el fabricante; null = sin verificar. */
+  specs: { powerHp: number | null; torqueNm: number | null; massKg: number | null; topSpeedKmh: number | null; gears: number };
+  /** 0..1 para barras comparativas, derivadas de la configuración arcade. */
+  ratings: { speed: number; acceleration: number; handling: number; braking: number };
+  blurb: string; author: string; license: string; sourceUrl: string;
+}
+export interface RivalInfo { id: string; rank: number; name: string; alias: string; bio: string; specialty: RaceKind; vehicle: string; paint: string; skill: number; aggression: number; requiredReputation: number }
+export interface EventInfo {
+  id: string; name: string; kind: RaceKind; district: DistrictId; laps: number; lengthKm: number; reward: number; reputation: number;
+  requiredReputation: number; rivalId: string | null; x: number; z: number; night: boolean; weather: WeatherKind | null; description: string;
+}
+export interface RaceResult {
+  eventId: string; name: string; kind: RaceKind; position: number; racers: number; time: number; bestTime: number | null; newRecord: boolean;
+  won: boolean; medal: 0 | 1 | 2 | 3; credits: number; reputation: number; topSpeed: number; score: number; unlocked: string[];
+}
+export interface BustResult { fine: number; duration: number; level: number; bounty: number }
+
+export interface WorldMapData {
+  bounds: { minX: number; minZ: number; maxX: number; maxZ: number };
+  roads: { points: Float32Array; width: number; cls: 'highway' | 'avenue' | 'street' | 'ramp' | 'mountain' | 'coastal' | 'alley' }[]; // xz intercalado
+  districts: { id: DistrictId; name: string; x: number; z: number }[];
+  coast: Float32Array; // contorno del mar, xz intercalado, polígono cerrado
+}
+
+/** Única puerta de entrada de la interfaz hacia el juego. */
+export interface GameApi {
+  startFreeRoam(): void; continueGame(): void; startEvent(id: string): void; restartEvent(): void; abandonEvent(): void;
+  enterGarage(): void; leaveGarage(): void; toMenu(): void; pause(): void; resume(): void;
+  selectVehicle(id: string): void; // previsualiza; si está en propiedad lo activa
+  buyVehicle(id: string): boolean; setBuild(id: string, patch: Partial<VehicleBuild>): void; buyUpgrade(id: string, upgrade: UpgradeId): boolean; upgradeCost(id: string, upgrade: UpgradeId): number | null;
+  garageEngine(on: boolean): void; garageLights(on: boolean): void; garageFocus(target: 'orbit' | 'wheel' | 'front' | 'rear' | 'interior' | 'cinematic'): void;
+  setWaypoint(x: number, z: number): void; clearWaypoint(): void;
+  updateSettings(patch: { [K in keyof Settings]?: Partial<Settings[K]> }): void; resetSettings(): void;
+  exportSave(): Promise<Blob>; importSave(file: File): Promise<{ ok: boolean; error?: string }>; resetProfile(): Promise<void>;
+  setWeather(kind: WeatherKind): void; setTime(hour: number): void;
+  uiSound(name: 'hover' | 'select' | 'back' | 'error' | 'purchase' | 'countdown' | 'go'): void;
+}
+
+/** Entrada por fotograma del motor de audio. */
+export interface AudioFrame {
+  active: boolean; // false en menú/pausa: silenciar mundo
+  player: Telemetry; playerProfile: EngineAudioProfile; interior: boolean;
+  listener: { x: number; y: number; z: number; fx: number; fy: number; fz: number };
+  sources: AudioSource3D[]; rain: number; tunnel: number; wind: number; // 0..1
+  /** 0..1 intensidad de persecución, para la música. */ pursuit: number; racing: boolean;
+}
+export interface AudioSource3D { id: number; kind: 'police' | 'rival' | 'traffic'; x: number; y: number; z: number; vx: number; vy: number; vz: number; rpmRatio: number; siren: boolean }
+export interface EngineAudioProfile { cylinders: number; idleRpm: number; maxRpm: number; turbo: number; brightness: number; pitch: number }
+export type OneShot = 'impact' | 'scrape' | 'shift' | 'blowoff' | 'nitroStart' | 'checkpoint' | 'win' | 'lose' | 'busted' | 'thunder' | 'hover' | 'select' | 'back' | 'error' | 'purchase' | 'countdown' | 'go' | 'horn';
+export interface IAudioEngine {
+  /** Llamar tras un gesto del usuario; idempotente. */
+  start(): Promise<void>; setVolumes(v: AudioSettings): void; update(dt: number, frame: AudioFrame): void;
+  play(name: OneShot, opts?: { gain?: number; x?: number; y?: number; z?: number; rate?: number }): void; dispose(): void; readonly running: boolean;
+}

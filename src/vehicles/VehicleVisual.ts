@@ -1,0 +1,209 @@
+import * as THREE from 'three';
+import type { VehicleBuild } from '@/shared/contracts';
+import { G, LAYER } from '@/rendering/globals';
+import { WHEEL_KEYS, type LodId, type VehicleLibrary, type VehicleManifest } from '@/assets/loaders/VehicleLibrary';
+
+type Mat = THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial;
+interface Level { lod: LodId; root: THREE.Group; steer: THREE.Group[]; spin: THREE.Group[]; mats: Map<string, Mat[]> }
+
+const FINISH: Record<VehicleBuild['finish'], { metalness: number; roughness: number; coat: number; flake: number }> = {
+  gloss: { metalness: 0.0, roughness: 0.32, coat: 1, flake: 0 },
+  metallic: { metalness: 0.72, roughness: 0.3, coat: 1, flake: 1 },
+  satin: { metalness: 0.55, roughness: 0.42, coat: 0.25, flake: 0.3 },
+  matte: { metalness: 0.15, roughness: 0.62, coat: 0, flake: 0 },
+};
+
+/** Escamas metálicas + oscurecimiento bicapa por ángulo sobre el PBR estándar. */
+function paintShader(m: Mat): void {
+  const u = { uFlake: { value: 0 } };
+  m.userData.uniforms = u;
+  m.customProgramCacheKey = () => 'apex-paint';
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uFlake = u.uFlake;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFlakeP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFlakeP = position;');
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', `#include <common>
+varying vec3 vFlakeP; uniform float uFlake;
+vec3 flakeHash(vec3 p){ p = fract(p * vec3(.1031,.1030,.0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx) * 2. - 1.; }`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+float flakeFade = uFlake * (1. - smoothstep(1.4, 7., vViewPosition.z));
+vec3 flakeN = flakeFade > .01 ? flakeHash(floor(vFlakeP * modelScale())) : vec3(0.);`.replace('modelScale()', '1500.'))
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+float facing = saturate(dot(normal, normalize(vViewPosition)));
+normal = normalize(normal + flakeN * .055 * flakeFade);
+diffuseColor.rgb *= mix(1., mix(.45, 1.12, facing), .35 + .65 * min(uFlake, 1.));`);
+  };
+}
+/** El cristal conserva reflejos brillantes aunque sea casi transparente. */
+function glassShader(m: Mat): void {
+  m.customProgramCacheKey = () => 'apex-glass';
+  m.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float specLum = max(max(totalSpecular.r, totalSpecular.g), totalSpecular.b);
+diffuseColor.a = clamp(max(diffuseColor.a, specLum * 1.4), 0., 1.);
+#include <opaque_fragment>`);
+  };
+}
+
+/** Luz de farola calculada en CPU + marca alfa que excluye al vehículo del desenfoque de movimiento. */
+function carLight(m: Mat, lamp: { value: THREE.Vector4 }, opaque: boolean): void {
+  const prev = m.onBeforeCompile, key = m.userData.role === 'paint' ? 'paint' : 'body';
+  m.customProgramCacheKey = () => `apex-car-${key}-${opaque}`;
+  m.onBeforeCompile = (s, r) => {
+    prev.call(m, s, r); s.uniforms.uLamp = lamp; s.uniforms.uLampColor = G.uLampColor;
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uLamp; uniform vec3 uLampColor;')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+vec3 lampL = normalize((viewMatrix * vec4(uLamp.xyz, 0.)).xyz), lampR = reflect(-normalize(vViewPosition), normal); totalEmissiveRadiance += uLampColor * uLamp.w * (diffuseColor.rgb * (1. - metalness * .6) * (.12 + .9 * max(dot(normal, lampL), 0.)) + 2.2 * pow(max(dot(lampR, lampL), 0.), 90.));`)
+      .replace('#include <opaque_fragment>', opaque ? '#include <opaque_fragment>\ngl_FragColor.a = .5;' : '#include <opaque_fragment>');
+  };
+}
+
+/** Instancia visual de un vehículo real, con LOD bajo demanda, ruedas articuladas y personalización. */
+export class VehicleVisual {
+  readonly group = new THREE.Group();
+  readonly manifest: VehicleManifest;
+  /** xyz: dirección hacia la farola; w: intensidad. */
+  readonly lamp = { value: new THREE.Vector4(0, 1, 0, 0) };
+  private readonly levels = new Map<LodId, Level>();
+  private readonly pending = new Set<LodId>();
+  private current: Level | null = null;
+  private wanted: LodId = 'lod1';
+  private build: VehicleBuild | null = null;
+  private disposed = false;
+  private head = 0; private brake = 0;
+  onLevel: (() => void) | null = null;
+
+  constructor(private readonly library: VehicleLibrary, readonly id: string) {
+    this.manifest = library.manifest(id);
+    this.group.name = `vehicle:${id}`;
+  }
+  get activeLod(): LodId | null { return this.current?.lod ?? null; }
+
+  /** Pide un nivel; el anterior sigue visible hasta que el nuevo esté listo (sin parpadeo). */
+  async setLod(lod: LodId): Promise<void> {
+    this.wanted = lod;
+    const ready = this.levels.get(lod);
+    if (ready) { this.activate(ready); return; }
+    if (this.pending.has(lod)) return;
+    this.pending.add(lod);
+    try {
+      const t = await this.library.acquire(this.id, lod);
+      if (this.disposed) { this.library.release(this.id, lod); return; }
+      const level = this.instantiate(t.scene, lod);
+      this.levels.set(lod, level);
+      if (this.wanted === lod || !this.current) this.activate(level);
+    } finally { this.pending.delete(lod); }
+  }
+  private activate(l: Level): void {
+    if (this.current === l) return;
+    if (this.current) this.group.remove(this.current.root);
+    this.current = l;
+    this.group.add(l.root);
+    if (this.build) this.applyTo(l, this.build);
+    this.applyLights(l);
+    this.onLevel?.();
+  }
+  /** Libera los niveles que no se están mostrando. */
+  trim(): void {
+    for (const [id, l] of this.levels) if (l !== this.current) { this.disposeLevel(l); this.levels.delete(id); }
+  }
+  private instantiate(scene: THREE.Group, lod: LodId): Level {
+    const src = scene.clone(true);
+    const root = new THREE.Group();
+    const mats = new Map<string, Mat[]>();
+    const clones = new Map<THREE.Material, Mat>();
+    src.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const orig = o.material as Mat;
+      let m = clones.get(orig);
+      if (!m) {
+        m = orig.clone();
+        const role = (orig.userData.role as string | undefined) ?? orig.name.split(':')[0]!;
+        m.userData = { role };
+        this.tune(m, role); if (!role.startsWith('glass')) carLight(m, this.lamp, true);
+        clones.set(orig, m);
+        const list = mats.get(role); if (list) list.push(m); else mats.set(role, [m]);
+      }
+      o.material = m;
+      const role = m.userData.role as string;
+      o.castShadow = !role.startsWith('glass') && role !== 'interior' && role !== 'engine' && role !== 'detail';
+      if (o.castShadow) o.layers.enable(LAYER.Shadow);
+      o.receiveShadow = lod !== 'lod3';
+      if (role.startsWith('glass')) o.renderOrder = 5;
+    });
+    const steer: THREE.Group[] = [], spin: THREE.Group[] = [];
+    for (const k of WHEEL_KEYS) {
+      const w = this.manifest.wheels[k];
+      const st = new THREE.Group(), sp = new THREE.Group();
+      st.position.fromArray(w.position);
+      st.add(sp); root.add(st); steer.push(st); spin.push(sp);
+      for (const [name, parent] of [[`Wheel_${k}`, sp], [`Caliper_${k}`, st]] as const) {
+        const node = src.getObjectByName(name);
+        if (!node) continue;
+        // La cuantización añade traslación/escala al nodo: se conserva y solo se descuenta el pivote.
+        node.position.sub(st.position);
+        parent.add(node);
+      }
+    }
+    root.add(src);
+    return { lod, root, steer, spin, mats };
+  }
+  private tune(m: Mat, role: string): void {
+    m.envMapIntensity = 1;
+    if (role === 'paint') paintShader(m);
+    else if (role === 'glass') { m.roughness = 0.03; m.metalness = 0; m.color.setRGB(0.012, 0.016, 0.018); m.opacity = 0.42; m.depthWrite = false; m.side = THREE.FrontSide; glassShader(m); }
+    else if (role === 'glassLight') { m.roughness = 0.02; m.opacity = 0.12; m.depthWrite = false; glassShader(m); }
+    else if (role === 'glassRed') { m.roughness = 0.08; m.color.setRGB(0.42, 0.004, 0.006); m.opacity = 0.72; m.depthWrite = false; m.emissive.setRGB(1, 0.02, 0.01); m.emissiveIntensity = 0; glassShader(m); }
+    else if (role === 'tire') { m.metalness = 0; m.roughness = 0.86; m.color.multiplyScalar(0.55); }
+    else if (role === 'carbon' || role === 'rimCarbon') { m.metalness = 0.1; m.roughness = 0.42; m.color.multiplyScalar(0.6); }
+    else if (role === 'lightFront') { m.emissive.setRGB(1, 0.95, 0.88); m.emissiveMap = m.map; m.emissiveIntensity = 0; }
+    else if (role === 'lightRear') { m.emissive.setRGB(1, 0.05, 0.02); m.emissiveMap = m.map; m.emissiveIntensity = 0; }
+  }
+  applyBuild(b: VehicleBuild): void {
+    this.build = b;
+    if (this.current) this.applyTo(this.current, b);
+  }
+  private applyTo(l: Level, b: VehicleBuild): void {
+    const f = FINISH[b.finish];
+    for (const m of l.mats.get('paint') ?? []) {
+      m.color.set(b.paint); m.map = null; m.metalness = f.metalness; m.roughness = f.roughness;
+      if (m instanceof THREE.MeshPhysicalMaterial) { m.clearcoat = f.coat * b.clearcoat; m.clearcoatRoughness = 0.03 + (1 - b.clearcoat) * 0.2; }
+      (m.userData.uniforms as { uFlake: { value: number } }).uFlake.value = l.lod === 'lod3' ? 0 : f.flake;
+    }
+    for (const m of l.mats.get('rim') ?? []) { m.color.set(b.rims); m.metalness = 0.85; m.roughness = 0.28; }
+    for (const m of l.mats.get('caliper') ?? []) { m.color.set(b.calipers); m.map = null; m.metalness = 0.2; m.roughness = 0.3; }
+  }
+  setLights(head: number, brake: number): void {
+    if (Math.abs(head - this.head) < 0.01 && Math.abs(brake - this.brake) < 0.01) return;
+    this.head = head; this.brake = brake;
+    if (this.current) this.applyLights(this.current);
+  }
+  private applyLights(l: Level): void {
+    for (const m of l.mats.get('lightFront') ?? []) m.emissiveIntensity = this.head * 5;
+    const tail = this.head * 0.7 + this.brake * 5;
+    for (const m of l.mats.get('lightRear') ?? []) m.emissiveIntensity = tail;
+    for (const m of l.mats.get('glassRed') ?? []) m.emissiveIntensity = tail * 0.9;
+  }
+  /** offsetY por rueda respecto a la posición estática (m); steer y spin en radianes. */
+  setWheels(offsetY: ArrayLike<number>, steer: ArrayLike<number>, spin: ArrayLike<number>): void {
+    const l = this.current;
+    if (!l) return;
+    for (let i = 0; i < 4; i++) {
+      const st = l.steer[i]!;
+      st.position.y = this.manifest.wheels[WHEEL_KEYS[i]!].position[1] + offsetY[i]!;
+      st.rotation.y = steer[i]!;
+      l.spin[i]!.rotation.x = spin[i]!;
+    }
+  }
+  materials(role: string): Mat[] { return this.current?.mats.get(role) ?? []; }
+  private disposeLevel(l: Level): void {
+    l.root.removeFromParent();
+    for (const list of l.mats.values()) for (const m of list) m.dispose(); // texturas y geometría pertenecen a la plantilla
+    this.library.release(this.id, l.lod);
+  }
+  dispose(): void {
+    this.disposed = true;
+    for (const l of this.levels.values()) this.disposeLevel(l);
+    this.levels.clear(); this.current = null;
+    this.group.removeFromParent();
+  }
+}

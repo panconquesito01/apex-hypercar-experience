@@ -1,0 +1,13 @@
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  server: { port: 5273, strictPort: true, host: '127.0.0.1', watch: { ignored: ['**/reports/**', '**/.apex/**', '**/.cache/**', '**/docs/**'] } },
+  preview: { port: 5274, strictPort: true, host: '127.0.0.1' },
+  worker: { format: 'es' },
+  build: { target: 'es2023', chunkSizeWarningLimit: 3500, rollupOptions: { output: { manualChunks: (id) => (id.includes('rapier') ? 'rapier' : id.includes('node_modules/three') ? 'three' : id.includes('node_modules/react') ? 'react' : undefined) } } },
+  test: { include: ['tests/unit/**/*.test.ts', 'tests/integration/**/*.test.ts'], environment: 'node' },
+});

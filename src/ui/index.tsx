@@ -1,0 +1,16 @@
+import '@fontsource-variable/saira/wdth.css';
+import '@fontsource-variable/saira/wdth-italic.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import './ui.css';
+import { createRoot } from 'react-dom/client';
+import { App } from './App';
+import { installNav } from './nav';
+
+/** Monta la interfaz sobre el lienzo WebGL. Devuelve la función que la desmonta. */
+export function mountUi(root: HTMLElement): () => void {
+  root.classList.add('apex');
+  root.lang = 'es-419';
+  const app = createRoot(root), offNav = installNav(root);
+  app.render(<App root={root} />);
+  return () => { offNav(); app.unmount(); root.classList.remove('apex', 'calm', 'contrast'); };
+}

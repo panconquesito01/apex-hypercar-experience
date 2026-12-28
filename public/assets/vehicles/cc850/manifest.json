@@ -1,0 +1,237 @@
+{
+ "id": "cc850",
+ "pipelineKey": "393b0f4e4483f30e0ea7be8f5c6aa3ee349b4680b2e31e1f2b001292406afcb6",
+ "sourceFile": "2023_koenigsegg_cc850.glb",
+ "sourceSha256": "b46851b135082a12a0201afe636d1a8544a50ae77506ccfa3224e9fabc70aadf",
+ "sourceBytes": 22748172,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-koenigsegg-cc850-c4f872da033944bfa3c4e44d07728806",
+  "title": "2023 Koenigsegg CC850"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 249810,
+ "sourceDrawCalls": 1989,
+ "dimensions": {
+  "length": 4.379,
+  "width": 2.219,
+  "height": 1.114,
+  "wheelbase": 2.698,
+  "trackFront": 1.673,
+  "trackRear": 1.637,
+  "boundsMin": [
+   -1.11,
+   0,
+   -2.11
+  ],
+  "boundsMax": [
+   1.11,
+   1.114,
+   2.269
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8365,
+    0.3499,
+    1.3492
+   ],
+   "radius": 0.3466,
+   "width": 0.2891
+  },
+  "FR": {
+   "position": [
+    -0.8365,
+    0.3499,
+    1.3492
+   ],
+   "radius": 0.3466,
+   "width": 0.2891
+  },
+  "RL": {
+   "position": [
+    0.8185,
+    0.3645,
+    -1.3492
+   ],
+   "radius": 0.3645,
+   "width": 0.3596
+  },
+  "RR": {
+   "position": [
+    -0.8185,
+    0.3645,
+    -1.3484
+   ],
+   "radius": 0.3645,
+   "width": 0.3596
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.423,
+ "cockpitCamera": [
+  0.34,
+  0.908,
+  0.094
+ ],
+ "lights": {
+  "head": [
+   [
+    0.683,
+    0.535,
+    1.925
+   ],
+   [
+    -0.683,
+    0.536,
+    1.925
+   ]
+  ],
+  "tail": [
+   [
+    0.721,
+    0.728,
+    -1.829
+   ],
+   [
+    -0.721,
+    0.728,
+    -1.829
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 4367,
+   "materials": [
+    "Koenigsegg_CC850_2023BadgeA_Material",
+    "Koenigsegg_CC850_2023Grille1A_Material",
+    "Koenigsegg_CC850_2023Grille2A_Material",
+    "Koenigsegg_CC850_2023Grille3A_Material",
+    "Koenigsegg_CC850_2023Grille4A_Material",
+    "Koenigsegg_CC850_2023Grille5A_Material",
+    "Koenigsegg_CC850_2023Grille6A_Material",
+    "Koenigsegg_CC850_2023ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 16370,
+   "materials": [
+    "Koenigsegg_CC850_2023Base_Material",
+    "Koenigsegg_CC850_2023Coloured_Material",
+    "Koenigsegg_CC850_2023TexturedA_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 44136,
+   "materials": [
+    "Koenigsegg_CC850_2023Carbon1DetailsA_Material",
+    "Koenigsegg_CC850_2023Carbon1_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 63404,
+   "materials": [
+    "Koenigsegg_CC850_2023InteriorColourZoneA_Material",
+    "Koenigsegg_CC850_2023InteriorA_Material",
+    "Koenigsegg_CC850_2023SeatBelt_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 16702,
+   "materials": [
+    "Koenigsegg_CC850_2023LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 13878,
+   "materials": [
+    "Koenigsegg_CC850_2023LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 3459,
+   "materials": [
+    "Koenigsegg_CC850_2023Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 6792,
+   "materials": [
+    "phong1"
+   ]
+  },
+  "paint": {
+   "triangles": 25612,
+   "materials": [
+    "Koenigsegg_CC850_2023Paint_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 33320,
+   "materials": [
+    "Koenigsegg_CC850_2023_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 6432,
+   "materials": [
+    "Koenigsegg_CC850_2023_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 15338,
+   "materials": [
+    "Koenigsegg_CC850_2023_CallipersCalliperA_Zone_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3173536,
+   "triangles": 249810,
+   "drawCalls": 33,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1313676,
+   "triangles": 72886,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.034
+  },
+  {
+   "id": "lod2",
+   "bytes": 550820,
+   "triangles": 25685,
+   "drawCalls": 30,
+   "maxErrorMeters": 0.3224
+  },
+  {
+   "id": "lod3",
+   "bytes": 78168,
+   "triangles": 5841,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.289
+  }
+ ]
+}

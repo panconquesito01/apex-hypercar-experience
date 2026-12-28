@@ -1,0 +1,246 @@
+{
+ "id": "one-1",
+ "pipelineKey": "200bc60b08138c568e5fca37cd361bb9265862e291f53b8df18b90c7f5766b5a",
+ "sourceFile": "2014_koenigsegg_one-1.glb",
+ "sourceSha256": "66d1a72e0ab2d751a4c6901db93e35c6c820b96b41fc350554db344cb40a4886",
+ "sourceBytes": 10140972,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2014-koenigsegg-one-1-d21c0d3ee5094938889a26d7215b91e5",
+  "title": "2014 Koenigsegg One-1"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 145669,
+ "sourceDrawCalls": 663,
+ "dimensions": {
+  "length": 4.504,
+  "width": 2.212,
+  "height": 1.177,
+  "wheelbase": 2.658,
+  "trackFront": 1.71,
+  "trackRear": 1.655,
+  "boundsMin": [
+   -1.104,
+   0,
+   -2.231
+  ],
+  "boundsMax": [
+   1.109,
+   1.177,
+   2.273
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.855,
+    0.3344,
+    1.329
+   ],
+   "radius": 0.3343,
+   "width": 0.2867
+  },
+  "FR": {
+   "position": [
+    -0.855,
+    0.3344,
+    1.329
+   ],
+   "radius": 0.3344,
+   "width": 0.2867
+  },
+  "RL": {
+   "position": [
+    0.83,
+    0.3603,
+    -1.329
+   ],
+   "radius": 0.3557,
+   "width": 0.379
+  },
+  "RR": {
+   "position": [
+    -0.825,
+    0.3603,
+    -1.329
+   ],
+   "radius": 0.3557,
+   "width": 0.379
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.447,
+ "cockpitCamera": [
+  0.34,
+  0.921,
+  0.098
+ ],
+ "lights": {
+  "head": [
+   [
+    0.686,
+    0.567,
+    1.881
+   ],
+   [
+    -0.681,
+    0.567,
+    1.881
+   ]
+  ],
+  "tail": [
+   [
+    0.55,
+    0.744,
+    -1.668
+   ],
+   [
+    -0.585,
+    0.733,
+    -1.712
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rimCarbon": {
+   "triangles": 5640,
+   "materials": [
+    "untitledKoenigsegg_One1_2014Carbon1_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 4040,
+   "materials": [
+    "untitledKoenigsegg_One1_2014_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 3612,
+   "materials": [
+    "untitledKoenigsegg_One1_2014_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1260,
+   "materials": [
+    "untitledKoenigsegg_One1_2014CalliperBadgeA_Material1",
+    "untitledKoenigsegg_One1_2014CalliperGloss_Material1",
+    "phong2",
+    "Koenigsegg_One1_2014CalliperGloss_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 29227,
+   "materials": [
+    "untitledKoenigsegg_One1_2014Coloured_Material1",
+    "untitledKoenigsegg_One1_2014Base_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 2737,
+   "materials": [
+    "untitledKoenigsegg_One1_2014Grille3A_Material1",
+    "untitledKoenigsegg_One1_2014Grille1A_Material1",
+    "untitledKoenigsegg_One1_2014ManufacturerPlateA_Material1",
+    "untitledKoenigsegg_One1_2014BadgeA_Material1",
+    "untitledKoenigsegg_One1_2014Grille2A_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1216,
+   "materials": [
+    "untitledKoenigsegg_One1_2014LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3730,
+   "materials": [
+    "untitledKoenigsegg_One1_2014LightA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 1402,
+   "materials": [
+    "untitledKoenigsegg_One1_2014Window_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 22241,
+   "materials": [
+    "untitledKoenigsegg_One1_2014EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 20275,
+   "materials": [
+    "untitledKoenigsegg_One1_2014InteriorA_Material1",
+    "untitledKoenigsegg_One1_2014InteriorTillingA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 36676,
+   "materials": [
+    "untitledKoenigsegg_One1_2014Carbon1_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 12461,
+   "materials": [
+    "untitledKoenigsegg_One1_2014Paint_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1152,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2166588,
+   "triangles": 145669,
+   "drawCalls": 46,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1393948,
+   "triangles": 71572,
+   "drawCalls": 46,
+   "maxErrorMeters": 0.0401
+  },
+  {
+   "id": "lod2",
+   "bytes": 543692,
+   "triangles": 24130,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.3043
+  },
+  {
+   "id": "lod3",
+   "bytes": 87832,
+   "triangles": 6266,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.7648
+  }
+ ]
+}
