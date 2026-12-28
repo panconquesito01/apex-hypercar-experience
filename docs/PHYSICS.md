@@ -4,7 +4,7 @@
 
 ## Dirección, frenos y derrape
 - **Dirección**: el volante se limita a lo que el agarre permite y la ayuda de guiñada frena el exceso de giro; al soltar se asienta en unos 0.4 s.
-- **Frenos**: el ABS trabaja al 96 % del agarre. Soltar el acelerador retiene 1.3 m/s². Tras frenar hasta parar, la reversa espera 0.5 s; si se vuelve a pisar, entra enseguida.
+- **Frenos**: el ABS trabaja cerca del límite de agarre (ver abajo). Soltar el acelerador retiene 1.3 m/s². Tras frenar hasta parar, la reversa espera 0.5 s; si se vuelve a pisar, entra enseguida.
 - **Derrape**: empieza con freno de mano y volante (o si la cola se va sola más de 14°). Volante y acelerador fijan el ángulo, distinto en cada auto; las ruedas delanteras contravolantean solas. Termina con contravolante o al soltar el volante. No llega a trompo.
 - **Carácter por auto** (`src/vehicles/config/character.ts`): dirección, retención, reparto de freno, derrape, suspensión, altura del centro de masa, régimen de par y primera marcha. Son decisiones de juego, no mediciones del auto real.
 - **Ajustes del jugador** (`withSetup` en `specs.ts`): cinco controles de -1 a 1 guardados en `VehicleBuild.setup`. `tests/unit/character.test.ts` comprueba que cada uno haga lo que promete su texto; con rendimiento igualado no se aplican.
@@ -14,7 +14,7 @@
 Los datos reales (potencia, par, masa, marchas) salen de koenigsegg.com; el comportamiento está ajustado para arcade. `tests/unit/vehicle.test.ts` cubre reposo, 0–100, frenado, giro, derrape, mojado, nitro y determinismo de los autos.
 
 ## Peso y contacto (28-12-2026)
-- Freno: anula el gas en proporción al pedal; el neumático admite 1,16–1,18 veces su agarre al frenar y en curva cede parte del lateral.
+- Freno: anula el gas en proporción al pedal; el neumático admite hasta 1,85 veces su agarre al frenar (valor de juego, no real) y en curva cede hasta un 20 % del lateral delantero. La rueda desliza de verdad al frenar a fondo: humo, marcas y chillido. Medido: 200→0 km/h en 50–77 m según el auto (antes 88 en el CCX); 320→0 en 113–181 m; mojado desde 200, 60–89 m.
 - Suspensión: si el auto ya se separa del suelo, el resorte no pasa de 1,7 veces la carga estática. Las esquinas del chasis solo cancelan la caída (salida ≤1,4 m/s); más de 0,6 m enterradas cuentan como talud y frenan.
 - Aire: 1,4 g adicionales de caída y par que endereza. Giro de vuelco limitado a 2 rad/s. Un choque aporta como máximo 0,4 m/s hacia arriba más el 12 % del resto.
 - `Car.sway` es solo imagen: cabeceo y balanceo con resorte, sin efecto en la física.

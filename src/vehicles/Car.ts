@@ -25,7 +25,7 @@ export class Car {
   /** Peso visible: la carrocería se hunde al frenar, se sienta al acelerar y se apoya hacia afuera en la curva. Solo imagen; las ruedas siguen en el piso. */
   private sway(): void {
     const b = this.body, L = this.lean, now = performance.now() / 1000, dt = Math.min(0.05, now - L.t); L.t = now; if (dt <= 0) return; const k = Math.min(1, dt * 14), soft = 1.25 / Math.max(0.7, b.spec.spring);
-    const on = b.airborne ? 0 : 1, f = on * Math.max(-20, Math.min(14, b.accel)), l = on * Math.max(-20, Math.min(20, b.ang.y * b.forward)); L.f += (f - L.f) * k; L.l += (l - L.l) * k;
+    const on = b.airborne ? 0 : 1, f = on * Math.max(-30, Math.min(14, b.accel)), l = on * Math.max(-20, Math.min(20, b.ang.y * b.forward)); L.f += (f - L.f) * k; L.l += (l - L.l) * k;
     const tp = -L.f * 0.0021 * soft, tr = -L.l * 0.0021 * soft; for (let i = 0; i < 2; i++) { const h = dt / 2; L.vp += ((tp - L.p) * 90 - L.vp * 10) * h; L.p += L.vp * h; L.vr += ((tr - L.r) * 90 - L.vr * 10) * h; L.r += L.vr * h; }
   }
   sync(alpha: number): void {

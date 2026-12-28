@@ -5,7 +5,7 @@ import { allConflicts, findConflict, isReserved, keyLabel, rebind, unbind } from
 import { PAINTS, eventGate } from '@/ui/labels';
 import { pickNext, type Box } from '@/ui/nav';
 
-const keys = (): KeyBindings => ({ throttle: ['KeyW', 'ArrowUp'], brake: ['KeyS'], left: ['KeyA'], right: ['KeyD'], handbrake: ['Space'], nitro: ['ShiftLeft'], camera: ['KeyC'], lookBack: ['KeyB'], reset: ['KeyR'], lights: ['KeyL'], map: ['KeyM'], pause: ['Escape'], diagnostics: ['F3'], interact: ['Enter'], shiftUp: ['KeyE'], shiftDown: ['KeyQ'], horn: ['KeyH'] });
+const keys = (): KeyBindings => ({ throttle: ['KeyW', 'ArrowUp'], brake: ['KeyS'], left: ['KeyA'], right: ['KeyD'], handbrake: ['Space'], nitro: ['ShiftLeft'], pulse: ['KeyV'], camera: ['KeyC'], lookBack: ['KeyB'], reset: ['KeyR'], lights: ['KeyL'], map: ['KeyM'], pause: ['Escape'], diagnostics: ['F3'], interact: ['Enter'], shiftUp: ['KeyE'], shiftDown: ['KeyQ'], horn: ['KeyH'] });
 
 describe('formato', () => {
   it('trunca el tiempo y acarrea los minutos', () => { expect(fmtTime(59.999)).toBe('0:59.99'); expect(fmtTime(60)).toBe('1:00.00'); expect(fmtTime(83.45, 1)).toBe('1:23.4'); expect(fmtTime(-3, 0)).toBe('0:00'); });

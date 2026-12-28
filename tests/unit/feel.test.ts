@@ -14,7 +14,7 @@ async function stop(id: string, prep: (c: C) => void): Promise<number> { const c
 
 describe('frenos', () => {
   it.each(ids)('%s: frena igual con el gas pisado y casi igual en curva', async (id) => {
-    const straight = await stop(id, (c) => { c.v.input.brake = 1; }); expect(straight).toBeLessThan(62);
+    const straight = await stop(id, (c) => { c.v.input.brake = 1; }); expect(straight).toBeLessThan(45);
     expect(await stop(id, (c) => { Object.assign(c.v.input, { brake: 1, throttle: 1 }); })).toBeLessThan(straight * 1.1);
     expect(await stop(id, (c) => { c.v.input.steer = 1; c.run(0.6); c.v.input.brake = 1; })).toBeLessThan(straight * 1.15);
     expect(await stop(id, (c) => { Object.assign(c.v.input, { steer: 1, throttle: 1, handbrake: true }); c.run(0.5); Object.assign(c.v.input, { throttle: 0, handbrake: false, brake: 1 }); })).toBeLessThan(straight * 1.15);

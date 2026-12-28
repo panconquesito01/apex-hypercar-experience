@@ -13,7 +13,7 @@ export const vehicles: VehicleInfo[] = [
   car('jesko-attack', 'Koenigsegg Jesko Attack', 2023, 560000, 4500, 1600, [0.91, 0.95, 0.97, 0.95]), car('jesko-absolut', 'Koenigsegg Jesko Absolut', 2021, 690000, 6000, 1600, [1, 0.94, 0.8, 0.88]),
 ];
 const DIST: [DistrictId, string, number, number][] = [['central', 'Centro Prisma', 0, 0], ['harbor', 'Puerto Salitre', -1500, 1300], ['heights', 'Las Alturas', 700, -1500], ['ridge', 'Sierra Quebrada', 2000, -1600], ['expressway', 'Anillo Expreso', 1700, 500], ['oceanfront', 'Costa Rápida', 300, 1650]];
-const KINDS: RaceKind[] = ['circuit', 'sprint', 'timetrial', 'elimination', 'speedtrap', 'drift', 'evasion'];
+const KINDS: RaceKind[] = ['circuit', 'sprint', 'timetrial', 'elimination', 'speedtrap', 'drift', 'evasion', 'drag', 'toll'];
 const RN = [['Vela Ortiz', 'Marea Alta'], ['Bruno Salas', 'Ceniza'], ['Iara Quispe', 'La Notaria'], ['Teo Barragán', 'Contrafuego'], ['Nadia Ferro', 'Sal Gruesa'], ['Ulises Pardo', 'Kilómetro Cero'], ['Cruz Medina', 'Persiana']];
 export const rivals: RivalInfo[] = RN.map(([name, alias], i) => ({ id: `r${i + 1}`, rank: i + 1, name: name!, alias: alias!, bio: 'Aprendió las curvas del puerto repartiendo hielo de madrugada. Frena tarde, sale limpio y nunca repite la misma línea dos veces.', specialty: KINDS[i]!, vehicle: vehicles[7 - i]!.id, paint: '#c4161c', skill: 0.9 - i * 0.08, aggression: 0.5, requiredReputation: (7 - i) * 450 - 450 }));
 const EN = ['Costa Rápida', 'Vuelta del Muelle', 'Túnel Norte', 'Última Salida', 'Radar de Medianoche', 'Horquilla Vieja', 'Sirena Larga', 'Circuito Prisma', 'Grúas y Neón', 'Bajada del Mirador', 'Anillo Completo', 'Lluvia en el Centro', 'Duelo: Persiana', 'Duelo: Kilómetro Cero'];
@@ -32,23 +32,23 @@ export function world(): WorldMapData {
   const coast: number[] = [];
   for (let x = -3000; x <= 3000; x += 100) coast.push(x, shore(x));
   coast.push(3000, 2700, -3000, 2700);
-  return { bounds: { minX: -3000, minZ: -2500, maxX: 3000, maxZ: 2700 }, roads, coast: new Float32Array(coast), districts: DIST.map(([id, name, x, z]) => ({ id, name, x, z })) };
+  return { bounds: { minX: -3000, minZ: -2500, maxX: 3000, maxZ: 2700 }, roads, blocks: Float32Array.from(Array.from({ length: 900 }, (_, i) => [((i * 73) % 60) * 55 - 1650, Math.floor(i / 15) * 45 - 1500, 0, 34, 28, i % 9 ? 0 : 1]).flat()), coast: new Float32Array(coast), districts: DIST.map(([id, name, x, z]) => ({ id, name, x, z })) };
 }
 export const settings = (): Settings => ({
   graphics: { preset: 'medium', renderScale: 0.9, dynamicResolution: true, maxFps: 60, antialias: 'fxaa', shadows: 2, reflections: 1, drawDistance: 1400, traffic: 0.6, vegetation: 0.6, particles: 0.7, motionBlur: 0.3, bloom: 0.4, ambientOcclusion: false, volumetrics: false, vehicleDetail: 1, anisotropy: 8 },
   audio: { master: 0.8, engine: 0.9, effects: 0.8, ambient: 0.6, ui: 0.7, music: 0.5 },
   gameplay: { units: 'kmh', difficulty: 'normal', tractionControl: true, abs: true, stability: 0.5, autoShift: true, cameraShake: 0.6, reducedMotion: false, highContrast: false, hudScale: 1, timeFlow: true },
-  keys: { throttle: ['KeyW', 'ArrowUp'], brake: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], handbrake: ['Space'], nitro: ['ShiftLeft'], camera: ['KeyC'], lookBack: ['KeyB'], reset: ['KeyR'], lights: ['KeyL'], map: ['KeyM'], pause: ['Escape', 'KeyP'], diagnostics: ['F3'], interact: ['Enter'], shiftUp: ['KeyE'], shiftDown: ['KeyQ'], horn: ['KeyH'] },
+  keys: { throttle: ['KeyW', 'ArrowUp'], brake: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], handbrake: ['Space'], nitro: ['ShiftLeft'], pulse: ['KeyX'], camera: ['KeyC'], lookBack: ['KeyB'], reset: ['KeyR'], lights: ['KeyL'], map: ['KeyM'], pause: ['Escape', 'KeyP'], diagnostics: ['F3'], interact: ['Enter'], shiftUp: ['KeyE'], shiftDown: ['KeyQ'], horn: ['KeyH'] },
   gamepad: { deadzone: 0.12, steerCurve: 1.6, vibration: 0.7 },
 });
 export const profile = (): Profile => ({
-  version: 1, vehicle: 'agera-rs', owned: ['ccx', 'agera-rs'], builds: { 'agera-rs': { ...DEFAULT_BUILD, paint: '#ffab17', upgrades: { engine: 2, transmission: 1, tires: 3, brakes: 0, suspension: 0, nitro: 1 } } }, credits: 48650, reputation: 1240, defeatedRivals: ['r7'],
+  version: 1, vehicle: 'agera-rs', owned: ['ccx', 'agera-rs'], builds: { 'agera-rs': { ...DEFAULT_BUILD, paint: '#ffab17', upgrades: { engine: 2, transmission: 1, tires: 3, brakes: 0, suspension: 0, nitro: 1 } } }, credits: 48650, reputation: 1240, defeatedRivals: ['r7'], heat: { 'agera-rs': 2.4 }, strikes: { ccx: 1 }, marks: { time: 140, infractions: 4, cost: 9000 }, tokens: { pardon: 1, release: 0 },
   completed: { e0: { best: 143.27, medal: 3, wins: 2 }, e1: { best: 88.4, medal: 2, wins: 1 }, e5: { best: 18450, medal: 1, wins: 1 }, e12: { best: 171.9, medal: 3, wins: 1 } },
   stats: { distance: 412600, topSpeed: 104.4, races: 23, wins: 14, pursuits: 9, escapes: 6, busts: 3, longestPursuit: 412, bounty: 38400, driftScore: 18450, playTime: 21340 },
 });
 
 export const race = (kind: RaceKind): RaceHud => ({
-  name: 'Vuelta del Muelle', kind, position: 3, racers: kind === 'drift' ? 1 : 6, lap: 2, laps: kind === 'circuit' ? 3 : 1, time: 83.4, remaining: 1840, timeLimit: kind === 'drift' ? 90 : 0, countdown: -1, score: 12400, targetScore: kind === 'drift' ? 20000 : 0,
+  name: 'Vuelta del Muelle', kind, position: 3, racers: kind === 'drift' ? 1 : 6, lap: 2, laps: kind === 'circuit' ? 3 : 1, time: 83.4, remaining: 1840, timeLimit: kind === 'drift' ? 90 : 0, countdown: -1, score: 12400, engineHeat: 0.3, shift: kind === 'drag' ? 'ready' : 'none', targetScore: kind === 'drift' ? 20000 : 0,
   standings: kind === 'drift' ? [] : [['Marea Alta', 46], ['Ceniza', 12], ['Tú', 0], ['La Notaria', -8], ['Kilómetro Cero', -31], ['Persiana', -120]].map(([n, g]) => ({ name: n as string, gap: g as number, isPlayer: n === 'Tú' })),
 });
 
@@ -59,7 +59,7 @@ export function mockApi(): GameApi {
   const set = useUi.setState, P = (): Profile => useUi.getState().profile!;
   const to = (n: string, patch: Partial<ReturnType<typeof useUi.getState>>) => (): void => { log(n); set(patch); };
   return {
-    startFreeRoam: to('startFreeRoam', { screen: 'driving' }), continueGame: to('continueGame', { screen: 'driving' }),
+    claimPrize: () => {}, releaseVehicle: () => true, releaseCost: () => 12000, startPursuit: () => {}, startFreeRoam: to('startFreeRoam', { screen: 'driving' }), continueGame: to('continueGame', { screen: 'driving' }),
     startEvent: (id) => { log('startEvent', id); hudFrame.race = race(events.find((e) => e.id === id)?.kind ?? 'sprint'); set({ screen: 'driving' }); },
     restartEvent: to('restartEvent', { screen: 'driving' }), abandonEvent: () => { log('abandonEvent'); hudFrame.race = null; set({ screen: 'driving' }); },
     enterGarage: to('enterGarage', { screen: 'garage' }), leaveGarage: to('leaveGarage', { screen: 'menu', previewVehicle: null }), toMenu: to('toMenu', { screen: 'menu' }), pause: to('pause', { screen: 'paused' }), resume: to('resume', { screen: 'driving' }),

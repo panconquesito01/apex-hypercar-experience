@@ -10,13 +10,13 @@ bindGameApi(mockApi());
 useUi.setState({
   screen, settings: s, profile: q.has('new') ? { ...profile(), owned: ['ccx'], vehicle: 'ccx', stats: { ...profile().stats, playTime: 0, distance: 0 } } : profile(), vehicles, events, rivals, map, mapOpen: q.has('map'), diagnosticsOpen: q.has('diag'), previewVehicle: q.get('car'),
   loading: { progress: Number(q.get('p') ?? 0.68), label: 'Preparando el Centro', error: q.has('error') ? 'La tarjeta gráfica no admite WebGL 2.' : null }, gpuWarning: q.has('warn') ? 'El navegador está usando la gráfica integrada. Elige «Alto rendimiento» en la configuración de gráficos de Windows.' : null,
-  result: { eventId: 'e1', name: 'Vuelta del Muelle', kind: 'circuit', position: q.has('lost') ? 4 : 1, racers: 6, time: 143.27, bestTime: 145.9, newRecord: !q.has('lost'), won: !q.has('lost'), medal: q.has('lost') ? 0 : 3, credits: 8100, reputation: 110, topSpeed: 97.2, score: 0, unlocked: q.has('lost') ? [] : ['one-1', 'e8'] },
-  bust: { fine: 5200, duration: 214, level: 4, bounty: 12600 },
+  result: { eventId: 'e1', name: 'Vuelta del Muelle', kind: 'circuit', position: q.has('lost') ? 4 : 1, racers: 6, time: 143.27, bestTime: 145.9, newRecord: !q.has('lost'), won: !q.has('lost'), medal: q.has('lost') ? 0 : 3, credits: 8100, reputation: 110, topSpeed: 97.2, score: 0, unlocked: q.has('lost') ? [] : ['one-1', 'e8'], prizes: q.has('fichas') ? [{ kind: 'part', label: 'Mejora gratis para tu auto' }, { kind: 'cash', label: 'Créditos', amount: 4500 }, { kind: 'cool', label: 'Alerta en cero para todos tus autos', taken: 'Todos tus autos quedaron limpios' }, { kind: 'car', label: 'El auto de Lince', hidden: true }, { kind: 'pardon', label: 'Ficha', hidden: true }, { kind: 'release', label: 'Ficha', hidden: true }] : null, picks: 1 },
+  bust: { strikes: 2, impounded: null, pardoned: false, fine: 5200, duration: 214, level: 4, bounty: 12600 },
 });
 if (q.has('race')) hudFrame.race = race(q.get('race') as RaceKind);
 if (hudFrame.race && q.has('count')) hudFrame.race.countdown = Number(q.get('count'));
 const chase = Number(q.get('chase') ?? 0);
-if (chase) hudFrame.pursuit = { level: chase, state: 'pursuit', evade: 0.35, bust: 0.62, units: 4, duration: 96, bounty: 7400 };
+if (chase) hudFrame.pursuit = { level: chase, state: 'pursuit', evade: 0.35, bust: 0.62, units: 4, duration: 96, bounty: 7400, backup: 24, taken: 3, evaded: 1, cost: 18500, infractions: 4, hidden: false };
 if (q.has('prompt')) hudFrame.prompt = 'ENTER — Iniciar Costa Rápida';
 hudFrame.clock = 21.6;
 hudFrame.route = new Float32Array([0, 240, 0, 420, 480, 420, 480, 980, 300, 1650]);

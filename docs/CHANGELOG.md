@@ -1,6 +1,12 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- Frenos más fuertes: de 200 km/h a cero en 50–77 m según el auto (antes 88 m en el CCX), con humo, marcas y chillido.
+- Persecuciones nuevas: refuerzos con cuenta regresiva, embestidores, helicóptero, escondites, estructuras derribables, faltas y costo. Se pueden provocar desde la pausa.
+- Pulso (tecla X, LB): cámara lenta con más peso y agarre.
+- Alerta por auto, incautación a la tercera captura, requisitos y fichas de los rivales, arrancones, peajes y tres ajustes nuevos.
+- Patrullas y camionetas de policía con modelos detallados, sirenas y ruedas que giran.
+- Minimapa circular y nítido, con manzanas, íconos, norte y un aro que muestra la persecución y el enfriamiento.
 - Cambiar de auto en el garaje ya no congela el juego: de unos 3,5 s a menos de 0,1 s. Los 29 autos comparten los mismos shaders, que se preparan en segundo plano al abrir el menú.
 - Los modelos quedan guardados en el navegador (Cache Storage) con la huella del archivo; al publicar un modelo nuevo se borra el anterior.
 - Reputación para comprar autos bajada a cerca de un tercio (máximo 2.300, antes 6.500). Los precios no cambian.

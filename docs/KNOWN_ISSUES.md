@@ -25,3 +25,5 @@
 | P2 | Multijugador sin probar entre dos equipos físicos ni con más de dos jugadores a la vez | NOT TESTED |
 | P3 | En línea cada equipo resuelve sus choques: dos jugadores pueden ver un golpe distinto. Sin protección contra trampas | Límite del diseño |
 | P3 | Por red local (http) el navegador no permite mando ni el motor de audio principal: se usa teclado y un sonido más simple | Límite del navegador |
+| P3 | Helicóptero, embestidores, cámara lenta y estructuras existen solo en un jugador | Límite del diseño |
+| P2 | Dificultad de los requisitos de rivales, refuerzos y tiempos de peaje ajustada con la IA, sin jugadores reales | NOT TESTED |

@@ -65,7 +65,10 @@ function cleanBuild(v) {
 			brakes: num(t.brakes, -1, 1, 0),
 			drift: num(t.drift, -1, 1, 0),
 			suspension: num(t.suspension, -1, 1, 0),
-			gearing: num(t.gearing, -1, 1, 0)
+			gearing: num(t.gearing, -1, 1, 0),
+			aero: num(t.aero, -1, 1, 0),
+			nitro: num(t.nitro, -1, 1, 0),
+			turbo: num(t.turbo, -1, 1, 0)
 		}
 	};
 }

@@ -26,10 +26,12 @@ export const Hud = memo(function Hud() {
       <section className="h-pursuit" data-h="pursuit" aria-label="Persecución policial">
         <div className="h-alert"><span data-h="pstate" /><div className="lamps">{[1, 2, 3, 4, 5].map((n) => <i key={n} data-h="lamp" />)}</div></div>
         <div className="h-meters">
-          <div className="m-evade"><span>Escape</span><div className="bar"><i data-h="evade" /></div></div>
+          <div className="m-evade"><span data-h="evlabel">Escape</span><div className="bar"><i data-h="evade" /></div></div>
           <div className="m-bust" data-h="bustbox"><span>Captura</span><div className="bar"><i data-h="bust" /></div></div>
         </div>
+        <p className="h-backup" data-h="backupbox"><span>Refuerzos en <b data-h="backup" /></span></p>
         <p><span>Patrullas <b data-h="units" /></span><span><b data-h="dur" /></span><span>Botín <b data-h="bounty" /></span></p>
+        <p className="h-tally"><span>Fuera <b data-h="taken" /></span><span>Perdidas <b data-h="evaded" /></span><span>Faltas <b data-h="faults" /></span><span>Costo <b data-h="cost" /></span></p>
       </section>
 
       <div className="h-count" data-h="count" aria-live="assertive"><div className="lamps">{[1, 2, 3].map((n) => <i key={n} data-h="clamp" />)}</div><b data-h="countn" /></div>
@@ -42,15 +44,17 @@ export const Hud = memo(function Hud() {
         <div className="h-place"><span data-h="district" /><b data-h="clock" /></div>
       </section>
 
-      <section className="h-cluster" aria-label="Velocidad, revoluciones, marcha y nitro">
+      <section className="h-cluster" aria-label="Velocidad, revoluciones, marcha, nitro y pulso">
         <canvas data-h="tach" />
         <div className="h-main">
           <div className="h-gear"><b data-h="gear" /></div>
           <div className="h-tell"><span data-h="hand">Freno</span><span data-h="drift">Derrape</span></div>
           <div className="h-speed"><b data-h="digit" /><b data-h="digit" /><b data-h="digit" /><small data-h="unit" /></div>
         </div>
+        <div className="h-drag gone" data-h="dragbox"><b data-h="shift" /><div className="bar"><i data-h="eheat" /></div></div>
         <div className="h-boost"><i data-h="boost" /></div>
         <div className="h-nitro" data-h="nitrobox"><span>Nitro</span><div className="bar"><i data-h="nitro" /></div></div>
+        <div className="h-nitro h-pulse" data-h="pulsebox"><span>Pulso</span><div className="bar"><i data-h="pulse" /></div></div>
       </section>
     </div>
   );

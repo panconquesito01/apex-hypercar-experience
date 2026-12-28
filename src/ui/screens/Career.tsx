@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import type { DistrictId, EventInfo, RaceKind, RivalInfo } from '@/shared/contracts';
 import { Btn, H_BACK, H_MOVE, H_OK, Lock, Page, Stepper, cx } from '../components';
 import { fmtCredits, fmtDec, fmtInt, fmtTime } from '../format';
-import { DISTRICT, KIND, KIND_CODE, MEDAL, WEATHER, eventGate, rivalGate, rivalState } from '../labels';
+import { checks, demandsMet } from '@/gameplay/progression/league';
+import { DISTRICT, MARK, KIND, KIND_CODE, MEDAL, WEATHER, eventGate, rivalGate, rivalState } from '../labels';
 import { game, useUi } from '../store';
 
 const best = (e: EventInfo, v: number): string => (e.kind === 'drift' || e.kind === 'speedtrap' ? fmtInt(v) : fmtTime(v));
@@ -29,7 +30,7 @@ export function Career({ onBack }: { onBack: () => void }) {
             const st = rivalState(r, profile, events);
             return (
               <li key={r.id}><button type="button" className={cx('tower-row', `is-${st}`, rival?.id === r.id && 'is-active')} data-autofocus={r.id === next?.id || undefined} onClick={() => setSel({ type: 'rival', id: r.id })}>
-                <b>{r.rank}</b><span>{r.alias}</span><small>{st === 'defeated' ? 'Vencido' : st === 'locked' ? <><Lock /> {fmtInt(rivalGate(r, events))}</> : 'Desafiable'}</small>
+                <b>{r.rank}</b><span>{r.alias}</span><small>{st === 'defeated' ? 'Vencido' : st === 'locked' ? <><Lock /> {fmtInt(rivalGate(r, events))}</> : st === 'pending' ? 'Con requisitos' : 'Desafiable'}</small>
               </button></li>
             );
           })}
@@ -65,12 +66,15 @@ export function Career({ onBack }: { onBack: () => void }) {
 function Board({ rival, event, rep, gate, place, car }: { rival?: RivalInfo; event?: EventInfo; rep: number; gate: number; place: string; car?: string }) {
   const done = useUi((s) => (event ? s.profile?.completed[event.id] : undefined));
   if (!rival && !event) return <aside className="board"><p className="empty">Elige un rival o un evento.</p></aside>;
+  const profile = useUi((s) => s.profile), foe = rival?.id ?? event?.rivalId ?? null, list = foe && profile ? checks(foe, profile) : [], ready = !foe || !profile || demandsMet(foe, profile), beaten = !!foe && !!profile?.defeatedRivals.includes(foe);
+  const show = (id: keyof typeof MARK, v: number): string => (MARK[id].f === 's' ? fmtTime(v, 0) : fmtInt(v));
   const locked = rep < gate;
   return (
     <aside className="board" aria-label="Detalle" aria-live="polite">
       {rival && <header><b className="rank">{rival.rank}</b><div><h2>{rival.alias}</h2><p>{rival.name}</p></div></header>}
       {rival && <p className="bio">{rival.bio}</p>}
       {rival && <dl className="slats two"><div><dt>Especialidad</dt><dd>{KIND[rival.specialty]}</dd></div><div><dt>Conduce</dt><dd>{car ?? 'Vehículo desconocido'}</dd></div></dl>}
+      {list.length > 0 && !beaten && <ul className="demands" aria-label="Requisitos del rival">{list.map((c) => <li key={c.id} className={c.ok ? 'ok' : undefined}><span>{c.ok ? '✓ ' : ''}{MARK[c.id].t}</span><b>{show(c.id, Math.min(c.have, c.need))} / {show(c.id, c.need)}</b></li>)}</ul>}
       {event && <><h3 className={rival ? 'sub' : 'main'}>{event.name}</h3><p className="bio">{event.description}</p>
         <dl className="slats">
           <div><dt>Tipo</dt><dd>{KIND[event.kind]}</dd></div>
@@ -82,8 +86,8 @@ function Board({ rival, event, rep, gate, place, car }: { rival?: RivalInfo; eve
           {done && <div><dt>Tu marca</dt><dd>{best(event, done.best)}</dd></div>}
         </dl></>}
       <div className="board-go">
-        {locked ? <p>Te faltan {fmtInt(gate - rep)} puntos de reputación.</p> : !event && <p>Este rival todavía no tiene un evento asignado.</p>}
-        <Btn kind="primary" locked={locked || !event} onClick={() => { if (event) game().startEvent(event.id); }}>{rival ? 'Desafiar' : 'Iniciar evento'}</Btn>
+        {locked ? <p>Te faltan {fmtInt(gate - rep)} puntos de reputación.</p> : event && !ready ? <p>Cumple los requisitos de arriba. Las persecuciones cuentan solo si escapas.</p> : !event && <p>Este rival todavía no tiene un evento asignado.</p>}
+        <Btn kind="primary" locked={locked || !event || !ready} onClick={() => { if (event) game().startEvent(event.id); }}>{rival ? 'Desafiar' : 'Iniciar evento'}</Btn>
       </div>
     </aside>
   );

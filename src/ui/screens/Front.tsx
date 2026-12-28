@@ -69,7 +69,7 @@ const WEATHERS = (Object.keys(WEATHER) as WeatherKind[]).map((v) => ({ v, t: WEA
 export function Paused() {
   // La simulación está detenida (salvo en línea): basta con leer el fotograma una vez al montar.
   const [race] = useState(() => (hudFrame.race ? { name: hudFrame.race.name, kind: hudFrame.race.kind } : null));
-  const [place] = useState(() => hudFrame.district);
+  const [place] = useState(() => hudFrame.district), [chased] = useState(() => hudFrame.pursuit.state !== 'none');
   const [hour, setHour] = useState(() => Math.round(hudFrame.clock * 2) / 2 % 24);
   const [weather, setWeather] = useState<WeatherKind | ''>('');
   const [ask, setAsk] = useState<'abandon' | 'menu' | null>(null);
@@ -88,6 +88,7 @@ export function Paused() {
           {!online && race && <button type="button" className="menu-row" onClick={() => game().restartEvent()}><span>Reiniciar evento</span></button>}
           {!online && race && <button type="button" className="menu-row" onClick={() => setAsk('abandon')}><span>Abandonar evento</span></button>}
           <button type="button" className="menu-row" onClick={() => openSub('map')}><span>Mapa</span></button>
+          {!online && !race && !chased && <button type="button" className="menu-row" onClick={() => game().startPursuit()}><span>Provocar persecución</span></button>}
           {!online && !race && <button type="button" className="menu-row" onClick={() => openSub('career')}><span>Modo carrera</span></button>}
           {!online && !race && <button type="button" className="menu-row" onClick={() => { garageEntry.tab = 'apariencia'; game().enterGarage(); }}><span>Garaje</span></button>}
           <button type="button" className="menu-row" onClick={() => openSub('settings')}><span>Configuración</span></button>

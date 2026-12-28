@@ -1,3 +1,4 @@
+import { impounded } from '@/gameplay/progression/league';
 import { useEffect, useState } from 'react';
 import type { CarSetup, GameApi, Profile, UpgradeId, VehicleBuild, VehicleInfo } from '@/shared/contracts';
 import { Btn, H_BACK, H_MOVE, H_OK, H_TABS, Hints, Lock, Slider, Stepper, Swatches, Tabs, Wallet, cx } from '../components';
@@ -37,7 +38,7 @@ export function Garage() {
       </section>
 
       <div className="g-stage">
-        <div className="g-name"><h2>{car.name}</h2><p>{vehicleLoading ? 'Cargando modelo…' : owned ? (profile.vehicle === car.id ? 'En uso' : 'En tu garaje') : 'Vista previa'}</p></div>
+        <div className="g-name"><h2>{car.name}</h2><p>{vehicleLoading ? 'Cargando modelo…' : owned ? (profile.vehicle === car.id ? 'En uso' : 'En tu garaje') : 'Vista previa'}</p>{owned && <Heat id={car.id} p={profile} />}</div>
         <div className="g-tools">
           <div role="radiogroup" aria-label="Cámara" className="seg">
             {FOCUS.map((f) => <button key={f.id} type="button" role="radio" aria-checked={focus === f.id} onClick={() => { setFocus(f.id); game().garageFocus(f.id); }}><span>{f.label}</span></button>)}
@@ -70,11 +71,18 @@ function CarRow({ v, p, active, auto }: { v: VehicleInfo; p: Profile; active: bo
   return (
     <button type="button" className={cx('car-row', active && 'is-active')} aria-current={active || undefined} data-autofocus={auto || undefined} onPointerEnter={() => game().peekVehicle(v.id)} onFocus={() => game().peekVehicle(v.id)} onClick={() => game().selectVehicle(v.id)}>
       <b>{v.name}</b><small>{v.year}</small>
-      <span className={cx('car-state', owned && 'own')}>{p.vehicle === v.id ? 'En uso' : owned ? 'Tuyo' : locked ? <><Lock /> {fmtInt(v.requiredReputation)} REP</> : fmtCredits(v.price)}</span>
+      <span className={cx('car-state', owned && 'own')}>{impounded(p, v.id) ? 'Incautado' : p.vehicle === v.id ? 'En uso' : owned ? 'Tuyo' : locked ? <><Lock /> {fmtInt(v.requiredReputation)} REP</> : fmtCredits(v.price)}</span>
     </button>
   );
 }
 
+/** Alerta y capturas del auto; si está incautado, cómo recuperarlo. */
+function Heat({ id, p }: { id: string; p: Profile }) {
+  const h = p.heat[id] ?? 0, s = p.strikes[id] ?? 0, cost = game().releaseCost(id), free = p.tokens.release > 0;
+  if (impounded(p, id)) return <div className="g-heat"><span className="red">Incautado por la policía</span><Btn snd="none" locked={!free && p.credits < cost} onClick={() => snd(game().releaseVehicle(id) ? 'purchase' : 'error')}>{free ? 'Recuperar con ficha' : `Recuperar por ${fmtCredits(cost)}`}</Btn></div>;
+  if (h < 0.1 && !s) return null;
+  return <div className="g-heat">{h >= 0.1 && <span className="lamps" role="img" aria-label={`Alerta ${Math.round(h)} de 5`}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= Math.round(h) ? 'on' : ''} />)}</span>}{h >= 0.1 && <small>Otro color o correr con otro auto la baja</small>}{s > 0 && <small className="red">{s} de 3 capturas</small>}</div>;
+}
 const RATINGS: { id: keyof VehicleInfo['ratings']; t: string }[] = [{ id: 'speed', t: 'Velocidad' }, { id: 'acceleration', t: 'Aceleración' }, { id: 'handling', t: 'Manejo' }, { id: 'braking', t: 'Frenado' }, { id: 'drift', t: 'Derrape' }];
 function Sheet({ v }: { v: VehicleInfo }) {
   const imperial = useUi((s) => s.settings?.gameplay.units === 'mph');
@@ -156,6 +164,9 @@ const SETUP: { id: keyof CarSetup; t: string; lo: string; hi: string; hint: stri
   { id: 'drift', t: 'Derrape', lo: 'Corto', hi: 'Amplio', hint: 'Amplio abre más el ángulo y pierde más velocidad' },
   { id: 'suspension', t: 'Suspensión', lo: 'Blanda', hi: 'Firme', hint: 'Los extremos restan un poco de agarre' },
   { id: 'gearing', t: 'Marchas', lo: 'Cortas', hi: 'Largas', hint: 'Cortas empujan más a media velocidad; largas corren más' },
+  { id: 'aero', t: 'Aerodinámica', lo: 'Baja carga', hi: 'Alta carga', hint: 'Alta carga pega más el auto en curva rápida y resta punta' },
+  { id: 'nitro', t: 'Nitro', lo: 'Largo', hi: 'Fuerte', hint: 'Fuerte empuja más y se acaba antes' },
+  { id: 'turbo', t: 'Turbo', lo: 'Abajo', hi: 'Arriba', hint: 'Abajo sale mejor de las curvas; arriba rinde más cerca de la zona roja' },
 ];
 function Setup({ id, build }: { id: string; build: VehicleBuild }) {
   const s = build.setup, set = (patch: Partial<CarSetup>): void => game().setBuild(id, { setup: { ...s, ...patch } }), stock = SETUP.every((q) => s[q.id] === 0);
@@ -163,7 +174,7 @@ function Setup({ id, build }: { id: string; build: VehicleBuild }) {
     <>
       <p className="fine">Se guardan solo para este auto. En salas con rendimiento igualado no cuentan.</p>
       {SETUP.map((q) => <div className="tune" key={q.id}><Slider label={q.t} value={s[q.id]} min={-1} max={1} step={0.1} format={(v) => (v === 0 ? 'De fábrica' : `${v > 0 ? q.hi : q.lo} ${Math.round(Math.abs(v) * 100)} %`)} onChange={(v) => set({ [q.id]: v })} /><p className="fine">{q.hint}.</p></div>)}
-      <Btn locked={stock} onClick={() => set({ steering: 0, brakes: 0, drift: 0, suspension: 0, gearing: 0 })}>Volver a los de fábrica</Btn>
+      <Btn locked={stock} onClick={() => set({ steering: 0, brakes: 0, drift: 0, suspension: 0, gearing: 0, aero: 0, nitro: 0, turbo: 0 })}>Volver a los de fábrica</Btn>
     </>
   );
 }

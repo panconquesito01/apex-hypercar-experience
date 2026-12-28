@@ -26,6 +26,8 @@ export class PhysicsWorld {
   heedGates(b: RAPIER.RigidBody): void { b.collider(0).setCollisionGroups(groups(GROUP.Car, GROUP.Car | GROUP.Static | GROUP.Gate)); }
   remove(b: RAPIER.RigidBody): void { this.world.removeRigidBody(b); }
   addStatic(key: number, data: Float32Array, x: number, z: number): void { this.sets.set(key, { data, x, z, body: null, count: 0 }); }
+  /** Distancia en planta al obstáculo fijo más cercano (también postes y mobiliario). */
+  clearance(x: number, z: number): number { let m = 1e9; for (const s of this.sets.values()) { if (Math.abs(s.x - x) > 140 || Math.abs(s.z - z) > 140) continue; const d = s.data; for (let i = 0; i < d.length; i += 8) { const dx = x - d[i]!, dz = z - d[i + 2]!; if (dx * dx + dz * dz > 10000) continue; const a = d[i + 6]!, c = Math.cos(a), n = Math.sin(a), u = Math.max(0, Math.abs(dx * c - dz * n) - d[i + 3]!), v = Math.max(0, Math.abs(dx * n + dz * c) - d[i + 5]!); m = Math.min(m, Math.hypot(u, v)); } } return m; }
   removeStatic(key: number): void { const s = this.sets.get(key); if (s?.body) this.world.removeRigidBody(s.body); this.sets.delete(key); }
   /** Activa colliders solo cerca de los vehículos dinámicos. */
   focus(points: readonly { x: number; z: number }[]): void {

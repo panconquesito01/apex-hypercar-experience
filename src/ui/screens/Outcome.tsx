@@ -1,7 +1,7 @@
 /** Resultados, captura y estadísticas. */
 import { Btn, H_BACK, H_MOVE, H_OK, Hints, Page, cx } from '../components';
 import { fmtCredits, fmtDistance, fmtDuration, fmtInt, fmtTime, speedUnit, toSpeed, type Units } from '../format';
-import { KIND, MEDAL } from '../labels';
+import { KIND, MARK, MEDAL } from '../labels';
 import { useBack } from '../nav';
 import { garageEntry, openSub } from '../route';
 import { game, useUi } from '../store';
@@ -31,6 +31,7 @@ export function Results() {
         {r.newRecord && <p className="r-record">Nuevo récord personal</p>}
         <dl className="r-gain"><div><dt>Créditos</dt><dd>+{fmtInt(r.credits)}</dd></div><div><dt>Reputación</dt><dd>+{fmtInt(r.reputation)}</dd></div></dl>
         {r.unlocked.length > 0 && <div className="r-unlock"><h2>Desbloqueaste</h2><ul>{r.unlocked.map((u) => <li key={u}>{name(u)}</li>)}</ul></div>}
+        {r.prizes && <section className="r-prizes" aria-label="Fichas del rival"><h2>{r.picks > 0 ? `Elige ${r.picks} ${r.picks === 1 ? 'ficha' : 'fichas'} de tu rival` : 'Fichas elegidas'}</h2><ul>{r.prizes.map((c, i) => <li key={i}><button type="button" data-snd="none" className={cx(c.hidden && 'shut', c.taken && 'won')} disabled={!!c.taken || r.picks <= 0} onClick={() => game().claimPrize(i)}>{c.taken ?? (c.hidden ? 'Ficha tapada' : c.amount ? `${fmtInt(c.amount)} créditos` : c.label)}</button></li>)}</ul></section>}
         <div className="actions"><Btn kind="primary" auto onClick={go}>Continuar</Btn><Btn onClick={() => game().restartEvent()}>Repetir</Btn><Btn onClick={() => openSub('career')}>Otro evento</Btn><Btn onClick={() => game().toMenu()}>Menú</Btn></div>
       </div>
       <Hints items={[H_MOVE, H_OK, { ...H_BACK, t: 'Continuar' }]} />
@@ -50,9 +51,11 @@ export function Busted() {
           <div><dt>Nivel de alerta</dt><dd><span className="lamps" role="img" aria-label={`${b.level} de 5`}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= b.level ? 'on' : ''} />)}</span></dd></div>
           <div><dt>Duración</dt><dd>{fmtTime(b.duration, 0)}</dd></div>
           <div><dt>Botín perdido</dt><dd>{fmtInt(b.bounty)}</dd></div>
-          <div><dt>Multa</dt><dd className="red">−{fmtCredits(b.fine)}</dd></div>
+          <div><dt>Multa</dt><dd className={b.pardoned ? undefined : 'red'}>{b.pardoned ? 'Perdonada con ficha' : `−${fmtCredits(b.fine)}`}</dd></div>
+          <div><dt>Capturas de este auto</dt><dd className={b.impounded ? 'red' : undefined}>{b.impounded ? 'Incautado' : `${b.strikes} de 3`}</dd></div>
           {credits !== undefined && <div><dt>Te quedan</dt><dd>{fmtCredits(credits)}</dd></div>}
         </dl>}
+        {b?.impounded && <p className="bio">A la tercera captura el auto queda incautado. Puedes recuperarlo en el garaje.</p>}
         <div className="actions"><Btn kind="primary" auto onClick={go}>Volver a la calle</Btn><Btn onClick={() => { garageEntry.tab = 'apariencia'; game().enterGarage(); }}>Garaje</Btn><Btn onClick={() => game().toMenu()}>Menú</Btn></div>
       </div>
       <Hints items={[H_MOVE, H_OK]} />
@@ -73,6 +76,7 @@ export function Stats({ onBack }: { onBack: () => void }) {
       <section className="st-lead"><dl><div><dt>Velocidad máxima</dt><dd>{fmtInt(toSpeed(s.topSpeed, u))}<small>{speedUnit(u)}</small></dd></div><div><dt>Distancia total</dt><dd>{fmtDistance(s.distance, u)}</dd></div></dl></section>
       <section><h2>Carreras</h2><dl className="slats"><D t="Disputadas" v={fmtInt(s.races)} /><D t="Ganadas" v={fmtInt(s.wins)} /><D t="Efectividad" v={s.races ? `${Math.round((s.wins / s.races) * 100)} %` : '—'} /><D t="Rivales vencidos" v={`${profile.defeatedRivals.length} de ${rivals.length}`} /><D t="Mejor derrape" v={fmtInt(s.driftScore)} /><D t="Vehículos" v={`${profile.owned.length} de ${vehicles.length}`} /></dl></section>
       <section><h2>Policía</h2><dl className="slats"><D t="Persecuciones" v={fmtInt(s.pursuits)} /><D t="Escapes" v={fmtInt(s.escapes)} /><D t="Capturas" v={fmtInt(s.busts)} /><D t="Persecución más larga" v={fmtTime(s.longestPursuit, 0)} /><D t="Botín acumulado" v={fmtInt(s.bounty)} /></dl></section>
+      <section><h2>Marcas en una persecución</h2><dl className="slats">{(['bounty', 'cost', 'time', 'taken', 'paint', 'blocks', 'spikes', 'breakers', 'infractions'] as const).map((k) => <D key={k} t={MARK[k].t} v={MARK[k].f === 's' ? fmtTime(profile.marks[k] ?? 0, 0) : fmtInt(profile.marks[k] ?? 0)} />)}</dl></section>
       <section className="st-rec"><h2>Récords<span className="medals"><i className="m3">{medals[3]} oro</i><i className="m2">{medals[2]} plata</i><i className="m1">{medals[1]} bronce</i></span></h2>
         {records.length ? <ul>{records.map((e) => { const c = profile.completed[e.id]!; return <li key={e.id}><span>{e.name}</span><small>{KIND[e.kind]}</small><b>{e.kind === 'drift' || e.kind === 'speedtrap' ? fmtInt(c.best) : fmtTime(c.best)}</b><em className={`medal m${c.medal}`}>{MEDAL[c.medal]}</em></li>; })}</ul>
           : <p className="empty">Termina un evento para registrar tu primera marca.</p>}

@@ -8,7 +8,7 @@ import { Minimap } from './minimap';
 import { BarSlot, ClassSlot, NumSlot, StrSlot } from './slots';
 
 export const ROWS = 8, TAGS = 7;
-const STATE: Record<PursuitHud['state'], string> = { none: '', pursuit: 'Persecución', searching: 'Te están buscando', cooldown: 'Zona despejada' };
+const STATE: Record<PursuitHud['state'], string> = { none: '', pursuit: 'Persecución', searching: 'Enfriamiento: escóndete', cooldown: 'Zona despejada' };
 const GEAR = ['R', 'N', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
 const digit = (n: number): string => String(n);
 const isScored = (k: RaceKind): boolean => k === 'drift' || k === 'speedtrap';
@@ -24,6 +24,7 @@ export function startHud(root: HTMLElement): () => void {
   const digits = all('digit').map((e) => ({ n: new NumSlot(e, digit), dim: new ClassSlot(e, 'dim') }));
   const unit = new StrSlot(q('unit')), gear = new StrSlot(q('gear')), gearHot = new ClassSlot(q('gear'), 'hot');
   const nitro = new BarSlot(q('nitro')), nitroOn = new ClassSlot(q('nitrobox'), 'on'), boost = new BarSlot(q('boost')), hand = new ClassSlot(q('hand'), 'on'), drift = new ClassSlot(q('drift'), 'on');
+  const pulse = new BarSlot(q('pulse')), pulseOn = new ClassSlot(q('pulsebox'), 'on'), dragBox = new ClassSlot(q('dragbox'), 'gone'), shift = new StrSlot(q('shift')), shiftGo = new ClassSlot(q('shift'), 'go'), shiftLate = new ClassSlot(q('shift'), 'late'), eheat = new BarSlot(q('eheat'));
   const district = new StrSlot(q('district')), clock = new NumSlot(q('clock'), (m) => fmtClock(m / 60));
   const promptBox = new ClassSlot(q('prompt'), 'show'), promptKey = new StrSlot(q('pkey')), promptText = new StrSlot(q('ptext')), promptHasKey = new ClassSlot(q('pkey'), 'gone');
   let promptRaw: string | null = null;
@@ -41,7 +42,7 @@ export function startHud(root: HTMLElement): () => void {
 
   const count = new ClassSlot(q('count'), 'show'), countN = new NumSlot(q('countn'), (n) => (n > 0 ? String(n) : '¡YA!')), countGo = new ClassSlot(q('count'), 'go'), countLamps = all('clamp').map((e) => new ClassSlot(e, 'on'));
   const chase = new ClassSlot(q('pursuit'), 'show'), chaseState = new StrSlot(q('pstate')), chaseLamps = all('lamp').map((e) => new ClassSlot(e, 'on')), calm = new ClassSlot(q('pursuit'), 'calm');
-  const evade = new BarSlot(q('evade')), bust = new BarSlot(q('bust')), bustHot = new ClassSlot(q('bustbox'), 'hot'), unitsN = new NumSlot(q('units'), digit), dur = new NumSlot(q('dur'), (n) => fmtTime(n, 0)), bounty = new NumSlot(q('bounty'), fmtInt);
+  const evade = new BarSlot(q('evade')), bust = new BarSlot(q('bust')), bustHot = new ClassSlot(q('bustbox'), 'hot'), unitsN = new NumSlot(q('units'), digit), dur = new NumSlot(q('dur'), (n) => fmtTime(n, 0)), bounty = new NumSlot(q('bounty'), fmtInt), evLabel = new StrSlot(q('evlabel')), backupBox = new ClassSlot(q('backupbox'), 'gone'), backup = new NumSlot(q('backup'), (n) => `${n} s`), taken = new NumSlot(q('taken'), digit), evaded = new NumSlot(q('evaded'), digit), faults = new NumSlot(q('faults'), digit), cost = new NumSlot(q('cost'), fmtInt);
   const announce = q('announce'), announceText = q('announcetext');
 
   const tags = all('tag').map((e) => ({ e, show: new ClassSlot(e, 'show'), n: new StrSlot(e.children[0] as HTMLElement), d: new NumSlot(e.children[1] as HTMLElement, dist) }));
@@ -65,7 +66,8 @@ export function startHud(root: HTMLElement): () => void {
     const limiter = t.rpm >= t.maxRpm * 0.96;
     tach.draw(t.rpm, t.maxRpm, t.nitroActive, limiter);
     gear.set(GEAR[t.gear + 1] ?? 'N'); gearHot.set(limiter);
-    nitro.set(t.nitro); nitroOn.set(t.nitroActive); boost.set(t.boost); hand.set(t.handbrake); drift.set(t.drifting);
+    nitro.set(t.nitro); nitroOn.set(t.nitroActive); boost.set(t.boost); hand.set(t.handbrake); drift.set(t.drifting); pulse.set(t.pulse); pulseOn.set(t.pulseOn);
+    const drag = r?.kind === 'drag'; dragBox.set(!drag); if (r && drag) { shift.set(r.shift === 'ready' ? (r.countdown > 0 ? 'Mantén ahí' : 'Cambia ya') : r.shift === 'late' ? (r.countdown > 0 ? 'Muy alto' : 'Pasado') : r.shift === 'perfect' ? '¡Perfecto!' : 'Motor'); shiftGo.set(r.shift === 'ready' || r.shift === 'perfect'); shiftLate.set(r.shift === 'late'); eheat.set(r.engineHeat); }
 
     // Carrera
     raceOn.set(r !== null);
@@ -89,7 +91,7 @@ export function startHud(root: HTMLElement): () => void {
     const chased = p.level > 0 && p.state !== 'none';
     chase.set(chased);
     if (chased) {
-      chaseState.set(STATE[p.state]); calm.set(p.state === 'cooldown');
+      chaseState.set(p.hidden ? 'Escondido' : STATE[p.state]); evLabel.set(p.state === 'searching' ? 'Enfriamiento' : 'Escape'); backupBox.set(p.backup <= 0); backup.set(Math.ceil(p.backup)); taken.set(p.taken); evaded.set(p.evaded); faults.set(p.infractions); cost.set(Math.round(p.cost / 100) * 100); calm.set(p.state === 'cooldown');
       for (let i = 0; i < chaseLamps.length; i++) chaseLamps[i]!.set(i < p.level);
       evade.set(p.evade); bust.set(p.bust); bustHot.set(p.bust > 0.55);
       unitsN.set(p.units); dur.set(Math.floor(p.duration)); bounty.set(Math.round(p.bounty / 10) * 10);

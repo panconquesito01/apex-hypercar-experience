@@ -85,6 +85,13 @@ const RECIPES: Readonly<Record<SoundName, Recipe>> = {
     return (t, dt) => { const n = r() * 2 - 1; return f(n, 500 + 2500 * t, 3000 + 6000 * Math.min(1, t * 3)) * env(t, 0.05, 0.28) * 1.4 + o(42 + 70 * Math.exp(-t / 0.08), dt) * env(t, 0.004, 0.2) + g(n, 60, 420) * env(t, 0.01, 0.25) * 1.6; };
   } },
   nitroEnd: { length: 0.35, peak: 0.35, build: (sr, r) => { const f = band(sr); return (t) => f(r() * 2 - 1, 600, 5000 * Math.exp(-t / 0.12) + 700) * env(t, 0.008, 0.08); } },
+  rotor: { length: 0.5, peak: 0.6, build: (sr, r) => { const f = band(sr), g = band(sr); return (t) => { const beat = Math.exp(-((t * 16) % 1) * 5), n = r() * 2 - 1; return (f(n, 40, 260) * 2.4 + g(n, 400, 1500) * 0.35) * beat * Math.min(1, t / 0.02) * Math.min(1, (0.5 - t) / 0.03); }; } },
+  collapse: { length: 2.4, peak: 0.95, build: (sr, r) => {
+    const f = band(sr), g = band(sr), o = osc(); let hit = 0, next = 0;
+    return (t, dt) => { if (t >= next) { hit = t; next = t + 0.05 + 0.13 * r(); } const n = r() * 2 - 1; return Math.tanh(f(n, 40, 420) * env(t - 0.85, 0.01, 0.5) * 3.2 + o(46, dt) * env(t - 0.85, 0.004, 0.35) * 1.2 + g(n, 900, 5200) * env(t - hit, 0.001, 0.035) * Math.min(1, t * 1.6) * Math.exp(-Math.max(0, t - 1) / 0.5) * 1.1); };
+  } },
+  pulseIn: { length: 0.9, peak: 0.6, build: (sr, r) => { const f = band(sr), o = osc(); return (t, dt) => o(150 * Math.exp(-t / 0.22) + 38, dt) * env(t, 0.006, 0.3) + f(r() * 2 - 1, 200, 5200 * Math.exp(-t / 0.2) + 250) * env(t, 0.01, 0.22) * 0.8; } },
+  pulseOut: { length: 0.55, peak: 0.45, build: (sr, r) => { const f = band(sr), o = osc(); return (t, dt) => o(45 + 190 * t, dt) * env(t, 0.12, 0.12) * 0.7 + f(r() * 2 - 1, 250, 500 + 6500 * t) * env(t, 0.2, 0.1) * 0.8; } },
   checkpoint: { length: 0.7, peak: 0.5, build: () => bell([76, 83], 0.075, 0.18) },
   win: { length: 2.6, peak: 0.7, build: (sr) => {
     const notes = [64, 67, 71, 76, 79, 83], tops = bell(notes, 0.11, 0.7), saws = [52, 59, 64, 68, 71].map((m) => ({ o: osc('saw'), hz: midiToHz(m) })), f = band(sr);

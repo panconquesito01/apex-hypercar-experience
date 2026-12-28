@@ -10,7 +10,7 @@ import { TrafficAudio } from './traffic';
 
 type BusName = 'engine' | 'effects' | 'ambient' | 'ui';
 const BUS: Readonly<Record<OneShot, BusName>> = {
-  impact: 'effects', scrape: 'effects', shift: 'engine', blowoff: 'engine', nitroStart: 'effects', horn: 'effects', thunder: 'ambient',
+  impact: 'effects', scrape: 'effects', shift: 'engine', blowoff: 'engine', nitroStart: 'effects', horn: 'effects', rotor: 'effects', collapse: 'effects', pulseIn: 'effects', pulseOut: 'effects', thunder: 'ambient',
   checkpoint: 'ui', win: 'ui', lose: 'ui', busted: 'ui', hover: 'ui', select: 'ui', back: 'ui', error: 'ui', purchase: 'ui', countdown: 'ui', go: 'ui',
 };
 /** Intervalo mínimo entre repeticiones (s): evita ráfagas y dobles disparos juego + detección automática. */
@@ -150,7 +150,7 @@ export class ApexAudioEngine implements IAudioEngine {
     if (this.idleTime > 1.2) { g.player.update(step, frame, false); this.syncEvents(t.gear, t.nitroActive); return; } // mundo en silencio: no gastar CPU
 
     this.ear.x = finite(L.x); this.ear.y = finite(L.y); this.ear.z = finite(L.z); this.ear.fx = finite(L.fx); this.ear.fz = finite(L.fz, 1);
-    g.cabin.set(frame.interior ? 1500 : 19000); g.body.set(frame.interior ? 3.5 : 0);
+    const slow = clamp(frame.slow, 0, 1); g.cabin.set((frame.interior ? 1500 : 19000) * (1 - 0.92 * slow) + 200 * slow); g.body.set(frame.interior ? 3.5 : 0);
     const tunnel = clamp(frame.tunnel, 0, 1);
     g.reverb.set(tunnel * 1.6);
     // La convolución solo se conecta cuando hay túnel; la entrada se corta con la salida ya en silencio.

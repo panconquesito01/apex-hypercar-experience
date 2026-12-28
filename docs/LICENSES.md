@@ -1,7 +1,7 @@
 # Licencias
 
 ## Vehículos
-Autor: Ddiaz Design (https://sketchfab.com/ddiaz-design), según los metadatos de cada GLB.
+Autor: Ddiaz Design (https://sketchfab.com/ddiaz-design), según los metadatos de cada GLB, salvo donde se indica otro. Las dos patrullas se simplificaron y sus texturas se unieron en un atlas.
 
 | Modelo | Licencia declarada |
 |---|---|
@@ -13,6 +13,8 @@ Autor: Ddiaz Design (https://sketchfab.com/ddiaz-design), según los metadatos d
 | [2023 Koenigsegg Jesko Attack](https://sketchfab.com/3d-models/2023-koenigsegg-jesko-attack-18240b21b4d747c7b7e86a404c3a195a) | CC-BY-NC-SA-4.0 |
 | [2014 Koenigsegg One-1](https://sketchfab.com/3d-models/2014-koenigsegg-one-1-d21c0d3ee5094938889a26d7215b91e5) | CC-BY-NC-SA-4.0 |
 | [2015 Koenigsegg Regera](https://sketchfab.com/3d-models/2015-koenigsegg-regera-da2a656bf0714c1caac0863786764729) | CC-BY-4.0 |
+| [Police car](https://sketchfab.com/3d-models/police-car-9166b13b6ae341f4bfc093edb71d74f4), de Mateusz Woliński | CC-BY-4.0 |
+| [Police car SUV](https://sketchfab.com/3d-models/police-car-suv-3c00056ec42b4552804fe5f4e5af768f), de k26_k29 | CC-BY-4.0 |
 | [2015 BMW i8](https://sketchfab.com/3d-models/2015-bmw-i8-16a133ad9a0644e6a6ed834fdab962e8) | CC-BY-NC-SA-4.0 |
 | [1979 BMW M1](https://sketchfab.com/3d-models/1979-bmw-m1-381d36aaa42e4a3a88502971f385334f) | CC-BY-NC-SA-4.0 |
 | [1990 BMW E30 M3 Sport Evolution](https://sketchfab.com/3d-models/1990-bmw-e30-m3-sport-evolution-ab2574c2d1414062bedc6a5457443757) | CC-BY-NC-SA-4.0 |

@@ -2,14 +2,14 @@
 import type { MapBlip, WorldMapData } from '@/shared/contracts';
 
 type RoadCls = WorldMapData['roads'][number]['cls'];
-export const COL = { ink: '#0c0f12', land: '#15191c', sea: '#0c2230', shore: '#2f5a6e', amber: '#ffb224', red: '#ff3b30', paint: '#f3efe4', police: '#6cb0ff' } as const;
+export const COL = { ink: '#0c0f12', land: '#1b2226', sea: '#10303f', shore: '#4f8ba0', block: '#313c43', lot: '#232c31', green: '#3ddc84', amber: '#ffb224', red: '#ff3b30', paint: '#f3efe4', police: '#6cb0ff' } as const;
 const ROAD: Record<RoadCls, { color: string; min: number; detail: number }> = {
-  alley: { color: '#3b4246', min: 0.8, detail: 0.12 }, street: { color: '#59615f', min: 1.1, detail: 0.05 }, ramp: { color: '#8d8a7b', min: 1.2, detail: 0.05 },
-  mountain: { color: '#8f8c78', min: 1.8, detail: 0 }, coastal: { color: '#b3ad98', min: 2, detail: 0 }, avenue: { color: '#9a998e', min: 2, detail: 0 }, highway: { color: '#dcd6c4', min: 3, detail: 0 },
+  alley: { color: '#56636a', min: 0.8, detail: 0.12 }, street: { color: '#7d8a90', min: 1.4, detail: 0.05 }, ramp: { color: '#d9a441', min: 1.6, detail: 0.05 },
+  mountain: { color: '#b9b49c', min: 2, detail: 0 }, coastal: { color: '#e4dfce', min: 2.4, detail: 0 }, avenue: { color: '#dcdfdd', min: 2.4, detail: 0 }, highway: { color: '#f0b64a', min: 3.4, detail: 0 },
 };
 const ORDER = Object.keys(ROAD) as RoadCls[];
 
-export interface MapPaths { sea: Path2D; roads: { cls: RoadCls; path: Path2D; width: number }[] }
+export interface MapPaths { sea: Path2D; built: Path2D; lots: Path2D; roads: { cls: RoadCls; path: Path2D; width: number }[] }
 const pathCache = new WeakMap<WorldMapData, MapPaths>();
 
 function trace(path: Path2D, p: Float32Array): void {
@@ -21,6 +21,11 @@ export function mapPaths(map: WorldMapData): MapPaths {
   const sea = new Path2D();
   trace(sea, map.coast);
   sea.closePath();
+  const built = new Path2D(), lots = new Path2D(), B = map.blocks;
+  for (let i = 0; i + 5 < B.length; i += 6) {
+    const x = B[i]!, z = B[i + 1]!, c = Math.cos(B[i + 2]!), n = Math.sin(B[i + 2]!), w = B[i + 3]! / 2, d = B[i + 4]! / 2, p = B[i + 5] ? lots : built;
+    [[-w, -d], [w, -d], [w, d], [-w, d]].forEach(([u, v], k) => (k ? p.lineTo : p.moveTo).call(p, x + u! * c + v! * n, z - u! * n + v! * c)); p.closePath();
+  }
   const roads = ORDER.flatMap((cls) => {
     const list = map.roads.filter((r) => r.cls === cls);
     if (!list.length) return [];
@@ -29,7 +34,7 @@ export function mapPaths(map: WorldMapData): MapPaths {
     for (const r of list) { trace(path, r.points); width += r.width; }
     return [{ cls, path, width: width / list.length }];
   });
-  const out = { sea, roads };
+  const out = { sea, built, lots, roads };
   pathCache.set(map, out);
   return out;
 }
@@ -39,6 +44,7 @@ export function paintBase(ctx: CanvasRenderingContext2D, map: WorldMapData, scal
   const p = mapPaths(map);
   ctx.fillStyle = COL.sea; ctx.fill(p.sea);
   ctx.strokeStyle = COL.shore; ctx.lineWidth = 2 / scale; ctx.stroke(p.sea);
+  if (scale > 0.18) { ctx.fillStyle = COL.lot; ctx.fill(p.lots); ctx.fillStyle = COL.block; ctx.fill(p.built); }
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   for (const casing of [true, false]) for (const r of p.roads) {
     const st = ROAD[r.cls];
@@ -48,26 +54,6 @@ export function paintBase(ctx: CanvasRenderingContext2D, map: WorldMapData, scal
     ctx.strokeStyle = casing ? COL.ink : st.color;
     ctx.stroke(r.path);
   }
-}
-
-export interface Bitmap { canvas: HTMLCanvasElement; scale: number; x0: number; z0: number }
-const bitmapCache = new WeakMap<WorldMapData, Bitmap>();
-const PAD = 60, MAX_SIDE = 3072;
-/** Mapa vial prerenderizado una sola vez; el minimapa solo lo rota y recorta. */
-export function mapBitmap(map: WorldMapData): Bitmap {
-  const hit = bitmapCache.get(map);
-  if (hit) return hit;
-  const b = map.bounds, w = b.maxX - b.minX + PAD * 2, h = b.maxZ - b.minZ + PAD * 2;
-  const scale = Math.min(0.8, MAX_SIDE / Math.max(w, h));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.ceil(w * scale); canvas.height = Math.ceil(h * scale);
-  const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = COL.land; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.setTransform(scale, 0, 0, scale, (PAD - b.minX) * scale, (PAD - b.minZ) * scale);
-  paintBase(ctx, map, scale, 1.25);
-  const out = { canvas, scale, x0: b.minX - PAD, z0: b.minZ - PAD };
-  bitmapCache.set(map, out);
-  return out;
 }
 
 export function strokeRoute(ctx: CanvasRenderingContext2D, r: Float32Array, k: number, ox: number, oy: number): void {
@@ -83,14 +69,16 @@ export function drawArrow(ctx: CanvasRenderingContext2D, x: number, y: number, a
   ctx.lineWidth = s * 0.34; ctx.strokeStyle = COL.ink; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
 }
 export function drawBlip(ctx: CanvasRenderingContext2D, kind: MapBlip['kind'], x: number, y: number, s: number, flash: boolean): void {
-  ctx.lineWidth = s * 0.4; ctx.strokeStyle = COL.ink;
-  ctx.beginPath();
-  if (kind === 'police') { ctx.rect(x - s * 0.8, y - s * 0.8, s * 1.6, s * 1.6); ctx.fillStyle = flash ? COL.red : COL.police; }
-  else if (kind === 'rival') { ctx.arc(x, y, s * 0.85, 0, 6.2832); ctx.fillStyle = COL.paint; }
-  else if (kind === 'player') { ctx.arc(x, y, s, 0, 6.2832); ctx.fillStyle = '#63d891'; }
-  else if (kind === 'checkpoint') { ctx.arc(x, y, s, 0, 6.2832); ctx.fillStyle = COL.amber; }
-  else if (kind === 'garage') { ctx.moveTo(x - s, y + s * 0.9); ctx.lineTo(x - s, y - s * 0.2); ctx.lineTo(x, y - s); ctx.lineTo(x + s, y - s * 0.2); ctx.lineTo(x + s, y + s * 0.9); ctx.closePath(); ctx.fillStyle = COL.paint; }
-  else { ctx.moveTo(x, y - s * 1.1); ctx.lineTo(x + s * 1.1, y); ctx.lineTo(x, y + s * 1.1); ctx.lineTo(x - s * 1.1, y); ctx.closePath(); ctx.fillStyle = COL.amber; }
-  ctx.stroke(); ctx.fill();
+  const badge = (fill: string, r = 1.25): void => { ctx.beginPath(); ctx.arc(x, y, s * r, 0, 6.2832); ctx.lineWidth = s * 0.5; ctx.strokeStyle = COL.ink; ctx.stroke(); ctx.fillStyle = fill; ctx.fill(); ctx.beginPath(); }, glyph = (color: string = COL.ink): void => { ctx.fillStyle = color; ctx.fill(); };
+  ctx.lineJoin = ctx.lineCap = 'round';
+  if (kind === 'police') { badge(flash ? COL.red : COL.police, 0.95); ctx.arc(x, y, s * 0.34, 0, 6.2832); glyph('#fff'); }
+  else if (kind === 'heli') { badge(flash ? COL.red : COL.police, 1.3); ctx.lineWidth = s * 0.34; ctx.strokeStyle = '#fff'; ctx.moveTo(x - s * 0.7, y - s * 0.7); ctx.lineTo(x + s * 0.7, y + s * 0.7); ctx.moveTo(x + s * 0.7, y - s * 0.7); ctx.lineTo(x - s * 0.7, y + s * 0.7); ctx.stroke(); }
+  else if (kind === 'rival') badge(COL.paint, 0.85);
+  else if (kind === 'player') badge('#63d891', 0.95);
+  else if (kind === 'checkpoint') { badge(COL.amber, 1.15); ctx.arc(x, y, s * 0.45, 0, 6.2832); glyph(); }
+  else if (kind === 'breaker') { ctx.beginPath(); ctx.moveTo(x, y - s * 1.3); ctx.lineTo(x + s * 1.25, y + s * 0.9); ctx.lineTo(x - s * 1.25, y + s * 0.9); ctx.closePath(); ctx.lineWidth = s * 0.5; ctx.strokeStyle = COL.ink; ctx.stroke(); ctx.fillStyle = COL.red; ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(x - s * 0.15, y - s * 0.5, s * 0.3, s * 0.75); ctx.fillRect(x - s * 0.15, y + s * 0.4, s * 0.3, s * 0.28); }
+  else if (kind === 'hideout') { badge(COL.green); ctx.font = `800 ${s * 1.7}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = COL.ink; ctx.fillText('P', x, y + s * 0.1); }
+  else if (kind === 'garage') { badge(COL.paint); ctx.moveTo(x - s * 0.7, y + s * 0.6); ctx.lineTo(x - s * 0.7, y - s * 0.1); ctx.lineTo(x, y - s * 0.7); ctx.lineTo(x + s * 0.7, y - s * 0.1); ctx.lineTo(x + s * 0.7, y + s * 0.6); ctx.closePath(); glyph(); }
+  else { badge(COL.amber); ctx.lineWidth = s * 0.24; ctx.strokeStyle = COL.ink; ctx.moveTo(x - s * 0.45, y + s * 0.75); ctx.lineTo(x - s * 0.45, y - s * 0.7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - s * 0.45, y - s * 0.7); ctx.lineTo(x + s * 0.75, y - s * 0.3); ctx.lineTo(x - s * 0.45, y + s * 0.12); ctx.closePath(); glyph(); }
 }
 export const playerAngle = (heading: number): number => Math.PI - heading;
