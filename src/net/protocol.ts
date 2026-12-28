@@ -1,0 +1,48 @@
+/** Mensajes entre el juego y el servidor de salas. Lo comparten ambos lados: sin dependencias de navegador ni de Node. */
+import type { VehicleBuild, WeatherKind } from '@/shared/contracts';
+
+export const PROTOCOL = 1, WS_PATH = '/__apex/salas', MAX_PLAYERS = 8, SEND_MS = 50, NAME_MAX = 16, CHAT_MAX = 120;
+export type RoomPhase = 'lobby' | 'loading' | 'race' | 'roam';
+export interface RoomConfig { mode: 'roam' | 'race'; event: string; hour: number; weather: WeatherKind; equal: boolean; collisions: boolean; open: boolean }
+export interface Member { id: number; name: string; vehicle: string; build: VehicleBuild; ready: boolean; host: boolean; where: 'room' | 'loading' | 'track' }
+/** time null = no terminó. */
+export interface RaceRow { id: number; name: string; vehicle: string; time: number | null }
+export interface RoomState { code: string; phase: RoomPhase; members: Member[]; config: RoomConfig; results: RaceRow[] }
+export interface RoomSummary { code: string; host: string; players: number; phase: RoomPhase; mode: RoomConfig['mode']; event: string }
+
+export type ClientMsg =
+  | { t: 'hello'; v: number; name: string; vehicle: string; build: VehicleBuild }
+  | { t: 'list' } | { t: 'create' } | { t: 'join'; code: string } | { t: 'leave' }
+  | { t: 'ready'; on: boolean } | { t: 'car'; vehicle: string; build: VehicleBuild } | { t: 'config'; patch: Partial<RoomConfig> } | { t: 'kick'; id: number } | { t: 'chat'; text: string }
+  | { t: 'start' } | { t: 'enter' } | { t: 'loaded' } | { t: 'finish'; time: number } | { t: 'back' } | { t: 'end' }
+  | { t: 's'; s: number[] } | { t: 'ping'; at: number };
+export type ServerMsg =
+  | { t: 'welcome'; id: number; urls: string[] } | { t: 'rooms'; rooms: RoomSummary[] } | { t: 'room'; room: RoomState } | { t: 'out'; reason: string } | { t: 'error'; text: string }
+  | { t: 'launch'; grid: number[] } | { t: 'go' } | { t: 'end'; reason: string } | { t: 'chat'; from: string; text: string } | { t: 's'; id: number; s: number[] } | { t: 'pong'; at: number };
+
+/** Estado de un auto en un arreglo plano: es lo que más se repite. */
+export const enum S { T, X, Y, Z, QX, QY, QZ, QW, VX, VY, VZ, Steer, Rpm, Flags, Progress, Length }
+export const enum F { Brake = 1, Nitro = 2, Lights = 4 }
+export const validState = (v: unknown): v is number[] => Array.isArray(v) && v.length === S.Length && v.every((n) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 1e10);
+
+const WEATHERS: readonly WeatherKind[] = ['clear', 'cloudy', 'rain', 'storm', 'fog'];
+export const defaultConfig = (): RoomConfig => ({ mode: 'race', event: 'vuelta-meridian', hour: 17, weather: 'clear', equal: true, collisions: true, open: true });
+const text = (v: unknown, max: number): string => (typeof v === 'string' ? v.replace(/[\p{C}<>]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '');
+export const cleanName = (v: unknown): string => text(v, NAME_MAX) || 'Piloto';
+export const cleanChat = (v: unknown): string => text(v, CHAT_MAX);
+export const cleanCode = (v: unknown): string => (typeof v === 'string' ? v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5) : '');
+export function mergeConfig(c: RoomConfig, p: unknown): RoomConfig {
+  const q = (p && typeof p === 'object' ? p : {}) as Record<string, unknown>, out = { ...c };
+  if (q.mode === 'roam' || q.mode === 'race') out.mode = q.mode;
+  if (typeof q.event === 'string' && /^[a-z0-9-]{1,40}$/.test(q.event)) out.event = q.event;
+  if (typeof q.hour === 'number' && q.hour >= 0 && q.hour < 24) out.hour = q.hour;
+  if (WEATHERS.includes(q.weather as WeatherKind)) out.weather = q.weather as WeatherKind;
+  for (const k of ['equal', 'collisions', 'open'] as const) if (typeof q[k] === 'boolean') out[k] = q[k];
+  return out;
+}
+/** El identificador del auto se vuelve a comprobar en cada cliente contra su propio catálogo. */
+export function cleanBuild(v: unknown): VehicleBuild {
+  const b = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>, u = (b.upgrades && typeof b.upgrades === 'object' ? b.upgrades : {}) as Record<string, unknown>;
+  const hex = (x: unknown, d: string): string => (typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x) ? x : d), num = (x: unknown, a: number, z: number, d: number): number => (typeof x === 'number' && Number.isFinite(x) ? Math.min(z, Math.max(a, x)) : d), lv = (x: unknown): 0 | 1 | 2 | 3 => Math.floor(num(x, 0, 3, 0)) as 0 | 1 | 2 | 3;
+  return { paint: hex(b.paint, '#8d9196'), finish: (['gloss', 'metallic', 'matte', 'satin'] as const).find((f) => f === b.finish) ?? 'gloss', clearcoat: num(b.clearcoat, 0, 1, 1), rims: hex(b.rims, '#2a2c2e'), calipers: hex(b.calipers, '#ffb224'), rideHeight: num(b.rideHeight, -1, 1, 0), upgrades: { engine: lv(u.engine), transmission: lv(u.transmission), tires: lv(u.tires), brakes: lv(u.brakes), suspension: lv(u.suspension), nitro: lv(u.nitro) } };
+}

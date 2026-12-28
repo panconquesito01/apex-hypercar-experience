@@ -9,6 +9,7 @@ import { Credits, Loading, Menu, Paused } from './screens/Front';
 import { Garage } from './screens/Garage';
 import { MapView } from './screens/MapView';
 import { Busted, Results, Stats } from './screens/Outcome';
+import { Online } from './screens/Online';
 import { Settings } from './screens/Settings';
 import { useUi } from './store';
 
@@ -26,6 +27,7 @@ function View({ screen }: { screen: Screen }) {
     case 'paused': return <Paused />;
     case 'results': return <Results />;
     case 'busted': return <Busted />;
+    case 'online': return <Online />;
   }
 }
 

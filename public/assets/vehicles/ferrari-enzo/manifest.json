@@ -1,0 +1,245 @@
+{
+ "id": "ferrari-enzo",
+ "pipelineKey": "dab07a8c5e633cdc77f752037985206ba3cc1e9131350b7934c719ebe8831e5b",
+ "sourceFile": "2002_ferrari_enzo.glb",
+ "sourceSha256": "da794de90046ab53151afb0d43571eda54cbe3a88d9f19e08979302a77ab1349",
+ "sourceBytes": 19442028,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2002-ferrari-enzo-9e790860a49d4594a6eef87cab190bba",
+  "title": "2002 Ferrari Enzo"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 243606,
+ "sourceDrawCalls": 988,
+ "dimensions": {
+  "length": 4.698,
+  "width": 2.235,
+  "height": 1.141,
+  "wheelbase": 2.652,
+  "trackFront": 1.683,
+  "trackRear": 1.667,
+  "boundsMin": [
+   -1.117,
+   0,
+   -2.118
+  ],
+  "boundsMax": [
+   1.117,
+   1.141,
+   2.58
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8416,
+    0.3309,
+    1.326
+   ],
+   "radius": 0.3269,
+   "width": 0.2765
+  },
+  "FR": {
+   "position": [
+    -0.8416,
+    0.3309,
+    1.326
+   ],
+   "radius": 0.3269,
+   "width": 0.2765
+  },
+  "RL": {
+   "position": [
+    0.8333,
+    0.3618,
+    -1.326
+   ],
+   "radius": 0.3618,
+   "width": 0.377
+  },
+  "RR": {
+   "position": [
+    -0.8333,
+    0.3618,
+    -1.3263
+   ],
+   "radius": 0.3618,
+   "width": 0.377
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.434,
+ "cockpitCamera": [
+  0.34,
+  0.916,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.811,
+    0.515,
+    1.867
+   ],
+   [
+    -0.811,
+    0.515,
+    1.867
+   ]
+  ],
+  "tail": [
+   [
+    0.769,
+    0.795,
+    -1.886
+   ],
+   [
+    -0.768,
+    0.795,
+    -1.886
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 28304,
+   "materials": [
+    "Ferrari_Enzo_2002_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 4016,
+   "materials": [
+    "Ferrari_Enzo_2002_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 12140,
+   "materials": [
+    "Ferrari_Enzo_2002_CallipersCalliperA_Zone_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 5108,
+   "materials": [
+    "Ferrari_Enzo_2002BadgeA_Material",
+    "Ferrari_Enzo_2002Grille1A_Material",
+    "Ferrari_Enzo_2002Grille2A_Material",
+    "Ferrari_Enzo_2002Grille3A_Material",
+    "Ferrari_Enzo_2002Grille4A_Material",
+    "Ferrari_Enzo_2002Grille5A_Material",
+    "Ferrari_Enzo_2002Grille6A_Material",
+    "Ferrari_Enzo_2002Grille7A_Material",
+    "Ferrari_Enzo_2002Grille8A_Material",
+    "Ferrari_Enzo_2002ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 33588,
+   "materials": [
+    "Ferrari_Enzo_2002Base_Material",
+    "Ferrari_Enzo_2002Coloured_Material",
+    "phong1"
+   ]
+  },
+  "carbon": {
+   "triangles": 28462,
+   "materials": [
+    "Ferrari_Enzo_2002Carbon2_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 56367,
+   "materials": [
+    "Ferrari_Enzo_2002EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 41333,
+   "materials": [
+    "Ferrari_Enzo_2002InteriorTillingColourZoneA_Material",
+    "Ferrari_Enzo_2002InteriorTillingA_Material",
+    "Ferrari_Enzo_2002InteriorA_Material",
+    "Ferrari_Enzo_2002SeatBelt_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 5470,
+   "materials": [
+    "Ferrari_Enzo_2002LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 880,
+   "materials": [
+    "Ferrari_Enzo_2002LightA_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 24185,
+   "materials": [
+    "Ferrari_Enzo_2002Paint_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 2791,
+   "materials": [
+    "Ferrari_Enzo_2002Window_Material"
+   ]
+  },
+  "glassLight": {
+   "triangles": 962,
+   "materials": [
+    "Orange_Glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3112316,
+   "triangles": 243606,
+   "drawCalls": 36,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1370608,
+   "triangles": 71463,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0458
+  },
+  {
+   "id": "lod2",
+   "bytes": 456456,
+   "triangles": 23103,
+   "drawCalls": 28,
+   "maxErrorMeters": 0.155
+  },
+  {
+   "id": "lod3",
+   "bytes": 78128,
+   "triangles": 5659,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.4711
+  }
+ ]
+}

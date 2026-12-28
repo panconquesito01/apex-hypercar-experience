@@ -1,0 +1,248 @@
+{
+ "id": "bmw-m1",
+ "pipelineKey": "c3896dc53b0e26cf81bebc6398b12ebda972243e2ab74f7b08b202f0a918d02a",
+ "sourceFile": "1979_bmw_m1.glb",
+ "sourceSha256": "a2c1f424efbc5037d8e64a0c1cbf4252b62166c525e6bc34274bb5ce90e5f400",
+ "sourceBytes": 19191348,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1979-bmw-m1-381d36aaa42e4a3a88502971f385334f",
+  "title": "1979 BMW M1"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 348775,
+ "sourceDrawCalls": 36,
+ "dimensions": {
+  "length": 4.354,
+  "width": 2.016,
+  "height": 1.236,
+  "wheelbase": 2.567,
+  "trackFront": 1.561,
+  "trackRear": 1.541,
+  "boundsMin": [
+   -1.01,
+   0,
+   -2.07
+  ],
+  "boundsMax": [
+   1.006,
+   1.236,
+   2.284
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7807,
+    0.3158,
+    1.2835
+   ],
+   "radius": 0.3154,
+   "width": 0.2322
+  },
+  "FR": {
+   "position": [
+    -0.7807,
+    0.3158,
+    1.2835
+   ],
+   "radius": 0.3154,
+   "width": 0.2322
+  },
+  "RL": {
+   "position": [
+    0.7707,
+    0.3301,
+    -1.2835
+   ],
+   "radius": 0.3301,
+   "width": 0.2863
+  },
+  "RR": {
+   "position": [
+    -0.7707,
+    0.3301,
+    -1.2835
+   ],
+   "radius": 0.3301,
+   "width": 0.2863
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.47,
+ "cockpitCamera": [
+  0.34,
+  0.917,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.606,
+    0.466,
+    2.14
+   ],
+   [
+    -0.606,
+    0.466,
+    2.14
+   ]
+  ],
+  "tail": [
+   [
+    0.583,
+    0.716,
+    -1.973
+   ],
+   [
+    -0.583,
+    0.716,
+    -1.973
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 3624,
+   "materials": [
+    "M1BMW_M1_1985_CallipersCalliperA_Zone_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 5842,
+   "materials": [
+    "M1BMW_M1_1985_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 38104,
+   "materials": [
+    "M1BMW_M1_1985_Wheel1A_3D_3DWheel1A_Material1",
+    "M1BMW_M1_1985Coloured_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 12292,
+   "materials": [
+    "M1BMW_M1_1985BadgeA_Material1",
+    "M1BMW_M1_1985GrilleNoAlpha1A_Material1",
+    "M1BMW_M1_1985GrilleNoAlpha2A_Material1",
+    "M1BMW_M1_1985GrilleNoAlpha3A_Material1",
+    "M1BMW_M1_1985GrilleNoAlpha4A_Material1",
+    "M1BMW_M1_1985GrilleNoAlpha5A_Material1",
+    "M1BMW_M1_1985GrilleNoAlpha6A_Material1",
+    "M1BMW_M1_1985GrilleNoAlpha7A_Material1",
+    "M1BMW_M1_1985GrilleNoAlpha8A_Material1",
+    "M1BMW_M1_1985GrilleNoAlpha9A_Material1",
+    "M1BMW_M1_1985ManufacturerPlateA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 67144,
+   "materials": [
+    "M1BMW_M1_1985Base_Material1",
+    "M1BMW_M1_1985Coloured_Material1",
+    "M1BMW_M1_1985TexturedA_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 68879,
+   "materials": [
+    "M1BMW_M1_1985EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 108024,
+   "materials": [
+    "M1BMW_M1_1985InteriorTillingA_Material1",
+    "M1BMW_M1_1985InteriorA_Material1",
+    "Color_Int",
+    "emissBMW_M1_1985InteriorA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2098,
+   "materials": [
+    "M1BMW_M1_1985LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3758,
+   "materials": [
+    "M1BMW_M1_1985LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 33678,
+   "materials": [
+    "M1BMW_M1_1985Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 986,
+   "materials": [
+    "M1BMW_M1_1985Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3760,
+   "materials": [
+    "light_glass",
+    "orange__glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 586,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3614240,
+   "triangles": 257829,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.0036
+  },
+  {
+   "id": "lod1",
+   "bytes": 1595052,
+   "triangles": 65794,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.0705
+  },
+  {
+   "id": "lod2",
+   "bytes": 545768,
+   "triangles": 25289,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.2492
+  },
+  {
+   "id": "lod3",
+   "bytes": 71908,
+   "triangles": 6149,
+   "drawCalls": 13,
+   "maxErrorMeters": 1.3661
+  }
+ ]
+}

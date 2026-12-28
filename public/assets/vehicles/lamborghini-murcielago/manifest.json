@@ -1,0 +1,239 @@
+{
+ "id": "lamborghini-murcielago",
+ "pipelineKey": "b40d72062a0aebf2f13605790f401eafa08d158fcf4e1814b3b6db866d2bac1a",
+ "sourceFile": "2010_lamborghini_murcielago_lp670-4_superveloce.glb",
+ "sourceSha256": "5cff071e5464e42b431d76a9130247c2660eaccdae86c1ff901f33c22ea338eb",
+ "sourceBytes": 10247244,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2010-lamborghini-murcielago-lp670-4-superveloce-4d95ec9f7cff4763a893ab5d18d84063",
+  "title": "2010 Lamborghini Murcielago LP670-4 SuperVeloce"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 158951,
+ "sourceDrawCalls": 851,
+ "dimensions": {
+  "length": 4.732,
+  "width": 2.22,
+  "height": 1.129,
+  "wheelbase": 2.677,
+  "trackFront": 1.631,
+  "trackRear": 1.694,
+  "boundsMin": [
+   -1.11,
+   0,
+   -2.298
+  ],
+  "boundsMax": [
+   1.11,
+   1.129,
+   2.434
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8155,
+    0.3145,
+    1.3386
+   ],
+   "radius": 0.3145,
+   "width": 0.2743
+  },
+  "FR": {
+   "position": [
+    -0.8155,
+    0.3145,
+    1.3386
+   ],
+   "radius": 0.3145,
+   "width": 0.2743
+  },
+  "RL": {
+   "position": [
+    0.8469,
+    0.3292,
+    -1.3386
+   ],
+   "radius": 0.3283,
+   "width": 0.3583
+  },
+  "RR": {
+   "position": [
+    -0.8469,
+    0.3292,
+    -1.3386
+   ],
+   "radius": 0.3283,
+   "width": 0.3583
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.429,
+ "cockpitCamera": [
+  0.34,
+  0.89,
+  0.048
+ ],
+ "lights": {
+  "head": [
+   [
+    0.66,
+    0.556,
+    1.894
+   ],
+   [
+    -0.66,
+    0.556,
+    1.894
+   ]
+  ],
+  "tail": [
+   [
+    0.619,
+    0.754,
+    -2.005
+   ],
+   [
+    -0.621,
+    0.753,
+    -2.005
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 1260,
+   "materials": [
+    "cCalliperBadge_Front_RSG1",
+    "cCalliperBody_Front_RSG1",
+    "Lamborghini_MurcielagoSVRewardRecycled_2009CalliperGloss_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 24242,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009_Wheel1A_3D__cd8d196"
+   ]
+  },
+  "tire": {
+   "triangles": 3338,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009_Wheel1A_3D__cd8d196"
+   ]
+  },
+  "trim": {
+   "triangles": 22490,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009Base_Material1",
+    "MLamborghini_MurcielagoSVRewardRecycled_2009Coloured_Material1",
+    "MLamborghini_MurcielagoSVRewardRecycled_2009Manufacturer_8899535",
+    "black_paint"
+   ]
+  },
+  "detail": {
+   "triangles": 1772,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009Grille1A_Material1",
+    "MLamborghini_MurcielagoSVRewardRecycled_2009Grille3A_Material1",
+    "MLamborghini_MurcielagoSVRewardRecycled_2009BadgeA_Material1",
+    "MLamborghini_MurcielagoSVRewardRecycled_2009Grille4A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 40872,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009InteriorA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 6234,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8010,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009LightA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 1802,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 500,
+   "materials": [
+    "phong1"
+   ]
+  },
+  "carbon": {
+   "triangles": 19661,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009Carbon2_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 14970,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009EngineA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 13800,
+   "materials": [
+    "MLamborghini_MurcielagoSVRewardRecycled_2009Paint_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2076112,
+   "triangles": 158951,
+   "drawCalls": 34,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1221892,
+   "triangles": 69138,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0163
+  },
+  {
+   "id": "lod2",
+   "bytes": 488852,
+   "triangles": 23053,
+   "drawCalls": 32,
+   "maxErrorMeters": 0.1021
+  },
+  {
+   "id": "lod3",
+   "bytes": 79504,
+   "triangles": 5809,
+   "drawCalls": 13,
+   "maxErrorMeters": 1.4495
+  }
+ ]
+}

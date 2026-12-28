@@ -10,10 +10,14 @@ async function shoot(p: Page, name: string, tol = 0.09): Promise<void> {
   const b = await sharp(ref).removeAlpha().raw().toBuffer(); let s = 0; const d = Buffer.alloc(small.length); for (let i = 0; i < small.length; i++) { const e = Math.abs(small[i]! - b[i]!); s += e; d[i] = Math.min(255, e * 4); } const k = s / small.length / 255; if (k > tol) await sharp(d, { raw: { width: 320, height: 180, channels: 3 } }).png().toFile(`${DIFF}/${name}.png`); expect(k, `${name} difiere de la referencia`).toBeLessThan(tol);
 }
 const CARS = ['ccx', 'agera-rs', 'one-1', 'regera', 'cc850', 'gemera', 'jesko-attack', 'jesko-absolut'];
-test('menú, garaje y los ocho vehículos por dentro y por fuera', async ({ game: p }) => {
+test('menú, garaje y los Koenigsegg por dentro y por fuera', async ({ game: p }) => {
   test.setTimeout(180_000); // 26 capturas: con el equipo ocupado rozaba los 90 s
   await p.evaluate(() => { window.__apex.game.showroom.focus = 'orbit'; }); await p.waitForTimeout(1500); await shoot(p, 'menu'); await p.evaluate(() => window.__apex.game.enterGarage()); await p.waitForTimeout(1200); await shoot(p, 'garaje');
   await p.evaluate(() => { document.getElementById('ui')!.style.visibility = 'hidden'; }); for (const id of CARS) { await p.evaluate((q) => window.__apex.game.selectVehicle(q), id); await p.waitForFunction((q) => window.__apex.game.showId === q && !window.__apex.ui.getState().vehicleLoading, id); for (const [f, n] of [['front', 'frente'], ['rear', 'trasera'], ['interior', 'interior']] as const) { await p.evaluate((q) => window.__apex.game.garageFocus(q), f); await p.waitForTimeout(1500); await shoot(p, `${id}-${n}`, 0.07); } }
+});
+test('los veinte autos de otras marcas', async ({ game: p }) => {
+  test.setTimeout(180_000); await p.evaluate(() => { window.__apex.game.enterGarage(); document.getElementById('ui')!.style.visibility = 'hidden'; }); const ids = await p.evaluate(() => window.__apex.ui.getState().vehicles.filter((v: { brand: string }) => v.brand !== 'Koenigsegg').map((v: { id: string }) => v.id)) as string[]; expect(ids).toHaveLength(20);
+  for (const id of ids) { await p.evaluate((q) => window.__apex.game.selectVehicle(q), id); await p.waitForFunction((q) => window.__apex.game.showId === q && !window.__apex.ui.getState().vehicleLoading, id); await p.evaluate(() => window.__apex.game.garageFocus('front')); await p.waitForTimeout(1500); await shoot(p, `${id}-frente`, 0.07); }
 });
 test('mundo: hora, clima y lugares', async ({ game: p }) => {
   await roam(p); await p.evaluate(() => { const g = window.__apex.game; g.settings.gameplay.timeFlow = false; g.weather.auto = false; g.traffic.density = 0; g.traffic.clear(); document.getElementById('ui')!.style.visibility = 'hidden'; });

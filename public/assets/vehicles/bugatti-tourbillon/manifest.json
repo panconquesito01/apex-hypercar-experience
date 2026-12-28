@@ -1,0 +1,246 @@
+{
+ "id": "bugatti-tourbillon",
+ "pipelineKey": "0b58672cfd52c84a625e4ea3bc657076bce8a0320f3548279c69f743b13d354d",
+ "sourceFile": "2026_bugatti_tourbillon.glb",
+ "sourceSha256": "0d7f217a8d2f8555e59b9b4d936afa9fed49a4668df8e4bbf222e6b79829f778",
+ "sourceBytes": 20030372,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2026-bugatti-tourbillon-4f63f5a74611477989cefd9861b9784a",
+  "title": "2026 Bugatti Tourbillon"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 368061,
+ "sourceDrawCalls": 1240,
+ "dimensions": {
+  "length": 4.668,
+  "width": 2.183,
+  "height": 1.192,
+  "wheelbase": 2.735,
+  "trackFront": 1.756,
+  "trackRear": 1.68,
+  "boundsMin": [
+   -1.092,
+   0,
+   -2.257
+  ],
+  "boundsMax": [
+   1.092,
+   1.192,
+   2.411
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8781,
+    0.353,
+    1.3675
+   ],
+   "radius": 0.353,
+   "width": 0.3121
+  },
+  "FR": {
+   "position": [
+    -0.8781,
+    0.353,
+    1.3675
+   ],
+   "radius": 0.353,
+   "width": 0.3121
+  },
+  "RL": {
+   "position": [
+    0.8399,
+    0.371,
+    -1.3675
+   ],
+   "radius": 0.3697,
+   "width": 0.3676
+  },
+  "RR": {
+   "position": [
+    -0.8399,
+    0.371,
+    -1.3675
+   ],
+   "radius": 0.3697,
+   "width": 0.3676
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.453,
+ "cockpitCamera": [
+  0.34,
+  0.913,
+  -0.001
+ ],
+ "lights": {
+  "head": [
+   [
+    0.746,
+    0.601,
+    1.875
+   ],
+   [
+    -0.746,
+    0.601,
+    1.875
+   ]
+  ],
+  "tail": [
+   [
+    0.476,
+    0.812,
+    -2.002
+   ],
+   [
+    -0.481,
+    0.812,
+    -1.998
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 4130,
+   "materials": [
+    "bBugatti_Tourbillon_2026_CallipersCalliperBadgeA_Material1",
+    "bBugatti_Tourbillon_2026_CallipersCalliperA_Zone_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 26698,
+   "materials": [
+    "bBugatti_Tourbillon_2026_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 7506,
+   "materials": [
+    "bBugatti_Tourbillon_2026_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 10214,
+   "materials": [
+    "bBugatti_Tourbillon_2026BadgeA_Material1",
+    "bBugatti_Tourbillon_2026GrilleAlpha1A_Material1",
+    "bBugatti_Tourbillon_2026GrilleAlpha2A_Material1",
+    "bBugatti_Tourbillon_2026GrilleAlpha4A_Material1",
+    "bBugatti_Tourbillon_2026GrilleNoAlpha3A_Material1",
+    "bBugatti_Tourbillon_2026GrilleNoAlpha5A_Material1",
+    "bBugatti_Tourbillon_2026GrilleNoAlpha6A_Material1",
+    "bBugatti_Tourbillon_2026GrilleNoAlpha7A_Material1",
+    "bBugatti_Tourbillon_2026GrilleNoAlpha8A_Material1",
+    "bBugatti_Tourbillon_2026ManufacturerPlateA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 72007,
+   "materials": [
+    "bBugatti_Tourbillon_2026Base_Material1",
+    "bBugatti_Tourbillon_2026Coloured_Material1",
+    "col_2",
+    "bBugatti_Tourbillon_2026TexturedA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 72590,
+   "materials": [
+    "bBugatti_Tourbillon_2026Carbon1_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 1574,
+   "materials": [
+    "bBugatti_Tourbillon_2026EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 128430,
+   "materials": [
+    "bBugatti_Tourbillon_2026InteriorColourZoneA_Material1",
+    "bBugatti_Tourbillon_2026InteriorTillingColourZoneA_Material1",
+    "bBugatti_Tourbillon_2026InteriorA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 8285,
+   "materials": [
+    "bBugatti_Tourbillon_2026LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8990,
+   "materials": [
+    "bBugatti_Tourbillon_2026LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 20938,
+   "materials": [
+    "bBugatti_Tourbillon_2026Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 5540,
+   "materials": [
+    "bBugatti_Tourbillon_2026Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1159,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3364296,
+   "triangles": 277505,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0034
+  },
+  {
+   "id": "lod1",
+   "bytes": 1307976,
+   "triangles": 70643,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.044
+  },
+  {
+   "id": "lod2",
+   "bytes": 593792,
+   "triangles": 26373,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.1845
+  },
+  {
+   "id": "lod3",
+   "bytes": 107692,
+   "triangles": 8552,
+   "drawCalls": 13,
+   "maxErrorMeters": 1.4382
+  }
+ ]
+}

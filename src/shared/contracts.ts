@@ -1,6 +1,6 @@
 /** Contratos entre sistemas. Unidades SI salvo indicación. Sin dependencias de Three/React. */
 
-export type Screen = 'loading' | 'menu' | 'garage' | 'map' | 'career' | 'stats' | 'settings' | 'credits' | 'driving' | 'paused' | 'results' | 'busted';
+export type Screen = 'loading' | 'menu' | 'garage' | 'map' | 'career' | 'stats' | 'settings' | 'credits' | 'driving' | 'paused' | 'results' | 'busted' | 'online';
 export type CameraMode = 'near' | 'far' | 'hood' | 'bumper' | 'cockpit' | 'cinematic' | 'free';
 export type WeatherKind = 'clear' | 'cloudy' | 'rain' | 'storm' | 'fog';
 export type QualityPreset = 'low' | 'medium' | 'high' | 'ultra' | 'custom' | 'auto';
@@ -22,7 +22,7 @@ export interface Telemetry {
   x: number; y: number; z: number; heading: number; // heading: rad, 0 = +Z, crece hacia +X
 }
 
-export interface MapBlip { kind: 'police' | 'rival' | 'event' | 'checkpoint' | 'garage'; x: number; z: number; heading?: number; label?: string }
+export interface MapBlip { kind: 'police' | 'rival' | 'event' | 'checkpoint' | 'garage' | 'player'; x: number; z: number; heading?: number; label?: string }
 
 export interface RaceHud {
   name: string; kind: RaceKind; position: number; racers: number; lap: number; laps: number;
@@ -46,6 +46,7 @@ export interface HudFrame {
   blips: MapBlip[]; route: Float32Array | null; // xz intercalado de la ruta GPS
   prompt: string | null; // p. ej. "ENTER — Iniciar Costa Rápida"
   district: string; clock: number; // hora 0..24
+  tags: { x: number; y: number; name: string; dist: number }[]; // jugadores en pantalla, 0..1
 }
 
 export interface Diagnostics {
@@ -90,8 +91,8 @@ export interface Profile {
 }
 
 export interface VehicleInfo {
-  id: string; name: string; year: number; price: number; requiredReputation: number; drivetrain: 'RWD' | 'AWD';
-  /** Cifras publicadas por el fabricante; null = sin verificar. */
+  id: string; name: string; brand: string; year: number; price: number; requiredReputation: number; drivetrain: 'RWD' | 'AWD';
+  /** Cifras publicadas; null = sin verificar. */
   specs: { powerHp: number | null; torqueNm: number | null; massKg: number | null; topSpeedKmh: number | null; gears: number };
   /** 0..1 para barras comparativas, derivadas de la configuración arcade. */
   ratings: { speed: number; acceleration: number; handling: number; braking: number };
@@ -115,6 +116,13 @@ export interface WorldMapData {
   coast: Float32Array; // contorno del mar, xz intercalado, polígono cerrado
 }
 
+/** Salas multijugador; el estado se lee de `useNet`. */
+export interface OnlineApi {
+  connect(name: string): void; exit(): void; create(): void; join(code: string): void; leave(): void;
+  ready(on: boolean): void; car(vehicle: string): void; config(patch: Partial<{ mode: 'roam' | 'race'; event: string; hour: number; weather: WeatherKind; equal: boolean; collisions: boolean; open: boolean }>): void; kick(id: number): void; chat(text: string): void;
+  start(): void; enter(): void; /** Vuelve a la sala desde la pista. */ back(): void; /** El anfitrión termina la partida de todos. */ end(): void;
+}
+
 /** Única puerta de entrada de la interfaz hacia el juego. */
 export interface GameApi {
   startFreeRoam(): void; continueGame(): void; startEvent(id: string): void; restartEvent(): void; abandonEvent(): void;
@@ -125,6 +133,7 @@ export interface GameApi {
   setWaypoint(x: number, z: number): void; clearWaypoint(): void;
   updateSettings(patch: { [K in keyof Settings]?: Partial<Settings[K]> }): void; resetSettings(): void;
   exportSave(): Promise<Blob>; importSave(file: File): Promise<{ ok: boolean; error?: string }>; resetProfile(): Promise<void>;
+  online: OnlineApi;
   setWeather(kind: WeatherKind): void; setTime(hour: number): void;
   /** Visualizaciones de F3. */
   setDebugView(id: DebugViewId, on: boolean): void;

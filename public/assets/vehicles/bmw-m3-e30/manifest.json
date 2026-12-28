@@ -1,0 +1,242 @@
+{
+ "id": "bmw-m3-e30",
+ "pipelineKey": "7d6a0506f37da79969be8578807ab22ae71db26efcfc84e03f0e7c89460fcebb",
+ "sourceFile": "1990_bmw_e30_m3_sport_evolution.glb",
+ "sourceSha256": "a7df49db6adacd423bca959b351dc7072b32d8540fcd57a5133b3e5211484efd",
+ "sourceBytes": 15748868,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1990-bmw-e30-m3-sport-evolution-ab2574c2d1414062bedc6a5457443757",
+  "title": "1990 BMW E30 M3 Sport Evolution"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 256909,
+ "sourceDrawCalls": 1503,
+ "dimensions": {
+  "length": 4.389,
+  "width": 1.785,
+  "height": 1.52,
+  "wheelbase": 2.582,
+  "trackFront": 1.382,
+  "trackRear": 1.424,
+  "boundsMin": [
+   -0.892,
+   0,
+   -2.286
+  ],
+  "boundsMax": [
+   0.892,
+   1.52,
+   2.104
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6908,
+    0.3054,
+    1.2911
+   ],
+   "radius": 0.3044,
+   "width": 0.2455
+  },
+  "FR": {
+   "position": [
+    -0.6908,
+    0.3054,
+    1.2911
+   ],
+   "radius": 0.3044,
+   "width": 0.2455
+  },
+  "RL": {
+   "position": [
+    0.7119,
+    0.3042,
+    -1.2911
+   ],
+   "radius": 0.3042,
+   "width": 0.2496
+  },
+  "RR": {
+   "position": [
+    -0.7119,
+    0.3042,
+    -1.2911
+   ],
+   "radius": 0.3042,
+   "width": 0.2496
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.578,
+ "cockpitCamera": [
+  0.34,
+  1.115,
+  -0.056
+ ],
+ "lights": {
+  "head": [
+   [
+    0.514,
+    0.529,
+    1.936
+   ],
+   [
+    -0.513,
+    0.53,
+    1.936
+   ]
+  ],
+  "tail": [
+   [
+    0.538,
+    0.728,
+    -2.166
+   ],
+   [
+    -0.538,
+    0.728,
+    -2.166
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 30935,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990GrilleNoAlpha1A_Material1",
+    "bBMW_M3SportEvoE30_1990GrilleNoAlpha5A_Material1",
+    "bBMW_M3SportEvoE30_1990GrilleNoAlpha9A_Material1",
+    "bBMW_M3SportEvoE30_1990GrilleNoAlpha2A_Material1",
+    "bBMW_M3SportEvoE30_1990GrilleNoAlpha6A_Material1",
+    "bBMW_M3SportEvoE30_1990ManufacturerPlateA_Material1",
+    "bBMW_M3SportEvoE30_1990BadgeA_Material1",
+    "bBMW_M3SportEvoE30_1990GrilleNoAlpha3A_Material1",
+    "bBMW_M3SportEvoE30_1990GrilleNoAlpha7A_Material1",
+    "bBMW_M3SportEvoE30_1990GrilleNoAlpha4A_Material1",
+    "bBMW_M3SportEvoE30_1990GrilleNoAlpha8A_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1370,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1810,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990LightA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2584,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990Window_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 49847,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990Base_Material1",
+    "bBMW_M3SportEvoE30_1990Coloured_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 38950,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990InteriorA_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1282,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 488,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "paint": {
+   "triangles": 43084,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990Paint_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 39759,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990EngineA_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 38412,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 4456,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 3932,
+   "materials": [
+    "bBMW_M3SportEvoE30_1990_CallipersCalliperA_Zone_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3067488,
+   "triangles": 256909,
+   "drawCalls": 33,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1346460,
+   "triangles": 75176,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0328
+  },
+  {
+   "id": "lod2",
+   "bytes": 570560,
+   "triangles": 26491,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.1452
+  },
+  {
+   "id": "lod3",
+   "bytes": 83388,
+   "triangles": 7004,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.3016
+  }
+ ]
+}

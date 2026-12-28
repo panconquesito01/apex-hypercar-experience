@@ -15,7 +15,7 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
 .apex :is(h1, h2, h3, p, ul, ol, dl, dd, fieldset) { margin: 0; padding: 0; border: 0; list-style: none; min-width: 0; }
 :where(.apex) :where(b, em, i) { font-style: inherit; }
 :where(.apex) :where(button, a) { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
-.apex :is(button, a, [tabindex='0'], main, .modal, .is-overlay) { pointer-events: auto; }
+.apex :is(button, a, input, [tabindex='0'], main, .modal, .is-overlay) { pointer-events: auto; }
 .apex [aria-disabled='true'] { cursor: not-allowed; }
 .apex .gone { display: none !important; }
 .apex .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -168,7 +168,7 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
 .inline-msg { min-height: 1.4em; color: var(--dim); } .apex .inline-msg { margin-top: 0.9rem; } .apex .inline-msg.bad { color: #ff8d85; }
 .buy { border-top: 2px solid var(--amber); } .apex .buy { padding-top: 1rem; } .apex .buy p { margin-bottom: 0.7rem; }
 
-.g-panel .row { grid-template-columns: 6.5rem minmax(0, 1fr); }
+.g-panel .row { grid-template-columns: 6.5rem minmax(0, 1fr); } .g-left > .row { grid-template-columns: 4rem minmax(0, 1fr); margin-right: 1.4rem; }
 
 /* Liga */
 .career .page-body { display: grid; grid-template-columns: 24rem minmax(0, 1fr) 31rem; gap: 2.4rem; min-height: 0; }
@@ -271,3 +271,16 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
 .apex .diag-views button { padding: 0.25rem 0.6rem; font-size: 0.8125rem; background: rgb(255 255 255 / 0.1); color: var(--paint); border: 0; cursor: pointer; }
 .apex .diag-views button[aria-pressed='true'] { background: var(--amber); color: #111; }
 .apex .row .gpu-one { text-align: left; white-space: normal; } .apex .cols .inline-msg { margin: 0.4rem 0 0; }
+
+/* Multijugador */
+.apex .field { width: 100%; font: 400 1.125rem/1.3 var(--text); color: var(--paint); background: var(--slab); border: 0; border-radius: 0; box-shadow: inset 0 -2px 0 var(--dim); padding: 0.7rem 0.9rem; user-select: text; } .apex .field::placeholder { color: var(--dim); opacity: 1; } .apex .field:focus { outline: none; box-shadow: inset 0 -3px 0 var(--amber); }
+.apex .field.is-code { font: italic 700 1.7rem/1.1 var(--race); font-stretch: 80%; letter-spacing: 0.12em; text-transform: uppercase; } .apex .field.is-code::placeholder { font: 400 1.125rem/1.6 var(--text); letter-spacing: 0; text-transform: none; }
+.online .page-body { display: grid; grid-template-columns: 25rem minmax(0, 1fr); gap: 3.4rem; min-height: 0; } .online.is-room .page-body { grid-template-columns: 25rem minmax(0, 1fr) 27rem; gap: 2.6rem; }
+.o-side, .o-main, .o-chat { display: flex; flex-direction: column; min-height: 0; gap: 0.9rem; } .o-side { align-items: stretch; overflow-y: auto; } .o-side > .btn, .invite .btn { align-self: flex-start; } .apex .o-side { padding: 0 0.6rem 0.4rem; } .apex .o-side h2:nth-of-type(n + 2) { margin-top: 1.6rem; }
+.o-main > header { display: flex; justify-content: space-between; align-items: center; } .apex .o-main > header { padding-right: 0.6rem; } .online h2 { font-size: 1.7rem; } .is-room .o-main > h2 { font-size: 2.6rem; font-weight: 800; } .apex .is-room .blurb { padding: 0; }
+.room-list { overflow-y: auto; } .o-config { overflow-y: auto; min-height: 0; } .apex .o-config { padding: 0 0.6rem; } .o-config .row { min-height: 3.5rem; } .o-go { display: grid; gap: 0.7rem; } .apex .o-go { padding: 0.3rem 0.6rem; } .o-go > p { min-height: 1.4em; color: var(--dim); } .apex .o-go > p.bad { color: #ff8d85; } .o-go .btn-primary { font-size: 1.6rem; }
+.players li { display: grid; grid-template-columns: 1fr auto; gap: 0 0.8rem; border-bottom: 1px solid var(--line); } .apex .players li { padding: 0.5rem 0; } .players b, .podium span { font: italic 700 1.4rem/1.15 var(--race); font-stretch: 74%; } .players small { grid-row: 2; color: var(--dim); } .players em { color: var(--dim); text-align: right; } .players em.ok { color: var(--green); } .players button { grid-column: 2; text-align: right; color: var(--dim); text-decoration: underline; } .players .me b, .podium .me span { color: var(--amber); }
+.invite { display: grid; gap: 0.7rem; margin-top: auto; } .apex .invite { padding-top: 1rem; } .invite b { color: var(--amber); letter-spacing: 0.06em; } .invite span { display: block; overflow-wrap: anywhere; user-select: text; }
+.podium li { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: 0.8rem; border-bottom: 1px solid var(--line); } .podium b { background: var(--slab); text-align: center; font: italic 800 1.4rem/2.3rem var(--race); } .podium em { font: italic 600 1.2rem/1 var(--race); font-stretch: 76%; }
+.chat { flex: 1; min-height: 0; overflow-y: auto; background: rgb(243 239 228 / 0.05); user-select: text; } .apex .chat { padding: 0.8rem 1rem; } .chat li { overflow-wrap: anywhere; } .apex .chat .empty { padding: 0; } .chat b { color: var(--amber); font-weight: 400; } .say { display: flex; gap: 0.8rem; align-items: center; } .apex .say { padding-right: 0.5rem; }
+.h-tags { inset: 0; pointer-events: none; } .h-tags > div { position: absolute; left: 0; top: 0; display: none; text-align: center; white-space: nowrap; will-change: transform; } .h-tags > .show { display: block; } .hud .h-tags b { display: block; font-size: 1.25em; font-weight: 700; line-height: 1.05; } .h-tags small { font-size: 0.875em; }

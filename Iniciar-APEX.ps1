@@ -1,13 +1,14 @@
 ﻿<#
 .SYNOPSIS  Inicia APEX en el navegador con la gráfica elegida en Configuración (la dedicada, si hay).
 .EXAMPLE   .\Iniciar-APEX.ps1            Juega la versión compilada (la compila si hace falta).
+.EXAMPLE   .\Iniciar-APEX.ps1 -Multijugador Además deja entrar a otros equipos de tu red local a tus salas.
 .EXAMPLE   .\Iniciar-APEX.ps1 -Desarrollo Servidor de desarrollo con recarga.
 .EXAMPLE   .\Iniciar-APEX.ps1 -Detener    Detiene el servidor que inició este script.
 .EXAMPLE   .\Iniciar-APEX.ps1 -SinNavegador
 Si Windows bloquea scripts, ejecútalo solo para esta vez, sin tocar la política global:
   powershell -ExecutionPolicy Bypass -File .\Iniciar-APEX.ps1
 #>
-param([switch]$Desarrollo, [switch]$Detener, [switch]$SinNavegador)
+param([switch]$Desarrollo, [switch]$Multijugador, [switch]$Detener, [switch]$SinNavegador)
 $ErrorActionPreference = 'Stop'
 $raiz = $PSScriptRoot
 $estado = Join-Path $raiz '.apex\server.json'
@@ -27,6 +28,7 @@ if ($Detener) {
   if ($s) { Stop-Process -Id $s.pid -Confirm:$false; Remove-Item -LiteralPath $estado; Write-Host 'APEX: servidor detenido.' } else { Write-Host 'APEX: no hay un servidor iniciado por este script.' }
   exit 0
 }
+if ($Desarrollo -and $Multijugador) { Write-Fallo '-Multijugador usa la versión compilada; no se combina con -Desarrollo.' }
 if (-not (Test-Path -LiteralPath (Join-Path $raiz 'package.json'))) { Write-Fallo 'este script debe estar en la carpeta del proyecto.' }
 $node = Get-Command node -ErrorAction SilentlyContinue
 if (-not $node) { Write-Fallo 'no se encontró Node.js. Instala la versión LTS desde https://nodejs.org y vuelve a intentarlo.' }
@@ -47,14 +49,20 @@ if (-not $Desarrollo) {
     Push-Location -LiteralPath $raiz; try { & npm.cmd run build; if ($LASTEXITCODE) { Write-Fallo 'la compilación falló. El detalle está arriba.' } } finally { Pop-Location }
   }
 }
+if ($Multijugador -and (Test-Apex $puerto)) {
+  $s = Get-ServidorPropio
+  if (-not $s) { Write-Fallo "ya hay un servidor de APEX en el puerto $puerto que no inició este script. Ciérralo y vuelve a intentarlo." }
+  if (-not $s.red) { Write-Host 'APEX: reiniciando el servidor para abrirlo a la red local...'; Stop-Process -Id $s.pid -Confirm:$false; Wait-Process -Id $s.pid -Timeout 10 -ErrorAction SilentlyContinue; Remove-Item -LiteralPath $estado }
+}
 if (Test-Apex $puerto) { Write-Host "APEX: ya había un servidor en el puerto $puerto; se reutiliza." }
 else {
   if (Get-NetTCPConnection -LocalPort $puerto -State Listen -ErrorAction SilentlyContinue) { Write-Fallo "el puerto $puerto lo ocupa otro programa. Ciérralo e inténtalo de nuevo." }
   $registro = Join-Path $raiz '.cache'; New-Item -ItemType Directory -Force -Path $registro | Out-Null
   $orden = @("`"$vite`""); if (-not $Desarrollo) { $orden += 'preview' }
+  $env:APEX_LAN = if ($Multijugador) { '1' } else { '' }
   $p = Start-Process -FilePath $node.Source -ArgumentList $orden -WorkingDirectory $raiz -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $registro 'servidor.log') -RedirectStandardError (Join-Path $registro 'servidor-errores.log')
   New-Item -ItemType Directory -Force -Path (Split-Path $estado) | Out-Null
-  @{ pid = $p.Id; puerto = $puerto; inicio = $p.StartTime.ToUniversalTime().ToString('o') } | ConvertTo-Json | Set-Content -LiteralPath $estado -Encoding UTF8
+  @{ pid = $p.Id; puerto = $puerto; inicio = $p.StartTime.ToUniversalTime().ToString('o'); red = [bool]$Multijugador } | ConvertTo-Json | Set-Content -LiteralPath $estado -Encoding UTF8
   $limite = (Get-Date).AddSeconds(30)
   while (-not (Test-Apex $puerto)) {
     if ($p.HasExited) { Write-Fallo ("el servidor se cerró al iniciar:`n" + (Get-Content -LiteralPath (Join-Path $registro 'servidor-errores.log') -Raw)) }
@@ -64,6 +72,11 @@ else {
 }
 $url = "http://127.0.0.1:$puerto/"
 Write-Host "APEX: listo en $url" -ForegroundColor Green
+if ($Multijugador) {
+  $ips = @(Get-NetIPConfiguration -ErrorAction SilentlyContinue | Where-Object { $_.IPv4DefaultGateway } | ForEach-Object { $_.IPv4Address } | Where-Object { $_.IPAddress -match '^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)' } | ForEach-Object { $_.IPAddress })
+  if ($ips) { Write-Host 'Los demás equipos de tu red pueden entrar en:'; $ips | ForEach-Object { Write-Host "  http://${_}:$puerto/" -ForegroundColor Cyan } } else { Write-Host 'APEX: este equipo no está conectado a una red local.' -ForegroundColor Yellow }
+  Write-Host 'Si Windows pregunta por el acceso de Node.js, permite solo redes privadas. Sin ese permiso, los demás no podrán entrar.'
+}
 if ($SinNavegador) { exit 0 }
 & (Join-Path $raiz 'tools\launcher\navegador.ps1') -Url $url
 Write-Host 'Para detener el servidor: .\Iniciar-APEX.ps1 -Detener'

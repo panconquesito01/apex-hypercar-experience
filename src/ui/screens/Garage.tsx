@@ -17,6 +17,7 @@ export function Garage() {
   const [focus, setFocus] = useState<Focus>('orbit');
   const [engine, setEngine] = useState(false);
   const [lights, setLights] = useState(false);
+  const [brand, setBrand] = useState('');
   const setTab = (t: GarageTab): void => { garageEntry.tab = t; setTabState(t); };
   const leave = (): void => { if (engine) game().garageEngine(false); game().leaveGarage(); };
   useBack(leave);
@@ -28,8 +29,9 @@ export function Garage() {
     <main className="garage" data-layer aria-label="Garaje">
       <section className="g-left panel" aria-label="Vehículos">
         <h1>Garaje</h1><Wallet />
+        <Stepper label="Marca" value={brand} options={[{ v: '', t: `Todas (${vehicles.length})` }, ...[...new Set(vehicles.map((v) => v.brand))].map((b) => ({ v: b, t: b }))]} onChange={setBrand} />
         <ul className="car-list">
-          {vehicles.map((v) => <li key={v.id}><CarRow v={v} p={profile} active={v.id === car.id} auto={listFirst && v.id === car.id} /></li>)}
+          {vehicles.filter((v) => !brand || v.brand === brand).map((v) => <li key={v.id}><CarRow v={v} p={profile} active={v.id === car.id} auto={listFirst && v.id === car.id} /></li>)}
         </ul>
         <Btn onClick={leave} snd="back" className="btn-back">Salir del garaje</Btn>
       </section>
@@ -90,7 +92,7 @@ function Sheet({ v }: { v: VehicleInfo }) {
           <div><dt>Marchas</dt><dd>{v.specs.gears}</dd></div>
         </dl>
       </div>
-      <p className="fine">Cifras publicadas por el fabricante. Las barras describen cómo se siente en el juego.</p>
+      <p className="fine">Cifras publicadas del modelo real. Las barras describen cómo se siente en el juego.</p>
       <div className="ratings">{RATINGS.map((r) => <Rate key={r.id} t={r.t} a={v.ratings[r.id]} />)}</div>
     </>
   );

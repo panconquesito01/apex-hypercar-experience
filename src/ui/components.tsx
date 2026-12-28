@@ -123,6 +123,11 @@ export function Toggle(p: { label: string; value: boolean; onChange: (v: boolean
   );
 }
 
+/** Campo de texto: mientras se escribe, la navegación por teclado no interviene. */
+export function Field(p: { label: string; value: string; max: number; onChange: (v: string) => void; onEnter?: () => void; auto?: boolean; className?: string }) {
+  return <input className={cx('field', p.className)} type="text" aria-label={p.label} placeholder={p.label} value={p.value} maxLength={p.max} autoComplete="off" spellCheck={false} data-autofocus={p.auto || undefined} onChange={(e) => p.onChange(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); p.onEnter?.(); } }} />;
+}
+
 export const Chev = ({ left }: { left?: boolean }) => <svg className="ico" viewBox="0 0 16 16" aria-hidden="true"><path d={left ? 'M11 2 5 8l6 6' : 'M5 2l6 6-6 6'} fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>;
 export const Lock = () => <svg className="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h10v7H3zM5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>;
 

@@ -6,6 +6,7 @@ import { fmtClock, fmtCredits, fmtDistance, fmtInt } from '../format';
 import { KIND, WEATHER } from '../labels';
 import { useBack } from '../nav';
 import { garageEntry, openSub } from '../route';
+import { useNet } from '@/net/Online';
 import { game, hudFrame, useUi } from '../store';
 
 export function Loading() {
@@ -38,6 +39,7 @@ export function Menu() {
     { t: 'Continuar', v: started ? 'Última partida' : 'Sin partida previa', go: () => game().continueGame(), off: !started },
     { t: 'Conducción libre', v: map ? `${map.districts.length} distritos` : '', go: () => game().startFreeRoam() },
     { t: 'Modo carrera', v: next ? `Rival n.º ${next.rank}: ${next.alias}` : `${events.length} eventos`, go: () => openSub('career') },
+    { t: 'Multijugador', v: 'Salas de hasta 8', go: () => useUi.setState({ screen: 'online' }) },
     { t: 'Garaje', v: car?.name ?? '', go: () => { garageEntry.tab = 'apariencia'; game().enterGarage(); } },
     { t: 'Selección de vehículo', v: `${profile?.owned.length ?? 0} de ${vehicles.length}`, go: () => { garageEntry.tab = 'ficha'; game().enterGarage(); } },
     { t: 'Mapa', v: '', go: () => openSub('map') },
@@ -65,30 +67,34 @@ export function Menu() {
 
 const WEATHERS = (Object.keys(WEATHER) as WeatherKind[]).map((v) => ({ v, t: WEATHER[v] }));
 export function Paused() {
-  // La simulación está detenida: basta con leer el fotograma una vez al montar.
+  // La simulación está detenida (salvo en línea): basta con leer el fotograma una vez al montar.
   const [race] = useState(() => (hudFrame.race ? { name: hudFrame.race.name, kind: hudFrame.race.kind } : null));
   const [place] = useState(() => hudFrame.district);
   const [hour, setHour] = useState(() => Math.round(hudFrame.clock * 2) / 2 % 24);
   const [weather, setWeather] = useState<WeatherKind | ''>('');
   const [ask, setAsk] = useState<'abandon' | 'menu' | null>(null);
+  const room = useNet((s) => s.room), online = room !== null, host = room?.members.find((m) => m.id === useNet.getState().me)?.host ?? false;
   const resume = (): void => game().resume();
   useBack(resume);
   return (
     <>
       <main className="paused" data-layer aria-label="Pausa">
-        <h1>Pausa</h1>
+        <h1>{online ? 'Menú' : 'Pausa'}</h1>
         <p className="paused-at">{race ? `${race.name}, ${KIND[race.kind].toLowerCase()}` : place ? `Conducción libre en ${place}` : 'Conducción libre'}</p>
         <nav aria-label="Pausa">
           <button type="button" className="menu-row" data-autofocus onClick={resume}><span>Reanudar</span></button>
-          {race && <button type="button" className="menu-row" onClick={() => game().restartEvent()}><span>Reiniciar evento</span></button>}
-          {race && <button type="button" className="menu-row" onClick={() => setAsk('abandon')}><span>Abandonar evento</span></button>}
+          {online && <button type="button" className="menu-row" onClick={() => game().online.back()}><span>{race ? 'Abandonar y volver a la sala' : 'Volver a la sala'}</span></button>}
+          {online && host && <button type="button" className="menu-row" onClick={() => game().online.end()}><span>Terminar para todos</span></button>}
+          {!online && race && <button type="button" className="menu-row" onClick={() => game().restartEvent()}><span>Reiniciar evento</span></button>}
+          {!online && race && <button type="button" className="menu-row" onClick={() => setAsk('abandon')}><span>Abandonar evento</span></button>}
           <button type="button" className="menu-row" onClick={() => openSub('map')}><span>Mapa</span></button>
-          {!race && <button type="button" className="menu-row" onClick={() => openSub('career')}><span>Modo carrera</span></button>}
-          {!race && <button type="button" className="menu-row" onClick={() => { garageEntry.tab = 'apariencia'; game().enterGarage(); }}><span>Garaje</span></button>}
+          {!online && !race && <button type="button" className="menu-row" onClick={() => openSub('career')}><span>Modo carrera</span></button>}
+          {!online && !race && <button type="button" className="menu-row" onClick={() => { garageEntry.tab = 'apariencia'; game().enterGarage(); }}><span>Garaje</span></button>}
           <button type="button" className="menu-row" onClick={() => openSub('settings')}><span>Configuración</span></button>
-          <button type="button" className="menu-row" onClick={() => (race ? setAsk('menu') : game().toMenu())}><span>Menú principal</span></button>
+          {!online && <button type="button" className="menu-row" onClick={() => (race ? setAsk('menu') : game().toMenu())}><span>Menú principal</span></button>}
         </nav>
-        {!race && (
+        {online && <p className="paused-at">La partida sigue mientras este menú está abierto.</p>}
+        {!online && !race && (
           <section className="conditions" aria-label="Condiciones">
             <Slider label="Hora" value={hour} min={0} max={23.5} step={0.5} format={fmtClock} onChange={(h) => { setHour(h); game().setTime(h); }} />
             <Stepper label="Clima" value={weather} options={weather === '' ? [{ v: '' as const, t: 'Sin cambios' }, ...WEATHERS] : WEATHERS} onChange={(w) => { setWeather(w); if (w) game().setWeather(w); }} />

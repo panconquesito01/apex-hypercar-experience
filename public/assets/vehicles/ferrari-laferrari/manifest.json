@@ -1,0 +1,244 @@
+{
+ "id": "ferrari-laferrari",
+ "pipelineKey": "9d67b6c95e7f6debaeb806ea7b256a8a86ad0d85218ac06bee5b60d5c045945f",
+ "sourceFile": "2014_ferrari_laferrari.glb",
+ "sourceSha256": "040a02d22032d626a1528a5620961a982e1a23b9b66aa56a1cda1c97276235cc",
+ "sourceBytes": 7930216,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2014-ferrari-laferrari-8b46fa49718647de846387ef4c1e95b3",
+  "title": "2014 Ferrari LaFerrari"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 111994,
+ "sourceDrawCalls": 449,
+ "dimensions": {
+  "length": 4.724,
+  "width": 2.115,
+  "height": 1.105,
+  "wheelbase": 2.655,
+  "trackFront": 1.693,
+  "trackRear": 1.622,
+  "boundsMin": [
+   -1.057,
+   0,
+   -2.196
+  ],
+  "boundsMax": [
+   1.057,
+   1.105,
+   2.528
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8466,
+    0.3211,
+    1.3275
+   ],
+   "radius": 0.321,
+   "width": 0.2817
+  },
+  "FR": {
+   "position": [
+    -0.8466,
+    0.3211,
+    1.3275
+   ],
+   "radius": 0.321,
+   "width": 0.2817
+  },
+  "RL": {
+   "position": [
+    0.8112,
+    0.357,
+    -1.3275
+   ],
+   "radius": 0.357,
+   "width": 0.3604
+  },
+  "RR": {
+   "position": [
+    -0.8112,
+    0.357,
+    -1.3275
+   ],
+   "radius": 0.357,
+   "width": 0.3604
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.42,
+ "cockpitCamera": [
+  0.34,
+  0.858,
+  -0.178
+ ],
+ "lights": {
+  "head": [
+   [
+    0.781,
+    0.56,
+    1.84
+   ],
+   [
+    -0.781,
+    0.56,
+    1.84
+   ]
+  ],
+  "tail": [
+   [
+    0.681,
+    0.662,
+    -2.002
+   ],
+   [
+    -0.686,
+    0.665,
+    -2.001
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 21678,
+   "materials": [
+    "wFerrari_LaFerrari_2014_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 3876,
+   "materials": [
+    "wFerrari_LaFerrari_2014_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 984,
+   "materials": [
+    "CalipersFerrari_LaFerrari_2014CalliperBadgeA_Material1",
+    "CalipersFerrari_LaFerrari_2014CalliperGloss_Material1",
+    "Color_Caliper"
+   ]
+  },
+  "paint": {
+   "triangles": 27919,
+   "materials": [
+    "uv1MAT_Carpaint_Red1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2416,
+   "materials": [
+    "uv1MAT_Light1"
+   ]
+  },
+  "trim": {
+   "triangles": 35940,
+   "materials": [
+    "uv1MAT_Car_Paint_Black1",
+    "uv1Details_MAT1",
+    "uv1Details_EXT1",
+    "uv1MAT_Details_Chassis_0001_002"
+   ]
+  },
+  "lightRear": {
+   "triangles": 746,
+   "materials": [
+    "uv1MAT_Light1"
+   ]
+  },
+  "engine": {
+   "triangles": 538,
+   "materials": [
+    "uv1Details_Engine1"
+   ]
+  },
+  "detail": {
+   "triangles": 643,
+   "materials": [
+    "uv1Details_Grid03",
+    "uv1Details_Grid04",
+    "uv1Details_Grid06"
+   ]
+  },
+  "interior": {
+   "triangles": 4065,
+   "materials": [
+    "uv1Details_INT1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 224,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 314,
+   "materials": [
+    "glass_lishgt"
+   ]
+  },
+  "glass": {
+   "triangles": 495,
+   "materials": [
+    "uv1MAT_Glass1"
+   ]
+  },
+  "carbon": {
+   "triangles": 12156,
+   "materials": [
+    "uv1MAT_LaFerrari_Carbon1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1730268,
+   "triangles": 111994,
+   "drawCalls": 36,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1482104,
+   "triangles": 82990,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.02
+  },
+  {
+   "id": "lod2",
+   "bytes": 656176,
+   "triangles": 26403,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.2806
+  },
+  {
+   "id": "lod3",
+   "bytes": 60332,
+   "triangles": 4408,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.4594
+  }
+ ]
+}

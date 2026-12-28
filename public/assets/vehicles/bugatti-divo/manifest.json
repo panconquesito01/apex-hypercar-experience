@@ -1,0 +1,229 @@
+{
+ "id": "bugatti-divo",
+ "pipelineKey": "f634cc9e098e3066c7f50338d17f1ab012f707f698cd1761640ce2b57a3f4e8b",
+ "sourceFile": "2019_bugatti_divo.glb",
+ "sourceSha256": "0036a969eecdeb3bf1a633619f943764ffce228a08eb451e340099100d156fdc",
+ "sourceBytes": 13607292,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2019-bugatti-divo-7849e9f9cf2347c28fb5e41b1629991c",
+  "title": "2019 Bugatti Divo"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 235553,
+ "sourceDrawCalls": 993,
+ "dimensions": {
+  "length": 4.63,
+  "width": 2.187,
+  "height": 1.202,
+  "wheelbase": 2.71,
+  "trackFront": 1.738,
+  "trackRear": 1.661,
+  "boundsMin": [
+   -1.094,
+   0,
+   -2.287
+  ],
+  "boundsMax": [
+   1.093,
+   1.202,
+   2.343
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8692,
+    0.3412,
+    1.355
+   ],
+   "radius": 0.3404,
+   "width": 0.3102
+  },
+  "FR": {
+   "position": [
+    -0.8692,
+    0.3412,
+    1.355
+   ],
+   "radius": 0.3404,
+   "width": 0.3102
+  },
+  "RL": {
+   "position": [
+    0.8305,
+    0.3553,
+    -1.355
+   ],
+   "radius": 0.3553,
+   "width": 0.3776
+  },
+  "RR": {
+   "position": [
+    -0.8305,
+    0.3553,
+    -1.355
+   ],
+   "radius": 0.3553,
+   "width": 0.3776
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.457,
+ "cockpitCamera": [
+  0.34,
+  0.94,
+  -0.083
+ ],
+ "lights": {
+  "head": [
+   [
+    0.812,
+    0.615,
+    1.794
+   ],
+   [
+    -0.813,
+    0.615,
+    1.793
+   ]
+  ],
+  "tail": [
+   [
+    0.571,
+    0.667,
+    -2.082
+   ],
+   [
+    -0.57,
+    0.668,
+    -2.082
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 26052,
+   "materials": [
+    "BBugatti_Divo_2019_Wheel1A_3D_3DWheel1A_Material1",
+    "silver"
+   ]
+  },
+  "tire": {
+   "triangles": 4995,
+   "materials": [
+    "BBugatti_Divo_2019_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1221,
+   "materials": [
+    "BBugatti_Divo_2019CalliperBadgeA_Material1",
+    "BBugatti_Divo_2019CalliperGloss_Material1",
+    "Bugatti_Divo_2019CalliperGloss_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 113674,
+   "materials": [
+    "BBugatti_Divo_2019Coloured_Material1",
+    "BBugatti_Divo_2019TexturedA_Material1",
+    "BBugatti_Divo_2019Base_Material1",
+    "BBugatti_Divo_2019Textured2A_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 1675,
+   "materials": [
+    "BBugatti_Divo_2019BadgeA_Material1",
+    "BBugatti_Divo_2019Grille2A_Material1",
+    "BBugatti_Divo_2019Grille1A_Material1",
+    "BBugatti_Divo_2019ManufacturerPlateA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 51851,
+   "materials": [
+    "BBugatti_Divo_2019InteriorA_Material1",
+    "BBugatti_Divo_2019InteriorTillingA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 25201,
+   "materials": [
+    "BBugatti_Divo_2019Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2554,
+   "materials": [
+    "BBugatti_Divo_2019Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1590,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1712,
+   "materials": [
+    "BBugatti_Divo_2019LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 5028,
+   "materials": [
+    "BBugatti_Divo_2019LightA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2988460,
+   "triangles": 235553,
+   "drawCalls": 37,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1362444,
+   "triangles": 76110,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0585
+  },
+  {
+   "id": "lod2",
+   "bytes": 570292,
+   "triangles": 27018,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.2157
+  },
+  {
+   "id": "lod3",
+   "bytes": 103408,
+   "triangles": 8131,
+   "drawCalls": 13,
+   "maxErrorMeters": 1.4602
+  }
+ ]
+}

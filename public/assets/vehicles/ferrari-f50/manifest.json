@@ -1,0 +1,244 @@
+{
+ "id": "ferrari-f50",
+ "pipelineKey": "db24330e6ce9bea58fdfb27f489f2b11816949c6f71ff4690be16a03868ac047",
+ "sourceFile": "1995_ferrari_f50.glb",
+ "sourceSha256": "6aa960b4d79f5e9400aaa804c2301f3c344461a88abc264d131b567575cae2dc",
+ "sourceBytes": 16324176,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1995-ferrari-f50-9d7ec096be3546e3967ebdb5e4a87e31",
+  "title": "1995 Ferrari F50"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 218668,
+ "sourceDrawCalls": 875,
+ "dimensions": {
+  "length": 4.496,
+  "width": 2.295,
+  "height": 1.104,
+  "wheelbase": 2.578,
+  "trackFront": 1.571,
+  "trackRear": 1.613,
+  "boundsMin": [
+   -1.147,
+   0,
+   -2.155
+  ],
+  "boundsMax": [
+   1.147,
+   1.104,
+   2.341
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7857,
+    0.3145,
+    1.289
+   ],
+   "radius": 0.3145,
+   "width": 0.266
+  },
+  "FR": {
+   "position": [
+    -0.7857,
+    0.3145,
+    1.289
+   ],
+   "radius": 0.3145,
+   "width": 0.266
+  },
+  "RL": {
+   "position": [
+    0.8065,
+    0.3314,
+    -1.289
+   ],
+   "radius": 0.3284,
+   "width": 0.3489
+  },
+  "RR": {
+   "position": [
+    -0.8065,
+    0.3314,
+    -1.289
+   ],
+   "radius": 0.3284,
+   "width": 0.3489
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.419,
+ "cockpitCamera": [
+  0.34,
+  0.864,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.784,
+    0.495,
+    1.795
+   ],
+   [
+    -0.784,
+    0.495,
+    1.795
+   ]
+  ],
+  "tail": [
+   [
+    0.74,
+    0.653,
+    -1.953
+   ],
+   [
+    -0.74,
+    0.653,
+    -1.953
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 55662,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995Base_Material",
+    "Ferrari_F50CrewRecycled_1995Coloured_Material",
+    "Ferrari_F50CrewRecycled_1995TexturedA_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 17772,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995Carbon2_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 50312,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995EngineA_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 1488,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995Grille1A_Material",
+    "Ferrari_F50CrewRecycled_1995Grille2A_Material",
+    "Ferrari_F50CrewRecycled_1995Grille3A_Material",
+    "Ferrari_F50CrewRecycled_1995ManufacturerPlateA_Material",
+    "Ferrari_F50CrewRecycled_1995BadgeA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 44007,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995InteriorTillingA_Material",
+    "Ferrari_F50CrewRecycled_1995InteriorA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 3922,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995Window_Material"
+   ]
+  },
+  "glassLight": {
+   "triangles": 88,
+   "materials": [
+    "ORANGE_GLASS"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2016,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "lightFront": {
+   "triangles": 966,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995LightA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1700,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995LightA_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 21919,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995Paint_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 15464,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 2368,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 984,
+   "materials": [
+    "Ferrari_F50CrewRecycled_1995CalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2911272,
+   "triangles": 218668,
+   "drawCalls": 30,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1302704,
+   "triangles": 67872,
+   "drawCalls": 30,
+   "maxErrorMeters": 0.0627
+  },
+  {
+   "id": "lod2",
+   "bytes": 448012,
+   "triangles": 24940,
+   "drawCalls": 26,
+   "maxErrorMeters": 0.3181
+  },
+  {
+   "id": "lod3",
+   "bytes": 83280,
+   "triangles": 5763,
+   "drawCalls": 13,
+   "maxErrorMeters": 1.3095
+  }
+ ]
+}

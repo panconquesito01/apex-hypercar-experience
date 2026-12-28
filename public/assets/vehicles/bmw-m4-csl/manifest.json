@@ -1,0 +1,243 @@
+{
+ "id": "bmw-m4-csl",
+ "pipelineKey": "ea7dbcd73fbd15f299871c330dfa896060ce83fc10a1db0973a214a71a19ac1b",
+ "sourceFile": "2022_bmw_m4_csl.glb",
+ "sourceSha256": "889e9667dac81b5188165a64e1b73d1d76fd252ba5a58760ac274b4adef1c62c",
+ "sourceBytes": 20970536,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2022-bmw-m4-csl-cbd90adb3b2c4af28da1ede516d55b79",
+  "title": "2022 BMW M4 CSL"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 270938,
+ "sourceDrawCalls": 1831,
+ "dimensions": {
+  "length": 4.793,
+  "width": 2.084,
+  "height": 1.385,
+  "wheelbase": 2.858,
+  "trackFront": 1.597,
+  "trackRear": 1.581,
+  "boundsMin": [
+   -1.042,
+   0,
+   -2.504
+  ],
+  "boundsMax": [
+   1.042,
+   1.385,
+   2.289
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7984,
+    0.337,
+    1.429
+   ],
+   "radius": 0.337,
+   "width": 0.3017
+  },
+  "FR": {
+   "position": [
+    -0.7984,
+    0.337,
+    1.429
+   ],
+   "radius": 0.337,
+   "width": 0.3017
+  },
+  "RL": {
+   "position": [
+    0.7905,
+    0.3408,
+    -1.429
+   ],
+   "radius": 0.3396,
+   "width": 0.3073
+  },
+  "RR": {
+   "position": [
+    -0.7905,
+    0.3408,
+    -1.429
+   ],
+   "radius": 0.3396,
+   "width": 0.3073
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.526,
+ "cockpitCamera": [
+  0.34,
+  1.095,
+  -0.059
+ ],
+ "lights": {
+  "head": [
+   [
+    0.656,
+    0.638,
+    1.949
+   ],
+   [
+    -0.656,
+    0.638,
+    1.949
+   ]
+  ],
+  "tail": [
+   [
+    0.647,
+    0.841,
+    -2.231
+   ],
+   [
+    -0.648,
+    0.843,
+    -2.23
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 3198,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022BadgeA_Material",
+    "BMW_M4CSLRewardRecycled_2022Grille1A_Material",
+    "BMW_M4CSLRewardRecycled_2022Grille2A_Material",
+    "BMW_M4CSLRewardRecycled_2022Grille3A_Material",
+    "BMW_M4CSLRewardRecycled_2022Grille4A_Material",
+    "BMW_M4CSLRewardRecycled_2022Grille5A_Material",
+    "BMW_M4CSLRewardRecycled_2022Grille6A_Material",
+    "BMW_M4CSLRewardRecycled_2022Grille7A_Material",
+    "BMW_M4CSLRewardRecycled_2022ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 45022,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022Base_Material",
+    "BMW_M4CSLRewardRecycled_2022Coloured_Material",
+    "BLACK_PAINT",
+    "RED_PAINT"
+   ]
+  },
+  "carbon": {
+   "triangles": 17601,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022Carbon1M_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 28977,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022EngineA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 23152,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 12326,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 3017,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1169,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 29372,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022Paint_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 42702,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022InteriorA_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 45008,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 7854,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 11540,
+   "materials": [
+    "BMW_M4CSLRewardRecycled_2022_CallipersCalliperBadgeA_Material",
+    "BMW_M4CSLRewardRecycled_2022_CallipersCalliperA_Zone_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3353864,
+   "triangles": 270938,
+   "drawCalls": 37,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1454076,
+   "triangles": 74989,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0501
+  },
+  {
+   "id": "lod2",
+   "bytes": 604300,
+   "triangles": 27741,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.3737
+  },
+  {
+   "id": "lod3",
+   "bytes": 75532,
+   "triangles": 5880,
+   "drawCalls": 11,
+   "maxErrorMeters": 1.4616
+  }
+ ]
+}

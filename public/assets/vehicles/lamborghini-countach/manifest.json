@@ -1,0 +1,249 @@
+{
+ "id": "lamborghini-countach",
+ "pipelineKey": "b888d79f6f5242629815e8685a650c4cbc80f844151b640229a0ef25ded31bdb",
+ "sourceFile": "1978_lamborghini_countach_lp400s.glb",
+ "sourceSha256": "91cecbbf8c5329bf302de40d7241dd7c1c5e6fea394ee91ec2a0f44a44a8cdea",
+ "sourceBytes": 21722236,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1978-lamborghini-countach-lp400s-7bb3704a15a84ce4a9d704ee393d3e20",
+  "title": "1978 Lamborghini Countach LP400S"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 360663,
+ "sourceDrawCalls": 107,
+ "dimensions": {
+  "length": 4.187,
+  "width": 1.999,
+  "height": 1.109,
+  "wheelbase": 2.469,
+  "trackFront": 1.572,
+  "trackRear": 1.512,
+  "boundsMin": [
+   -0.999,
+   0,
+   -2.024
+  ],
+  "boundsMax": [
+   0.999,
+   1.109,
+   2.163
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.786,
+    0.3004,
+    1.2347
+   ],
+   "radius": 0.3004,
+   "width": 0.2094
+  },
+  "FR": {
+   "position": [
+    -0.786,
+    0.3006,
+    1.2343
+   ],
+   "radius": 0.3004,
+   "width": 0.2094
+  },
+  "RL": {
+   "position": [
+    0.756,
+    0.3141,
+    -1.2347
+   ],
+   "radius": 0.3136,
+   "width": 0.3505
+  },
+  "RR": {
+   "position": [
+    -0.7561,
+    0.3144,
+    -1.235
+   ],
+   "radius": 0.3136,
+   "width": 0.3505
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.421,
+ "cockpitCamera": [
+  0.34,
+  0.865,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.583,
+    0.511,
+    1.802
+   ],
+   [
+    -0.584,
+    0.511,
+    1.802
+   ]
+  ],
+  "tail": [
+   [
+    0.584,
+    0.71,
+    -1.908
+   ],
+   [
+    -0.591,
+    0.699,
+    -1.941
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 83800,
+   "materials": [
+    "SMI_Cabin_Leather_A1",
+    "SMI_Cabin1",
+    "SMI_Cabin_A1",
+    "SMI_Cabin_Leather_B1",
+    "SMI_Cabin_Suede_A1",
+    "SMI_Cabin_Leather_D1",
+    "SMI_Dashboard1"
+   ]
+  },
+  "engine": {
+   "triangles": 159806,
+   "materials": [
+    "SMI_Exhaust1",
+    "SMI_Engine_A1",
+    "SMI_Engine_Plastic1",
+    "SMI_Engine1",
+    "SMI_Engine_Suede_A1"
+   ]
+  },
+  "paint": {
+   "triangles": 41287,
+   "materials": [
+    "SMI_1329060001_006"
+   ]
+  },
+  "detail": {
+   "triangles": 644,
+   "materials": [
+    "SMI_Logo1",
+    "SMI_Grid_A1"
+   ]
+  },
+  "glass": {
+   "triangles": 2052,
+   "materials": [
+    "SMI_Glass1"
+   ]
+  },
+  "mirror": {
+   "triangles": 156,
+   "materials": [
+    "SMI_Mirror1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1308,
+   "materials": [
+    "SMI_Light1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 21350,
+   "materials": [
+    "SMI_Glass_Light1",
+    "orange_glass"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3720,
+   "materials": [
+    "SMI_Light1"
+   ]
+  },
+  "rim": {
+   "triangles": 27000,
+   "materials": [
+    "SMI_Rim1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1018,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "caliper": {
+   "triangles": 8322,
+   "materials": [
+    "SMI_Brake1"
+   ]
+  },
+  "disc": {
+   "triangles": 2880,
+   "materials": [
+    "SMI_Brake1"
+   ]
+  },
+  "tire": {
+   "triangles": 7320,
+   "materials": [
+    "SMI_Classic_Tyre1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3327944,
+   "triangles": 238325,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0042
+  },
+  {
+   "id": "lod1",
+   "bytes": 1438072,
+   "triangles": 57415,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0924
+  },
+  {
+   "id": "lod2",
+   "bytes": 401180,
+   "triangles": 23724,
+   "drawCalls": 27,
+   "maxErrorMeters": 0.2587
+  },
+  {
+   "id": "lod3",
+   "bytes": 79472,
+   "triangles": 5490,
+   "drawCalls": 14,
+   "maxErrorMeters": 0.4072
+  }
+ ]
+}

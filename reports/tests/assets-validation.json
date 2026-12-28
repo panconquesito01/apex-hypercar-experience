@@ -1,8 +1,48 @@
 {
- "date": "2026-12-28T11:24:19.924Z",
+ "date": "2026-12-28T14:21:27.055Z",
  "rows": [
   {
    "id": "agera-rs",
+   "errors": []
+  },
+  {
+   "id": "bmw-i8",
+   "errors": []
+  },
+  {
+   "id": "bmw-m1",
+   "errors": []
+  },
+  {
+   "id": "bmw-m3-e30",
+   "errors": []
+  },
+  {
+   "id": "bmw-m4-csl",
+   "errors": []
+  },
+  {
+   "id": "bmw-m5-cs",
+   "errors": []
+  },
+  {
+   "id": "bugatti-centodieci",
+   "errors": []
+  },
+  {
+   "id": "bugatti-chiron",
+   "errors": []
+  },
+  {
+   "id": "bugatti-divo",
+   "errors": []
+  },
+  {
+   "id": "bugatti-eb110",
+   "errors": []
+  },
+  {
+   "id": "bugatti-tourbillon",
    "errors": []
   },
   {
@@ -11,6 +51,26 @@
   },
   {
    "id": "ccx",
+   "errors": []
+  },
+  {
+   "id": "ferrari-daytona-sp3",
+   "errors": []
+  },
+  {
+   "id": "ferrari-enzo",
+   "errors": []
+  },
+  {
+   "id": "ferrari-f40",
+   "errors": []
+  },
+  {
+   "id": "ferrari-f50",
+   "errors": []
+  },
+  {
+   "id": "ferrari-laferrari",
    "errors": []
   },
   {
@@ -23,6 +83,26 @@
   },
   {
    "id": "jesko-attack",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-aventador-svj",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-countach",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-miura",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-murcielago",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-veneno",
    "errors": []
   },
   {

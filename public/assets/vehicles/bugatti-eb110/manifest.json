@@ -1,0 +1,252 @@
+{
+ "id": "bugatti-eb110",
+ "pipelineKey": "b2411cc226d215f0ed75c50ca0c0daae9c01e443ba9dfaec5a1d991ebd81941d",
+ "sourceFile": "1992_bugatti_eb110_super_sport.glb",
+ "sourceSha256": "f27f154442bb8b001a03c70eaf48031256f6b18c0740d86969fe1554d15dd5fc",
+ "sourceBytes": 12167636,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1992-bugatti-eb110-super-sport-caf6332013dd4b8aaaaf0eeeeceee6c0",
+  "title": "1992 Bugatti EB110 Super Sport"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 212699,
+ "sourceDrawCalls": 110,
+ "dimensions": {
+  "length": 4.384,
+  "width": 1.994,
+  "height": 1.112,
+  "wheelbase": 2.551,
+  "trackFront": 1.533,
+  "trackRear": 1.597,
+  "boundsMin": [
+   -0.997,
+   0,
+   -2.077
+  ],
+  "boundsMax": [
+   0.997,
+   1.112,
+   2.307
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7666,
+    0.3262,
+    1.2755
+   ],
+   "radius": 0.3262,
+   "width": 0.2737
+  },
+  "FR": {
+   "position": [
+    -0.7666,
+    0.3262,
+    1.2755
+   ],
+   "radius": 0.3262,
+   "width": 0.2737
+  },
+  "RL": {
+   "position": [
+    0.7983,
+    0.3282,
+    -1.2755
+   ],
+   "radius": 0.3259,
+   "width": 0.346
+  },
+  "RR": {
+   "position": [
+    -0.7983,
+    0.3282,
+    -1.2755
+   ],
+   "radius": 0.3259,
+   "width": 0.346
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.422,
+ "cockpitCamera": [
+  0.34,
+  0.891,
+  0.017
+ ],
+ "lights": {
+  "head": [
+   [
+    0.527,
+    0.575,
+    1.764
+   ],
+   [
+    -0.527,
+    0.575,
+    1.764
+   ]
+  ],
+  "tail": [
+   [
+    0.629,
+    0.684,
+    -1.97
+   ],
+   [
+    -0.629,
+    0.684,
+    -1.97
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 2098,
+   "materials": [
+    "badges",
+    "plate",
+    "grille_1",
+    "grille_2",
+    "grille_3",
+    "interior_Badges"
+   ]
+  },
+  "trim": {
+   "triangles": 25792,
+   "materials": [
+    "base",
+    "coloured",
+    "E0BG2"
+   ]
+  },
+  "glass": {
+   "triangles": 2244,
+   "materials": [
+    "glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 428,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 310,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2705,
+   "materials": [
+    "light"
+   ]
+  },
+  "lightRear": {
+   "triangles": 5742,
+   "materials": [
+    "light"
+   ]
+  },
+  "paint": {
+   "triangles": 51660,
+   "materials": [
+    "carpaint"
+   ]
+  },
+  "engine": {
+   "triangles": 47764,
+   "materials": [
+    "engine",
+    "engine_B"
+   ]
+  },
+  "interior": {
+   "triangles": 53772,
+   "materials": [
+    "int_BG1",
+    "I0BG2",
+    "interior",
+    "int_color_Z_til",
+    "I1AG1",
+    "I1AG2",
+    "in1AG3"
+   ]
+  },
+  "carbon": {
+   "triangles": 2104,
+   "materials": [
+    "carbon"
+   ]
+  },
+  "tire": {
+   "triangles": 2766,
+   "materials": [
+    "wheel"
+   ]
+  },
+  "rim": {
+   "triangles": 10538,
+   "materials": [
+    "wheel"
+   ]
+  },
+  "caliper": {
+   "triangles": 4776,
+   "materials": [
+    "phong27",
+    "phong26"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2899436,
+   "triangles": 212699,
+   "drawCalls": 41,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1356168,
+   "triangles": 73443,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.0797
+  },
+  {
+   "id": "lod2",
+   "bytes": 530604,
+   "triangles": 29414,
+   "drawCalls": 30,
+   "maxErrorMeters": 0.1886
+  },
+  {
+   "id": "lod3",
+   "bytes": 77940,
+   "triangles": 5814,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.6076
+  }
+ ]
+}

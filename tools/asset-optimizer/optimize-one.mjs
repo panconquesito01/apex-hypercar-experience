@@ -8,12 +8,14 @@ import { ALL_EXTENSIONS, KHRMaterialsClearcoat, KHRMaterialsSpecular } from '@gl
 import { meshopt, prune, dedup } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 import { OUT_DIR, slug } from '../shared/config.mjs';
-import { PROFILES, LODS, roleOf } from './profiles.mjs';
+import { PROFILES, LODS, roleOf as koenigseggRole } from './profiles.mjs';
+import { BRANDS, brandRole } from './marcas.mjs';
 
 const file = process.argv[2], id = slug(file), P = PROFILES[id] ?? { scale: 100 };
+const brand = Object.values(BRANDS).includes(id), roleOf = brand ? brandRole : koenigseggRole;
 const dir = path.join(OUT_DIR, id), here = import.meta.dirname;
 const src = fs.readFileSync(file);
-const key = crypto.createHash('sha256').update(src).update(fs.readFileSync(path.join(here, 'optimize-one.mjs'))).update(fs.readFileSync(path.join(here, 'profiles.mjs'))).digest('hex');
+const key = crypto.createHash('sha256').update(src).update(fs.readFileSync(path.join(here, 'optimize-one.mjs'))).update(fs.readFileSync(path.join(here, 'profiles.mjs'))).update(brand ? fs.readFileSync(path.join(here, 'marcas.mjs')) : '').digest('hex');
 const manPath = path.join(dir, 'manifest.json');
 if (fs.existsSync(manPath) && JSON.parse(fs.readFileSync(manPath)).pipelineKey === key && LODS.every((l) => fs.existsSync(path.join(dir, `${l.id}.glb`)))) { console.log(`[cache] ${id}`); process.exit(0); }
 await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready, MeshoptSimplifier.ready]);
@@ -29,6 +31,7 @@ scene.traverse((node) => {
   const m = node.getSkin() ? [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1] : node.getWorldMatrix();
   const det = m[0]*(m[5]*m[10]-m[6]*m[9]) - m[4]*(m[1]*m[10]-m[2]*m[9]) + m[8]*(m[1]*m[6]-m[2]*m[5]);
   let p = node.getName(), q = node.getParentNode(); while (q) { p = q.getName() + '/' + p; q = q.getParentNode(); }
+  if (brand) p = p.replace(/Calliper (Front|Rear) [LR]_\d+/g, 'hueso'); // hueso que también sostiene la rueda
   for (const pr of mesh.listPrimitives()) {
     const P0 = pr.getAttribute('POSITION'), N0 = pr.getAttribute('NORMAL'), U0 = pr.getAttribute('TEXCOORD_0'), n = P0.getCount();
     const pos = new Float32Array(n*3), nor = new Float32Array(n*3), uv = new Float32Array(n*2), v = [0,0,0], t = [0,0];

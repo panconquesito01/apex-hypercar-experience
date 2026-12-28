@@ -1,8 +1,9 @@
 # Estado actual (28-12-2026)
 
-Juego completo y jugable: 8 autos, 6 distritos, 20 eventos, 6 rivales, persecuciones, garaje, progresión y guardado.
+Juego completo y jugable: 28 autos de cinco marcas, multijugador por salas (hasta 8, red local), 6 distritos, 20 eventos, 6 rivales, persecuciones, garaje, progresión y guardado.
 
-- Validación: `reports/tests/validation.json`. La prueba prolongada de 15 min es anterior al último reequilibrio de rivales (solo cambió la IA de carrera).
+- Validación tras añadir autos y salas: tipos, lint, 202 pruebas de Vitest, recursos, 18 e2e, 4 visuales y 2 de rendimiento, por separado y todas correctas. `reports/tests/validation.json` es de la pasada conjunta anterior. La prueba prolongada de 15 min es anterior al último reequilibrio de rivales (solo cambió la IA de carrera).
 - Rendimiento: 60 FPS a 1080p en calidad media con GTX 1650 (`docs/PERFORMANCE.md`).
 - Revisión independiente: 12 hallazgos, todos corregidos (`reports/agents/revision-tecnica.md`).
-- Sin verificar por una persona: audio, mando, dificultad.
+- Multijugador probado con dos navegadores en este equipo; falta probarlo con dos equipos y con más de dos jugadores.
+- Sin verificar por una persona: audio, mando, dificultad, manejo de los 20 autos nuevos.

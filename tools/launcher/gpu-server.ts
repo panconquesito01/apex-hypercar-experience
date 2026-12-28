@@ -25,6 +25,8 @@ export function gpuServer(root: string): Plugin {
   const body = async (q: IncomingMessage): Promise<{ choice?: unknown }> => { let t = ''; for await (const c of q) { t += String(c); if (t.length > 1000) throw new Error('largo'); } return JSON.parse(t) as { choice?: unknown }; };
   const send = (r: ServerResponse, code: number, data: unknown): void => { r.statusCode = code; r.setHeader('Content-Type', 'application/json'); r.setHeader('Cache-Control', 'no-store'); r.end(JSON.stringify(data)); };
   const handle = async (q: IncomingMessage, r: ServerResponse): Promise<void> => {
+    // Con la red abierta (-Multijugador), otros equipos nunca tocan la gráfica de este: se decide por la dirección real, no por cabeceras.
+    if (!/^(::1|(::ffff:)?127\.)/.test(q.socket.remoteAddress ?? '')) return send(r, q.method === 'GET' ? 200 : 403, { options: [], choice: 'dedicated' });
     if (!allowed(q.headers, q.method ?? '')) return send(r, 403, { error: 'No permitido' });
     const now = await info(); if (q.method === 'GET') return send(r, 200, now);
     let b; try { b = await body(q); } catch { return send(r, 400, { error: 'Petición no válida' }); }

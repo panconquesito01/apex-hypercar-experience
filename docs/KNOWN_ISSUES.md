@@ -2,7 +2,7 @@
 
 | Gravedad | Problema | Estado |
 |---|---|---|
-| P1 | Procedencia y licencia de los modelos sin aclarar; cuatro son no comerciales | BLOCKED: decisión del propietario |
+| P1 | Procedencia y licencia de los modelos sin aclarar; 19 de 28 son no comerciales | BLOCKED: decisión del propietario |
 | P2 | Sin límite de cuadros hay 0–26 cuadros de más de 33 ms por muestra; a 60 Hz no aparecen | Causa sin confirmar |
 | P2 | Metas de derrape y dificultad ajustadas sin jugadores reales | NOT TESTED |
 | P2 | Mezcla de audio nunca escuchada; mando físico y lector de pantalla sin probar | NOT TESTED |
@@ -13,3 +13,6 @@
 | P3 | Chrome abierto sin el lanzador puede usar la gráfica Intel; el menú lo avisa y deja cambiarla | Mitigado |
 | P3 | Con dos gráficas dedicadas no se puede elegir cuál: Chrome solo distingue alto rendimiento y bajo consumo | Aceptado |
 | P3 | Selector de gráfica en equipos AMD, con Edge o en navegadores que respetan `powerPreference`: solo pruebas simuladas | NOT TESTED |
+| P2 | Multijugador sin probar entre dos equipos físicos ni con más de dos jugadores a la vez | NOT TESTED |
+| P3 | En línea cada equipo resuelve sus choques: dos jugadores pueden ver un golpe distinto. Sin protección contra trampas | Límite del diseño |
+| P3 | Por red local (http) el navegador no permite mando ni el motor de audio principal: se usa teclado y un sonido más simple | Límite del navegador |

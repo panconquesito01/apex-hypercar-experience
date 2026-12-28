@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MIGRATIONS, PRESETS, SAVE_VERSION, checksum, defaultSettings, expandGraphics, fineFor, migrate, newProfile, rewardFor, sanitizeProfile, sanitizeSettings, upgradeCost } from '@/gameplay/progression/profile';
-import { DRIVE, UPGRADES, VEHICLES, defaultBuild, tuned } from '@/vehicles/config/specs';
+import { DRIVE, UPGRADES, VEHICLES, defaultBuild, rivalPool, tuned } from '@/vehicles/config/specs';
 import { EVENTS, RIVALS } from '@/gameplay/races/data';
 import { medalFor } from '@/gameplay/races/RaceManager';
 import { levelFor, LEVELS } from '@/gameplay/police/PoliceSystem';
@@ -14,8 +14,9 @@ describe('economía', () => {
   it('la carrera es completable: siempre hay eventos accesibles para llegar al siguiente umbral', () => { let rep = 0; for (;;) { const open = EVENTS.filter((e) => e.requiredReputation <= rep), sum = open.reduce((a, e) => a + e.reputation, 0); if (sum <= rep) break; rep = sum; } expect(rep).toBeGreaterThanOrEqual(Math.max(...EVENTS.map((e) => e.requiredReputation), ...VEHICLES.map((v) => v.requiredReputation))); });
 });
 describe('catálogo', () => {
-  it('ocho vehículos con datos coherentes', () => { expect(VEHICLES).toHaveLength(8); for (const v of VEHICLES) { const d = DRIVE.get(v.id)!; expect(d.topSpeed).toBeGreaterThan(90); expect(d.mass).toBeGreaterThan(1000); for (const r of Object.values(v.ratings)) { expect(r).toBeGreaterThan(0); expect(r).toBeLessThanOrEqual(100); } } });
+  it('veintiocho vehículos de cinco marcas con datos coherentes', () => { expect(VEHICLES).toHaveLength(28); expect(new Set(VEHICLES.map((v) => v.brand)).size).toBe(5); expect(new Set(VEHICLES.map((v) => v.id)).size).toBe(28); for (const v of VEHICLES) { const d = DRIVE.get(v.id)!; expect(d.topSpeed).toBeGreaterThan(70); expect(d.mass).toBeGreaterThan(1000); for (const r of Object.values(v.ratings)) { expect(r).toBeGreaterThan(0); expect(r).toBeLessThanOrEqual(100); } } });
   it('ids únicos y rivales con evento propio', () => { expect(new Set(EVENTS.map((e) => e.id)).size).toBe(EVENTS.length); for (const r of RIVALS) { expect(EVENTS.filter((e) => e.rivalId === r.id)).toHaveLength(1); expect(DRIVE.has(r.vehicle)).toBe(true); } expect(new Set(EVENTS.map((e) => e.kind)).size).toBe(7); });
+  it('los rivales corren con autos de ritmo parecido', () => { for (const v of VEHICLES) { const p = rivalPool(v.id); expect(p.length).toBeGreaterThanOrEqual(4); expect(p.map((q) => q.id)).toContain(v.id); } const slow = rivalPool('bmw-m3-e30').map((v) => v.id); expect(slow).not.toContain('jesko-absolut'); expect(rivalPool('jesko-absolut').map((v) => v.id)).not.toContain('bmw-m1'); });
   it('objetivos ordenados', () => { for (const e of EVENTS) if (e.targets) { const s = e.kind === 'timetrial' || e.kind === 'evasion' ? 1 : -1; expect((e.targets[1] - e.targets[0]) * s, e.id).toBeGreaterThan(0); expect((e.targets[2] - e.targets[1]) * s, e.id).toBeGreaterThan(0); } });
 });
 describe('medallas y policía', () => {

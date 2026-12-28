@@ -87,6 +87,7 @@ export function drawBlip(ctx: CanvasRenderingContext2D, kind: MapBlip['kind'], x
   ctx.beginPath();
   if (kind === 'police') { ctx.rect(x - s * 0.8, y - s * 0.8, s * 1.6, s * 1.6); ctx.fillStyle = flash ? COL.red : COL.police; }
   else if (kind === 'rival') { ctx.arc(x, y, s * 0.85, 0, 6.2832); ctx.fillStyle = COL.paint; }
+  else if (kind === 'player') { ctx.arc(x, y, s, 0, 6.2832); ctx.fillStyle = '#63d891'; }
   else if (kind === 'checkpoint') { ctx.arc(x, y, s, 0, 6.2832); ctx.fillStyle = COL.amber; }
   else if (kind === 'garage') { ctx.moveTo(x - s, y + s * 0.9); ctx.lineTo(x - s, y - s * 0.2); ctx.lineTo(x, y - s); ctx.lineTo(x + s, y - s * 0.2); ctx.lineTo(x + s, y + s * 0.9); ctx.closePath(); ctx.fillStyle = COL.paint; }
   else { ctx.moveTo(x, y - s * 1.1); ctx.lineTo(x + s * 1.1, y); ctx.lineTo(x, y + s * 1.1); ctx.lineTo(x - s * 1.1, y); ctx.closePath(); ctx.fillStyle = COL.amber; }

@@ -6,7 +6,8 @@ import { launch, BASE } from '../shared/browser.mjs';
 import { REPORT_DIR, OUT_DIR } from '../shared/config.mjs';
 const out = path.join(REPORT_DIR, 'catalog'); fs.mkdirSync(out, { recursive: true });
 const ids = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'index.json'))).map((m) => m.id);
-const jobs = ids.flatMap((id) => [[id, 'views', ''], [id, 'roles', '&roles=1'], [id, 'wire', '&wire=1'], [id, 'lods', '&mode=lods']]);
+const only = process.argv.slice(2);
+const jobs = ids.filter((id) => !only.length || only.some((o) => id.includes(o))).flatMap((id) => [[id, 'views', ''], [id, 'roles', '&roles=1'], [id, 'wire', '&wire=1'], [id, 'lods', '&mode=lods']]);
 const b = await launch(); let bad = 0;
 await Promise.all([0, 1, 2].map(async () => {
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });

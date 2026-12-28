@@ -4,7 +4,7 @@ import { DEFAULT_BUILD } from '../labels';
 import { hudFrame, toast, useUi } from '../store';
 
 const car = (id: string, name: string, year: number, price: number, rep: number, hp: number | null, r: [number, number, number, number]): VehicleInfo => ({
-  id, name, year, price, requiredReputation: rep, drivetrain: id === 'gemera' ? 'AWD' : 'RWD', specs: { powerHp: hp, torqueNm: hp ? Math.round(hp * 0.95) : null, massKg: id === 'ccx' ? null : 1420, topSpeedKmh: id === 'cc850' ? null : 400, gears: 7 },
+  id, name, brand: name.split(' ')[0]!, year, price, requiredReputation: rep, drivetrain: id === 'gemera' ? 'AWD' : 'RWD', specs: { powerHp: hp, torqueNm: hp ? Math.round(hp * 0.95) : null, massKg: id === 'ccx' ? null : 1420, topSpeedKmh: id === 'cc850' ? null : 400, gears: 7 },
   ratings: { speed: r[0], acceleration: r[1], handling: r[2], braking: r[3] }, blurb: 'Texto de muestra: carrocería baja, reacción inmediata y un final de recta que exige respeto.', author: 'Autor de prueba', license: 'CC-BY-4.0', sourceUrl: id === 'one-1' ? '' : 'https://example.com/modelo',
 });
 export const vehicles: VehicleInfo[] = [
@@ -73,6 +73,7 @@ export function mockApi(): GameApi {
     updateSettings: (p) => { log('updateSettings', p); const s = useUi.getState().settings!; set({ settings: { graphics: { ...s.graphics, ...p.graphics }, audio: { ...s.audio, ...p.audio }, gameplay: { ...s.gameplay, ...p.gameplay }, keys: { ...s.keys, ...p.keys }, gamepad: { ...s.gamepad, ...p.gamepad } } }); },
     resetSettings: () => { log('resetSettings'); set({ settings: settings() }); },
     exportSave: async () => { log('exportSave'); return new Blob(['{}'], { type: 'application/json' }); }, importSave: async (f) => { log('importSave', f.name); return { ok: false, error: 'El archivo no es una partida de APEX.' }; }, resetProfile: async () => { log('resetProfile'); toast('Partida nueva'); },
+    online: Object.fromEntries(['connect', 'exit', 'create', 'join', 'leave', 'ready', 'car', 'config', 'kick', 'chat', 'start', 'enter', 'back', 'end'].map((k) => [k, (...a: unknown[]) => { log(`online.${k}`, ...a); if (k === 'exit') set({ screen: 'menu' }); }])) as unknown as GameApi['online'],
     setWeather: (k) => log('setWeather', k), setTime: (h) => log('setTime', h), setDebugView: (i, o) => log('setDebugView', i, o), uiSound: (n) => log('uiSound', n),
   };
 }

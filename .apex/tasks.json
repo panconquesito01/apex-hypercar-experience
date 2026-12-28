@@ -96,6 +96,34 @@
    "evidence": null,
    "updated": "2026-12-28T08:04:45.091Z",
    "next": "Prototipo en adoquín de Oceanfront"
+  },
+  {
+   "id": "T-07",
+   "name": "Autos de otras marcas",
+   "description": "20 autos de BMW, Bugatti, Ferrari y Lamborghini",
+   "priority": "P1",
+   "state": "PASS",
+   "dependencies": [],
+   "updated": "2026-12-28T14:31:43.000Z",
+   "agent": "02-vehicle-asset-engineer",
+   "files": "src/vehicles/config/specs.ts",
+   "acceptance": "Convertidos, conducidos por la IA y capturados en el garaje",
+   "evidence": "tests/integration/courses.test.ts, tests/visual/baseline",
+   "next": null
+  },
+  {
+   "id": "T-08",
+   "name": "Multijugador por salas",
+   "description": "Salas de hasta 8 jugadores, carrera y paseo libre, red local",
+   "priority": "P1",
+   "state": "PARTIAL",
+   "dependencies": [],
+   "updated": "2026-12-28T14:31:43.000Z",
+   "agent": "18-qa-automation-engineer",
+   "files": "src/net, tools/multiplayer",
+   "acceptance": "Carrera entre dos equipos físicos y con más de dos jugadores",
+   "evidence": "tests/e2e/online.spec.ts, tests/unit/net.test.ts (dos navegadores en un equipo)",
+   "next": "Probar con otro equipo de la red usando -Multijugador"
   }
  ]
 }

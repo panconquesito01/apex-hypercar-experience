@@ -20,7 +20,7 @@ export const useUi = create<UiState>(() => ({
 /** Mutables compartidos por fotograma; la UI los lee en su propio rAF. */
 export const hudFrame: HudFrame = {
   telemetry: { speed: 0, rpm: 900, idleRpm: 900, maxRpm: 8000, gear: 1, gears: 7, throttle: 0, brake: 0, steer: 0, handbrake: false, nitro: 1, nitroActive: false, boost: 0, slip: 0, drifting: false, airborne: false, surface: 'asphalt', x: 0, y: 0, z: 0, heading: 0 },
-  race: null, pursuit: { level: 0, state: 'none', evade: 0, bust: 0, units: 0, duration: 0, bounty: 0 }, blips: [], route: null, prompt: null, district: '', clock: 18,
+  race: null, pursuit: { level: 0, state: 'none', evade: 0, bust: 0, units: 0, duration: 0, bounty: 0 }, blips: [], route: null, prompt: null, district: '', clock: 18, tags: [],
 };
 export const diagnostics: { current: Diagnostics | null } = { current: null };
 

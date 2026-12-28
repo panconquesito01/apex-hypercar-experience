@@ -12,14 +12,14 @@ export class Input {
   }
   bind(k: KeyBindings): void { this.key.clear(); for (const [a, codes] of Object.entries(k) as [ActionId, string[]][]) for (const c of codes) this.key.set(c, [...(this.key.get(c) ?? []), a]); }
   setPad(p: GamepadSettings): void { this.pad = p; }
-  private readonly gc = (): void => this.onPad?.(navigator.getGamepads().some((g) => g !== null));
+  private readonly gc = (): void => this.onPad?.((navigator.getGamepads?.() ?? []).some((g) => g !== null));
   private readonly clear = (): void => { this.down.clear(); };
   private readonly kd = (e: KeyboardEvent): void => { const a = this.key.get(e.code); if (!a) return; if (e.code === 'F3') e.preventDefault(); if (this.enabled && !(e.target instanceof HTMLInputElement)) { if (!e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault(); this.down.add(e.code); } if (!e.repeat) for (const x of a) if (this.enabled || x === 'diagnostics') this.onAction?.(x); };
   private readonly ku = (e: KeyboardEvent): void => { this.down.delete(e.code); };
   private held(a: ActionId): boolean { for (const c of this.down) if (this.key.get(c)?.includes(a)) return true; return false; }
   update(dt: number, speed: number): void {
     let t = this.held('throttle') ? 1 : 0, b = this.held('brake') ? 1 : 0, hb = this.held('handbrake'), ni = this.held('nitro'), lb = this.held('lookBack'), ho = this.held('horn'); const l = this.held('left') ? 1 : 0, r = this.held('right') ? 1 : 0; let analog: number | null = null; this.lookX = this.lookY = 0;
-    const g = navigator.getGamepads?.().find((p) => p?.connected && p.mapping === 'standard') ?? null;
+    const g = navigator.getGamepads?.()?.find((p) => p?.connected && p.mapping === 'standard') ?? null;
     if (g && this.enabled) {
       const dz = this.pad.deadzone, ax = (v: number): number => (Math.abs(v) < dz ? 0 : ((Math.abs(v) - dz) / (1 - dz)) * Math.sign(v)); const sx = ax(g.axes[0] ?? 0); analog = Math.sign(sx) * Math.pow(Math.abs(sx), this.pad.steerCurve); this.lookX = ax(g.axes[2] ?? 0); this.lookY = ax(g.axes[3] ?? 0); t = Math.max(t, g.buttons[7]?.value ?? 0); b = Math.max(b, g.buttons[6]?.value ?? 0);
       let mask = 0; g.buttons.forEach((q, i) => { if (q.pressed) mask |= 1 << i; }); for (const [a, i] of Object.entries(PAD) as [ActionId, number][]) if (mask & (1 << i) && !(this.padPrev & (1 << i))) this.onAction?.(a); this.padPrev = mask; const h = (a: ActionId): boolean => (mask & (1 << PAD[a]!)) !== 0; hb ||= h('handbrake'); ni ||= h('nitro'); lb ||= h('lookBack'); ho ||= h('horn'); if (mask || sx) this.padActive = true;

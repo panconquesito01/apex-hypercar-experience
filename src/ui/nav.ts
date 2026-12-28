@@ -51,7 +51,7 @@ export function useBack(fn: () => void): void {
 /** Mientras exista, recibe cada tecla antes que la navegación (reasignación de controles). */
 export const keyCapture: { current: ((e: KeyboardEvent) => void) | null } = { current: null };
 
-const FOCUSABLE = 'button:not([disabled]):not([tabindex="-1"]), a[href], [tabindex="0"]';
+const FOCUSABLE = 'input:not([disabled]), button:not([disabled]):not([tabindex="-1"]), a[href], [tabindex="0"]';
 const uiOwnsInput = (): boolean => useUi.getState().screen !== 'driving';
 
 export function focusFirst(root: HTMLElement): void {
@@ -98,13 +98,16 @@ export function installNav(root: HTMLElement): () => void {
       return;
     }
     e.preventDefault(); e.stopImmediatePropagation();
+    if (e.target instanceof HTMLInputElement) { e.target.blur(); return; }
     if (!e.repeat) { setInput('keys'); back(); }
   };
   const onKey = (e: KeyboardEvent): void => {
     if (!uiOwnsInput() || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Tab' || e.key.startsWith('Arrow') || e.key === 'Enter') setInput('keys');
-    if ((e.key === 'Enter' || e.key === ' ') && e.repeat) { e.preventDefault(); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && e.repeat && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); return; }
     if (e.defaultPrevented) return;
+    // En un campo de texto solo arriba, abajo y Tab navegan; lo demás es escritura.
+    if (e.target instanceof HTMLInputElement && !['ArrowUp', 'ArrowDown', 'Tab'].includes(e.key)) return;
     if (e.key.startsWith('Arrow')) { e.preventDefault(); move(e.key.slice(5).toLowerCase() as Dir); }
     else if (e.code === 'KeyQ' && !e.repeat) shoulder('lb');
     else if (e.code === 'KeyE' && !e.repeat) shoulder('rb');
@@ -136,7 +139,7 @@ export function installNav(root: HTMLElement): () => void {
   const prev = new Uint8Array(20);
   const poll = (now: number): void => {
     raf = requestAnimationFrame(poll);
-    const pads = navigator.getGamepads();
+    const pads = navigator.getGamepads?.() ?? []; // no existe fuera de un origen seguro (http por la red local)
     let pad: Gamepad | null = null;
     for (let i = 0; i < pads.length; i++) if (pads[i]?.connected) { pad = pads[i] ?? null; break; }
     if (!pad) { primed = false; return; }

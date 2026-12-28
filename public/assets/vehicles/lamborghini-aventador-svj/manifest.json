@@ -1,0 +1,245 @@
+{
+ "id": "lamborghini-aventador-svj",
+ "pipelineKey": "d193151e4357d6c45ffff574992a4e78e50bce72c6e72cb94088837a6de78b63",
+ "sourceFile": "2019_lamborghini_aventador_svj.glb",
+ "sourceSha256": "24fd0e9c0912eabaf00f21857105b35a2ee5b0962f87130723d0102ea242d299",
+ "sourceBytes": 15884864,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2019-lamborghini-aventador-svj-1910d24bbad34fdda0c4fe30f01b3cc1",
+  "title": "2019 Lamborghini Aventador SVJ"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 211767,
+ "sourceDrawCalls": 987,
+ "dimensions": {
+  "length": 4.94,
+  "width": 2.274,
+  "height": 1.118,
+  "wheelbase": 2.7,
+  "trackFront": 1.741,
+  "trackRear": 1.659,
+  "boundsMin": [
+   -1.137,
+   0,
+   -2.358
+  ],
+  "boundsMax": [
+   1.137,
+   1.118,
+   2.581
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8705,
+    0.332,
+    1.35
+   ],
+   "radius": 0.332,
+   "width": 0.2406
+  },
+  "FR": {
+   "position": [
+    -0.8705,
+    0.332,
+    1.35
+   ],
+   "radius": 0.332,
+   "width": 0.2406
+  },
+  "RL": {
+   "position": [
+    0.8293,
+    0.3579,
+    -1.35
+   ],
+   "radius": 0.3573,
+   "width": 0.3626
+  },
+  "RR": {
+   "position": [
+    -0.8293,
+    0.3579,
+    -1.35
+   ],
+   "radius": 0.3573,
+   "width": 0.3626
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.425,
+ "cockpitCamera": [
+  0.34,
+  0.861,
+  0.023
+ ],
+ "lights": {
+  "head": [
+   [
+    0.657,
+    0.543,
+    2.031
+   ],
+   [
+    -0.657,
+    0.543,
+    2.031
+   ]
+  ],
+  "tail": [
+   [
+    0.656,
+    0.751,
+    -2.036
+   ],
+   [
+    -0.656,
+    0.751,
+    -2.036
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 42155,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019InteriorA_Material",
+    "Lamborghini_AventadorSVJRewardRecycled_2019SeatBelt_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 3372,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 684,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "glassLight": {
+   "triangles": 70,
+   "materials": [
+    "ORANGE_GLASS"
+   ]
+  },
+  "detail": {
+   "triangles": 1083,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019ManufacturerPlateA_Material",
+    "Lamborghini_AventadorSVJRewardRecycled_2019Grille2A_Material",
+    "Lamborghini_AventadorSVJRewardRecycled_2019Grille1A_Material",
+    "Lamborghini_AventadorSVJRewardRecycled_2019Grille3A_Material",
+    "Lamborghini_AventadorSVJRewardRecycled_2019BadgeA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 39262,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019Base_Material",
+    "PLASTIC",
+    "PAINT_BLACK"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3892,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2630,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019LightA_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 19715,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019EngineA_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 30233,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019Carbon1_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 32311,
+   "materials": [
+    "RED_PAINT"
+   ]
+  },
+  "rim": {
+   "triangles": 29560,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019_Wheel2A_3D_3DWheel2A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 5548,
+   "materials": [
+    "Lamborghini_AventadorSVJRewardRecycled_2019_Wheel2A_3D_3DWheel2A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 1252,
+   "materials": [
+    "PAINT_BLACK",
+    "Lamborghini_AventadorLP7504Superveloce_2015CalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2755616,
+   "triangles": 211767,
+   "drawCalls": 32,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1359588,
+   "triangles": 75155,
+   "drawCalls": 32,
+   "maxErrorMeters": 0.0397
+  },
+  {
+   "id": "lod2",
+   "bytes": 478160,
+   "triangles": 25066,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.2506
+  },
+  {
+   "id": "lod3",
+   "bytes": 92748,
+   "triangles": 6842,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.5092
+  }
+ ]
+}

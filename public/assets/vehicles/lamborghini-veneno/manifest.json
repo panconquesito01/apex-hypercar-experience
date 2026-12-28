@@ -1,0 +1,240 @@
+{
+ "id": "lamborghini-veneno",
+ "pipelineKey": "14feb626e48bc0d6e542e5ca19cbaa18813c80a1021b1ba92f8934895718dbef",
+ "sourceFile": "2013_lamborghini_veneno.glb",
+ "sourceSha256": "f6d56afd7e3cb4b26a4be9cb4de95e00f4c066543a8cb680cfc8722e7a818892",
+ "sourceBytes": 14171120,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2013-lamborghini-veneno-d0cb32a70c3d4aa6b6036122f4924667",
+  "title": "2013 Lamborghini Veneno"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 209610,
+ "sourceDrawCalls": 988,
+ "dimensions": {
+  "length": 5.045,
+  "width": 2.246,
+  "height": 1.155,
+  "wheelbase": 2.698,
+  "trackFront": 1.755,
+  "trackRear": 1.683,
+  "boundsMin": [
+   -1.123,
+   0,
+   -2.427
+  ],
+  "boundsMax": [
+   1.123,
+   1.155,
+   2.618
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8773,
+    0.3305,
+    1.349
+   ],
+   "radius": 0.3305,
+   "width": 0.2827
+  },
+  "FR": {
+   "position": [
+    -0.8773,
+    0.3305,
+    1.349
+   ],
+   "radius": 0.3302,
+   "width": 0.2827
+  },
+  "RL": {
+   "position": [
+    0.8418,
+    0.3555,
+    -1.349
+   ],
+   "radius": 0.3549,
+   "width": 0.361
+  },
+  "RR": {
+   "position": [
+    -0.8417,
+    0.3555,
+    -1.349
+   ],
+   "radius": 0.3546,
+   "width": 0.361
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.439,
+ "cockpitCamera": [
+  0.34,
+  0.858,
+  0.021
+ ],
+ "lights": {
+  "head": [
+   [
+    0.789,
+    0.489,
+    2.053
+   ],
+   [
+    -0.789,
+    0.489,
+    2.053
+   ]
+  ],
+  "tail": [
+   [
+    0.369,
+    0.679,
+    -2.181
+   ],
+   [
+    -0.37,
+    0.678,
+    -2.181
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "carbon": {
+   "triangles": 15897,
+   "materials": [
+    "lLamborghini_VenenoGold_2013Carbon1_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 6022,
+   "materials": [
+    "lLamborghini_VenenoGold_2013Grille1A_Material1",
+    "lLamborghini_VenenoGold_2013ManufacturerPlateA_Material1",
+    "lLamborghini_VenenoGold_2013BadgeA_Material1",
+    "lLamborghini_VenenoGold_2013Grille2A_Material1",
+    "lLamborghini_VenenoGold_2013Grille3A_Material1",
+    "lLamborghini_VenenoGold_2013Grille4A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 42583,
+   "materials": [
+    "lLamborghini_VenenoGold_2013InteriorA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2712,
+   "materials": [
+    "lLamborghini_VenenoGold_2013Window_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 29692,
+   "materials": [
+    "lLamborghini_VenenoGold_2013Coloured_Material1",
+    "lLamborghini_VenenoGold_2013Paint_Material1",
+    "lLamborghini_VenenoGold_2013Base_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 23150,
+   "materials": [
+    "phong1"
+   ]
+  },
+  "engine": {
+   "triangles": 39366,
+   "materials": [
+    "lLamborghini_VenenoGold_2013EngineA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2084,
+   "materials": [
+    "lLamborghini_VenenoGold_2013LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8240,
+   "materials": [
+    "lLamborghini_VenenoGold_2013LightA_Material1"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 12724,
+   "materials": [
+    "lLamborghini_VenenoGold_2013Carbon1_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 19712,
+   "materials": [
+    "lLamborghini_VenenoGold_2013_Wheel1A_3D_3DWheel1C_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 6168,
+   "materials": [
+    "lLamborghini_VenenoGold_2013_Wheel1A_3D_3DWheel1C_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1260,
+   "materials": [
+    "lLamborghini_VenenoGold_2013CalliperBadgeA_Material1",
+    "lLamborghini_VenenoGold_2013CalliperGloss_Material1",
+    "Lamborghini_VenenoGold_2013CalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2821644,
+   "triangles": 209610,
+   "drawCalls": 37,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1325800,
+   "triangles": 69043,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0389
+  },
+  {
+   "id": "lod2",
+   "bytes": 526964,
+   "triangles": 24400,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.1047
+  },
+  {
+   "id": "lod3",
+   "bytes": 87060,
+   "triangles": 6744,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.3833
+  }
+ ]
+}

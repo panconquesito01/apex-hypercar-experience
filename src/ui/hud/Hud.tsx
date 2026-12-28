@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef } from 'react';
-import { ROWS, startHud } from './loop';
+import { ROWS, TAGS, startHud } from './loop';
 
 /** Marcado estático: tras montar, solo el bucle de `loop.ts` escribe en él. */
 export const Hud = memo(function Hud() {
@@ -7,6 +7,7 @@ export const Hud = memo(function Hud() {
   useEffect(() => (ref.current ? startHud(ref.current) : undefined), []);
   return (
     <div className="hud" ref={ref} role="group" aria-label="Instrumentos de conducción">
+      <div className="h-tags">{Array.from({ length: TAGS }, (_, i) => <div key={i} data-h="tag"><b /><small /></div>)}</div>
       <section className="h-tower" aria-label="Carrera">
         <div className="h-event"><b data-h="rname" /><span data-h="rkind" /></div>
         <div className="h-pos">

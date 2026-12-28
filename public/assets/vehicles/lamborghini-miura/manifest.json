@@ -1,0 +1,255 @@
+{
+ "id": "lamborghini-miura",
+ "pipelineKey": "13d44eb891236aa956182df5b00cef6369b6ca6032323ead14c1757ff4d129ec",
+ "sourceFile": "1971_lamborghini_miura_sv.glb",
+ "sourceSha256": "beae36b5172e44ece41fca6f8d2ad7539bde1bd2bca01afda6a708b6959e62e0",
+ "sourceBytes": 15921448,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1971-lamborghini-miura-sv-6f6a421c3c6e4454aa625072d454edab",
+  "title": "1971 Lamborghini Miura SV"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 262984,
+ "sourceDrawCalls": 75,
+ "dimensions": {
+  "length": 4.382,
+  "width": 1.789,
+  "height": 1.075,
+  "wheelbase": 2.499,
+  "trackFront": 1.417,
+  "trackRear": 1.487,
+  "boundsMin": [
+   -0.894,
+   0,
+   -2.123
+  ],
+  "boundsMax": [
+   0.895,
+   1.075,
+   2.259
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7085,
+    0.3414,
+    1.2495
+   ],
+   "radius": 0.341,
+   "width": 0.2272
+  },
+  "FR": {
+   "position": [
+    -0.7085,
+    0.3414,
+    1.2495
+   ],
+   "radius": 0.341,
+   "width": 0.2272
+  },
+  "RL": {
+   "position": [
+    0.7434,
+    0.343,
+    -1.2495
+   ],
+   "radius": 0.343,
+   "width": 0.2672
+  },
+  "RR": {
+   "position": [
+    -0.7434,
+    0.343,
+    -1.2495
+   ],
+   "radius": 0.343,
+   "width": 0.2672
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.408,
+ "cockpitCamera": [
+  0.34,
+  0.866,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.641,
+    0.522,
+    1.898
+   ],
+   [
+    -0.64,
+    0.522,
+    1.899
+   ]
+  ],
+  "tail": [
+   [
+    0.493,
+    0.527,
+    -2.052
+   ],
+   [
+    -0.492,
+    0.527,
+    -2.052
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 44916,
+   "materials": [
+    "MiuraWheel2A1"
+   ]
+  },
+  "tire": {
+   "triangles": 5120,
+   "materials": [
+    "MiuraWheel2A1"
+   ]
+  },
+  "caliper": {
+   "triangles": 3874,
+   "materials": [
+    "MiuraCaliperAZonePaint1",
+    "MiuraCaliperAZone1"
+   ]
+  },
+  "engine": {
+   "triangles": 68885,
+   "materials": [
+    "MiuraBody0CEngine1"
+   ]
+  },
+  "interior": {
+   "triangles": 52969,
+   "materials": [
+    "MiuraInteriorTillingA1",
+    "MiuraInteriorColour1A1",
+    "MiuraInteriorA1",
+    "MiuraInteriorTillingColourZoneA1"
+   ]
+  },
+  "glass": {
+   "triangles": 854,
+   "materials": [
+    "MiuraGlassMtl1"
+   ]
+  },
+  "trim": {
+   "triangles": 43713,
+   "materials": [
+    "MiuraBase1",
+    "MiuraColoured1",
+    "MiuraBody0CTextured1"
+   ]
+  },
+  "detail": {
+   "triangles": 13305,
+   "materials": [
+    "MiuraBody0CGrille6",
+    "MiuraEngine0BGrille4",
+    "MiuraBody0CBadge1",
+    "MiuraEngine0BGrille5",
+    "MiuraBody0CGrille7",
+    "MiuraBody0CGrille8",
+    "MiuraBody0CGrille9",
+    "MiuraManufacturerPlateA1",
+    "MiuraBody0CGrille10",
+    "MiuraInterior0BGrille6",
+    "MiuraInterior0BGrille3",
+    "MiuraInterior0BGrille5"
+   ]
+  },
+  "carbon": {
+   "triangles": 20,
+   "materials": [
+    "MiuraCarbon3"
+   ]
+  },
+  "glassLight": {
+   "triangles": 2314,
+   "materials": [
+    "Light_glass",
+    "MiuraGlassAmber1"
+   ]
+  },
+  "paint": {
+   "triangles": 19338,
+   "materials": [
+    "MiuraOEMPaint1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2626,
+   "materials": [
+    "MiuraBody0CLight1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4862,
+   "materials": [
+    "MiuraBody0CLight1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 188,
+   "materials": [
+    "MiuraGlassRed1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3560360,
+   "triangles": 262984,
+   "drawCalls": 48,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1565552,
+   "triangles": 66471,
+   "drawCalls": 48,
+   "maxErrorMeters": 0.0333
+  },
+  {
+   "id": "lod2",
+   "bytes": 537220,
+   "triangles": 25207,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.1357
+  },
+  {
+   "id": "lod3",
+   "bytes": 83608,
+   "triangles": 6430,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.3118
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- Multijugador por salas (hasta 8 jugadores): carrera o paseo libre, chat, rendimiento igualado, choques opcionales y juego en red local con `-Multijugador`.
+- 20 autos nuevos de BMW, Bugatti, Ferrari y Lamborghini, con filtro por marca en el garaje. Los rivales eligen autos de ritmo parecido al tuyo.
 - Selector de tarjeta gráfica en Configuración → Gráficos: lista solo las disponibles y reabre el juego con la elegida.
 - Rivales reequilibrados: la habilidad casi no cambiaba su ritmo y la dificultad no se notaba.
 - Juego completo: conducción, ciudad, tráfico, policía, carreras, garaje, progresión y guardado.

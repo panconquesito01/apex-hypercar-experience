@@ -1,0 +1,241 @@
+{
+ "id": "bmw-i8",
+ "pipelineKey": "0fc7e4669877dc42e4ca8edcc97ab617c9fd0c8b30e3dcf48e1e568de986a0af",
+ "sourceFile": "2015_bmw_i8.glb",
+ "sourceSha256": "a1ab122c03e4f98466ecf3bb3d40a9a48eb4c87f91655fac2abe5fd4b4a8ee3a",
+ "sourceBytes": 13358912,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2015-bmw-i8-16a133ad9a0644e6a6ed834fdab962e8",
+  "title": "2015 BMW i8"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 217869,
+ "sourceDrawCalls": 782,
+ "dimensions": {
+  "length": 4.688,
+  "width": 2.219,
+  "height": 1.305,
+  "wheelbase": 2.8,
+  "trackFront": 1.647,
+  "trackRear": 1.645,
+  "boundsMin": [
+   -1.109,
+   0,
+   -2.328
+  ],
+  "boundsMax": [
+   1.109,
+   1.305,
+   2.36
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8235,
+    0.354,
+    1.4
+   ],
+   "radius": 0.3509,
+   "width": 0.2417
+  },
+  "FR": {
+   "position": [
+    -0.8235,
+    0.354,
+    1.4
+   ],
+   "radius": 0.3504,
+   "width": 0.2417
+  },
+  "RL": {
+   "position": [
+    0.8227,
+    0.3524,
+    -1.4
+   ],
+   "radius": 0.352,
+   "width": 0.2748
+  },
+  "RR": {
+   "position": [
+    -0.8227,
+    0.3524,
+    -1.4
+   ],
+   "radius": 0.3524,
+   "width": 0.2748
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.496,
+ "cockpitCamera": [
+  0.34,
+  1.027,
+  0.024
+ ],
+ "lights": {
+  "head": [
+   [
+    0.641,
+    0.573,
+    2.035
+   ],
+   [
+    -0.641,
+    0.573,
+    2.035
+   ]
+  ],
+  "tail": [
+   [
+    0.572,
+    0.85,
+    -2.036
+   ],
+   [
+    -0.569,
+    0.851,
+    -2.037
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 21451,
+   "materials": [
+    "bBMW_i8RewardRecycled_2017_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 4997,
+   "materials": [
+    "bBMW_i8RewardRecycled_2017_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 990,
+   "materials": [
+    "bBMW_i8Elite_2017CalliperBadgeA_Material1",
+    "bBMW_i8Elite_2017CalliperGloss_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 41400,
+   "materials": [
+    "bBMW_i8Elite_2017EngineA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 716,
+   "materials": [
+    "bBMW_i8Elite_2017Grille3A_Material1",
+    "bBMW_i8Elite_2017Grille4A_Material1",
+    "bBMW_i8Elite_2017ManufacturerPlateB_Material1",
+    "bBMW_i8Elite_2017Grille2A_Material1",
+    "bBMW_i8Elite_2017BadgeB_Material1",
+    "bBMW_i8Elite_2017Grille1A_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 43827,
+   "materials": [
+    "bBMW_i8Elite_2017Base_Material1",
+    "emis",
+    "bBMW_i8Elite_2017Coloured_Material1",
+    "blue"
+   ]
+  },
+  "interior": {
+   "triangles": 65801,
+   "materials": [
+    "bBMW_i8Elite_2017InteriorB_Material1",
+    "bBMW_i8Elite_2017InteriorTillingColourZoneA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2686,
+   "materials": [
+    "bBMW_i8Elite_2017Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 780,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "carbon": {
+   "triangles": 3894,
+   "materials": [
+    "bBMW_i8Elite_2017Carbon1_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 22910,
+   "materials": [
+    "bBMW_i8Elite_2017Paint_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 5429,
+   "materials": [
+    "bBMW_i8Elite_2017LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2988,
+   "materials": [
+    "bBMW_i8Elite_2017LightA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2771112,
+   "triangles": 217869,
+   "drawCalls": 33,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1316832,
+   "triangles": 66869,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0312
+  },
+  {
+   "id": "lod2",
+   "bytes": 518728,
+   "triangles": 26558,
+   "drawCalls": 30,
+   "maxErrorMeters": 0.1704
+  },
+  {
+   "id": "lod3",
+   "bytes": 81112,
+   "triangles": 6930,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.3899
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "id": "bugatti-centodieci",
+ "pipelineKey": "4e016cd533e39ada0a8bace627892cb0fb7c9354aa614f9a6b4c1768846077fe",
+ "sourceFile": "2020_bugatti_centodieci.glb",
+ "sourceSha256": "1ad324b9d1e2e8f83467f17adcdde6048139d3bf0fdd2003011a614c209f5211",
+ "sourceBytes": 14056856,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2020-bugatti-centodieci-8cadea870c3d483fab074c37432c2625",
+  "title": "2020 Bugatti Centodieci"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 196631,
+ "sourceDrawCalls": 813,
+ "dimensions": {
+  "length": 4.527,
+  "width": 2.134,
+  "height": 1.176,
+  "wheelbase": 2.67,
+  "trackFront": 1.735,
+  "trackRear": 1.657,
+  "boundsMin": [
+   -1.067,
+   0,
+   -2.237
+  ],
+  "boundsMax": [
+   1.067,
+   1.176,
+   2.291
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8673,
+    0.3395,
+    1.335
+   ],
+   "radius": 0.3395,
+   "width": 0.3055
+  },
+  "FR": {
+   "position": [
+    -0.8673,
+    0.3395,
+    1.335
+   ],
+   "radius": 0.3395,
+   "width": 0.3055
+  },
+  "RL": {
+   "position": [
+    0.8287,
+    0.3549,
+    -1.335
+   ],
+   "radius": 0.3539,
+   "width": 0.3677
+  },
+  "RR": {
+   "position": [
+    -0.8287,
+    0.3549,
+    -1.335
+   ],
+   "radius": 0.3539,
+   "width": 0.3677
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.447,
+ "cockpitCamera": [
+  0.34,
+  0.897,
+  -0.163
+ ],
+ "lights": {
+  "head": [
+   [
+    0.592,
+    0.644,
+    1.794
+   ],
+   [
+    -0.592,
+    0.644,
+    1.794
+   ]
+  ],
+  "tail": [
+   [
+    0.464,
+    0.811,
+    -2.02
+   ],
+   [
+    -0.464,
+    0.811,
+    -2.02
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 934,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019BadgeA_Material",
+    "Bugatti_EB110HomageLB_2019Grille1A_Material",
+    "Bugatti_EB110HomageLB_2019Grille2A_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 60914,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019Base_Material",
+    "Bugatti_EB110HomageLB_2019Coloured_Material",
+    "Bugatti_EB110HomageLB_2019TexturedA_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 16394,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019Carbon1_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1356,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019LightA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 7524,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019LightA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 41988,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019Textured2A_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 1234,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 460,
+   "materials": [
+    "ED_GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 27001,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019Paint_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 32133,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019_Wheel1A_3D_3DWheel1A_Material",
+    "CHROME"
+   ]
+  },
+  "tire": {
+   "triangles": 5441,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 1252,
+   "materials": [
+    "Bugatti_EB110HomageLB_2019CalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2703740,
+   "triangles": 196631,
+   "drawCalls": 29,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1283584,
+   "triangles": 74447,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.0295
+  },
+  {
+   "id": "lod2",
+   "bytes": 521232,
+   "triangles": 25771,
+   "drawCalls": 28,
+   "maxErrorMeters": 0.206
+  },
+  {
+   "id": "lod3",
+   "bytes": 79336,
+   "triangles": 6678,
+   "drawCalls": 10,
+   "maxErrorMeters": 0.7315
+  }
+ ]
+}

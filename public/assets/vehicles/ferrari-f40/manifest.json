@@ -1,0 +1,244 @@
+{
+ "id": "ferrari-f40",
+ "pipelineKey": "1777eb8277630333fbeb9451275490779f9d7e15a807cfb2fdc8432013b81f4e",
+ "sourceFile": "1987_ferrari_f40.glb",
+ "sourceSha256": "2570e0ea5984a6fc64386ca201df0300dc164892833aafeca9349a64dd523348",
+ "sourceBytes": 9440392,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1987-ferrari-f40-80b0cdeb364b4223a006f3be12f16dc4",
+  "title": "1987 Ferrari F40"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 145760,
+ "sourceDrawCalls": 875,
+ "dimensions": {
+  "length": 4.382,
+  "width": 1.968,
+  "height": 1.119,
+  "wheelbase": 2.452,
+  "trackFront": 1.59,
+  "trackRear": 1.599,
+  "boundsMin": [
+   -0.984,
+   0,
+   -2.097
+  ],
+  "boundsMax": [
+   0.984,
+   1.119,
+   2.285
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.795,
+    0.3186,
+    1.2262
+   ],
+   "radius": 0.314,
+   "width": 0.267
+  },
+  "FR": {
+   "position": [
+    -0.795,
+    0.3186,
+    1.2262
+   ],
+   "radius": 0.314,
+   "width": 0.267
+  },
+  "RL": {
+   "position": [
+    0.7996,
+    0.3325,
+    -1.2262
+   ],
+   "radius": 0.3325,
+   "width": 0.3627
+  },
+  "RR": {
+   "position": [
+    -0.7996,
+    0.3325,
+    -1.2262
+   ],
+   "radius": 0.3325,
+   "width": 0.3627
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.425,
+ "cockpitCamera": [
+  0.34,
+  0.884,
+  0.089
+ ],
+ "lights": {
+  "head": [
+   [
+    0.652,
+    0.437,
+    1.936
+   ],
+   [
+    -0.652,
+    0.437,
+    1.936
+   ]
+  ],
+  "tail": [
+   [
+    0.606,
+    0.611,
+    -2.047
+   ],
+   [
+    -0.604,
+    0.612,
+    -2.047
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "carbon": {
+   "triangles": 5486,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987Carbon1M_Material1",
+    "FFerrari_F40RewardRecycled_1987Kevlar1_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 756,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987Grille1A_Material1",
+    "FFerrari_F40RewardRecycled_1987Grille2A_Material1",
+    "FFerrari_F40RewardRecycled_1987Grille3A_Material1",
+    "FFerrari_F40RewardRecycled_1987BadgeA_Material1",
+    "FFerrari_F40RewardRecycled_1987ManufacturerPlateA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 21612,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987InteriorTillingA_Material1",
+    "FFerrari_F40RewardRecycled_1987InteriorA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 28086,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987Coloured_Material1",
+    "FFerrari_F40RewardRecycled_1987Base_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 20868,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987Paint_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1980,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2822,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987LightA_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 34540,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987EngineA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2674,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1544,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1724,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "rim": {
+   "triangles": 19682,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 3002,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 984,
+   "materials": [
+    "FFerrari_F40RewardRecycled_1987CalliperGloss_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2007008,
+   "triangles": 145760,
+   "drawCalls": 34,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1277584,
+   "triangles": 70976,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0371
+  },
+  {
+   "id": "lod2",
+   "bytes": 488036,
+   "triangles": 25246,
+   "drawCalls": 26,
+   "maxErrorMeters": 0.1053
+  },
+  {
+   "id": "lod3",
+   "bytes": 82656,
+   "triangles": 5843,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.3518
+  }
+ ]
+}

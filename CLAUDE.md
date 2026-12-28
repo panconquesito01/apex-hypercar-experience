@@ -1,6 +1,6 @@
 # APEX — HYPERCAR EXPERIENCE
 
-Juego web 3D de carreras en mundo abierto (three.js + Rapier + React). Todo el texto visible va en español latino.
+Juego web 3D de carreras en mundo abierto con salas multijugador (three.js + Rapier + React + ws). Todo el texto visible va en español latino.
 
 ## Al retomar
 1. Lee `MASTER_PROMPT.md` (requisitos completos; sus restricciones siguen vigentes).
@@ -10,9 +10,9 @@ Juego web 3D de carreras en mundo abierto (three.js + Rapier + React). Todo el t
 
 ## Prohibiciones
 - **Blender, en cualquier forma** (escritorio, MCP, bpy, CLI, dependencias que lo invoquen).
-- Escribir en `D:\Sistema\Downloads\AUTOS\Koeningsegg`: los GLB originales son de solo lectura.
+- Escribir en `D:\Sistema\Downloads\AUTOS` (todas las marcas): los GLB originales son de solo lectura.
 - Publicar el proyecto o subir los modelos fuera de `github.com/panconquesito01/apex-hypercar-experience` (único destino autorizado por el usuario, 2026-12-28), usar CDN en ejecución, servicios de pago o audio de terceros.
-- Sustituir los Koenigsegg por primitivas. Marcar PASS algo no probado. Presentar estimaciones como mediciones.
+- Sustituir los autos por primitivas. Marcar PASS algo no probado. Presentar estimaciones como mediciones.
 
 ## Comandos
 `npm run dev` (5273) · `npm run build` · `npm run preview` (5274) · `npm test` · `npm run test:e2e|test:visual|test:performance` (contra la compilación) · `npm run benchmark` · `npm run validate` · `npm run checkpoint` · `npm run status`

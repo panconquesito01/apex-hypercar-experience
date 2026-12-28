@@ -7,7 +7,7 @@ import { Tach } from './cluster';
 import { Minimap } from './minimap';
 import { BarSlot, ClassSlot, NumSlot, StrSlot } from './slots';
 
-export const ROWS = 8;
+export const ROWS = 8, TAGS = 7;
 const STATE: Record<PursuitHud['state'], string> = { none: '', pursuit: 'Persecución', searching: 'Te están buscando', cooldown: 'Zona despejada' };
 const GEAR = ['R', 'N', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
 const digit = (n: number): string => String(n);
@@ -44,6 +44,7 @@ export function startHud(root: HTMLElement): () => void {
   const evade = new BarSlot(q('evade')), bust = new BarSlot(q('bust')), bustHot = new ClassSlot(q('bustbox'), 'hot'), unitsN = new NumSlot(q('units'), digit), dur = new NumSlot(q('dur'), (n) => fmtTime(n, 0)), bounty = new NumSlot(q('bounty'), fmtInt);
   const announce = q('announce'), announceText = q('announcetext');
 
+  const tags = all('tag').map((e) => ({ e, show: new ClassSlot(e, 'show'), n: new StrSlot(e.children[0] as HTMLElement), d: new NumSlot(e.children[1] as HTMLElement, dist) }));
   let lastMini = -1e9, lastSlow = -1e9, lastCount = -1, announceAt = -1e9, announceOn = false, lastDistrict = '', raf = 0;
   const resize = (): void => { tach.resize(); mini.resize(); lastMini = -1e9; };
   const ro = new ResizeObserver(resize);
@@ -94,6 +95,7 @@ export function startHud(root: HTMLElement): () => void {
       unitsN.set(p.units); dur.set(Math.floor(p.duration)); bounty.set(Math.round(p.bounty / 10) * 10);
     }
 
+    for (let i = 0; i < TAGS; i++) { const g = tags[i]!, v = f.tags[i]; g.show.set(!!v); if (v) { g.n.set(v.name); g.d.set(v.dist < 100 ? Math.round(v.dist) : Math.round(v.dist / 10) * 10); g.e.style.transform = `translate(${(v.x * root.clientWidth).toFixed(1)}px, ${(v.y * root.clientHeight).toFixed(1)}px) translate(-50%, -100%)`; } }
     // Aviso contextual
     if (f.prompt !== promptRaw) {
       promptRaw = f.prompt;

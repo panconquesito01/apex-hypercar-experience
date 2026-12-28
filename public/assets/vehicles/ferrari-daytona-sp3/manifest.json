@@ -1,0 +1,235 @@
+{
+ "id": "ferrari-daytona-sp3",
+ "pipelineKey": "b672be2e9445af16acdf0a3cade2c086f1598e5de48d5a6148124bf73e224b4e",
+ "sourceFile": "2022_ferrari_daytona_sp3.glb",
+ "sourceSha256": "e58d88814c93470ca4447a9d7922866bb0e25b7fe56fc0e111c04707ce01fcf4",
+ "sourceBytes": 19115944,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2022-ferrari-daytona-sp3-36f271240bfd47d9aca48c2903703d6e",
+  "title": "2022 Ferrari Daytona SP3"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 258147,
+ "sourceDrawCalls": 1057,
+ "dimensions": {
+  "length": 4.686,
+  "width": 2.377,
+  "height": 1.139,
+  "wheelbase": 2.655,
+  "trackFront": 1.712,
+  "trackRear": 1.645,
+  "boundsMin": [
+   -1.189,
+   0,
+   -2.213
+  ],
+  "boundsMax": [
+   1.189,
+   1.139,
+   2.472
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.856,
+    0.3333,
+    1.3275
+   ],
+   "radius": 0.3329,
+   "width": 0.2927
+  },
+  "FR": {
+   "position": [
+    -0.856,
+    0.3333,
+    1.3275
+   ],
+   "radius": 0.3329,
+   "width": 0.2927
+  },
+  "RL": {
+   "position": [
+    0.8226,
+    0.3698,
+    -1.3275
+   ],
+   "radius": 0.3698,
+   "width": 0.3683
+  },
+  "RR": {
+   "position": [
+    -0.8226,
+    0.3698,
+    -1.3275
+   ],
+   "radius": 0.3698,
+   "width": 0.3683
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.433,
+ "cockpitCamera": [
+  0.34,
+  0.902,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.807,
+    0.565,
+    1.854
+   ],
+   [
+    -0.807,
+    0.565,
+    1.854
+   ]
+  ],
+  "tail": [
+   [
+    0.694,
+    0.765,
+    -1.919
+   ],
+   [
+    -0.685,
+    0.765,
+    -1.921
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 3938,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022BadgeA_Material",
+    "Ferrari_DaytonaSP3_2022Grille1A_Material",
+    "Ferrari_DaytonaSP3_2022Grille2A_Material",
+    "Ferrari_DaytonaSP3_2022Grille3A_Material",
+    "Ferrari_DaytonaSP3_2022Grille4A_Material",
+    "Ferrari_DaytonaSP3_2022Grille5A_Material",
+    "Ferrari_DaytonaSP3_2022Grille6A_Material",
+    "Ferrari_DaytonaSP3_2022ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 40230,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022Base_Material",
+    "Ferrari_DaytonaSP3_2022Coloured_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 65644,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 21954,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 37057,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022InteriorTillingA_Material",
+    "Ferrari_DaytonaSP3_2022InteriorA_Material",
+    "Ferrari_DaytonaSP3_2022SeatBelt_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8236,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022LightA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 7159,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022LightA_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 29901,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022Paint_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 4456,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022Window_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 17632,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 6844,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 15096,
+   "materials": [
+    "Ferrari_DaytonaSP3_2022_CallipersCalliperA_Zone_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3078252,
+   "triangles": 258147,
+   "drawCalls": 31,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1331420,
+   "triangles": 74477,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.0326
+  },
+  {
+   "id": "lod2",
+   "bytes": 503256,
+   "triangles": 24812,
+   "drawCalls": 26,
+   "maxErrorMeters": 0.1765
+  },
+  {
+   "id": "lod3",
+   "bytes": 51492,
+   "triangles": 4514,
+   "drawCalls": 12,
+   "maxErrorMeters": 1.4771
+  }
+ ]
+}

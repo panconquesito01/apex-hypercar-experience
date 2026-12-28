@@ -1,0 +1,252 @@
+{
+ "id": "bugatti-chiron",
+ "pipelineKey": "04a77ed8ebc44ba56b0df1245b46bba23e473d2d399457cfb1118299f6fa98a2",
+ "sourceFile": "2016_bugatti_chiron.glb",
+ "sourceSha256": "f3db3fc721ac1f27793140436fd809521eda8b611ef4cc46cf27789ba07ec2af",
+ "sourceBytes": 16352620,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2016-bugatti-chiron-065129f73f2849029909d8beeea760ff",
+  "title": "2016 Bugatti Chiron"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 309338,
+ "sourceDrawCalls": 107,
+ "dimensions": {
+  "length": 4.542,
+  "width": 2.184,
+  "height": 1.212,
+  "wheelbase": 2.708,
+  "trackFront": 1.742,
+  "trackRear": 1.69,
+  "boundsMin": [
+   -1.092,
+   0,
+   -2.251
+  ],
+  "boundsMax": [
+   1.092,
+   1.212,
+   2.291
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8711,
+    0.3385,
+    1.3543
+   ],
+   "radius": 0.3382,
+   "width": 0.28
+  },
+  "FR": {
+   "position": [
+    -0.8711,
+    0.3382,
+    1.3541
+   ],
+   "radius": 0.3382,
+   "width": 0.28
+  },
+  "RL": {
+   "position": [
+    0.8454,
+    0.3555,
+    -1.3543
+   ],
+   "radius": 0.3546,
+   "width": 0.3456
+  },
+  "RR": {
+   "position": [
+    -0.845,
+    0.3552,
+    -1.3539
+   ],
+   "radius": 0.3546,
+   "width": 0.3456
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.461,
+ "cockpitCamera": [
+  0.34,
+  0.955,
+  -0.314
+ ],
+ "lights": {
+  "head": [
+   [
+    0.701,
+    0.613,
+    1.876
+   ],
+   [
+    -0.701,
+    0.613,
+    1.876
+   ]
+  ],
+  "tail": [
+   [
+    0.658,
+    0.675,
+    -2.039
+   ],
+   [
+    -0.661,
+    0.675,
+    -2.038
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 73065,
+   "materials": [
+    "ChironMI_Cabin_A1",
+    "ChironMI_Cabin1",
+    "ChironMI_Cabin_Leather_A1",
+    "ChironMI_Cabin_Suede_A1",
+    "ChironMI_Dashboard1"
+   ]
+  },
+  "engine": {
+   "triangles": 75022,
+   "materials": [
+    "ChironMI_Exhaust1",
+    "ChironMI_Engine1",
+    "ChironMI_Engine_Suede_A1",
+    "ChironMI_Engine_A1"
+   ]
+  },
+  "carbon": {
+   "triangles": 29507,
+   "materials": [
+    "ChironMI_Cabin_Carbon_A1"
+   ]
+  },
+  "glass": {
+   "triangles": 2740,
+   "materials": [
+    "ChironMI_Glass1"
+   ]
+  },
+  "paint": {
+   "triangles": 48668,
+   "materials": [
+    "ChironMI_1245063001_014"
+   ]
+  },
+  "mirror": {
+   "triangles": 400,
+   "materials": [
+    "ChironMI_Mirror1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3486,
+   "materials": [
+    "ChironMI_Light1"
+   ]
+  },
+  "detail": {
+   "triangles": 1646,
+   "materials": [
+    "ChironMI_Grid_A1",
+    "ChironMI_Logo1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2522,
+   "materials": [
+    "Chironred_glass"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3916,
+   "materials": [
+    "ChironMI_Light1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3676,
+   "materials": [
+    "ChironMI_Glass_Light1"
+   ]
+  },
+  "caliper": {
+   "triangles": 16930,
+   "materials": [
+    "ChironMI_ChangeA_Brake1",
+    "Chironcaliper_B"
+   ]
+  },
+  "tire": {
+   "triangles": 7200,
+   "materials": [
+    "ChironMI_ChangeA_Tyre1"
+   ]
+  },
+  "rim": {
+   "triangles": 38016,
+   "materials": [
+    "ChironMI_Rim1"
+   ]
+  },
+  "disc": {
+   "triangles": 2544,
+   "materials": [
+    "ChironMI_ChangeA_Brake1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3474932,
+   "triangles": 309338,
+   "drawCalls": 39,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1395128,
+   "triangles": 69567,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0378
+  },
+  {
+   "id": "lod2",
+   "bytes": 497324,
+   "triangles": 26846,
+   "drawCalls": 30,
+   "maxErrorMeters": 0.0763
+  },
+  {
+   "id": "lod3",
+   "bytes": 84920,
+   "triangles": 6099,
+   "drawCalls": 13,
+   "maxErrorMeters": 1.0423
+  }
+ ]
+}
