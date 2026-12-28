@@ -4,6 +4,8 @@
 - Paisaje rehecho: roca con fracturas y liquen, nieve en las cumbres, pasto en tres tonos con matas que se mueven, acotamiento de grava y asfalto con parches discretos.
 - Abetos, árboles, palmeras, arbustos y peñascos nuevos, y una especie más (álamo). Bosque lejano con el mismo color que el cercano.
 - Noche azulada con más estrellas y luna, y atardeceres menos oscuros en los valles.
+- Muros invisibles eliminados: los árboles que la calidad gráfica no dibuja ya no chocan, ni los huecos sin árbol de las aceras, ni las esquinas de los tanques del puerto. Una prueba revisa todo el mapa.
+- Carreras con barreras guía: muros luminosos con flechas cierran cada desvío y señalan hacia dónde sigue la ruta (no en evasión).
 - Sonido de motor rehecho: cada auto usa el orden de encendido, el tipo de cigüeñal y los colectores de su motor (V8 cruzado o plano, seis en línea, tres cilindros, V12, W16, V16). Los rivales usan los mismos órdenes.
 - Edificios con volumen: ventanas hundidas con marco, alféizar y sombra; pilastras, cornisas, balcones, montantes en las torres y porches en las casas.
 - Choques rehechos: casi sin rebote, los golpes descentrados hacen girar el auto y hay una pérdida momentánea de control. La carrocería se abolla donde tocó; se repara con R, en el garaje y al empezar un evento.

@@ -104,7 +104,7 @@ export class ChunkBuilder {
       if (R.walk > 0) for (let q = e.trimA + 17.5, i = 0; q < e.length - e.trimB - 4; q += 8.5, i++) for (const sd of [-1, 1]) {
         const u = rng.next(), v = rng.next(); net.pointAt(ei, q, p); const lat = sd * (R.half + 1.05), x = p.x - p.tz * lat, z = p.z + p.tx * lat, h = Math.atan2(p.tx, p.tz) + (sd > 0 ? 0 : Math.PI), y = p.y + WALK_H; if (!inRect(r, x, z)) continue;
         const d = districtAt(x, z);
-        if (i % 2 === 0 && d !== 'harbor' && !covered(x, z, y)) { if (d === 'oceanfront') { s.add('palm', x, y, z, u * 6.28, 0.85 + v * 0.4); } else if (u < 0.82) s.add('tree', x, y, z, v * 6.28, 0.62 + v * 0.28); col.push(x, y + 1.5, z, 0.16, 1.5, 0.16, 0, CK.Tree); }
+        if (i % 2 === 0 && d !== 'harbor' && !covered(x, z, y)) { const palm = d === 'oceanfront'; if (palm) s.add('palm', x, y, z, u * 6.28, 0.85 + v * 0.4); else if (u < 0.82) s.add('tree', x, y, z, v * 6.28, 0.62 + v * 0.28); if (palm || u < 0.82) col.push(x, y + 1.5, z, 0.16, 1.5, 0.16, 0, CK.Tree); }
         else if (i % 2 === 1) { const o = sd * (R.half + 0.9), X = p.x - p.tz * o, Z = p.z + p.tx * o; if (u < 0.13) s.add('bin', X, y, Z, h, 1); else if (u < 0.2) s.add('hydrant', X, y, Z, h, 1); else if (u < 0.32 && d !== 'harbor') s.add('bench', X - p.tz * sd * 1.6, y, Z + p.tx * sd * 1.6, h, 1); else if (u < 0.36) s.add('sign', X, y, Z, h + Math.PI / 2, 1); }
         // Coches aparcados junto al bordillo en calles anchas de un carril.
       }

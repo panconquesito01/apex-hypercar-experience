@@ -1,3 +1,4 @@
+import { CK } from '../roads/roadMesh';
 import * as THREE from 'three';
 import { LAYER } from '@/rendering/globals';
 import type { WorldMaterials } from '@/rendering/materials/worldMaterials';
@@ -23,6 +24,13 @@ const isTree = (n: string): boolean => (TREES as readonly string[]).includes(n);
 const RANGE: Record<string, number> = { bin: 110, hydrant: 80, bench: 120, sign: 170, bush: 170, chevron: 260, rock: 260, parked: 260, ad: 300, lamp: 420, lamp2: 460, signal: 330, board: 460, container: 460 };
 const SHADOWED = new Set(['tree', 'pine', 'palm', 'poplar', 'rock', 'parked', 'container', 'lamp', 'lamp2', 'signal', 'board', 'bench', 'ad', 'bush']);
 
+/** Árboles que se dibujan con esta densidad de vegetación. */
+const keptTrees = (m: Float32Array, density: number): number => (density < 0.98 ? Math.floor((m.length / 16) * density) : m.length / 16);
+/** Quita la colisión de los árboles que la calidad gráfica no dibuja: nada invisible debe frenar al auto. */
+export function seenColliders(c: Pick<NearChunk, 'colliders' | 'props'>, density: number): Float32Array {
+  const seen = new Set<string>(); for (const n of Object.keys(c.props)) if (isTree(n)) { const m = c.props[n]!.matrix, k = keptTrees(m, density); for (let i = 0; i < k; i++) seen.add(`${m[i * 16 + 12]}|${m[i * 16 + 14]}`); }
+  const out: number[] = [], d = c.colliders; for (let i = 0; i < d.length; i += 8) if (d[i + 7] !== CK.Tree || seen.has(`${d[i]}|${d[i + 2]}`)) out.push(...d.subarray(i, i + 8)); return Float32Array.from(out);
+}
 /** Carga predictiva de sectores de 128 m con prioridad, histéresis, presupuesto de subida y HLOD residente. */
 export class WorldStreamer {
   readonly group = new THREE.Group(); readonly sectors = new Map<number, Sector>(); readonly pools = new Map<string, InstancePool>();
@@ -98,11 +106,11 @@ export class WorldStreamer {
   private activate(key: number, c: NearChunk): void {
     const s = this.sectors.get(key)!; if (s.veg === 'ready') this.dropProps(s); s.bytes = 0; s.terrain = this.mesh(c.terrain, this.mats.terrain, s, 'terreno'); s.road = this.mesh(c.road, this.mats.road, s, 'vía'); s.building = this.mesh(c.building, this.mats.facade, s, 'edificios');
     if (s.terrain) s.terrain.renderOrder = 3; if (s.road) { s.road.renderOrder = 2; const b = s.road.geometry.boundingBox!; if (b.max.y - b.min.y > 5) { s.road.castShadow = true; s.road.layers.enable(LAYER.Shadow); } } if (s.building) s.building.renderOrder = 1;
-    s.lowMin = Math.min(c.terrain.min[1], c.road?.min[1] ?? 1e9); s.lowMax = Math.max(c.terrain.max[1], c.road?.max[1] ?? -1e9) + 11; s.top = Math.max(s.lowMax, c.building?.max[1] ?? -1e9); s.colliders = c.colliders; s.state = 'ACTIVE'; s.veg = 'ready'; s.tries = 0; this.stats.bytes += s.bytes; this.addProps(s, c.props); this.onColliders?.(s);
+    s.lowMin = Math.min(c.terrain.min[1], c.road?.min[1] ?? 1e9); s.lowMax = Math.max(c.terrain.max[1], c.road?.max[1] ?? -1e9) + 11; s.top = Math.max(s.lowMax, c.building?.max[1] ?? -1e9); s.colliders = seenColliders(c, this.vegetation); s.state = 'ACTIVE'; s.veg = 'ready'; s.tries = 0; this.stats.bytes += s.bytes; this.addProps(s, c.props); this.onColliders?.(s);
   }
   private addVeg(key: number, v: VegChunk): void { const s = this.sectors.get(key)!; if (s.state === 'ACTIVE') return; s.veg = 'ready'; this.addProps(s, v.props); }
   private addProps(s: Sector, p: NearChunk['props']): void {
-    s.props = Object.keys(p); for (const n of s.props) { const b = p[n]!; let m = b.matrix; if (isTree(n) && this.vegetation < 0.98) { const keep = Math.floor((m.length / 16) * this.vegetation); m = m.slice(0, keep * 16); } this.pools.get(n)?.set(s.key, m, b.color); if (isTree(n)) this.pools.get(`${n}#`)!.set(s.key, m, null); } this.poolDirty = true;
+    s.props = Object.keys(p); for (const n of s.props) { const b = p[n]!; let m = b.matrix; if (isTree(n)) m = m.slice(0, keptTrees(m, this.vegetation) * 16); this.pools.get(n)?.set(s.key, m, b.color); if (isTree(n)) this.pools.get(`${n}#`)!.set(s.key, m, null); } this.poolDirty = true;
   }
   private dropProps(s: Sector): void { for (const n of s.props) { this.pools.get(n)?.remove(s.key); this.pools.get(`${n}#`)?.remove(s.key); } s.props = []; s.veg = 'none'; this.poolDirty = true; }
   private unload(s: Sector): void {
