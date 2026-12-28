@@ -17,7 +17,7 @@ function engine(): Proc {
 export function render(a: EngineAudioProfile, rn: number, load: number, seconds = 1): Float32Array {
   const e = engine(); e.port.onmessage!({ data: { ...a } });
   const k = (v: number): Float32Array => new Float32Array([v]), rpm = a.idleRpm + (a.maxRpm - a.idleRpm) * rn;
-  const p: Params = { rpm: k(rpm), idleRpm: k(a.idleRpm), maxRpm: k(a.maxRpm), load: k(load), throttle: k(Math.min(1, load)), brightness: k(a.brightness), pitch: k(a.pitch), limiter: k(0), cut: k(0), on: k(1) };
+  const p: Params = { rpm: k(rpm), idleRpm: k(a.idleRpm), maxRpm: k(a.maxRpm), load: k(load), throttle: k(Math.min(1, load)), brightness: k(a.brightness), limiter: k(0), cut: k(0), on: k(1) };
   const skip = Math.round(0.4 * SR / 128), n = Math.round(seconds * SR / 128), out = new Float32Array(n * 128), L = new Float32Array(128), R = new Float32Array(128);
   for (let i = 0; i < skip + n; i++) { e.process([], [[L, R]], p); if (i >= skip) for (let j = 0; j < 128; j++) out[(i - skip) * 128 + j] = (L[j]! + R[j]!) / 2; }
   return out;

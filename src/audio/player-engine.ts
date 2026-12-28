@@ -7,7 +7,7 @@ export function workletUrl(): string {
   return new URL(`${import.meta.env.BASE_URL}${WORKLET_PATH}`, document.baseURI).href;
 }
 
-const PARAMS = ['rpm', 'idleRpm', 'maxRpm', 'load', 'throttle', 'brightness', 'pitch', 'limiter', 'cut', 'on'] as const;
+const PARAMS = ['rpm', 'idleRpm', 'maxRpm', 'load', 'throttle', 'brightness', 'limiter', 'cut', 'on'] as const;
 type ParamName = (typeof PARAMS)[number];
 type ParamMap = Record<ParamName, AudioParam>;
 
@@ -32,7 +32,7 @@ export class PlayerEngine {
       this.node = node;
       node.connect(out);
     } else {
-      const wave = engineWave(ctx, 8, 0), a = this.bag.osc(wave, 8), b = this.bag.osc(wave, 8, 9);
+      const wave = engineWave(ctx, 8, '01101001'), a = this.bag.osc(wave, 8), b = this.bag.osc(wave, 8, 9);
       const pre = this.bag.gain(0), lp = this.bag.filter('lowpass', 900, 0.8);
       a.connect(pre); b.connect(pre);
       this.bag.chain(pre, this.bag.shaper(driveCurve(2.2)), lp, this.bag.gain(0.55), out);
@@ -45,7 +45,7 @@ export class PlayerEngine {
     const idle = clamp(t.idleRpm > 0 ? t.idleRpm : pr.idleRpm, 300, 4000, 900);
     const max = clamp(t.maxRpm > 0 ? t.maxRpm : pr.maxRpm, idle + 500, 20000, 8500);
     const rpm = clamp(t.rpm, idle * 0.5, max * 1.03, idle), throttle = clamp(t.throttle, 0, 1);
-    const cylinders = clamp(Math.round(pr.cylinders), 2, 16, 8), pitch = clamp(pr.pitch, 0.4, 2, 1), bright = clamp(pr.brightness, 0, 1.5, 0.6);
+    const cylinders = clamp(Math.round(pr.cylinders), 2, 16, 8), bright = clamp(pr.brightness, 0, 1.5, 0.6);
     // Corte de par al cambiar de marcha hacia arriba.
     if (t.gear > this.lastGear && this.lastGear >= 1) this.cut = 0.085;
     this.lastGear = finite(t.gear);
@@ -55,19 +55,22 @@ export class PlayerEngine {
 
     if (pr !== this.profile) {
       this.profile = pr;
-      this.node?.port.postMessage({ cylinders, layout: pr.layout, pipe: clamp(pr.pipe, 0.5, 2, 1), growl: clamp(pr.growl, 0, 2, 1), rasp: clamp(pr.rasp, 0, 2, 1), pops: clamp(pr.pops, 0, 3, 1), whine: clamp(pr.whine, 0, 1, 0), whineRatio: clamp(pr.whineRatio, 1, 30, 8) });
-      if (this.fallback) { const w = engineWave(this.bag.ctx, cylinders, pr.layout); for (const o of this.fallback.osc) o.setPeriodicWave(w); }
+      this.node?.port.postMessage({
+        cylinders, bank: pr.bank, pipe: clamp(pr.pipe, 0.5, 2, 1), growl: clamp(pr.growl, 0, 2, 1), rasp: clamp(pr.rasp, 0, 2, 1), pops: clamp(pr.pops, 0, 3, 1), whine: clamp(pr.whine, 0, 1, 0), whineRatio: clamp(pr.whineRatio, 1, 30, 8),
+        turbo: clamp(pr.turbo, 0, 1), merge: clamp(pr.merge, 0, 1), spread: clamp(pr.spread, 0, 1), intake: clamp(pr.intake, 0, 2), lope: clamp(pr.lope, 0, 3), formant: clamp(pr.formant, 300, 3000, 1000), level: clamp(pr.level, 0.2, 3, 1),
+      });
+      if (this.fallback) { const w = engineWave(this.bag.ctx, cylinders, pr.bank); for (const o of this.fallback.osc) o.setPeriodicWave(w); }
     }
     if (this.params) {
       const p = this.params;
       p.rpm.value = rpm; p.idleRpm.value = idle; p.maxRpm.value = max;
       p.load.value = this.load; p.throttle.value = throttle;
-      p.brightness.value = bright; p.pitch.value = pitch;
+      p.brightness.value = bright;
       p.limiter.value = rpm > max * 0.985 && throttle > 0.3 ? 1 : 0;
       p.cut.value = this.cut > 0 ? 1 : 0;
       p.on.value = on ? 1 : 0;
     } else if (this.fallback) {
-      const f = this.fallback, hz = (rpm / 120) * pitch, rn = rpmRatio(rpm, idle, max);
+      const f = this.fallback, hz = rpm / 120, rn = rpmRatio(rpm, idle, max);
       f.freq.set(hz); f.freq2.set(hz * 0.5);
       f.gain.set(on ? (this.cut > 0 ? 0.15 : 0.3 + 0.7 * this.load) : 0);
       f.lp.set(500 + 1800 * rn + 3500 * this.load * bright);

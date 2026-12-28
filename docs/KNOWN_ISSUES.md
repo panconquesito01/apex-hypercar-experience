@@ -8,6 +8,7 @@
 | P2 | Mezcla de audio nunca escuchada; mando físico y lector de pantalla sin probar | NOT TESTED |
 | P3 | Hasta 520 draw calls momentáneos en una parrilla de seis autos | Aceptado |
 | P3 | Abetos de tarjetas: mejor silueta, pero a menos de unos 5 m aún se notan los planos | Aceptado |
+| P3 | Los motores son síntesis: respetan los órdenes del motor real, pero resonancia y aspereza son ajuste propio, sin comparar con grabaciones. El encendido del V16 del Tourbillon y el cigüeñal del Regera y el Gemera son supuestos | Aceptado |
 | P3 | Los objetos derribados son solo visuales: no vuelven a chocar, y ni rivales ni otros jugadores los derriban | Aceptado |
 | P3 | El daño es visual (no afecta al rendimiento) y no se ve en los autos de otros jugadores, policías ni tráfico | Aceptado |
 | P3 | De noche, las copas de los árboles no reciben la luz de las farolas cercanas | Aceptado |

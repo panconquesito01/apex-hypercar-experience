@@ -152,7 +152,10 @@ export interface AudioFrame {
   /** 0..1 intensidad de persecución, para la música. */ pursuit: number; racing: boolean;
 }
 export interface AudioSource3D { id: number; kind: 'police' | 'rival' | 'traffic'; x: number; y: number; z: number; vx: number; vy: number; vz: number; rpmRatio: number; siren: boolean; /** Motor propio; sin él suena el genérico de su clase. */ voice?: EngineAudioProfile }
-export interface EngineAudioProfile { cylinders: number; idleRpm: number; maxRpm: number; turbo: number; brightness: number; pitch: number; layout: 0 | 1 | 2; spool: number; pipe: number; growl: number; rasp: number; pops: number; whine: number; whineRatio: number }
+export interface EngineAudioProfile {
+  cylinders: number; idleRpm: number; maxRpm: number; /** Colector al que va cada encendido, en orden de encendido (0..3). */ bank: string; turbo: number; spool: number; brightness: number; pipe: number; growl: number; rasp: number; pops: number; whine: number; whineRatio: number;
+  /** Cuánto se juntan los colectores antes de salir (0 = dos escapes separados, 1 = uno). */ merge: number; /** Desigualdad de los tubos primarios. */ spread: number; /** Bramido de admisión. */ intake: number; /** Irregularidad en ralentí. */ lope: number; /** Resonancia principal del escape (Hz). */ formant: number; /** Corrección de volumen para que ninguno tape a los demás. */ level: number;
+}
 export type OneShot = 'impact' | 'scrape' | 'shift' | 'blowoff' | 'nitroStart' | 'checkpoint' | 'win' | 'lose' | 'busted' | 'thunder' | 'hover' | 'select' | 'back' | 'error' | 'purchase' | 'countdown' | 'go' | 'horn';
 export interface IAudioEngine {
   /** Llamar tras un gesto del usuario; idempotente. */

@@ -8,9 +8,9 @@ export const SIREN_VOICES = 3;
 const RELEASE = 0.2; // s de desvanecido antes de reutilizar una voz
 const ENGINE_RANGE = 170, SIREN_RANGE = 650;
 const KIND = {
-  traffic: { cylinders: 4, idle: 800, max: 5200, gain: 0.34, cutoff: 1500 },
-  rival: { cylinders: 8, idle: 950, max: 8200, gain: 0.7, cutoff: 3600 },
-  police: { cylinders: 8, idle: 850, max: 6800, gain: 0.55, cutoff: 2600 },
+  traffic: { cylinders: 4, bank: '0', idle: 800, max: 5200, gain: 0.34, cutoff: 1500 },
+  rival: { cylinders: 8, bank: '01101001', idle: 950, max: 8200, gain: 0.7, cutoff: 3600 },
+  police: { cylinders: 8, bank: '01101001', idle: 850, max: 6800, gain: 0.55, cutoff: 2600 },
 } as const;
 
 interface EngineVoice { osc: OscillatorNode; freq: SmoothParam; gain: SmoothParam; lp: SmoothParam; pan: SmoothParam; roar: SmoothParam; timer: number; wave: PeriodicWave }
@@ -27,7 +27,7 @@ export class TrafficAudio {
   constructor(ctx: BaseAudioContext, pink: AudioBuffer, engineOut: AudioNode, sirenOut: AudioNode) {
     const bag = (this.bag = new NodeBag(ctx));
     const p = (param: AudioParam, tau: number, v: number): SmoothParam => new SmoothParam(param, ctx, tau, v);
-    const wave = engineWave(ctx, 4, 0);
+    const wave = engineWave(ctx, 4, '0');
     const noise = bag.loop(pink, 0.95, 0.4);
     for (let i = 0; i < ENGINE_VOICES; i++) {
       const osc = bag.osc(wave, 10, i * 3), mix = bag.gain(0.6), lp = bag.filter('lowpass', 1500, 0.6), g = bag.gain(0), pan = bag.pan();
@@ -54,12 +54,12 @@ export class TrafficAudio {
       const at = this.engineSlots.index[i] ?? -1, s = at >= 0 ? sources[at] : undefined;
       if (!s) { v.gain.set(0); v.timer += dt; if (v.timer > RELEASE) this.engineSlots.free(i); continue; }
       const k = KIND[s.kind], dx = s.x - lx, dy = s.y - ly, dz = s.z - lz, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
-      const a = s.voice, wave = engineWave(this.bag.ctx, a?.cylinders ?? k.cylinders, a?.layout ?? 0); if (v.wave !== wave) { v.osc.setPeriodicWave(wave); v.wave = wave; }
+      const a = s.voice, wave = engineWave(this.bag.ctx, a?.cylinders ?? k.cylinders, a?.bank ?? k.bank); if (v.wave !== wave) { v.osc.setPeriodicWave(wave); v.wave = wave; }
       const max = a?.maxRpm ?? k.max, tone = a ? 0.6 + 0.5 * a.brightness : 1;
       v.timer = 0;
       const r = clamp(s.rpmRatio, 0, 1.05), sv = Math.sqrt(s.vx * s.vx + s.vz * s.vz);
       const dop = dopplerRatio(dx, dy, dz, s.vx, s.vy, s.vz, lvx, 0, lvz);
-      v.freq.set(((k.idle + (max - k.idle) * r) / 120) * (a?.pitch ?? 1) * dop);
+      v.freq.set(((k.idle + (max - k.idle) * r) / 120) * dop);
       v.gain.set(distanceGain(d, 7, ENGINE_RANGE) * k.gain * (0.45 + 0.55 * r));
       v.lp.set((k.cutoff * tone * (0.45 + 0.75 * r)) / (1 + d / 70));
       v.roar.set(clamp(sv / 45, 0, 1) * 0.9);
