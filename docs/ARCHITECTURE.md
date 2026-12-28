@@ -17,7 +17,9 @@
 **Flujo de datos**: el juego publica estado lento en `useUi` y datos por fotograma en el objeto mutable `hudFrame`; la interfaz solo llama a `GameApi`.
 
 ## Multijugador
-- `src/net/Hub.ts`: reglas de las salas, sin red ni DOM (se prueba con reloj falso). `tools/multiplayer/rooms-server.ts` lo conecta por WebSocket (`/__apex/salas`) dentro del servidor de Vite, en desarrollo y en la compilación.
+- `src/net/Hub.ts`: reglas de las salas, sin red ni DOM (se prueba con reloj falso). `tools/multiplayer/rooms-server.ts` lo conecta por WebSocket (`/api/salas`) dentro del servidor de Vite; en la web publicada (Vercel) lo hace la función `api/salas.js`, que genera `tools/multiplayer/build-api.mjs`.
+- Vercel corta cada conexión a los 5 minutos: el cliente abre otra a los 230 s y retoma su lugar con una clave. Un corte inesperado guarda el lugar 20 s; si el servidor se reinició, la sala se levanta de nuevo con el mismo código, en espera.
+- Las salas viven en la memoria de una instancia. Con poco tráfico Vercel usa una sola; si repartiera jugadores entre varias, haría falta un almacén compartido (Redis).
 - Cada cliente simula su auto y envía su estado 20 veces por segundo; los demás lo interpolan (`SnapshotBuffer`) y lo tratan como cuerpo cinemático (`RemoteCar`). Un choque solo empuja a quien lo siente en su equipo: no hay árbitro.
 - El servidor decide salida, orden de llegada y anfitrión. El tiempo de carrera se acota con su reloj, para que un equipo lento no gane ventaja. No hay protección contra trampas más allá de eso.
 - En línea no hay tráfico, policía, rivales de IA ni reputación, y ni la pausa ni perder el foco detienen la simulación.

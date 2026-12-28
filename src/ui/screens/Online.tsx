@@ -59,6 +59,7 @@ function Room({ room }: { room: RoomState }) {
   if (!me) return null;
   const courses = events.filter((e) => e.kind !== 'evasion'), course = events.find((e) => e.id === c.event), cars = c.equal ? vehicles : vehicles.filter((v) => profile?.owned.includes(v.id));
   const mine = cars.find((v) => v.id === me.vehicle) ?? cars.find((v) => v.id === profile?.vehicle), waiting = room.members.filter((m) => !m.host && !m.ready).length;
+  const shared = urls.length > 0 || !/^(localhost|127\.)/.test(location.hostname);
   const link = `${urls[0] ?? `${location.origin}/`}?sala=${room.code}`;
   const copy = (): void => { (navigator.clipboard?.writeText(link) ?? Promise.reject(new Error())).then(() => toast('Enlace copiado', undefined, 'good'), () => toast('No se pudo copiar', 'Dicta el código de la sala.', 'bad')); };
   const why = !lobby ? (room.phase === 'roam' ? '' : 'Hay una carrera en curso. Entrarás en la próxima.') : host ? (c.mode === 'race' && room.members.length < 2 ? 'Una carrera necesita al menos dos jugadores.' : c.mode === 'race' && waiting ? `Falta${waiting > 1 ? 'n' : ''} ${waiting} por marcar «Listo».` : '') : me.ready ? 'Esperando a que el anfitrión inicie.' : 'Marca «Listo» para participar.';
@@ -72,8 +73,8 @@ function Room({ room }: { room: RoomState }) {
             <em className={cx((m.host || m.ready) && 'ok')}>{WHERE[m.where] || (m.host ? 'Anfitrión' : m.ready ? 'Listo' : 'Sin marcar')}</em>
             {host && m.id !== myId && <button type="button" onClick={() => api.kick(m.id)} aria-label={`Sacar a ${m.name}`}>Sacar</button>}</li>))}
         </ul>
-        <div className="invite"><p>Invita con el código <b>{room.code}</b>{urls.length > 0 && <> o esta dirección:<span>{link}</span></>}</p>
-          {urls.length > 0 ? <Btn onClick={copy}>Copiar enlace</Btn> : <p className="fine">Ahora solo se puede entrar desde este equipo. Para jugar con otros de tu red, abre el juego con Iniciar-APEX.ps1 -Multijugador.</p>}</div>
+        <div className="invite"><p>Invita con el código <b>{room.code}</b>{shared && <> o esta dirección:<span>{link}</span></>}</p>
+          {shared ? <Btn onClick={copy}>Copiar enlace</Btn> : <p className="fine">Ahora solo se puede entrar desde este equipo. Para jugar con otros de tu red, abre el juego con Iniciar-APEX.ps1 -Multijugador.</p>}</div>
       </section>
 
       <section className="o-main">

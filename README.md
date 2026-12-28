@@ -22,6 +22,9 @@ Requisitos: Node.js 20+, Chrome o Edge con WebGL2.
 El resto (cámara, mapa, luces, reinicio, cambios, bocina) se ve y se reasigna en Configuración → Controles. F3 abre el diagnóstico.
 
 ## Multijugador
+En la [web publicada](https://apex-hypercar-experience-lake.vercel.app): Multijugador → escribe tu nombre → **Crear sala** y comparte el enlace o el código. Las salas las atiende la función `api/salas.js` en Vercel.
+
+En tu red local, sin internet:
 ```powershell
 .\Iniciar-APEX.ps1 -Multijugador
 ```
@@ -29,7 +32,7 @@ El resto (cámara, mapa, luces, reinicio, cambios, bocina) se ve y se reasigna e
 2. Los demás, en la misma red, abren la dirección que muestra la sala (Chrome o Edge; no necesitan instalar nada) o escriben el código de cinco letras.
 3. Cada jugador marca «Listo» y el anfitrión inicia.
 
-Tu equipo es el servidor: no hay cuentas ni servicios externos, y la sala existe mientras el servidor esté abierto. Si Windows pregunta por Node.js, permite solo redes privadas. Sin `-Multijugador` las salas funcionan solo entre ventanas del mismo equipo. Para jugar por internet hace falta una red privada virtual entre los equipos; no abras el puerto en el router.
+Tu equipo es el servidor: no hay cuentas ni servicios externos, y la sala existe mientras el servidor esté abierto. Si Windows pregunta por Node.js, permite solo redes privadas. Sin `-Multijugador` las salas funcionan solo entre ventanas del mismo equipo. Para jugar por internet usa la web publicada; no abras el puerto en el router.
 
 ## Desarrollar
 `npm ci`, `npm run dev`. Los modelos optimizados vienen incluidos; `npm run assets:optimize` los regenera desde los GLB originales (`APEX_MODELS_DIR`, por defecto la carpeta indicada en `tools/shared/config.mjs`). Arquitectura en `docs/ARCHITECTURE.md`; estado en `npm run status`.

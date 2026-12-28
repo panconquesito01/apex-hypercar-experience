@@ -18,29 +18,42 @@ export interface OwnState { x: number; y: number; z: number; qx: number; qy: num
 const r3 = (v: number): number => Math.round(v * 1000) / 1000, r5 = (v: number): number => Math.round(v * 1e5) / 1e5;
 
 export class Online {
-  readonly remotes = new Map<number, RemoteCar>(); readonly group = new THREE.Group(); /** En pista (o entrando) con la sala. */ active = false; config: RoomConfig | null = null; grid: number[] = []; private ws: WebSocket | null = null; private sent = 0; private pingAt = 0; private pinger = 0; private chatN = 0;
+  readonly remotes = new Map<number, RemoteCar>(); readonly group = new THREE.Group(); /** En pista (o entrando) con la sala. */ active = false; config: RoomConfig | null = null; grid: number[] = []; private ws: WebSocket | null = null; private next: WebSocket | null = null; private old: WebSocket | null = null; private seat: { id: number; key: string } | null = null; private tries = 0; private renewAt = 0; private timer = 0; private sent = 0; private pingAt = 0; private pinger = 0; private chatN = 0;
   constructor(private readonly lib: VehicleLibrary, private readonly physics: () => PhysicsWorld, private readonly on: OnlineEvents) {}
   private get room(): RoomState | null { return useNet.getState().room; }
   get me(): Member | undefined { const s = useNet.getState(); return s.room?.members.find((m) => m.id === s.me); }
 
   connect(name: string): void {
     const clean = cleanName(name); try { localStorage.setItem(NAME_KEY, clean); } catch { /* sin almacenamiento, el nombre dura la sesión */ }
-    this.close(); useNet.setState({ status: 'connecting', name: clean, error: '', rooms: [], room: null, chat: [] });
-    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${WS_PATH}`); this.ws = ws;
-    ws.onopen = () => { this.send({ t: 'hello', v: PROTOCOL, name: clean, ...this.on.vehicle() }); this.pinger = window.setInterval(() => { this.pingAt = performance.now(); this.send({ t: 'ping', at: this.pingAt }); if (!this.room) this.send({ t: 'list' }); }, 2500); };
-    ws.onmessage = (e) => { if (this.ws === ws && typeof e.data === 'string') this.receive(JSON.parse(e.data) as ServerMsg); };
-    ws.onclose = () => { if (this.ws !== ws) return; const had = useNet.getState().status === 'on', kept = useNet.getState().error; this.ws = null; clearInterval(this.pinger); useNet.setState({ status: 'off', room: null, ping: null, error: kept || (had ? 'Se perdió la conexión con el servidor de salas.' : 'No hay servidor de salas. Abre el juego con Iniciar-APEX.ps1.') }); if (this.active) this.on.end('Se perdió la conexión.'); };
+    this.close(); useNet.setState({ status: 'connecting', name: clean, error: '', rooms: [], room: null, chat: [] }); this.open();
+    this.pinger = window.setInterval(() => { this.pingAt = performance.now(); this.send({ t: 'ping', at: this.pingAt }); if (!this.room) this.send({ t: 'list' }); if (this.renewAt && this.pingAt > this.renewAt) this.renew(); }, 2500);
   }
-  close(): void { const ws = this.ws; this.ws = null; clearInterval(this.pinger); ws?.close(); useNet.setState({ status: 'off', room: null, rooms: [], ping: null, error: '' }); }
+  /** Abre una conexión. Si ya había jugador, lo retoma; la anterior sigue viva hasta que el servidor confirma. */
+  private open(): void {
+    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${WS_PATH}`), room = this.room; this.next = ws;
+    ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', v: PROTOCOL, name: useNet.getState().name, ...this.on.vehicle(), ...(this.seat && { resume: this.seat }), ...(room && { restore: { code: room.code, config: room.config } }) } satisfies ClientMsg));
+    ws.onmessage = (e) => { if (typeof e.data !== 'string' || (this.next !== ws && this.ws !== ws && this.old !== ws)) return; const m = JSON.parse(e.data) as ServerMsg; if (this.next === ws) { this.old = this.ws; this.ws = ws; this.next = null; this.tries = 0; } this.receive(m); };
+    ws.onclose = () => { if (this.old === ws) { this.old = null; return; } if (this.next === ws) { this.next = null; if (this.ws) { this.renewAt = performance.now() + 5000; return; } } else if (this.ws === ws) this.ws = null; else return; this.retry(); };
+  }
+  private retry(): void {
+    if (this.seat && this.tries < 6) { useNet.setState({ status: 'connecting', ping: null }); this.timer = window.setTimeout(() => this.open(), [100, 600, 1500, 3000, 4000, 5000][this.tries++]); return; }
+    const had = !!this.seat, kept = useNet.getState().error; this.close(); useNet.setState({ error: kept || (had ? 'Se perdió la conexión con el servidor de salas.' : 'No se pudo conectar con las salas. Inténtalo de nuevo en un momento.') }); if (this.active) this.on.end('Se perdió la conexión.');
+  }
+  /** Antes de que el alojamiento corte por tiempo. Una pestaña olvidada fuera de una sala no se renueva: gastaría para nada. */
+  private renew(): void { this.renewAt = 0; if (!this.room && document.hidden) { this.close(); return; } if (!this.next) this.open(); }
+  close(): void { const all = [this.ws, this.next, this.old]; this.ws = this.next = this.old = null; this.seat = null; this.tries = this.renewAt = 0; clearInterval(this.pinger); clearTimeout(this.timer); for (const w of all) w?.close(1000); useNet.setState({ status: 'off', room: null, rooms: [], ping: null, error: '' }); }
   send(m: ClientMsg): void { if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(m)); }
   join(code: string): void { useNet.setState({ error: '' }); this.send({ t: 'join', code: cleanCode(code) }); }
 
   private receive(m: ServerMsg): void {
     switch (m.t) {
-      case 'welcome': useNet.setState({ status: 'on', me: m.id, urls: m.urls }); break;
+      case 'welcome': {
+        const moved = this.seat !== null && this.seat.id !== m.id || this.seat !== null && this.seat.key !== m.key; this.seat = { id: m.id, key: m.key }; this.renewAt = m.ttl ? performance.now() + m.ttl * 1000 : 0; useNet.setState({ status: 'on', me: m.id, urls: m.urls });
+        if (moved && this.active) this.on.end('El servidor de salas se reinició. Volviste a la sala.'); break;
+      }
       case 'rooms': useNet.setState({ rooms: m.rooms }); break;
       case 'room': { const fresh = !this.room; useNet.setState((s) => ({ room: m.room, error: '', chat: fresh ? [] : s.chat })); this.sync(); break; }
-      case 'out': useNet.setState({ room: null, chat: [], error: m.reason }); if (this.active) this.on.end(m.reason || 'Saliste de la sala.'); break;
+      case 'out': if (!this.room) this.seat = null; useNet.setState({ room: null, chat: [], error: m.reason }); if (this.active) this.on.end(m.reason || 'Saliste de la sala.'); break;
       case 'error': useNet.setState({ error: m.text }); break;
       case 'launch': if (this.room) { this.grid = m.grid; this.config = this.room.config; this.active = true; this.on.launch(m.grid, this.config); } break;
       case 'go': this.on.go(); break;

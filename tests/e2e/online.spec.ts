@@ -15,6 +15,8 @@ test('dos jugadores: sala, carrera completa, resultados y paseo libre', async ({
   await b.evaluate(() => window.__apex.game.online.car('ferrari-f40')); await expect(a.getByText('Ferrari F40')).toBeVisible(); await b.getByRole('button', { name: 'Estoy listo' }).click(); await a.getByRole('button', { name: 'Iniciar carrera' }).click(); await Promise.all([screen(a, 'driving', 60_000), screen(b, 'driving', 60_000)]);
   await expect.poll(async () => (await remote(a)).seen && (await remote(b)).seen, { timeout: 60_000 }).toBe(true); await a.waitForFunction(() => window.__apex.game.race.phase === 'running', null, { timeout: 20_000 }); await b.waitForFunction(() => window.__apex.game.race.phase === 'running', null, { timeout: 5000 });
   for (const p of [a, b]) await p.evaluate(() => window.__apex.autopilot()); await a.waitForTimeout(5000);
+  // Vercel corta cada conexión a los 5 min: renovarla o perderla en plena carrera no debe notarse.
+  await b.evaluate(() => window.__apex.game.net$.renew()); await b.waitForTimeout(800); await b.evaluate(() => window.__apex.game.net$.ws.close(4000)); await b.waitForTimeout(1200); expect(await b.evaluate(() => window.__apex.game.net$.active && window.__apex.game.net$.ws?.readyState)).toBe(1);
   // Perder el foco no detiene la partida en línea.
   await b.evaluate(() => window.dispatchEvent(new Event('blur'))); expect(await b.evaluate(() => window.__apex.ui.getState().screen)).toBe('driving');
   const [seen, real] = await Promise.all([remote(a), own(b)]); expect(seen.age).toBeLessThan(500); expect(Math.hypot(seen.x - real.x, seen.z - real.z)).toBeLessThan(40); await a.screenshot({ path: 'reports/visual/online-carrera.png' });

@@ -2,31 +2,38 @@
 import { MAX_PLAYERS, PROTOCOL, cleanBuild, cleanChat, cleanCode, cleanName, defaultConfig, mergeConfig, validState, type ClientMsg, type Member, type RoomConfig, type RoomPhase, type RoomState, type RoomSummary, type ServerMsg } from './protocol.ts';
 
 export interface Peer { id: number; send(m: ServerMsg): void; close(): void }
-interface Client { peer: Peer; member: Member; room: Room | null; tokens: number; refill: number; greeted: boolean }
+interface Client { peer: Peer; /** Conexión vigente: cambia al reconectar; `member.id` no. */ conn: number; key: string; lostAt: number; member: Member; room: Room | null; tokens: number; refill: number; greeted: boolean }
 interface Room { code: string; phase: RoomPhase; clients: Client[]; config: RoomConfig; results: { id: number; name: string; vehicle: string; time: number | null }[]; racers: Set<number>; since: number; firstFinish: number; rounds: number }
 
-export const LOAD_LIMIT = 60_000, FINISH_LIMIT = 60_000, /** 3 s de cuenta regresiva y medio segundo de red. */ START_SLACK = 3.5;
+export const LOAD_LIMIT = 60_000, FINISH_LIMIT = 60_000, /** 3 s de cuenta regresiva y medio segundo de red. */ START_SLACK = 3.5, /** Margen para volver tras un corte sin perder el lugar. */ GRACE = 20_000;
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', RATE = 60, BURST = 120;
 const vehicleId = (v: unknown): string => (typeof v === 'string' && /^[a-z0-9-]{1,40}$/.test(v) ? v : 'ccx');
 
 export class Hub {
-  private readonly clients = new Map<number, Client>(); private readonly rooms = new Map<string, Room>(); private nextId = 1;
-  constructor(private readonly now: () => number = Date.now, private readonly random: () => number = Math.random, private readonly urls: () => string[] = () => []) {}
+  private readonly conns = new Map<number, Client>(); private readonly players = new Map<number, Client>(); private readonly rooms = new Map<string, Room>(); private nextId = 1;
+  constructor(private readonly now: () => number = Date.now, private readonly random: () => number = Math.random, private readonly urls: () => string[] = () => [], private readonly ttl = 0) {}
 
   connect(send: (m: ServerMsg) => void, close: () => void): number {
-    const id = this.nextId++; this.clients.set(id, { peer: { id, send, close }, room: null, tokens: BURST, refill: this.now(), greeted: false, member: { id, name: 'Piloto', vehicle: 'ccx', build: cleanBuild(null), ready: false, host: false, where: 'room' } }); return id;
+    const id = this.nextId++, c: Client = { peer: { id, send, close }, conn: id, key: globalThis.crypto.randomUUID(), lostAt: 0, room: null, tokens: BURST, refill: this.now(), greeted: false, member: { id, name: 'Piloto', vehicle: 'ccx', build: cleanBuild(null), ready: false, host: false, where: 'room' } }; this.conns.set(id, c); this.players.set(id, c); return id;
   }
-  disconnect(id: number): void { const c = this.clients.get(id); if (!c) return; this.leave(c); this.clients.delete(id); }
+  /** `lost`: se cortó sin despedirse; se le guarda el lugar un momento. */
+  disconnect(conn: number, lost = false): void { const c = this.conns.get(conn); this.conns.delete(conn); if (!c || c.conn !== conn) return; if (lost && c.room) { c.lostAt = this.now(); c.peer.send = c.peer.close = () => undefined; } else this.drop(c); }
+  private drop(c: Client): void { this.leave(c); this.players.delete(c.member.id); }
+  private resume(conn: number, fresh: Client, r: unknown): Client | null {
+    const q = (r && typeof r === 'object' ? r : {}) as { id?: unknown; key?: unknown }, old = this.players.get(q.id as number); if (!old || old === fresh || old.key !== q.key) return null;
+    const last = old.peer; this.players.delete(fresh.member.id); this.conns.set(conn, old); old.peer = fresh.peer; old.conn = conn; old.lostAt = 0; last.close(); return old;
+  }
 
-  receive(id: number, raw: unknown): void {
-    const c = this.clients.get(id); if (!c) return;
-    const n = this.now(); c.tokens = Math.min(BURST, c.tokens + ((n - c.refill) / 1000) * RATE); c.refill = n; if (--c.tokens < 0) { c.peer.send({ t: 'out', reason: 'Demasiados mensajes seguidos.' }); c.peer.close(); this.disconnect(id); return; }
+  receive(conn: number, raw: unknown): void {
+    const c = this.conns.get(conn); if (!c) return; const id = c.member.id;
+    const n = this.now(); c.tokens = Math.min(BURST, c.tokens + ((n - c.refill) / 1000) * RATE); c.refill = n; if (--c.tokens < 0) { c.peer.send({ t: 'out', reason: 'Demasiados mensajes seguidos.' }); c.peer.close(); this.disconnect(conn); return; }
     if (!raw || typeof raw !== 'object') return; const m = raw as ClientMsg;
-    if (m.t === 'hello') { if (m.v !== PROTOCOL) { c.peer.send({ t: 'out', reason: 'Tu versión del juego es distinta a la del servidor. Actualicen los dos.' }); c.peer.close(); this.disconnect(id); return; } c.greeted = true; c.member.name = cleanName(m.name); this.car(c, m); c.peer.send({ t: 'welcome', id, urls: this.urls() }); this.list(c); return; }
+    if (m.t === 'hello') { if (m.v !== PROTOCOL) { c.peer.send({ t: 'out', reason: 'Tu versión del juego es distinta a la del servidor. Actualicen los dos.' }); c.peer.close(); this.disconnect(conn); return; } if (c.greeted) return; const back = this.resume(conn, c, m.resume); if (back) { this.welcome(back); if (back.room) this.publish(back.room); return; }
+      c.greeted = true; c.member.name = cleanName(m.name); this.car(c, m); this.welcome(c); const code = cleanCode(m.restore?.code); if (code.length === 5) { const r = this.rooms.get(code) ?? this.open(code, mergeConfig(defaultConfig(), m.restore?.config)); if (r.clients.length < MAX_PLAYERS) { this.join(c, r); return; } } this.list(c); return; }
     if (!c.greeted) return;
     if (m.t === 'ping') { c.peer.send({ t: 'pong', at: Number(m.at) || 0 }); return; }
     if (m.t === 'list') { this.list(c); return; }
-    if (m.t === 'create') { if (c.room) return; const r: Room = { code: this.code(), phase: 'lobby', clients: [], config: defaultConfig(), results: [], racers: new Set(), since: n, firstFinish: 0, rounds: 0 }; this.rooms.set(r.code, r); this.join(c, r); return; }
+    if (m.t === 'create') { if (c.room) return; this.join(c, this.open(this.code(), defaultConfig())); return; }
     if (m.t === 'join') { if (c.room) return; const r = this.rooms.get(cleanCode(m.code)); if (!r) c.peer.send({ t: 'error', text: 'No existe una sala con ese código.' }); else if (r.clients.length >= MAX_PLAYERS) c.peer.send({ t: 'error', text: 'La sala está llena.' }); else this.join(c, r); return; }
     const r = c.room; if (!r) return; const me = c.member, host = me.host, lobby = r.phase === 'lobby';
     switch (m.t) {
@@ -50,13 +57,15 @@ export class Hub {
   }
   /** Vence esperas: nadie puede dejar colgada a la sala. Llamar cada segundo, más o menos. */
   tick(): void {
-    const n = this.now(); for (const r of this.rooms.values()) {
+    const n = this.now(); for (const c of [...this.players.values()]) if (c.lostAt && n - c.lostAt > GRACE) this.drop(c); for (const r of this.rooms.values()) {
       if (r.phase === 'loading' && n - r.since > LOAD_LIMIT) { for (const c of r.clients) if (c.member.where === 'loading') { c.member.where = 'room'; c.member.ready = false; c.peer.send({ t: 'end', reason: 'Tu equipo tardó demasiado en cargar.' }); } this.maybeGo(r); this.publish(r); }
       else if (r.phase === 'race' && r.firstFinish && n - r.firstFinish > FINISH_LIMIT) { this.finish(r, 'Se acabó el tiempo de espera.'); this.publish(r); }
     }
   }
 
   private car(c: Client, m: { vehicle: unknown; build: unknown }): void { c.member.vehicle = vehicleId(m.vehicle); c.member.build = cleanBuild(m.build); }
+  private welcome(c: Client): void { c.peer.send({ t: 'welcome', id: c.member.id, key: c.key, urls: this.urls(), ttl: this.ttl }); }
+  private open(code: string, config: RoomConfig): Room { const r: Room = { code, phase: 'lobby', clients: [], config, results: [], racers: new Set(), since: this.now(), firstFinish: 0, rounds: 0 }; this.rooms.set(code, r); return r; }
   private code(): string { for (;;) { let s = ''; for (let i = 0; i < 5; i++) s += LETTERS[Math.floor(this.random() * LETTERS.length)]!; if (!this.rooms.has(s)) return s; } }
   private join(c: Client, r: Room): void { const taken = new Set(r.clients.map((o) => o.member.name)), base = c.member.name; for (let k = 2; taken.has(c.member.name); k++) c.member.name = `${base.slice(0, 13)} ${k}`; Object.assign(c.member, { host: r.clients.length === 0, ready: false, where: 'room' }); r.clients.push(c); c.room = r; this.publish(r); }
   private leave(c: Client): void {
