@@ -20,7 +20,7 @@ Requisitos: Node.js 20+, Chrome o Edge con WebGL2.
 El resto (cámara, mapa, luces, reinicio, cambios, bocina) se ve y se reasigna en Configuración → Controles. F3 abre el diagnóstico.
 
 ## Desarrollar
-`npm ci`, `npm run dev`. Los modelos optimizados no están en git: `npm run assets:optimize` los regenera desde los GLB originales (`APEX_MODELS_DIR`, por defecto la carpeta indicada en `tools/shared/config.mjs`). Arquitectura en `docs/ARCHITECTURE.md`; estado en `npm run status`.
+`npm ci`, `npm run dev`. Los modelos optimizados vienen incluidos; `npm run assets:optimize` los regenera desde los GLB originales (`APEX_MODELS_DIR`, por defecto la carpeta indicada en `tools/shared/config.mjs`). Arquitectura en `docs/ARCHITECTURE.md`; estado en `npm run status`.
 
 ## Licencias
 Los modelos son de Ddiaz Design (Sketchfab); cuatro son **no comerciales**. Lee `docs/LICENSES.md` antes de compartir el juego.
