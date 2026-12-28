@@ -7,7 +7,10 @@
 | P2 | Metas de derrape y dificultad ajustadas sin jugadores reales | NOT TESTED |
 | P2 | Mezcla de audio nunca escuchada; mando físico y lector de pantalla sin probar | NOT TESTED |
 | P3 | Hasta 520 draw calls momentáneos en una parrilla de seis autos | Aceptado |
-| P3 | Coníferas de tarjetas: vistas de cerca se notan los planos | Aceptado |
+| P3 | Abetos de tarjetas: mejor silueta, pero a menos de unos 5 m aún se notan los planos | Aceptado |
+| P3 | Los objetos derribados son solo visuales: no vuelven a chocar, y ni rivales ni otros jugadores los derriban | Aceptado |
+| P3 | El daño es visual (no afecta al rendimiento) y no se ve en los autos de otros jugadores, policías ni tráfico | Aceptado |
+| P3 | De noche, las copas de los árboles no reciben la luz de las farolas cercanas | Aceptado |
 | P3 | Sin parallax occlusion mapping, volante animado ni puertas móviles (los GLB no separan esas piezas) | Pendiente |
 | P2 | En la Intel UHD el juego ronda 30 FPS a 1080p con el auto quieto y baja en marcha; el perfil Bajo no mejoró de forma medible (muestras cortas, una cayó a 15 FPS) | Causa sin confirmar |
 | P3 | Chrome abierto sin el lanzador puede usar la gráfica Intel; el menú lo avisa y deja cambiarla | Mitigado |

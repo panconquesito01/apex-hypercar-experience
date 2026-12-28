@@ -4,7 +4,7 @@ let ready: Promise<void> | null = null;
 export const initPhysics = (): Promise<void> => (ready ??= RAPIER.init());
 export const GROUP = { Static: 0x0001, Car: 0x0002 } as const;
 const groups = (member: number, filter: number): number => (member << 16) | filter;
-export interface Contact { a: number; b: number; force: number }
+export interface Contact { a: number; b: number; force: number; /** Punto de contacto (mundo). */ x: number; y: number; z: number }
 interface StaticSet { data: Float32Array; x: number; z: number; body: RAPIER.RigidBody | null; count: number }
 
 /** Mundo Rapier: chasis y obstáculos. El suelo es analítico y no pasa por aquí. */
@@ -13,7 +13,7 @@ export class PhysicsWorld {
   constructor(readonly dt: number) { this.world = new RAPIER.World({ x: 0, y: -9.81, z: 0 }); this.world.timestep = dt; this.world.numSolverIterations = 4; }
   createCar(mass: number, com: { x: number; y: number; z: number }, inertia: { x: number; y: number; z: number }, half: { x: number; y: number; z: number }, center: { y: number; z: number }): RAPIER.RigidBody {
     const b = this.world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setCcdEnabled(true).setCanSleep(false).setLinearDamping(0).setAngularDamping(0)); b.setAdditionalMassProperties(mass, com, inertia, { x: 0, y: 0, z: 0, w: 1 }, true);
-    const r = 0.16; this.world.createCollider(RAPIER.ColliderDesc.roundCuboid(half.x - r, half.y - r, half.z - r, r).setTranslation(0, center.y, center.z).setDensity(0).setFriction(0.12).setRestitution(0.18).setFrictionCombineRule(RAPIER.CoefficientCombineRule.Min).setCollisionGroups(groups(GROUP.Car, GROUP.Car | GROUP.Static)).setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(mass * 6), b); return b;
+    const r = 0.16; this.world.createCollider(RAPIER.ColliderDesc.roundCuboid(half.x - r, half.y - r, half.z - r, r).setTranslation(0, center.y, center.z).setDensity(0).setFriction(0.2).setRestitution(0.07).setFrictionCombineRule(RAPIER.CoefficientCombineRule.Min).setCollisionGroups(groups(GROUP.Car, GROUP.Car | GROUP.Static)).setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(mass * 6), b); return b;
   }
   createKinematic(half: { x: number; y: number; z: number }): RAPIER.RigidBody { const b = this.world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased()); this.world.createCollider(RAPIER.ColliderDesc.cuboid(half.x, half.y, half.z).setTranslation(0, half.y + 0.2, 0).setFriction(0.2).setCollisionGroups(groups(GROUP.Car, GROUP.Car)), b); return b; }
   remove(b: RAPIER.RigidBody): void { this.world.removeRigidBody(b); }
@@ -25,10 +25,10 @@ export class PhysicsWorld {
   }
   private build(s: StaticSet): void {
     s.body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()); const d = s.data; s.count = d.length / 8;
-    for (let i = 0; i < d.length; i += 8) { const kind = d[i + 7]!, a = d[i + 6]! / 2; if (kind === CK.Prop) continue; this.world.createCollider(RAPIER.ColliderDesc.cuboid(Math.max(0.05, d[i + 3]!), Math.max(0.05, d[i + 4]!), Math.max(0.05, d[i + 5]!)).setTranslation(d[i]!, d[i + 1]!, d[i + 2]!).setRotation({ x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }).setFriction(kind === CK.Barrier || kind === CK.Rail ? 0.04 : 0.15).setRestitution(kind === CK.Tree ? 0.05 : 0.12).setCollisionGroups(groups(GROUP.Static, GROUP.Car)), s.body); }
+    for (let i = 0; i < d.length; i += 8) { const kind = d[i + 7]!, a = d[i + 6]! / 2; if (kind === CK.Prop) continue; this.world.createCollider(RAPIER.ColliderDesc.cuboid(Math.max(0.05, d[i + 3]!), Math.max(0.05, d[i + 4]!), Math.max(0.05, d[i + 5]!)).setTranslation(d[i]!, d[i + 1]!, d[i + 2]!).setRotation({ x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }).setFriction(kind === CK.Building ? 0.2 : kind === CK.Tree ? 0.04 : 0.1).setRestitution(kind === CK.Tree ? 0.02 : 0.05).setCollisionGroups(groups(GROUP.Static, GROUP.Car)), s.body); }
   }
   step(): void {
-    this.world.step(this.events); this.events.drainContactForceEvents((e) => { const a = this.world.getCollider(e.collider1())?.parent()?.handle, b = this.world.getCollider(e.collider2())?.parent()?.handle; if (a !== undefined && b !== undefined) this.contacts.push({ a, b, force: e.totalForceMagnitude() }); });
+    this.world.step(this.events); this.events.drainContactForceEvents((e) => { const c1 = this.world.getCollider(e.collider1()), c2 = this.world.getCollider(e.collider2()), a = c1?.parent()?.handle, b = c2?.parent()?.handle; if (a === undefined || b === undefined) return; let x = 0, y = 0, z = 0, n = 0; this.world.contactPair(c1, c2, (m) => { for (let i = 0; i < m.numSolverContacts(); i++) { const p = m.solverContactPoint(i); if (p) { x += p.x; y += p.y; z += p.z; n++; } } }); this.contacts.push({ a, b, force: e.totalForceMagnitude(), x: n ? x / n : Number.NaN, y: n ? y / n : 0, z: n ? z / n : 0 }); });
   }
   /** Línea de visión contra edificios y barreras. */
   blocked(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): boolean { const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, l = Math.hypot(dx, dy, dz) || 1; return this.world.castRay(new RAPIER.Ray({ x: x0, y: y0, z: z0 }, { x: dx / l, y: dy / l, z: dz / l }), l, true, undefined, groups(0xffff, GROUP.Static)) !== null; }

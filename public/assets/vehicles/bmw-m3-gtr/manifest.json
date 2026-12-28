@@ -1,0 +1,229 @@
+{
+ "id": "bmw-m3-gtr",
+ "pipelineKey": "6a0d5bfe45d061bd2af8ca11bab881bacb5a6ab294f50f49f2653a606c901210",
+ "sourceFile": "2005_bmw_m3_e46_gtr_-_nfs_most_wanted.glb",
+ "sourceSha256": "21e329cb71cd9d57b90000950464dce403893146796e18f5b405f7089b0943cb",
+ "sourceBytes": 5911848,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2005-bmw-m3-e46-gtr-nfs-most-wanted-2999936a393340c0a389c6bd31961a63",
+  "title": "2005 BMW M3 E46 GTR - NFS Most Wanted"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 83736,
+ "sourceDrawCalls": 45,
+ "dimensions": {
+  "length": 4.672,
+  "width": 1.93,
+  "height": 1.348,
+  "wheelbase": 2.761,
+  "trackFront": 1.548,
+  "trackRear": 1.548,
+  "boundsMin": [
+   -0.965,
+   0,
+   -2.467
+  ],
+  "boundsMax": [
+   0.965,
+   1.348,
+   2.205
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7739,
+    0.3286,
+    1.3805
+   ],
+   "radius": 0.3286,
+   "width": 0.3257
+  },
+  "FR": {
+   "position": [
+    -0.7739,
+    0.3286,
+    1.3805
+   ],
+   "radius": 0.3286,
+   "width": 0.3261
+  },
+  "RL": {
+   "position": [
+    0.7739,
+    0.3286,
+    -1.3805
+   ],
+   "radius": 0.3286,
+   "width": 0.3257
+  },
+  "RR": {
+   "position": [
+    -0.7739,
+    0.3286,
+    -1.3805
+   ],
+   "radius": 0.3286,
+   "width": 0.3261
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.512,
+ "cockpitCamera": [
+  0.34,
+  1.09,
+  -0.077
+ ],
+ "lights": {
+  "head": [
+   [
+    0.528,
+    0.585,
+    1.892
+   ],
+   [
+    -0.528,
+    0.585,
+    1.892
+   ]
+  ],
+  "tail": [
+   [
+    0.591,
+    0.744,
+    -2.209
+   ],
+   [
+    -0.593,
+    0.743,
+    -2.211
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 30891,
+   "materials": [
+    "mMAT_Details_MAT_025",
+    "mMAT_Details_EXT_010",
+    "mMAT_Details_Chassis1"
+   ]
+  },
+  "paint": {
+   "triangles": 27553,
+   "materials": [
+    "mMAT_Carpaint_Blue1"
+   ]
+  },
+  "glass": {
+   "triangles": 1280,
+   "materials": [
+    "mMAT_Glass_013"
+   ]
+  },
+  "caliper": {
+   "triangles": 2652,
+   "materials": [
+    "mMAT_Tire_Brake_048"
+   ]
+  },
+  "disc": {
+   "triangles": 10412,
+   "materials": [
+    "mMAT_Details_Disk1",
+    "mMAT_Tire_Brake_048"
+   ]
+  },
+  "detail": {
+   "triangles": 66,
+   "materials": [
+    "mMAT_Details_Grid_02_006",
+    "mMAT_Details_Grid_03"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3164,
+   "materials": [
+    "mMAT_Lights_014"
+   ]
+  },
+  "carbon": {
+   "triangles": 1958,
+   "materials": [
+    "mMAT_Carbon1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1304,
+   "materials": [
+    "mMAT_Lights_014"
+   ]
+  },
+  "interior": {
+   "triangles": 2778,
+   "materials": [
+    "mMAT_Details_INT_004"
+   ]
+  },
+  "glassRed": {
+   "triangles": 238,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "tire": {
+   "triangles": 1440,
+   "materials": [
+    "tire"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1347064,
+   "triangles": 83736,
+   "drawCalls": 28,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1245216,
+   "triangles": 76854,
+   "drawCalls": 28,
+   "maxErrorMeters": 0.008
+  },
+  {
+   "id": "lod2",
+   "bytes": 596500,
+   "triangles": 27802,
+   "drawCalls": 27,
+   "maxErrorMeters": 0.259
+  },
+  {
+   "id": "lod3",
+   "bytes": 78520,
+   "triangles": 6868,
+   "drawCalls": 11,
+   "maxErrorMeters": 1.1818
+  }
+ ]
+}

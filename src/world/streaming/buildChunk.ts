@@ -81,7 +81,7 @@ export class ChunkBuilder {
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
       const x = r.x0 + i * 4, z = r.z0 + j * 4, y = th(x, z), gx = (th(x + 4, z) - th(x - 4, z)) / 8, gz = (th(x, z + 4) - th(x, z - 4)) / 8, m = Math.hypot(gx, 1, gz), ny = 1 / m;
       const rock = smoothstep(0.86, 0.7, ny) * (y > 3 ? 1 : 0.4), sand = smoothstep(5.2, 3, y + noise2(x / 14, z / 14, 8) * 0.9) * smoothstep(120, 60, coastZ(x) - z), pv = this.paved(x, z);
-      g.data(clamp(0.5 + fbm(x / 60, z / 60, 3, 91), 0, 1) * 255, rock * 255, this.lampAt(x, y, z) * 255, sand * 255); g.color([pv, smoothstep(40, 130, y), 0]);
+      g.data(clamp(0.5 + fbm(x / 60, z / 60, 3, 91), 0, 1) * 255, rock * 255, this.lampAt(x, y, z) * 255, sand * 255); const cl = this.net.clearance(x, z), rural = cl < 12 && this.net.nearest(x, z, y, 30, near) && ROADS[this.net.edges[near.edge]!.cls].walk === 0; g.color([pv, 0, rural ? clamp(cl / 5, 0, 1) : 1], this.inLot(x, z, 1.2) ? 0 : clamp(cl / 10, 0, 1));
       g.vert(x, y, z, -gx / m, ny, -gz / m, x, z);
     }
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -91,7 +91,7 @@ export class ChunkBuilder {
     }
     // Faldón para ocultar grietas entre niveles; se omite donde colgaría dentro de un túnel.
     const hangs = (x: number, z: number, y: number): boolean => tun.some((t) => this.net.nearest(x, z, NaN, 24, near, (e) => e.id === t.e) && near.s > t.a - 6 && near.s < t.b + 6 && near.dist < t.half + 6 && y - 4 < near.y + 8);
-    const edge = (list: number[], nx: number, nz: number): void => { let p = -1; for (const [x, z] of list.map((k) => [r.x0 + (k % (n + 1)) * 4, r.z0 + Math.floor(k / (n + 1)) * 4] as const)) { const y = th(x, z); if (tun.length && hangs(x, z, y)) { p = -1; continue; } g.data(128, 200, 0, 0); g.color([this.paved(x, z), 0, 0]); const v = g.vert(x, y, z, nx, 0, nz, x, z); g.vert(x, y - 4, z, nx, 0, nz, x, z); if (p >= 0) g.quadIdx(p, v, v + 1, p + 1); p = v; } };
+    const edge = (list: number[], nx: number, nz: number): void => { let p = -1; for (const [x, z] of list.map((k) => [r.x0 + (k % (n + 1)) * 4, r.z0 + Math.floor(k / (n + 1)) * 4] as const)) { const y = th(x, z); if (tun.length && hangs(x, z, y)) { p = -1; continue; } g.data(128, 200, 0, 0); g.color([this.paved(x, z), 0, 1], 0); const v = g.vert(x, y, z, nx, 0, nz, x, z); g.vert(x, y - 4, z, nx, 0, nz, x, z); if (p >= 0) g.quadIdx(p, v, v + 1, p + 1); p = v; } };
     const seq = (f: (k: number) => number): number[] => Array.from({ length: n + 1 }, (_, k) => f(k)); edge(seq((k) => k), 0, -1); edge(seq((k) => n * (n + 1) + k), 0, 1); edge(seq((k) => k * (n + 1)), -1, 0); edge(seq((k) => k * (n + 1) + n), 1, 0);
     return g.finish()!;
   }
@@ -125,23 +125,25 @@ export class ChunkBuilder {
       const y = th(x, z), park = parkness(x, z); if (y < 2.6 || (urbanness(x, z) > 0.5 && park < 0.4)) continue;
       const beach = coastZ(x) - z, d = districtAt(x, z); let dens = 0.34 + 0.75 * fbm(x / 170, z / 170, 3, 55); if (d === 'ridge') dens += 0.2; if (d === 'heights') dens -= 0.08; if (park > 0) dens = 0.42; if (y > 210) dens -= (y - 210) / 90; if (beach < 95) dens = 0.07;
       if (h1 > dens) continue;
-      const ny = 1 / Math.hypot((th(x + 2, z) - th(x - 2, z)) / 4, 1, (th(x, z + 2) - th(x, z - 2)) / 4); if (ny < 0.74) { if (near && h1 < dens * 0.25) s.add('rock', x, y - 0.4, z, h1 * 90, 0.7 + hash2(i, j, 5) * 2.2); continue; }
+      const ny = 1 / Math.hypot((th(x + 2, z) - th(x - 2, z)) / 4, 1, (th(x, z + 2) - th(x, z - 2)) / 4); if (ny < 0.74) { if (near && h1 < dens * 0.25) { const q = 0.6 + hash2(i, j, 5) ** 2 * 2.4; s.add('rock', x, y - q * 0.42, z, h1 * 90, q); } continue; }
       if (net.clearance(x, z) < 3.4 || this.inLot(x, z, 2.5)) continue;
       const v = hash2(i, j, 4), yaw = v * 6.28;
+      if (near && beach > 95 && hash2(i, j, 6) < (park > 0 ? 0.12 : 0.42)) { const a = hash2(i, j, 7) * 6.283, bx = x + Math.cos(a) * 2.6, bz = z + Math.sin(a) * 2.6; if (net.clearance(bx, bz) > 1.6 && !this.inLot(bx, bz, 1)) { if (hash2(i, j, 8) < 0.14 && d === 'ridge') s.add('rock', bx, th(bx, bz) - 0.25, bz, a, 0.35 + hash2(i, j, 5) * 0.5); else s.add('bush', bx, th(bx, bz) - 0.12, bz, a, 0.5 + hash2(i, j, 5) * 0.7); } }
       if (beach < 95) { s.add('palm', x, y - 0.15, z, yaw, 0.85 + v * 0.5); if (near) col.push(x, y + 1.5, z, 0.2, 1.7, 0.2, 0, CK.Tree); continue; }
       const pine = smoothstep(-760, -1050, z) + smoothstep(38, 90, y) + noise2(x / 120, z / 120, 9) * 0.35 > 0.55;
-      if (v < 0.16 && park === 0) { if (near) s.add('bush', x, y - 0.15, z, yaw, 0.8 + v * 6); continue; }
-      s.add(pine ? 'pine' : 'tree', x, y - 0.2, z, yaw, (pine ? 0.75 : 0.7) + v * 0.6); if (near) col.push(x, y + 1.5, z, 0.24, 1.8, 0.24, 0, CK.Tree);
+      if (v < 0.16 && park === 0) { if (near) s.add('bush', x, y - 0.15, z, yaw, 0.8 + v * 4); continue; }
+      const slim = !pine && noise2(x / 90, z / 90, 14) > 0.22; s.add(pine ? 'pine' : slim ? 'poplar' : 'tree', x, y - 0.2, z, yaw, (pine ? 0.75 : 0.7) + v * 0.6); if (near) col.push(x, y + 1.5, z, 0.24, 1.8, 0.24, 0, CK.Tree);
     }
   }
   /** Representación residente de coste mínimo: relieve a 16 m, calzadas y volúmenes. */
   far(cx: number, cz: number): FarChunk {
     const net = this.net, r = chunkRect(net, cx, cz), g = new Geo(), n = 8, st = CHUNK / n, th = (x: number, z: number): number => net.terrainHeight(x, z);
     const low = (x: number, z: number): number => Math.min(th(x, z), th(x + 6, z), th(x - 6, z), th(x, z + 6), th(x, z - 6)) - 0.1; g.data(0, 0, 0, 0);
-    const colr = (x: number, z: number, y: number, ny: number): C3 => { const f = clamp(0.5 + fbm(x / 170, z / 170, 3, 55) * 1.4, 0, 1), rock = smoothstep(0.86, 0.7, ny), pv = this.paved(x, z), sand = smoothstep(5.2, 3, y) * smoothstep(120, 60, coastZ(x) - z); const m = (a: C3, b: C3, t: number): C3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; return m(m(m(m([0.24, 0.25, 0.13], [0.1, 0.14, 0.075], f), [0.33, 0.3, 0.27], rock), [0.27, 0.265, 0.255], pv), [0.66, 0.57, 0.43], sand); };
-    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = r.x0 + i * st, z = r.z0 + j * st, y = low(x, z), gx = (th(x + 8, z) - th(x - 8, z)) / 16, gz = (th(x, z + 8) - th(x, z - 8)) / 16, m = Math.hypot(gx, 1, gz); g.color(colr(x, z, y, 1 / m)); g.vert(x, y, z, -gx / m, 1 / m, -gz / m, x, z); }
+    /** El sombreador lejano calcula el color con la misma función que el cercano; el verde guarda la densidad de bosque. */
+    const mark = (x: number, z: number, y: number, ny: number): void => { const forest = clamp(0.5 + fbm(x / 170, z / 170, 3, 55) * 1.4, 0, 1) * smoothstep(0.7, 0.86, ny) * smoothstep(3, 9, y) * (1 - smoothstep(210, 280, y)); g.data(4, clamp(0.5 + fbm(x / 60, z / 60, 3, 91), 0, 1) * 255, 0, smoothstep(5.2, 3, y) * smoothstep(120, 60, coastZ(x) - z) * 255); g.color([this.paved(x, z), forest, 0]); };
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = r.x0 + i * st, z = r.z0 + j * st, y = low(x, z), gx = (th(x + 8, z) - th(x - 8, z)) / 16, gz = (th(x, z + 8) - th(x, z - 8)) / 16, m = Math.hypot(gx, 1, gz); mark(x, z, y, 1 / m); g.vert(x, y, z, -gx / m, 1 / m, -gz / m, x, z); }
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i; g.tri(a, a + n + 1, a + 1); g.tri(a + 1, a + n + 1, a + n + 2); }
-    for (const [f, nx, nz] of [[(k: number): [number, number] => [k, 0], 0, -1], [(k: number): [number, number] => [k, n], 0, 1], [(k: number): [number, number] => [0, k], -1, 0], [(k: number): [number, number] => [n, k], 1, 0]] as const) for (let k = 0; k < n; k++) { const [a, b] = f(k), [c, d] = f(k + 1), x0 = r.x0 + a * st, z0 = r.z0 + b * st, x1 = r.x0 + c * st, z1 = r.z0 + d * st, y0 = low(x0, z0), y1 = low(x1, z1); g.color(colr(x0, z0, y0, 1)); g.quad([x0, y0, z0], [x1, y1, z1], [x1, y1 - 14, z1], [x0, y0 - 14, z0], [nx, 0.3, nz]); }
+    for (const [f, nx, nz] of [[(k: number): [number, number] => [k, 0], 0, -1], [(k: number): [number, number] => [k, n], 0, 1], [(k: number): [number, number] => [0, k], -1, 0], [(k: number): [number, number] => [n, k], 1, 0]] as const) for (let k = 0; k < n; k++) { const [a, b] = f(k), [c, d] = f(k + 1), x0 = r.x0 + a * st, z0 = r.z0 + b * st, x1 = r.x0 + c * st, z1 = r.z0 + d * st, y0 = low(x0, z0), y1 = low(x1, z1); mark(x0, z0, y0, 1); g.quad([x0, y0, z0], [x1, y1, z1], [x1, y1 - 14, z1], [x0, y0 - 14, z0], [nx, 0.3, nz]); }
     const p = newPoint();
     for (const ei of edgesInRect(net, r)) { const e = net.edges[ei]!, R = ROADS[e.cls], w = R.half + R.walk * 0.6, stp = 18; let prev: [readonly [number, number, number], readonly [number, number, number]] | null = null; g.data(3, 0, 0, 0); g.color(e.elevated ? [0.36, 0.36, 0.36] : [0.17, 0.17, 0.175]);
       for (let s = 0; s <= e.length + stp; s += stp) { const q = Math.min(s, e.length); net.pointAt(ei, q, p); const tun = e.tunnels.some((t) => q > t[0] && q < t[1]), L = [p.x + p.tz * w, p.y + 0.12, p.z - p.tx * w] as const, M = [p.x - p.tz * w, p.y + 0.12, p.z + p.tx * w] as const; if (prev && !tun && inRect(r, (prev[0][0] + M[0]) / 2, (prev[0][2] + M[2]) / 2)) { g.quad(prev[0], prev[1], M, L, [0, 1, 0]); if (e.elevated) for (const [A, B, o] of [[prev[0], L, 1], [prev[1], M, -1]] as const) g.quad([A[0], A[1] + 0.9, A[2]], [B[0], B[1] + 0.9, B[2]], [B[0], B[1] - 1.4, B[2]], [A[0], A[1] - 1.4, A[2]], [p.tz * o, 0, -p.tx * o]); } prev = tun ? null : [L, M]; } }

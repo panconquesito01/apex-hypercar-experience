@@ -1,3 +1,4 @@
+import { DentSet, dentShader } from './dents';
 import * as THREE from 'three';
 import type { VehicleBuild } from '@/shared/contracts';
 import { G, LAYER } from '@/rendering/globals';
@@ -13,14 +14,19 @@ const FINISH: Record<VehicleBuild['finish'], { metalness: number; roughness: num
   matte: { metalness: 0.15, roughness: 0.62, coat: 0, flake: 0 },
 };
 
+/** Autos cuya textura de carrocería trae una librea que se conserva al pintar. */
+const LIVERY = new Set(['bmw-m3-gtr']);
+
 /** Escamas metálicas + oscurecimiento bicapa por ángulo sobre el PBR estándar. */
 function paintShader(m: Mat): void {
-  const u = { uFlake: { value: 0 } };
+  const u = { uFlake: { value: 0 } }, livery = !!m.userData.livery && !!m.map;
   m.userData.uniforms = u;
-  m.customProgramCacheKey = () => 'apex-paint';
+  m.customProgramCacheKey = () => `apex-paint-${livery}`;
   m.onBeforeCompile = (s) => {
     s.uniforms.uFlake = u.uFlake;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFlakeP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFlakeP = position;');
+    // Librea: el dibujo oscuro de la textura se conserva; lo claro toma el color elegido.
+    if (livery) s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec3 lv = texture2D(map, vMapUv).rgb; diffuseColor.rgb = mix(lv * 1.5, diffuseColor.rgb, smoothstep(.05, .2, lv.r));');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
 varying vec3 vFlakeP; uniform float uFlake;
@@ -46,7 +52,7 @@ diffuseColor.a = clamp(max(diffuseColor.a, specLum * 1.4), 0., 1.);
 
 /** Luz de farola calculada en CPU + marca alfa que excluye al vehículo del desenfoque de movimiento. */
 function carLight(m: Mat, lamp: { value: THREE.Vector4 }, opaque: boolean): void {
-  const prev = m.onBeforeCompile, key = m.userData.role === 'paint' ? 'paint' : 'body';
+  const prev = m.onBeforeCompile, key = m.userData.role === 'paint' ? (m.userData.livery && m.map ? 'librea' : 'paint') : 'body';
   m.customProgramCacheKey = () => `apex-car-${key}-${opaque}`;
   m.onBeforeCompile = (s, r) => {
     prev.call(m, s, r); s.uniforms.uLamp = lamp; s.uniforms.uLampColor = G.uLampColor;
@@ -62,7 +68,7 @@ export class VehicleVisual {
   readonly group = new THREE.Group();
   readonly manifest: VehicleManifest;
   /** xyz: dirección hacia la farola; w: intensidad. */
-  readonly lamp = { value: new THREE.Vector4(0, 1, 0, 0) };
+  readonly lamp = { value: new THREE.Vector4(0, 1, 0, 0) }; readonly dents = new DentSet();
   private readonly levels = new Map<LodId, Level>();
   private readonly pending = new Set<LodId>();
   private current: Level | null = null;
@@ -107,20 +113,21 @@ export class VehicleVisual {
     for (const [id, l] of this.levels) if (l !== this.current) { this.disposeLevel(l); this.levels.delete(id); }
   }
   private instantiate(scene: THREE.Group, lod: LodId): Level {
-    const src = scene.clone(true);
+    const src = scene.clone(true); src.updateMatrixWorld(true);
     const root = new THREE.Group();
     const mats = new Map<string, Mat[]>();
-    const clones = new Map<THREE.Material, Mat>();
+    const clones = new Map<string, Mat>();
     src.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       const orig = o.material as Mat;
-      let m = clones.get(orig);
+      let body = true; for (let q: THREE.Object3D | null = o; q; q = q.parent) if (/^(Wheel|Caliper)_/.test(q.name)) body = false;
+      const ck = `${orig.uuid}|${body}`; let m = clones.get(ck);
       if (!m) {
         m = orig.clone();
         const role = (orig.userData.role as string | undefined) ?? orig.name.split(':')[0]!;
         m.userData = { role };
         this.tune(m, role); if (!role.startsWith('glass')) carLight(m, this.lamp, true);
-        clones.set(orig, m);
+        if (body && lod !== 'lod3') dentShader(m, this.dents, o.matrixWorld); clones.set(ck, m);
         const list = mats.get(role); if (list) list.push(m); else mats.set(role, [m]);
       }
       o.material = m;
@@ -149,7 +156,7 @@ export class VehicleVisual {
   }
   private tune(m: Mat, role: string): void {
     m.envMapIntensity = 1;
-    if (role === 'paint') paintShader(m);
+    if (role === 'paint') { m.userData.livery = LIVERY.has(this.manifest.id); paintShader(m); }
     else if (role === 'glass') { m.roughness = 0.03; m.metalness = 0; m.color.setRGB(0.012, 0.016, 0.018); m.opacity = 0.42; m.depthWrite = false; m.side = THREE.FrontSide; glassShader(m); }
     else if (role === 'glassLight') { m.roughness = 0.02; m.opacity = 0.12; m.depthWrite = false; glassShader(m); }
     else if (role === 'glassRed') { m.roughness = 0.08; m.color.setRGB(0.42, 0.004, 0.006); m.opacity = 0.72; m.depthWrite = false; m.emissive.setRGB(1, 0.02, 0.01); m.emissiveIntensity = 0; glassShader(m); }
@@ -165,7 +172,7 @@ export class VehicleVisual {
   private applyTo(l: Level, b: VehicleBuild): void {
     const f = FINISH[b.finish];
     for (const m of l.mats.get('paint') ?? []) {
-      m.color.set(b.paint); m.map = null; m.metalness = f.metalness; m.roughness = f.roughness;
+      m.color.set(b.paint); if (!m.userData.livery) m.map = null; m.metalness = f.metalness; m.roughness = f.roughness;
       if (m instanceof THREE.MeshPhysicalMaterial) { m.clearcoat = f.coat * b.clearcoat; m.clearcoatRoughness = 0.03 + (1 - b.clearcoat) * 0.2; }
       (m.userData.uniforms as { uFlake: { value: number } }).uFlake.value = l.lod === 'lod3' ? 0 : f.flake;
     }

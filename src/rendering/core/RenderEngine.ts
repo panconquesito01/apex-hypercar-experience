@@ -3,7 +3,7 @@ import { SunLight } from 'three/addons/lights/SunLight.js';
 import type { GraphicsSettings } from '@/shared/contracts';
 import { gpuKind, gpuPreference, powerPreference } from '@/shared/gpu';
 import { clamp } from '@/shared/random';
-import { LAYER } from '../globals';
+import { G, LAYER } from '../globals';
 import { PostPipeline, type PostFrame } from '../postprocessing/PostPipeline';
 import { Sky } from '../sky/Sky';
 
@@ -40,7 +40,7 @@ export class RenderEngine {
   render(frame: PostFrame, scene: THREE.Scene = this.scene): void {
     if (this.contextLost) return; const t0 = performance.now(), r = this.renderer, gl = this.gl, T = this.timer; this.resize(this.canvas.clientWidth || innerWidth, this.canvas.clientHeight || innerHeight); this.poll(); let q: WebGLQuery | null = null;
     if (T && this.queries.length < 4) { q = this.freeQ.pop() ?? gl.createQuery(); if (q) gl.beginQuery(T.TIME_ELAPSED_EXT, q); }
-    r.info.reset(); this.sky.dome.position.copy(this.camera.position); this.scene.environment = this.sky.environment; this.scene.environmentIntensity = this.sky.ambient; this.sun.position.copy(this.sky.lightDir); this.sun.color.copy(this.sky.sunColor); this.sun.intensity = this.sky.sunIntensity;
+    r.info.reset(); this.sky.dome.position.copy(this.camera.position); this.scene.environment = this.sky.environment; this.scene.environmentIntensity = this.sky.ambient; this.sun.position.copy(this.sky.lightDir); this.sun.color.copy(this.sky.sunColor); this.sun.intensity = this.sky.sunIntensity; G.uSunCol.value.copy(this.sky.sunColor).multiplyScalar(this.sky.sunIntensity);
     r.setRenderTarget(this.post.scene); r.clear(true, true, false); r.render(scene, this.camera); this.stats.draws = r.info.render.calls; this.stats.triangles = r.info.render.triangles; this.post.render(this.camera, frame);
     if (q && T) { gl.endQuery(T.TIME_ELAPSED_EXT); this.queries.push(q); } this.stats.cpuMs = performance.now() - t0;
   }

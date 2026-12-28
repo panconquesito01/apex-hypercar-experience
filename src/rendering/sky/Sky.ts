@@ -30,7 +30,7 @@ void main(){
   for (int i = 0; i < N; i++) { float t = tmax * pow((float(i) + .5) / float(N), 2.2), t1 = tmax * pow(float(i + 1) / float(N), 2.2), dt = t1 - prev; prev = t1; vec3 p = o + d * t; float h = max(length(p) - 6360000., 0.); vec3 q = dens(h) * dt; od += q; float ground = rsi(p, uSun, 6359000.).x; vec3 ol = vec3(0.); float tl = rsi(p, uSun, 6420000.).y; for (int j = 0; j < 5; j++) { float hl = length(p + uSun * tl * (float(j) + .5) / 5.) - 6360000.; ol += dens(max(hl, 0.)) * tl / 5.; } float vis = ground > 0. && ground < 1e8 ? 0. : 1.;
     vec3 tr = exp(-(bR * (od.x + ol.x) + bM * 1.1 * (od.y + ol.y) + bO * (od.z + ol.z))); sum += tr * q.x * vis; sumM += tr * q.y * vis; ms += exp(-(bR * od.x + bM * od.y)) * q.x; }
   vec3 col = 20. * (sum * bR * pr + sumM * bM * pm); col += ms * bR * .11 * smoothstep(-.12, .25, uSun.y) * 3.;
-  float hz = exp(-max(d.y, 0.) * 5.); col += mix(vec3(.0025, .004, .009), vec3(.02, .0125, .008), hz) * uNight;
+  float hz = exp(-max(d.y, 0.) * 5.); col += mix(vec3(.0055, .0105, .027), vec3(.03, .025, .031), hz) * uNight;
   float lum = dot(col, vec3(.25, .6, .15)); col = mix(col, vec3(lum) * vec3(.93, .97, 1.03) * .72, uCloud * .88); gl_FragColor = vec4(max(col, 0.), 1.);
 }` });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.lutMat); this.quad.frustumCulled = false; this.lutScene.add(this.quad);
@@ -42,9 +42,9 @@ float cl(vec2 p){ vec2 w = uTime * vec2(.0009, .0004); float n = texture2D(uNois
 void main(){
   vec3 d = normalize(vDir); d = normalize(vec3(d.x, max(d.y, .003), d.z)); vec3 c = texture2D(uLut, uvOf(d)).rgb; float mu = dot(d, uSun);
   c += uSunCol * 60. * smoothstep(.99994, .99998, mu) * (1. - uCloud); c += uSunCol * .05 * pow(max(mu, 0.), 800.) * (1. - uCloud);
-  if (uNight > .01 && d.y > 0.) { vec2 g = uvOf(d) * vec2(900., 450.); vec2 q = floor(g); float s = fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); c += vec3(.8, .88, 1.) * smoothstep(.9975, 1., s) * smoothstep(.5, .1, length(fract(g) - .5)) * .35 * uNight * (1. - uCloud) * smoothstep(.02, .3, d.y); float mm = dot(d, uMoon); c += vec3(.8, .86, 1.) * (smoothstep(.99985, .9999, mm) * 1.4 + pow(max(mm, 0.), 900.) * .05) * uNight * (1. - uCloud); }
+  if (uNight > .01 && d.y > 0.) { vec2 g = uvOf(d) * vec2(900., 450.); vec2 q = floor(g); float s = fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); c += vec3(.8, .88, 1.) * smoothstep(.9975, 1., s) * smoothstep(.5, .1, length(fract(g) - .5)) * .6 * uNight * (1. - uCloud) * smoothstep(.02, .3, d.y); float mm = dot(d, uMoon); c += vec3(.8, .86, 1.) * (smoothstep(.99985, .9999, mm) * 1.4 + pow(max(mm, 0.), 900.) * .05) * uNight * (1. - uCloud); }
   if (d.y > .015) { vec2 p = d.xz / (d.y + .09) * 1.15; float cov = mix(.60, .24, uCloud), n = cl(p), m = smoothstep(cov, cov + mix(.16, .3, uCloud), n) * smoothstep(.015, .16, d.y);
-    vec2 sd = uSun.xz / (abs(uSun.y) + .35); float sh = clamp((cl(p + sd * .11) - n) * 5. + .5, 0., 1.); vec3 amb = texture2D(uLut, vec2(.5, .93)).rgb * 1.3 + texture2D(uLut, uvOf(vec3(d.x, .06, d.z))).rgb * .35; vec3 lit = uSunCol * (.13 + .4 * pow(max(mu, 0.), 8.)) * (1. - uCloud * .8) * mix(1., .25, sh); vec3 cc = amb * mix(1., .55, sh * uCloud) + lit + vec3(.026, .019, .014) * uNight + uFlash * vec3(.5, .55, .7); c = mix(c, cc, m * .92); }
+    vec2 sd = uSun.xz / (abs(uSun.y) + .35); float sh = clamp((cl(p + sd * .11) - n) * 5. + .5, 0., 1.); vec3 amb = texture2D(uLut, vec2(.5, .93)).rgb * 1.3 + texture2D(uLut, uvOf(vec3(d.x, .06, d.z))).rgb * .35; vec3 lit = uSunCol * (.13 + .4 * pow(max(mu, 0.), 8.)) * (1. - uCloud * .8) * mix(1., .25, sh); vec3 cc = amb * mix(1., .55, sh * uCloud) + lit + vec3(.024, .024, .034) * uNight + uFlash * vec3(.5, .55, .7); c = mix(c, cc, m * .92); }
   c = mix(c, vec3(dot(c, vec3(.3, .59, .11))) * vec3(1.03, 1., .96), uEnv * .5); gl_FragColor = vec4(c, 1.);
 }` });
     this.dome = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 4), this.domeMat); this.dome.frustumCulled = false; this.dome.renderOrder = 1000; this.dome.scale.setScalar(1);
@@ -63,9 +63,9 @@ void main(){
     const zen = (Math.acos(clamp(alt, 0, 1)) * 180) / Math.PI, am = 1 / (Math.max(alt, 0) + 0.15 * (93.885 - zen) ** -1.253), m = clamp(am, 1, 40), tr = (r: number, o: number): number => Math.exp(-(r * 8000 + 7e-6 * haze * 1.1 * 1200 + o * 15000) * m);
     const day = smoothstep(-0.03, 0.05, alt), dayC = [tr(5.8e-6, 0.65e-6), tr(13.5e-6, 1.88e-6), tr(33.1e-6, 0.085e-6)] as const;
     if (alt > -0.02) { this.lightDir.copy(this.sunDir); this.lightDir.y = Math.max(this.lightDir.y, 0.05); this.lightDir.normalize(); this.sunColor.setRGB(dayC[0], dayC[1], dayC[2]); this.sunIntensity = 11 * day * lerp(1, 0.05, cloud); }
-    else { this.lightDir.set(0.45, 0.72, -0.35).normalize(); this.sunColor.setRGB(0.55, 0.68, 1); this.sunIntensity = 0.16 * smoothstep(-0.02, -0.12, alt) * lerp(1, 0.2, cloud); }
+    else { this.lightDir.set(0.45, 0.72, -0.35).normalize(); this.sunColor.setRGB(0.55, 0.68, 1); this.sunIntensity = 0.42 * smoothstep(-0.02, -0.12, alt) * lerp(1, 0.2, cloud); }
     this.exposure = lerp(lerp(1.05, 1.7, smoothstep(0.35, 0.02, alt)), 2.3, night) * lerp(1, 1.22, cloud * (1 - night));
-    this.ambient = lerp(2.3, 1.5, night); this.sunColorScaled(day);
+    this.ambient = lerp(lerp(2.3, 3.3, smoothstep(0.32, 0.06, alt)), 2.3, night); this.sunColorScaled(day);
     const e = this.lastEnv, changed = Math.abs(hour - e.h) > 0.06 || Math.abs(cloud - e.c) > 0.03 || Math.abs(wet - e.w) > 0.2;
     if (changed && now - e.t > 1.2) { e.t = now; e.h = hour; e.c = cloud; e.w = wet; this.renderLut(); this.renderEnvironment(alt, night, cloud); return true; }
     return false;

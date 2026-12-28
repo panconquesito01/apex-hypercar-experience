@@ -15,11 +15,13 @@ export interface Sector {
   lowMin: number; lowMax: number; top: number; veg: 'none' | 'requested' | 'ready'; visibleLow: boolean; visible: boolean; inFrustum: boolean; props: string[];
 }
 export interface StreamStats { loaded: number; active: number; pending: number; failed: number; bytes: number; lastBuildMs: number; uploads: number }
-const TREES = ['tree', 'pine', 'palm'] as const;
+const TREES = ['tree', 'pine', 'palm', 'poplar'] as const;
+/** Encuadre de cada especie al hornear su impostor (m). */
+const CROWN: Record<(typeof TREES)[number], { h: number; w: number }> = { tree: { h: 9.4, w: 7.6 }, pine: { h: 11.4, w: 6.2 }, palm: { h: 9, w: 7.4 }, poplar: { h: 11.6, w: 4.6 } };
 const isTree = (n: string): boolean => (TREES as readonly string[]).includes(n);
 /** Alcance por tipo: los objetos pequeños desaparecen antes. */
 const RANGE: Record<string, number> = { bin: 110, hydrant: 80, bench: 120, sign: 170, bush: 170, chevron: 260, rock: 260, parked: 260, ad: 300, lamp: 420, lamp2: 460, signal: 330, board: 460, container: 460 };
-const SHADOWED = new Set(['tree', 'pine', 'palm', 'parked', 'container', 'lamp', 'lamp2', 'signal', 'board', 'bench', 'ad', 'bush']);
+const SHADOWED = new Set(['tree', 'pine', 'palm', 'poplar', 'rock', 'parked', 'container', 'lamp', 'lamp2', 'signal', 'board', 'bench', 'ad', 'bush']);
 
 /** Carga predictiva de sectores de 128 m con prioridad, histéresis, presupuesto de subida y HLOD residente. */
 export class WorldStreamer {
@@ -37,9 +39,9 @@ export class WorldStreamer {
     const max = this.renderer.capabilities.getMaxAnisotropy(), leaves = createFoliageTexture(Math.min(4, max)); this.tex.push(leaves);
     const prop = createPropMaterial(null), fol = createPropMaterial(leaves); this.materials.push(prop, fol);
     const geos = propGeometries(); const baked: { geometry: THREE.BufferGeometry; h: number; w: number }[] = [];
-    for (const [name, raw] of Object.entries(geos)) { const g = toGeometry(raw), leaf = isTree(name) || name === 'bush'; const p = new InstancePool(name, g, leaf ? fol : prop, SHADOWED.has(name)); this.pools.set(name, p); this.group.add(p.mesh); if (isTree(name)) baked[(TREES as readonly string[]).indexOf(name)] = { geometry: g, h: name === 'pine' ? 10.6 : name === 'palm' ? 9 : 9.2, w: name === 'pine' ? 5.6 : name === 'palm' ? 7.4 : 7.4 }; }
+    for (const [name, raw] of Object.entries(geos)) { const g = toGeometry(raw), leaf = isTree(name) || name === 'bush'; const p = new InstancePool(name, g, leaf ? fol : prop, SHADOWED.has(name)); this.pools.set(name, p); this.group.add(p.mesh); if (isTree(name)) baked[(TREES as readonly string[]).indexOf(name)] = { geometry: g, ...CROWN[name as (typeof TREES)[number]] }; }
     this.impostor = bakeImpostors(this.renderer, baked, fol); const im = createImpostorMaterial(this.impostor.texture); this.materials.push(im);
-    TREES.forEach((t, i) => { const b = baked[i]!; const p = new InstancePool(`${t}#`, impostorGeometry(i, 3, b.w, b.h), im, false, 1024); this.pools.set(`${t}#`, p); this.group.add(p.mesh); });
+    TREES.forEach((t, i) => { const b = baked[i]!; const p = new InstancePool(`${t}#`, impostorGeometry(i, TREES.length, b.w, b.h), im, false, 1024); this.pools.set(`${t}#`, p); this.group.add(p.mesh); });
   }
   private send(i: number, m: ChunkRequest): void { this.workers[i]!.busy++; this.workers[i]!.w.postMessage(m); }
   async init(base: string, onProgress: (p: number) => void): Promise<void> {

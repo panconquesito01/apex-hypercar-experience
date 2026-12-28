@@ -22,11 +22,18 @@ export class VehicleBody {
     this.spec = spec; const h = shape.half, m = spec.mass; this.body = physics.createCar(m, { x: 0, y: spec.comHeight, z: 0 }, { x: (m / 12) * (4 * h.y * h.y + 4 * h.z * h.z) * 1.05, y: (m / 12) * (4 * h.x * h.x + 4 * h.z * h.z) * 1.05, z: (m / 12) * (4 * h.x * h.x + 4 * h.y * h.y) * 1.5 }, { x: h.x, y: h.y - 0.1, z: h.z }, { y: h.y + 0.12, z: shape.centerZ });
     this.wheels = shape.wheels.map(() => ({ comp: 0, ground: false, slip: 0, spin: 0, omega: 0, x: 0, y: 0, z: 0, load: 0, surface: Surface.Asphalt, hit: newHit() }));
   }
+  /** 0..1: aturdimiento tras un golpe. Mientras dura, el auto obedece a la inercia y no al control de estabilidad. */
+  shock = 0; /** Cambio de velocidad por contacto en el último paso (m/s, mundo). */ readonly jolt = { x: 0, y: 0, z: 0, v: 0 }; private readonly expect = { x: 0, y: 0, z: 0, ok: false };
   get mass(): number { return this.spec.mass; }
   teleport(x: number, y: number, z: number, heading: number, speed = 0): void {
-    const s = Math.sin(heading / 2), c = Math.cos(heading / 2), b = this.body; b.setTranslation({ x, y: y + 0.02, z }, true); b.setRotation({ x: 0, y: s, z: 0, w: c }, true); b.setLinvel({ x: Math.sin(heading) * speed, y: 0, z: Math.cos(heading) * speed }, true); b.setAngvel({ x: 0, y: 0, z: 0 }, true); b.resetForces(true); b.resetTorques(true); this.gear = 1; this.steerAngle = 0; this.slip = 0; this.drifting = false; this.driftDir = this.idle = this.courseRate = this.reverseHold = 0; this.courseOk = this.stopped = false; this.airTime = 0; for (const w of this.wheels) { w.comp = 0; w.slip = 0; } this.read(); Object.assign(this.prevPos, this.pos); Object.assign(this.prevRot, this.rot);
+    const s = Math.sin(heading / 2), c = Math.cos(heading / 2), b = this.body; b.setTranslation({ x, y: y + 0.02, z }, true); b.setRotation({ x: 0, y: s, z: 0, w: c }, true); b.setLinvel({ x: Math.sin(heading) * speed, y: 0, z: Math.cos(heading) * speed }, true); b.setAngvel({ x: 0, y: 0, z: 0 }, true); b.resetForces(true); b.resetTorques(true); this.gear = 1; this.steerAngle = 0; this.slip = 0; this.drifting = false; this.driftDir = this.idle = this.courseRate = this.reverseHold = this.shock = 0; this.expect.ok = false; this.courseOk = this.stopped = false; this.airTime = 0; for (const w of this.wheels) { w.comp = 0; w.slip = 0; } this.read(); Object.assign(this.prevPos, this.pos); Object.assign(this.prevRot, this.rot);
   }
-  read(): void { const b = this.body, p = b.translation(), r = b.rotation(), v = b.linvel(), w = b.angvel(); Object.assign(this.pos, { x: p.x, y: p.y, z: p.z }); Object.assign(this.rot, { x: r.x, y: r.y, z: r.z, w: r.w }); Object.assign(this.vel, { x: v.x, y: v.y, z: v.z }); Object.assign(this.ang, { x: w.x, y: w.y, z: w.z }); }
+  read(): void { const b = this.body, p = b.translation(), r = b.rotation(), v = b.linvel(), w = b.angvel(); Object.assign(this.pos, { x: p.x, y: p.y, z: p.z }); Object.assign(this.rot, { x: r.x, y: r.y, z: r.z, w: r.w }); Object.assign(this.vel, { x: v.x, y: v.y, z: v.z }); Object.assign(this.ang, { x: w.x, y: w.y, z: w.z });
+    // Lo que no explican las fuerzas propias es un golpe.
+    const e = this.expect, j = this.jolt; if (!e.ok) { j.v = 0; return; } e.ok = false; j.x = v.x - e.x; j.y = v.y - e.y; j.z = v.z - e.z; j.v = Math.hypot(j.x, j.z); if (j.v > 1.8) this.shock = Math.max(this.shock, clamp(j.v / 8, 0.25, 1));
+  }
+  /** Golpe contra un objeto suelto de masa `mass` en un punto: el auto pierde el impulso que se lleva el objeto. */
+  strike(x: number, z: number, mass: number): void { const m = this.spec.mass, k = -(mass / (mass + m)) * m, P = this.pos, V = this.vel; this.body.applyImpulseAtPoint({ x: V.x * k, y: 0, z: V.z * k }, { x, y: P.y + this.spec.comHeight, z }, true); }
   savePrevious(): void { Object.assign(this.prevPos, this.pos); Object.assign(this.prevRot, this.rot); }
   /** Corte de encendido: por encima del régimen máximo de la marcha no hay tracción. */
   private revLimit(v: number): number { const g = this.spec.gears; return this.gear >= g.length ? 1 : 1 - smoothstep(1, 1.04, v / g[Math.max(1, this.gear) - 1]!); }
@@ -51,14 +58,15 @@ export class VehicleBody {
     // Mandos: detenido, pisar de nuevo el freno engrana reversa; si se venía frenando, espera un momento para poder parar del todo.
     let throttle = I.throttle, brake = I.brake; if (this.gear === -1) { if (I.throttle > 0.05 && v > -1.5) { this.gear = 1; this.reverseHold = 0; } else { throttle = I.brake; brake = I.throttle; } } else if (I.brake > 0.3 && I.throttle < 0.05 && av < 0.8) { this.reverseHold += dt; if (this.reverseHold > (this.stopped ? 0.05 : 0.5)) this.gear = -1; } else { this.reverseHold = 0; this.stopped = I.brake < 0.05 && av < 0.8; } const rev = this.gear === -1; if (this.assists.auto && this.gear === 0) this.gear = 1;
     this.nitroActive = I.nitro && this.nitro > 0.01 && throttle > 0.3 && !rev && !this.airborne; this.nitro = this.nitroActive ? Math.max(0, this.nitro - (dt * 0.19) / s.nitro) : Math.min(1, this.nitro + dt * (0.022 + (this.drifting ? 0.075 : 0) + (av > 55 ? 0.018 : 0)));
-    const muBase = s.grip * this.gripScale * lerp(1, 0.7, this.wetness);
+    this.shock = Math.max(0, this.shock - dt * 0.85); const loose = smoothstep(0, 0.55, this.shock);
+    const muBase = s.grip * this.gripScale * lerp(1, 0.7, this.wetness) * (1 - 0.48 * loose);
     // Dirección limitada por la adherencia disponible + contravolante asistido.
     const L = this.shape.wheelbase, geff = G + (s.downforce * v * v) / m, want = I.steer, lim = clamp(Math.atan((L * muBase * geff) / Math.max(v * v, 20)) * 1.12 + 0.068, 0.07, s.steer), _ = (this.steerLimit = lim), beta = av > 6 ? Math.atan2(vl, av) : 0; void _; this.driftAngle = beta; const slide = this.drifting && !rev, bite = 1 + brake * smoothstep(5, 15, av) * (0.62 - s.brakeFront) * 4; // freno atrás: el auto gira más al frenar
     // En derrape las ruedas delanteras apuntan hacia donde va el auto (contravolante) y el jugador abre o cierra desde ahí.
     const counter = rev ? 0 : slide ? clamp(beta, -0.66, 0.66) : clamp(beta, -0.62, 0.62) * smoothstep(0.1, 0.3, Math.abs(beta)) * 0.85;
     this.steerAngle = damp(this.steerAngle, clamp((slide ? want * Math.min(lim, 0.13) : want * lim * bite) + counter, -s.steer * 1.15, s.steer * 1.15), Math.abs(want) > 0.02 ? lerp(15, 10, smoothstep(10, 70, av)) * s.response : 20 * s.response, dt);
     const cs = Math.cos(this.steerAngle), sn = Math.sin(this.steerAngle), sfx = fx * cs + rx * sn, sfy = fy * cs + ry * sn, sfz = fz * cs + rz * sn;
-    if (!rev) this.transmission(Math.max(0, v), dt); this.throttleOut = this.shifting > 0 ? 0 : throttle; let drive = rev ? -Math.min((s.power * 0.25) / Math.max(av, 5), m * 5) * throttle * (v < -14 ? 0 : 1) : this.engineForce(Math.max(0, v), dt) * this.throttleOut; if (rev) this.rpm = damp(this.rpm, s.idle + av * 240, 10, dt);
+    if (!rev) this.transmission(Math.max(0, v), dt); this.throttleOut = this.shifting > 0 ? 0 : throttle * (1 - 0.6 * loose); let drive = rev ? -Math.min((s.power * 0.25) / Math.max(av, 5), m * 5) * throttle * (v < -14 ? 0 : 1) : this.engineForce(Math.max(0, v), dt) * this.throttleOut; if (rev) this.rpm = damp(this.rpm, s.idle + av * 240, 10, dt);
     if (!rev && v > s.topSpeed * (this.nitroActive ? 1.07 : 1)) drive = 0; const engineBrake = throttle < 0.05 && av > 2 ? m * s.coast * Math.sign(v) : 0, brakeF = brake * m * G * s.brake * 1.1;
     const stat = (m * G) / 4, k = (stat / (s.travel * 0.36)) * s.spring, c = 2 * 0.62 * Math.sqrt(k * (m / 4)) * s.damping; let grounded = 0, slipMax = 0, roughAny: Surface = Surface.Asphalt; const rest = s.travel;
     const n = this.wheels, prevComp = [n[0]!.comp, n[1]!.comp, n[2]!.comp, n[3]!.comp];
@@ -82,7 +90,7 @@ export class VehicleBody {
       fl -= vf * sf.drag * (m / 1000) * 55 * 0.25; const sl = clamp((Math.abs(alpha) - 0.13) * 2.6, 0, 1) * smoothstep(3, 9, Math.hypot(vf, vs)) + clamp(spin, 0, 1) * 0.9 + (locked ? smoothstep(2, 8, Math.abs(vf)) * 0.8 : 0); w.slip = damp(w.slip, clamp(sl, 0, 1), 14, dt); slipMax = Math.max(slipMax, w.slip); w.omega = locked ? 0 : (vf / a.radius) * (1 + spin * 0.6) + (spin > 0 ? spin * 18 : 0); w.spin = (w.spin + w.omega * dt) % 6.2831853;
       add(dx * fl + lx * fs, dy * fl + ly * fs, dz * fl + lz * fs, px + ux * s.comHeight * 0.42, py + uy * s.comHeight * 0.42, pz + uz * s.comHeight * 0.42); // punto elevado: menos vuelco, estilo arcade
     }
-    this.slip = slipMax; this.updateDrift(dt, grounded > 1 && v > (this.drifting ? 6 : 8) && !rev, rearSlide, beta, V.x, V.z);
+    this.slip = slipMax; this.updateDrift(dt, grounded > 1 && v > (this.drifting ? 6 : 8) && !rev && loose < 0.6, rearSlide, beta, V.x, V.z);
     // Aerodinámica: arrastre calibrado para que potencia = arrastre a velocidad punta.
     const drag = (s.power * 0.92) / s.topSpeed ** 3, sp = this.speed; FX -= V.x * sp * drag; FY -= V.y * sp * drag * 0.4; FZ -= V.z * sp * drag; if (grounded) { const d = s.downforce * v * v * 0.55; FX -= ux * d; FY -= uy * d; FZ -= uz * d; }
     // Guiñada: con agarre, sigue al volante sin pasarse; en derrape, sostiene el ángulo que piden volante y acelerador.
@@ -91,12 +99,12 @@ export class VehicleBody {
       if (this.drifting) { // El derrape cierra la curva: empuje hacia adentro, perpendicular a la marcha.
         const h = Math.hypot(V.x, V.z) || 1, push = m * G * muBase * s.driftPush * clamp(I.steer * this.driftDir, 0, 1) * smoothstep(0.12, 0.4, ab) * this.driftDir; FX += (V.z / h) * push; FZ -= (V.x / h) * push; t = clamp((this.courseRate + (beta + this.driftDir * this.driftTarget(I.steer, throttle, rearSlide)) * s.driftRate - yaw) * 11, -9, 9);
       } else { const limY = (bite * muBase * geff) / Math.max(av, 5), ty = clamp((v * Math.tan(this.steerAngle)) / L, -limY, limY), over = yaw * ty < 0 || Math.abs(yaw) > Math.abs(ty); t = clamp((ty - yaw) * lerp(1.2, over ? 20 : 5 * s.response, this.assists.stability) * smoothstep(3, 14, av), -7, 7); }
-      t *= Iy; TX += ux * t; TY += uy * t; TZ += uz * t;
+      t *= Iy * (1 - 0.95 * loose); TX += ux * t; TY += uy * t; TZ += uz * t;
     }
     if (this.airborne) { TX -= W.x * m * 0.7; TZ -= W.z * m * 0.7; TY -= W.y * m * 0.25; const lvl = m * 1.6; TX += -uz * lvl; TZ += ux * lvl; }
     // Esquinas del chasis contra el suelo analítico: vuelcos y bajos.
     const H = this.shape.half; for (let i = 0; i < 8; i++) { const lx = (i & 1 ? 1 : -1) * H.x * 0.9, ly = i & 2 ? H.y * 2 : 0.1, lz = (i & 4 ? 1 : -1) * H.z * 0.92 + this.shape.centerZ, px = P.x + rx * lx + ux * ly + fx * lz, py = P.y + ry * lx + uy * ly + fy * lz, pz = P.z + rz * lx + uz * ly + fz * lz; const g = this.net.ground(px, pz, py + 0.4, this.corner), pen = g.y - py; if (pen <= 0) continue; const ox = px - cx, oy = py - cy, oz = pz - cz, vx = V.x + W.y * oz - W.z * oy, vy = V.y + W.z * ox - W.x * oz, vz = V.z + W.x * oy - W.y * ox, N = clamp(pen * m * 190 - vy * m * 3.2, 0, m * 60), fr = Math.min(0.35 * N, Math.hypot(vx, vz) * m * 2), hv = Math.hypot(vx, vz) || 1; add((-vx / hv) * fr, N, (-vz / hv) * fr, px, py, pz); }
-    b.addForce({ x: FX, y: FY, z: FZ }, true); b.addTorque({ x: TX, y: TY, z: TZ }, true);
+    b.addForce({ x: FX, y: FY, z: FZ }, true); b.addTorque({ x: TX, y: TY, z: TZ }, true); const E = this.expect; E.x = V.x + (FX / m) * dt; E.y = V.y + (FY / m - G) * dt; E.z = V.z + (FZ / m) * dt; E.ok = true;
   }
   /** Entra con freno de mano y volante, o si la cola ya se fue; sale al enderezar, contravolantear o soltar el volante. */
   private updateDrift(dt: number, able: boolean, handbrake: boolean, beta: number, vx: number, vz: number): void {

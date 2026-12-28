@@ -1,6 +1,6 @@
 # APEX — Hypercar Experience
 
-Carreras callejeras en mundo abierto en el navegador: 28 autos de Koenigsegg, BMW, Bugatti, Ferrari y Lamborghini, la ciudad ficticia de Port Meridian (seis distritos, 65 km de calles), 20 eventos, seis rivales y persecuciones de cinco niveles. Con salas para competir o pasear entre hasta ocho jugadores.
+Carreras callejeras en mundo abierto en el navegador: 29 autos de Koenigsegg, BMW, Bugatti, Ferrari y Lamborghini, la ciudad ficticia de Port Meridian (seis distritos, 65 km de calles), 20 eventos, seis rivales y persecuciones de cinco niveles. Con salas para competir o pasear entre hasta ocho jugadores.
 
 ## Jugar
 ```powershell
@@ -42,4 +42,4 @@ Tu equipo es el servidor: no hay cuentas ni servicios externos, y la sala existe
 `npm ci`, `npm run dev`. Los modelos optimizados vienen incluidos; `npm run assets:optimize` los regenera desde los GLB originales (`APEX_MODELS_DIR`, por defecto la carpeta indicada en `tools/shared/config.mjs`). Arquitectura en `docs/ARCHITECTURE.md`; estado en `npm run status`.
 
 ## Licencias
-Los modelos son de Ddiaz Design (Sketchfab); 19 son **no comerciales**. Lee `docs/LICENSES.md` antes de compartir el juego.
+Los modelos son de Ddiaz Design (Sketchfab); 20 son **no comerciales**. Lee `docs/LICENSES.md` antes de compartir el juego.

@@ -19,6 +19,7 @@ const rect = (w: number, d: number): Poly => [[-w / 2, -d / 2], [w / 2, -d / 2],
 const chamfer = (w: number, d: number, c: number): Poly => [[-w / 2 + c, -d / 2], [w / 2 - c, -d / 2], [w / 2, -d / 2 + c], [w / 2, d / 2 - c], [w / 2 - c, d / 2], [-w / 2 + c, d / 2], [-w / 2, d / 2 - c], [-w / 2, -d / 2 + c]];
 const round = (w: number, d: number, n = 20): Poly => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), q = 0.55; return [(Math.sign(c) * Math.abs(c) ** q * w) / 2, (Math.sign(s) * Math.abs(s) ** q * d) / 2]; });
 
+const clamp1 = (x: number, m: number): number => Math.max(-m, Math.min(m, x));
 export interface PropSink { add(type: string, x: number, y: number, z: number, yaw: number, scale: number, color?: C3): void }
 
 /** Rótulo luminoso 8:1 con marca del atlas; vertical = banderola perpendicular a la fachada. */
@@ -40,6 +41,16 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
   const sign = (y: number, w: number, z: number): void => { signBoard(g, f, R.range(-0.1, 0.1) * w, y - 0.1, z - 0.16, Math.min(w * 0.8, R.range(6.5, 10)), R.int(0, 31), R.pick(NEON)); };
   const awnings = (w: number, z: number): void => { const n = Math.max(1, Math.floor(w / 6)), c = R.pick([...BRICK, ...TILE, [0.1, 0.22, 0.2] as C3, [0.12, 0.14, 0.25] as C3]); for (let i = 0; i < n; i++) if (R.next() < 0.65) { const x = ((i + 0.5) / n - 0.5) * w, a = (w / n) * 0.42; st(FS.Plain, c)(); g.quad(f.p(x - a, 3.25, z), f.p(x + a, 3.25, z), f.p(x + a, 2.7, z - 1.3), f.p(x - a, 2.7, z - 1.3), f.n(0, 0.9, -0.43)); g.quad(f.p(x - a, 3.24, z), f.p(x + a, 3.24, z), f.p(x + a, 2.69, z - 1.3), f.p(x - a, 2.69, z - 1.3), f.n(0, -0.9, 0.43)); g.quad(f.p(x - a, 2.7, z - 1.3), f.p(x + a, 2.7, z - 1.3), f.p(x + a, 2.42, z - 1.31), f.p(x - a, 2.42, z - 1.31), f.n(0, 0, -1)); } };
 
+  /** Volumen real en la fachada: pilastras, cornisas, canaletas y balcones salientes. Azar propio para no alterar el resto. */
+  const Q = new Rng(l.seed + 4021);
+  const relief = (w: number, d: number, y0: number, y1: number, fh: number, c: C3, style: number): void => {
+    const hh = y1 - y0; if (hh < 3) return; st(FS.Plain, c)(); const kind = Q.int(0, 2), proud = Q.range(0.22, 0.42);
+    if (kind !== 1) { const n = Math.max(2, Math.round(w / Q.range(5, 7.5))), m = Math.max(1, Math.round(d / 7)); for (let k = 0; k <= n; k++) for (const s of [-1, 1]) box(g, f, clamp1((k / n - 0.5) * w, w / 2 - 0.25), y0, s * (d / 2 + proud / 2 - 0.02), 0.55, hh, proud, 11 | 4); for (let k = 0; k <= m; k++) for (const s of [-1, 1]) box(g, f, s * (w / 2 + proud / 2 - 0.02), y0, clamp1((k / m - 0.5) * d, d / 2 - 0.25), proud, hh, 0.55, 15); }
+    const step = kind === 1 ? 1 : 2; for (let y = y0 + fh * step; y < y1 - 1.2; y += fh * step) box(g, f, 0, y - 0.12, 0, w + proud * 1.5, 0.26, d + proud * 1.5, 63);
+    box(g, f, 0, y1 - 0.75, 0, w + 0.9, 0.22, d + 0.9, 63);
+    if (style === FS.Brick || style === FS.Punched) { const n = Math.floor(w / 6), pick = Q.next(); if (pick < 0.55) for (let y = 4.2 + fh; y < y1 - 2.5; y += fh) for (let k = 0; k < n; k++) { if (Q.next() < 0.45) continue; const x = ((k + 0.5) / n - 0.5) * w; st(FS.Plain, [c[0] * 0.9, c[1] * 0.9, c[2] * 0.9])(); box(g, f, x, y, -d / 2 - 0.55, 2.7, 0.14, 1.1, 63); st(FS.Metal, [0.09, 0.09, 0.1])(); box(g, f, x, y + 0.14, -d / 2 - 1.07, 2.7, 0.9, 0.04, 12 | 16); for (const s of [-1, 1]) box(g, f, x + s * 1.33, y + 0.14, -d / 2 - 0.55, 0.04, 0.9, 1.06, 3 | 16); } }
+    st(FS.Metal, [0.2, 0.2, 0.21])(); box(g, f, w / 2 - 0.9, y0, -d / 2 - 0.1, 0.12, hh, 0.12, 11);
+  };
   if (l.kind === 'tower') {
     const t = R.int(0, 4), glass = t < 3, c = glass ? R.pick(GLASS) : R.pick(STONE), trim = glass ? ([0.5, 0.52, 0.54] as C3) : ([c[0] * 0.8, c[1] * 0.8, c[2] * 0.8] as C3), style = glass ? FS.Glass : t === 3 ? FS.Punched : FS.Ribbon, fh = R.range(3.4, 4.1);
     plinth(l.w, l.d);
@@ -49,6 +60,7 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
       const y1 = i === steps - 1 ? l.h : y + (l.h - y) * R.range(0.45, 0.68), poly = shape === 0 ? rect(w, d) : shape === 1 ? chamfer(w, d, Math.min(w, d) * 0.17) : shape === 2 ? round(w, d) : rect(w, d);
       prism(g, f, poly, y, y1, st(FS.Roof, ROOF), st(style, c, fh));
       if (shape === 3 || (shape === 0 && !glass)) { const n = Math.round(w / R.range(3, 5)), m = Math.round(d / 4); st(FS.Plain, trim)(); for (let k = 0; k <= n; k++) for (const s of [-1, 1]) box(g, f, (k / n - 0.5) * w, y, (s * d) / 2, 0.42, y1 - y + 0.8, 0.7, 31); for (let k = 0; k <= m; k++) for (const s of [-1, 1]) box(g, f, (s * w) / 2, y, (k / m - 0.5) * d, 0.7, y1 - y + 0.8, 0.42, 31); }
+      if (glass && shape !== 2) { const n = Math.round(w / 3.1), m = Math.round(d / 3.1), cut = shape === 1 ? Math.min(w, d) * 0.17 : 0; st(FS.Metal, trim)(); for (let k = 0; k <= n; k++) { const x = (k / n - 0.5) * w; if (Math.abs(x) > w / 2 - cut) continue; for (const s of [-1, 1]) box(g, f, x, y, s * (d / 2 + 0.1), 0.14, y1 - y, 0.3, s > 0 ? 7 : 11); } for (let k = 0; k <= m; k++) { const z = (k / m - 0.5) * d; if (Math.abs(z) > d / 2 - cut) continue; for (const s of [-1, 1]) box(g, f, s * (w / 2 + 0.1), y, z, 0.3, y1 - y, 0.14, s > 0 ? 13 : 14); } }
       if (shape !== 2) parapet(w, d, y1, trim, 1.3, 0.4, 0.15);
       collide(w, d, y1); y = y1; w *= R.range(0.62, 0.82); d *= R.range(0.62, 0.82);
     }
@@ -62,6 +74,7 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
     st(FS.Plain, trim)(); box(g, f, 0, 4.05, 0, l.w + 0.5, 0.4, l.d + 0.5, 63); const top = deep ? hh * 0.7 : hh; parapet(l.w, l.d, top - 0.2, trim, 1.25, 0.4, 0.35);
     if (style === FS.Balcony) for (let y = 4.2 + fh; y < top - 2; y += fh) { st(FS.Plain, trim)(); box(g, f, 0, y - 0.15, -l.d / 2 - 0.65, l.w * 0.86, 0.16, 1.3, 63); st(FS.Metal, [0.16, 0.17, 0.18])(); box(g, f, 0, y, -l.d / 2 - 1.28, l.w * 0.86, 0.95, 0.05, 12 | 16); }
     if (brick && R.next() < 0.45) { const tx = R.range(-l.w * 0.25, l.w * 0.25), tz = R.range(-l.d * 0.2, l.d * 0.2); st(FS.Metal, [0.3, 0.2, 0.14])(); prism(g, f, round(3, 3, 10).map(([a, b]) => [a + tx, b + tz]), top + 2.4, top + 5.6, null); st(FS.Metal, [0.2, 0.15, 0.12])(); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) box(g, f, tx + a, top, tz + b, 0.18, 2.5, 0.18, 15); }
+    relief(l.w, l.d, 4.45, top, fh, trim, style);
     roofKit(l.w, l.d, top, R.int(1, 4)); if (R.next() < 0.6) sign(4.3, l.w, -l.d / 2 - 0.2); awnings(l.w, -l.d / 2); collide(l.w, l.d, hh);
     if (R.next() < 0.18) { const q = Math.min(11, hh * 0.55); signBoard(g, f, l.w * 0.42, 6, -l.d / 2 - 0.85, q, R.int(0, 31), R.pick(NEON), true); }
   } else if (l.kind === 'shop') {
@@ -81,6 +94,7 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
     const c = R.pick(STUCCO), rf = R.pick(TILE), modern = R.next() < 0.4, h = l.h, w = l.w, d = l.d; plinth(w, d);
     if (modern) { const h1 = h * 0.52; prism(g, f, rect(w, d), 0, h1, st(FS.Roof, ROOF), st(FS.House, c, h1)); const ox = R.range(-0.15, 0.15) * w; const poly = rect(w * 0.66, d * 0.86).map(([a, b]) => [a + ox, b - 0.9] as [number, number]); prism(g, f, poly, h1, h, st(FS.Roof, ROOF), st(FS.House, R.next() < 0.5 ? [0.33, 0.22, 0.14] : c, h - h1)); st(FS.Plain, [0.88, 0.87, 0.84])(); box(g, f, ox, h, -0.9, w * 0.66 + 1.2, 0.3, d * 0.86 + 1.2, 63); box(g, f, 0, h1 - 0.1, 0, w + 0.8, 0.3, d + 0.8, 63); }
     else { const e = h * 0.68, r = h - e, o = 0.7; prism(g, f, rect(w, d), 0, e, null, st(FS.House, c, e / (h > 7.5 ? 2 : 1))); const hip = d / 2, L = Math.hypot(d / 2 + o, r); st(FS.Tile, rf)(); const A = w / 2 + o, B = d / 2 + o, C = Math.max(0.5, w / 2 - hip); for (const s of [-1, 1]) { const N = f.n(0, B / L, (s * r) / L); g.quad(f.p(-A, e, s * B), f.p(A, e, s * B), f.p(C, h, 0), f.p(-C, h, 0), N, -A, A, 0, L); const M = f.n((s * r) / L, B / L, 0), i = g.vert(...f.p(s * A, e, -B), ...M, -B, 0); g.vert(...f.p(s * A, e, B), ...M, B, 0); g.vert(...f.p(s * C, h, 0), ...M, 0, L); g.tri(i, i + 1, i + 2); } st(FS.Plain, [0.8, 0.78, 0.74])(); box(g, f, 0, e - 0.22, 0, A * 2, 0.22, B * 2, 47); st(FS.Brick, [0.4, 0.24, 0.18])(); box(g, f, w * 0.28, e, d * 0.14, 1, r + 0.7, 1); }
+    { const T: C3 = [0.86, 0.84, 0.8], dx = -w * 0.12; st(FS.Plain, T)(); box(g, f, dx, 2.75, -d / 2 - 0.85, 3, 0.2, 1.8, 63); for (const s of [-1, 1]) box(g, f, dx + s * 1.35, 0, -d / 2 - 1.6, 0.18, 2.75, 0.18, 15); box(g, f, dx, 0, -d / 2 - 0.85, 3, 0.16, 1.8, 31); st(FS.Plain, Q.next() < 0.5 ? [0.26, 0.13, 0.07] : [0.08, 0.13, 0.16])(); box(g, f, dx, 0.16, -d / 2 - 0.04, 1.05, 2.15, 0.1, 11 | 16); st(FS.Plain, T)(); for (const s of [-1, 1]) for (const e of [-1, 1]) box(g, f, s * (w / 2 + 0.02), 0, e * (d / 2 + 0.02), 0.28, modern ? h * 0.52 : h * 0.68, 0.28, 15); }
     st(FS.Corrugated, [0.7, 0.69, 0.66], 1)(); box(g, f, w * 0.3, 0.05, -d / 2 - 0.05, 4.6, 2.5, 0.12, 11 | 16); st(FS.Plain, [0.4, 0.4, 0.4])(); box(g, f, w * 0.3, -0.35, -d / 2 - 4.5, 5, 0.42, 9, 31); collide(w, d, h);
     const n = R.int(1, 3); for (let i = 0; i < n; i++) { const p = f.p(R.range(-w * 0.75, w * 0.1), 0, -d / 2 - R.range(3, 6)); props.add('bush', p[0], terrain(p[0], p[2]) - 0.1, p[2], R.range(0, 6), R.range(0.8, 1.6)); } if (R.next() < 0.6) { const p = f.p(w * 0.3 + R.range(-0.4, 0.4), 0.08, -d / 2 - 4.4); props.add('parked', p[0], p[1], p[2], l.a, 1); }
   } else if (l.kind === 'tank') {

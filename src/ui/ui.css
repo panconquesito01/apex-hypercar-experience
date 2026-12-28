@@ -135,11 +135,11 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
 .apex .swatches button { height: 2rem; box-shadow: inset 0 0 0 1px rgb(243 239 228 / 0.3); position: relative; } .apex .swatches button[aria-checked='true'] { box-shadow: inset 0 0 0 3px var(--ink), 0 0 0 3px var(--amber); }
 
 /* Garaje */
-.garage { position: absolute; inset: 0; display: grid; grid-template-columns: 25rem minmax(0, 1fr) 31rem; pointer-events: none; }
+.garage { position: absolute; inset: 0; display: grid; grid-template-columns: 25rem minmax(0, 1fr) 31rem; grid-template-rows: minmax(0, 1fr); pointer-events: none; }
 .apex main.garage { pointer-events: none; } .garage > .panel, .g-tools { pointer-events: auto; }
 .g-left { display: flex; flex-direction: column; } .apex .g-left { padding: 2.2rem 0 1.8rem 2.4rem; }
 .g-left h1 { font-size: 3.6rem; font-weight: 900; text-transform: uppercase; line-height: 0.85; } .apex .g-left .wallet { margin: 1.1rem 0 1.4rem; }
-.car-list { flex: 1; overflow-y: auto; } .apex .car-list { margin-left: -2.4rem; } .apex .g-left > .btn-back { align-self: flex-start; margin-top: 1.2rem; }
+.car-list { flex: 1; min-height: 0; overflow-y: auto; } .apex .car-list { margin-left: -2.4rem; } .apex .g-left > .btn-back { align-self: flex-start; margin-top: 1.2rem; }
 .apex .car-row { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 0.05rem 0.8rem; padding: 0.6rem 1.4rem 0.62rem 2.4rem; border-bottom: 1px solid var(--line); }
 .car-row b { font: italic 700 1.4rem/1.15 var(--race); font-stretch: 74%; } .car-row small { color: var(--dim); grid-row: 2; line-height: 1.2; }
 .car-state { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: 1.0625rem; font-weight: 600; color: var(--dim); white-space: nowrap; } .car-state.own { color: var(--paint); }

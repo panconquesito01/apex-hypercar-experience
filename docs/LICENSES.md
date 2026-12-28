@@ -16,6 +16,7 @@ Autor: Ddiaz Design (https://sketchfab.com/ddiaz-design), según los metadatos d
 | [2015 BMW i8](https://sketchfab.com/3d-models/2015-bmw-i8-16a133ad9a0644e6a6ed834fdab962e8) | CC-BY-NC-SA-4.0 |
 | [1979 BMW M1](https://sketchfab.com/3d-models/1979-bmw-m1-381d36aaa42e4a3a88502971f385334f) | CC-BY-NC-SA-4.0 |
 | [1990 BMW E30 M3 Sport Evolution](https://sketchfab.com/3d-models/1990-bmw-e30-m3-sport-evolution-ab2574c2d1414062bedc6a5457443757) | CC-BY-NC-SA-4.0 |
+| [2005 BMW M3 E46 GTR - NFS Most Wanted](https://sketchfab.com/3d-models/2005-bmw-m3-e46-gtr-nfs-most-wanted-2999936a393340c0a389c6bd31961a63) (la librea recrea la de un videojuego de EA; incluido por decisión del usuario) | CC-BY-NC-SA-4.0 |
 | [2022 BMW M4 CSL](https://sketchfab.com/3d-models/2022-bmw-m4-csl-cbd90adb3b2c4af28da1ede516d55b79) | CC-BY-NC-SA-4.0 |
 | [2022 BMW M5 CS](https://sketchfab.com/3d-models/2022-bmw-m5-cs-dc34c3fd9056460da48317ce0ff6b998) | CC-BY-NC-SA-4.0 |
 | [2020 Bugatti Centodieci](https://sketchfab.com/3d-models/2020-bugatti-centodieci-8cadea870c3d483fab074c37432c2625) | CC-BY-NC-SA-4.0 |

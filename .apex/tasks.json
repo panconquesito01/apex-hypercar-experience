@@ -128,7 +128,7 @@
   {
    "id": "T-09",
    "name": "Carácter y voz por auto",
-   "description": "Manejo, sonido y ajustes propios en los 28 autos",
+   "description": "Manejo, sonido y ajustes propios en los 29 autos",
    "priority": "P1",
    "state": "PARTIAL",
    "dependencies": [],
@@ -138,6 +138,20 @@
    "acceptance": "Distintos entre sí por medición y aprobados por una persona al conducir y escuchar",
    "evidence": "tests/unit/character.test.ts, tests/e2e/handling.spec.ts, tests/e2e/setup.spec.ts",
    "next": "Que una persona los conduzca y escuche"
+  },
+  {
+   "id": "T-10",
+   "name": "Paisaje, vegetación y ambiente",
+   "description": "Texturas de suelo, pasto, árboles, noche, M3 GTR y lista del garaje",
+   "priority": "P1",
+   "state": "PASS",
+   "dependencies": [],
+   "updated": "2026-12-28T17:30:00.000Z",
+   "agent": "10-environment-artist",
+   "files": "src/rendering/groundTextures.ts, src/world/props/GrassField.ts, src/rendering/materials/worldMaterials.ts",
+   "acceptance": "60 FPS a 1080p en calidad media, sin congelamientos y capturas revisadas",
+   "evidence": "tests/performance/budget.spec.ts, tests/visual/capture.spec.ts, tests/e2e/garage.spec.ts",
+   "next": ""
   }
  ]
 }
