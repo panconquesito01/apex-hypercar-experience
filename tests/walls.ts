@@ -1,3 +1,8 @@
+import { SOLID, planWalls, wallOn } from '@/gameplay/races/gates';
+import { armsOf } from '@/world/roads/junctions';
+import type { Path } from '@/world/roads/RoadGraph';
+import { newPoint } from '@/world/roads/RoadNetwork';
+import { ROADS } from '@/world/types';
 import { newHit, type RoadNetwork } from '@/world/roads/RoadNetwork';
 import { CK } from '@/world/roads/roadMesh';
 import type { NearChunk } from '@/world/streaming/buildChunk';
@@ -24,4 +29,20 @@ export function ghosts(net: RoadNetwork, c: NearChunk): { total: number; bad: Gh
     if (n && miss / n > 0.12) bad.push({ kind: KIND[kind]!, x, y, z, share: miss / n, hx, hz });
   }
   return { total, bad };
+}
+
+/** Inunda cada cruce de la ruta en celdas de 0.5 m y devuelve los desvíos a los que se llega sin atravesar un muro ni un edificio. */
+export function escapes(net: RoadNetwork, path: Path, pavedOnly: boolean): string[] {
+  const all = planWalls(net, path), out: string[] = [], near = { edge: -1, s: 0, lat: 0, dist: 0, y: 0 }, pt = newPoint(), C = 0.5, R = 75, N = Math.ceil((2 * R) / C), done = new Set<string>();
+  for (const at of new Set(all.filter((w) => w.side).map((w) => w.at))) {
+    const own = all.filter((w) => w.at === at && w.side), node = own[0]!.node, n = net.nodes[node]!, block = new Uint8Array(N * N), used = new Set(path.legs.map((l) => l.edge)), key = `${node}/${own.map((w) => w.side)}`; if (done.has(key)) continue; done.add(key);
+    const cell = (x: number, z: number): number => { const i = Math.floor((x - n.x + R) / C), j = Math.floor((z - n.z + R) / C); return i < 0 || j < 0 || i >= N || j >= N ? -1 : j * N + i; };
+    for (const w of all) { if (!wallOn(w, at, path.n, path.closed) || !w.side) continue; const s = w.pts; for (let k = 3; k < s.length; k += 3) { const L = Math.hypot(s[k]! - s[k - 3]!, s[k + 2]! - s[k - 1]!), m = Math.ceil(L / 0.2); for (let q = 0; q <= m; q++) for (const [ox, oz] of [[0, 0], [0.3, 0], [0, 0.3], [-0.3, 0], [0, -0.3]] as const) { const c = cell(s[k - 3]! + ((s[k]! - s[k - 3]!) * q) / m + ox, s[k - 1]! + ((s[k + 2]! - s[k - 1]!) * q) / m + oz); if (c >= 0) block[c] = 1; } } }
+    for (const l of net.world.lots) { if (Math.hypot(l.x - n.x, l.z - n.z) > R + 60 || !SOLID.has(l.kind)) continue; const c = Math.cos(l.a), s = Math.sin(l.a), r = Math.hypot(l.w, l.d) / 2; for (let x = l.x - r; x < l.x + r; x += C) for (let z = l.z - r; z < l.z + r; z += C) { const u = x - l.x, v = z - l.z, k = l.kind === 'tank' ? 0.4 : 0.49; if (Math.abs(u * c - v * s) < l.w * k && Math.abs(u * s + v * c) < l.d * k) { const i = cell(x, z); if (i >= 0) block[i] = 1; } } }
+    const paved = (x: number, z: number): boolean => net.nearest(x, z, NaN, 24, near, (e) => !e.elevated && near.dist >= 0) && near.dist < ROADS[net.edges[near.edge]!.cls].half + ROADS[net.edges[near.edge]!.cls].walk || Math.hypot(x - n.x, z - n.z) < 22;
+    const st = [cell(path.x[at]!, path.z[at]!)]; if (block[st[0]!]) { out.push(`cruce ${node}: arranque tapado`); continue; } block[st[0]!] = 2;
+    while (st.length) { const c = st.pop()!, i = c % N, j = (c - i) / N; for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]] as const) { if (a < 0 || b < 0 || a >= N || b >= N) continue; const q = b * N + a; if (block[q] || (pavedOnly && !paved(n.x - R + (a + 0.5) * C, n.z - R + (b + 0.5) * C))) continue; block[q] = 2; st.push(q); } }
+    for (const a of armsOf(net, node, null)) { if (used.has(a.edge)) continue; const e = net.edges[a.edge]!, s = Math.min(45, e.length * 0.45); net.pointAt(a.edge, a.atA ? s : e.length - s, pt); const c = cell(pt.x, pt.z); if (c >= 0 && block[c] === 2) out.push(`cruce ${node} (${n.x.toFixed(0)},${n.z.toFixed(0)}) hacia calle ${a.edge}`); }
+  }
+  return out;
 }

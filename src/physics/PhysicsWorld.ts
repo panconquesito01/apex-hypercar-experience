@@ -16,8 +16,12 @@ export class PhysicsWorld {
     const r = 0.16; this.world.createCollider(RAPIER.ColliderDesc.roundCuboid(half.x - r, half.y - r, half.z - r, r).setTranslation(0, center.y, center.z).setDensity(0).setFriction(0.2).setRestitution(0.07).setFrictionCombineRule(RAPIER.CoefficientCombineRule.Min).setCollisionGroups(groups(GROUP.Car, GROUP.Car | GROUP.Static)).setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(mass * 6), b); return b;
   }
   createKinematic(half: { x: number; y: number; z: number }): RAPIER.RigidBody { const b = this.world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased()); this.world.createCollider(RAPIER.ColliderDesc.cuboid(half.x, half.y, half.z).setTranslation(0, half.y + 0.2, 0).setFriction(0.2).setCollisionGroups(groups(GROUP.Car, GROUP.Car)), b); return b; }
-  /** Barrera de carrera, apagada al crearse. */
-  createGate(x: number, y: number, z: number, hx: number, hy: number, hz: number, heading: number): RAPIER.RigidBody { const b = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(x, y, z).setRotation({ x: 0, y: Math.sin(heading / 2), z: 0, w: Math.cos(heading / 2) })); this.world.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setFriction(0.05).setRestitution(0.05).setCollisionGroups(groups(GROUP.Gate, GROUP.Car)), b); b.setEnabled(false); return b; }
+  /** Muro de carrera por puntos x,y,z; se crea apagado. */
+  createGate(pts: readonly number[]): RAPIER.RigidBody {
+    const b = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+    for (let i = 3; i < pts.length; i += 3) { const x0 = pts[i - 3]!, y0 = pts[i - 2]!, z0 = pts[i - 1]!, dx = pts[i]! - x0, dy = pts[i + 1]! - y0, dz = pts[i + 2]! - z0, h = Math.atan2(dx, dz) / 2; this.world.createCollider(RAPIER.ColliderDesc.cuboid(0.15, 2.6 + Math.abs(dy) / 2, Math.hypot(dx, dz) / 2 + 0.03).setTranslation(x0 + dx / 2, y0 + dy / 2 + 1.6, z0 + dz / 2).setRotation({ x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }).setFriction(0.05).setRestitution(0.05).setCollisionGroups(groups(GROUP.Gate, GROUP.Car)), b); }
+    b.setEnabled(false); return b;
+  }
   /** Hace que este auto choque con las barreras de carrera. */
   heedGates(b: RAPIER.RigidBody): void { b.collider(0).setCollisionGroups(groups(GROUP.Car, GROUP.Car | GROUP.Static | GROUP.Gate)); }
   remove(b: RAPIER.RigidBody): void { this.world.removeRigidBody(b); }

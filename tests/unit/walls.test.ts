@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildCourse } from '@/gameplay/races/course';
 import { EVENTS } from '@/gameplay/races/data';
-import { gateState, planGates } from '@/gameplay/races/gates';
+import { planWalls, straight, wallOn } from '@/gameplay/races/gates';
 import { PhysicsWorld, initPhysics } from '@/physics/PhysicsWorld';
 import { VehicleBody } from '@/physics/VehicleBody';
 import { DRIVE } from '@/vehicles/config/specs';
@@ -11,7 +11,7 @@ import { CK } from '@/world/roads/roadMesh';
 import { ChunkBuilder } from '@/world/streaming/buildChunk';
 import { seenColliders } from '@/world/streaming/WorldStreamer';
 import { CHUNK } from '@/world/types';
-import { ghosts } from '../walls';
+import { escapes, ghosts } from '../walls';
 import { DT, flat, loadNet, manifests } from './helpers';
 const net = loadNet(), graph = new RoadGraph(net), w = net.world;
 
@@ -28,15 +28,13 @@ describe('ninguna colisión invisible', () => {
 });
 describe('barreras guía de las carreras', () => {
   const races = EVENTS.filter((e) => e.kind !== 'evasion').map((e) => [e.id, buildCourse(graph, e)] as const);
-  it.each(races)('%s: cierra todo desvío y deja libre la ruta', (_id, p) => {
-    const { gates, skipped } = planGates(net, p); expect(gates.length).toBeGreaterThan(0); expect(skipped).toBe(0);
-    for (const g of gates) for (let i = 0; i < p.n; i++) { if (!gateState(g, i, p.n, p.closed) || Math.abs(p.y[i]! - g.y) > 4) continue; const dx = p.x[i]! - g.x, dz = p.z[i]! - g.z, l = dx * g.rx + dz * g.rz, f = dx * -g.rz + dz * g.rx; expect(Math.hypot(l < g.l0 ? g.l0 - l : l > g.l1 ? l - g.l1 : 0, f), `cruce ${g.node}, punto ${i}`).toBeGreaterThan(5); }
+  it.each(races)('%s: los muros no tocan la trazada', (_id, p) => {
+    const W = planWalls(net, p); expect(W.length).toBeGreaterThan(0);
+    for (const w of W) { const s = straight(w.pts); for (let i = w.side ? 0 : 2; i < p.n; i++) { if (!wallOn(w, i, p.n, p.closed)) continue; for (let k = 3; k < s.length; k += 3) { if (Math.abs(p.y[i]! - s[k + 1]!) > 4.5) continue; const dx = s[k]! - s[k - 3]!, dz = s[k + 2]! - s[k - 1]!, u = Math.max(0, Math.min(1, ((p.x[i]! - s[k - 3]!) * dx + (p.z[i]! - s[k - 1]!) * dz) / (dx * dx + dz * dz))); expect(Math.hypot(p.x[i]! - s[k - 3]! - dx * u, p.z[i]! - s[k - 1]! - dz * u), `cruce ${w.node}, punto ${i}`).toBeGreaterThan(1.9); } } }
   });
-  it('las flechas apuntan hacia donde sigue la ruta', () => {
-    let n = 0; for (const [id, p] of races) for (const g of planGates(net, p).gates) for (const v of g.visits) { const k = v.at + 7, c = net.nodes[g.node]!; if (!v.dir || k >= p.n) continue; const side = (p.x[k]! - c.x) * g.rx + (p.z[k]! - c.z) * g.rz; if (Math.abs(side) < 25) continue; n++; expect(Math.sign(side), `${id}, cruce ${g.node}`).toBe(v.dir); } expect(n).toBeGreaterThan(100);
-  });
+  it.each(races)('%s: por el asfalto y las aceras no hay por dónde salirse', (_id, p) => { expect(escapes(net, p, true)).toEqual([]); });
   it('frenan al jugador y no a los demás', async () => {
-    await initPhysics(); const go = async (heed: boolean, on: boolean): Promise<number> => { const q = new PhysicsWorld(DT), v = new VehicleBody(q, flat(), shapeOf(manifests().find((m) => m.id === 'ccx')!), DRIVE.get('ccx')!), g = q.createGate(0, 2, 20, 8, 3, 0.15, 0); g.setEnabled(on); if (heed) q.heedGates(v.body); v.teleport(0, 0, 0, 0, 25); for (let t = 0; t < 1.5; t += DT) { v.update(DT); q.step(); v.read(); } const z = v.pos.z; q.dispose(); return z; };
+    await initPhysics(); const go = async (heed: boolean, on: boolean): Promise<number> => { const q = new PhysicsWorld(DT), v = new VehicleBody(q, flat(), shapeOf(manifests().find((m) => m.id === 'ccx')!), DRIVE.get('ccx')!), g = q.createGate([-8, 0, 20, 8, 0, 20]); g.setEnabled(on); if (heed) q.heedGates(v.body); v.teleport(0, 0, 0, 0, 25); for (let t = 0; t < 1.5; t += DT) { v.update(DT); q.step(); v.read(); } const z = v.pos.z; q.dispose(); return z; };
     expect(await go(true, true)).toBeLessThan(20); expect(await go(false, true)).toBeGreaterThan(25); expect(await go(true, false)).toBeGreaterThan(25);
   });
 });
