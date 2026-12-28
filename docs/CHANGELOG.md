@@ -1,6 +1,7 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- Selector de tarjeta gráfica en Configuración → Gráficos: lista solo las disponibles y reabre el juego con la elegida.
 - Rivales reequilibrados: la habilidad casi no cambiaba su ritmo y la dificultad no se notaba.
 - Juego completo: conducción, ciudad, tráfico, policía, carreras, garaje, progresión y guardado.
 - Corregido un congelamiento de 2 a 3.6 s al anochecer: las sombras del sol recompilaban todos los materiales.

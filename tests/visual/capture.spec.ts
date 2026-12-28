@@ -11,6 +11,7 @@ async function shoot(p: Page, name: string, tol = 0.09): Promise<void> {
 }
 const CARS = ['ccx', 'agera-rs', 'one-1', 'regera', 'cc850', 'gemera', 'jesko-attack', 'jesko-absolut'];
 test('menú, garaje y los ocho vehículos por dentro y por fuera', async ({ game: p }) => {
+  test.setTimeout(180_000); // 26 capturas: con el equipo ocupado rozaba los 90 s
   await p.evaluate(() => { window.__apex.game.showroom.focus = 'orbit'; }); await p.waitForTimeout(1500); await shoot(p, 'menu'); await p.evaluate(() => window.__apex.game.enterGarage()); await p.waitForTimeout(1200); await shoot(p, 'garaje');
   await p.evaluate(() => { document.getElementById('ui')!.style.visibility = 'hidden'; }); for (const id of CARS) { await p.evaluate((q) => window.__apex.game.selectVehicle(q), id); await p.waitForFunction((q) => window.__apex.game.showId === q && !window.__apex.ui.getState().vehicleLoading, id); for (const [f, n] of [['front', 'frente'], ['rear', 'trasera'], ['interior', 'interior']] as const) { await p.evaluate((q) => window.__apex.game.garageFocus(q), f); await p.waitForTimeout(1500); await shoot(p, `${id}-${n}`, 0.07); } }
 });

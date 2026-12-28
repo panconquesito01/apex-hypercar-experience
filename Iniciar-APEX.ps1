@@ -1,5 +1,5 @@
 ﻿<#
-.SYNOPSIS  Inicia APEX en el navegador con la tarjeta gráfica dedicada.
+.SYNOPSIS  Inicia APEX en el navegador con la gráfica elegida en Configuración (la dedicada, si hay).
 .EXAMPLE   .\Iniciar-APEX.ps1            Juega la versión compilada (la compila si hace falta).
 .EXAMPLE   .\Iniciar-APEX.ps1 -Desarrollo Servidor de desarrollo con recarga.
 .EXAMPLE   .\Iniciar-APEX.ps1 -Detener    Detiene el servidor que inició este script.
@@ -65,10 +65,5 @@ else {
 $url = "http://127.0.0.1:$puerto/"
 Write-Host "APEX: listo en $url" -ForegroundColor Green
 if ($SinNavegador) { exit 0 }
-$navegador = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-if ($navegador) {
-  # Perfil propio: el indicador de GPU solo se respeta en un proceso nuevo y así no toca tu navegador habitual.
-  $perfil = Join-Path $raiz '.cache\navegador'
-  Start-Process -FilePath $navegador -ArgumentList '--force_high_performance_gpu', '--no-first-run', '--no-default-browser-check', "--user-data-dir=`"$perfil`"", '--start-maximized', "--app=$url"
-} else { Start-Process $url; Write-Host 'APEX: no se encontró Chrome ni Edge; se abrió el navegador predeterminado (puede usar la gráfica integrada).' -ForegroundColor Yellow }
+& (Join-Path $raiz 'tools\launcher\navegador.ps1') -Url $url
 Write-Host 'Para detener el servidor: .\Iniciar-APEX.ps1 -Detener'

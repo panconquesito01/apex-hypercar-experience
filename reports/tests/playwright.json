@@ -133,16 +133,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 26865,
+                  "duration": 33597,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "{\n  fps: \u001b[33m60.00782288673344\u001b[39m,\n  p95: \u001b[33m16.899999618530273\u001b[39m,\n  p99: \u001b[33m17\u001b[39m,\n  dc: \u001b[33m241\u001b[39m,\n  tri: \u001b[33m1689206\u001b[39m,\n  mb: \u001b[33m233.41635449727377\u001b[39m\n}\n"
+                      "text": "{\n  fps: \u001b[33m59.92582771700158\u001b[39m,\n  p95: \u001b[33m16.799999237060547\u001b[39m,\n  p99: \u001b[33m16.799999237060547\u001b[39m,\n  dc: \u001b[33m241\u001b[39m,\n  tri: \u001b[33m1672056\u001b[39m,\n  mb: \u001b[33m233.87242444356283\u001b[39m\n}\n"
                     }
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T08:03:51.231Z",
+                  "startTime": "2026-12-28T11:29:15.922Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -171,16 +171,16 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 25947,
+                  "duration": 27986,
                   "errors": [],
                   "stdout": [
                     {
-                      "text": "[\n  { step: \u001b[32m'entrada'\u001b[39m, max: \u001b[33m30\u001b[39m, programs: \u001b[33m1\u001b[39m },\n  { step: \u001b[32m'ocaso'\u001b[39m, max: \u001b[33m19\u001b[39m, programs: \u001b[33m0\u001b[39m },\n  { step: \u001b[32m'alba'\u001b[39m, max: \u001b[33m48\u001b[39m, programs: \u001b[33m1\u001b[39m },\n  { step: \u001b[32m'tormenta'\u001b[39m, max: \u001b[33m29\u001b[39m, programs: \u001b[33m0\u001b[39m },\n  { step: \u001b[32m'persecución'\u001b[39m, max: \u001b[33m19\u001b[39m, programs: \u001b[33m0\u001b[39m }\n]\n"
+                      "text": "[\n  { step: \u001b[32m'entrada'\u001b[39m, max: \u001b[33m44\u001b[39m, programs: \u001b[33m1\u001b[39m },\n  { step: \u001b[32m'ocaso'\u001b[39m, max: \u001b[33m32\u001b[39m, programs: \u001b[33m0\u001b[39m },\n  { step: \u001b[32m'alba'\u001b[39m, max: \u001b[33m113\u001b[39m, programs: \u001b[33m1\u001b[39m },\n  { step: \u001b[32m'tormenta'\u001b[39m, max: \u001b[33m29\u001b[39m, programs: \u001b[33m1\u001b[39m },\n  { step: \u001b[32m'persecución'\u001b[39m, max: \u001b[33m26\u001b[39m, programs: \u001b[33m0\u001b[39m }\n]\n"
                     }
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T08:04:18.311Z",
+                  "startTime": "2026-12-28T11:29:49.888Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -198,8 +198,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-28T08:03:50.700Z",
-    "duration": 53802.879,
+    "startTime": "2026-12-28T11:29:15.045Z",
+    "duration": 63329.574,
     "expected": 2,
     "skipped": 0,
     "unexpected": 0,

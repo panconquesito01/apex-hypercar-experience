@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { BustResult, Diagnostics, EventInfo, GameApi, HudFrame, Profile, RaceResult, RivalInfo, Screen, Settings, VehicleInfo, WorldMapData } from '@/shared/contracts';
+import type { GpuInfo } from '@/shared/gpu';
 
 /** Estado grueso (cambia por eventos, no por fotograma). El juego escribe; React lee. */
 export interface UiState {
@@ -9,11 +10,11 @@ export interface UiState {
   previewVehicle: string | null; vehicleLoading: boolean;
   result: RaceResult | null; bust: BustResult | null;
   toasts: { id: number; title: string; detail?: string; tone: 'info' | 'good' | 'bad' }[];
-  diagnosticsOpen: boolean; mapOpen: boolean; gpuWarning: string | null; padConnected: boolean;
+  diagnosticsOpen: boolean; mapOpen: boolean; gpuWarning: string | null; adapter: string; gpu: GpuInfo | null; padConnected: boolean;
 }
 export const useUi = create<UiState>(() => ({
   screen: 'loading', loading: { progress: 0, label: 'Iniciando', error: null }, profile: null, settings: null, vehicles: [], events: [], rivals: [], map: null,
-  previewVehicle: null, vehicleLoading: false, result: null, bust: null, toasts: [], diagnosticsOpen: false, mapOpen: false, gpuWarning: null, padConnected: false,
+  previewVehicle: null, vehicleLoading: false, result: null, bust: null, toasts: [], diagnosticsOpen: false, mapOpen: false, gpuWarning: null, adapter: '', gpu: null, padConnected: false,
 }));
 
 /** Mutables compartidos por fotograma; la UI los lee en su propio rAF. */

@@ -1,9 +1,10 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
+import { gpuServer } from './tools/launcher/gpu-server.ts';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), gpuServer(fileURLToPath(new URL('.', import.meta.url)))],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5273, strictPort: true, host: '127.0.0.1', watch: { ignored: ['**/reports/**', '**/.apex/**', '**/.cache/**', '**/docs/**'] } },
   preview: { port: 5274, strictPort: true, host: '127.0.0.1' },

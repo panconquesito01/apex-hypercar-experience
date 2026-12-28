@@ -270,3 +270,4 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
 .diag-views { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.35rem; pointer-events: auto; }
 .apex .diag-views button { padding: 0.25rem 0.6rem; font-size: 0.8125rem; background: rgb(255 255 255 / 0.1); color: var(--paint); border: 0; cursor: pointer; }
 .apex .diag-views button[aria-pressed='true'] { background: var(--amber); color: #111; }
+.apex .row .gpu-one { text-align: left; white-space: normal; } .apex .cols .inline-msg { margin: 0.4rem 0 0; }

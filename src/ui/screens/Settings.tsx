@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ActionId, AudioSettings, GameplaySettings, GamepadSettings, GraphicsSettings, KeyBindings, QualityPreset, Settings as S } from '@/shared/contracts';
-import { Btn, Confirm, H_BACK, H_MOVE, H_TABS, Page, Slider, Stepper, Tabs, Toggle, cx } from '../components';
+import { Btn, Confirm, H_BACK, H_MOVE, H_TABS, Page, Row, Slider, Stepper, Tabs, Toggle, cx } from '../components';
 import { fmtDec, fmtInt } from '../format';
 import { ACTION, ACTION_GROUPS, PRESET } from '../labels';
 import { allConflicts, findConflict, isReserved, keyLabel, rebind, unbind } from '../keys';
 import { keyCapture, snd } from '../nav';
+import { cleanGpuName, gpuKind, type GpuKind } from '@/shared/gpu';
+import { chooseGpu, gpuMode } from '../gpu';
 import { game, useUi } from '../store';
 
 type Tab = 'graphics' | 'audio' | 'gameplay' | 'keys' | 'gamepad' | 'data';
@@ -42,7 +44,7 @@ function Graphics({ g }: { g: GraphicsSettings }) {
   return (
     <div className="cols">
       {warn && <p className="note-bad">{warn}</p>}
-      <section><h2>Imagen</h2>
+      <section><Gpu /><h2>Imagen</h2>
         <Stepper label="Perfil" value={g.preset} options={(Object.keys(PRESET) as QualityPreset[]).map((v) => ({ v, t: PRESET[v] }))} onChange={(preset) => patch('graphics', { preset })} />
         <Slider label="Escala de resolución" value={g.renderScale} min={0.5} max={1} step={0.05} onChange={(renderScale) => set({ renderScale })} />
         <Toggle label="Resolución dinámica" hint="Baja la resolución si caen los FPS" value={g.dynamicResolution} onChange={(dynamicResolution) => set({ dynamicResolution })} />
@@ -66,6 +68,34 @@ function Graphics({ g }: { g: GraphicsSettings }) {
         <Toggle label="Luz volumétrica" value={g.volumetrics} onChange={(volumetrics) => set({ volumetrics })} />
       </section>
     </div>
+  );
+}
+const KIND_GPU: Record<GpuKind, string> = { dedicated: 'Dedicada', integrated: 'Integrada' };
+function Gpu() {
+  const gpu = useUi((s) => s.gpu), adapter = useUi((s) => s.adapter);
+  const [ask, setAsk] = useState<GpuKind | null>(null);
+  const [msg, setMsg] = useState<{ t: string; bad?: boolean } | null>(null);
+  const used = gpuKind(adapter), name = (k: GpuKind): string => gpu?.options.find((o) => o.kind === k)?.name ?? '';
+  const apply = async (k: GpuKind): Promise<void> => {
+    const tab = gpuMode() === 'tab';
+    setAsk(null); setMsg({ t: tab ? 'Abriendo la ventana de APEX…' : 'Reabriendo el juego…' });
+    try {
+      await chooseGpu(k);
+      if (tab) setMsg({ t: 'La ventana de APEX se está abriendo. Ya puedes cerrar esta pestaña.' });
+      else setTimeout(() => setMsg({ t: 'El juego no se reabrió solo. Ciérralo y ábrelo con Iniciar-APEX.ps1.', bad: true }), 35_000);
+    } catch (e) { console.warn('[gpu]', e); setMsg({ t: 'No se pudo cambiar la gráfica. Comprueba que el servidor del juego siga abierto.', bad: true }); snd('error'); }
+  };
+  const body = (k: GpuKind): string => `${gpuMode() === 'tab'
+    ? `Chrome elige la gráfica al arrancar, así que se abrirá una ventana de APEX con la ${KIND_GPU[k].toLowerCase()}. Esa ventana tiene su propia partida: para seguir con esta, expórtala en «Partida guardada» e impórtala allí.`
+    : `El juego se cerrará y volverá a abrirse con la gráfica ${KIND_GPU[k].toLowerCase()}. Tu progreso se guarda, pero una carrera en curso se pierde.`}${k === 'integrated' ? ' La integrada suele dar menos FPS.' : ''}`;
+  return (
+    <><h2>Tarjeta gráfica</h2>
+      {gpu && gpu.options.length > 1
+        ? <Stepper label="Gráfica" hint={`En uso: ${cleanGpuName(adapter)}`} value={used} options={gpu.options.map((o) => ({ v: o.kind, t: `${o.name} (${KIND_GPU[o.kind].toLowerCase()})` }))} onChange={setAsk} />
+        : <Row label="Gráfica" hint={`${KIND_GPU[used]}, la única que ofrece este navegador`}><output className="gpu-one">{cleanGpuName(adapter)}</output></Row>}
+      <p className={cx('inline-msg', msg?.bad && 'bad')} role="status">{msg?.t}</p>
+      {ask && <Confirm title={`¿Usar ${name(ask)}?`} body={body(ask)} ok={gpuMode() === 'tab' ? 'Abrir ventana' : 'Cambiar y reabrir'} onCancel={() => setAsk(null)} onOk={() => void apply(ask)} />}
+    </>
   );
 }
 const VOL: { id: keyof AudioSettings; t: string }[] = [{ id: 'master', t: 'General' }, { id: 'engine', t: 'Motores' }, { id: 'effects', t: 'Efectos' }, { id: 'ambient', t: 'Ambiente' }, { id: 'music', t: 'Música' }, { id: 'ui', t: 'Interfaz' }];

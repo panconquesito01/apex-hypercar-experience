@@ -9,4 +9,7 @@
 | P3 | Hasta 520 draw calls momentáneos en una parrilla de seis autos | Aceptado |
 | P3 | Coníferas de tarjetas: vistas de cerca se notan los planos | Aceptado |
 | P3 | Sin parallax occlusion mapping, volante animado ni puertas móviles (los GLB no separan esas piezas) | Pendiente |
-| P3 | Chrome abierto sin el lanzador puede usar la gráfica Intel; el menú lo avisa | Mitigado |
+| P2 | En la Intel UHD el juego ronda 30 FPS a 1080p con el auto quieto y baja en marcha; el perfil Bajo no mejoró de forma medible (muestras cortas, una cayó a 15 FPS) | Causa sin confirmar |
+| P3 | Chrome abierto sin el lanzador puede usar la gráfica Intel; el menú lo avisa y deja cambiarla | Mitigado |
+| P3 | Con dos gráficas dedicadas no se puede elegir cuál: Chrome solo distingue alto rendimiento y bajo consumo | Aceptado |
+| P3 | Selector de gráfica en equipos AMD, con Edge o en navegadores que respetan `powerPreference`: solo pruebas simuladas | NOT TESTED |

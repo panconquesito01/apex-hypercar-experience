@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { SunLight } from 'three/addons/lights/SunLight.js';
 import type { GraphicsSettings } from '@/shared/contracts';
+import { gpuKind, gpuPreference, powerPreference } from '@/shared/gpu';
 import { clamp } from '@/shared/random';
 import { LAYER } from '../globals';
 import { PostPipeline, type PostFrame } from '../postprocessing/PostPipeline';
@@ -16,13 +17,13 @@ export class RenderEngine {
   readonly stats: FrameStats = { draws: 0, triangles: 0, gpuMs: null, cpuMs: 0 }; scale = 1; private maxScale = 1; private dynamic = true; private samples = 0; readonly adapter: string; contextLost = false;
   private readonly gl: WebGL2RenderingContext; private readonly timer: TimerExt | null; private queries: WebGLQuery[] = []; private freeQ: WebGLQuery[] = []; private slow = 0; private fast = 0; targetMs = 1000 / 60; private cw = 0; private ch = 0;
   constructor(readonly canvas: HTMLCanvasElement) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' }); const r = this.renderer;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: powerPreference(gpuPreference()) }); const r = this.renderer;
     r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.info.autoReset = false; r.setClearColor(0x000000, 1); r.setPixelRatio(1);
     this.gl = r.getContext() as WebGL2RenderingContext; this.adapter = adapterName(this.gl); this.timer = this.gl.getExtension('EXT_disjoint_timer_query_webgl2') as TimerExt | null;
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.contextLost = true; }); canvas.addEventListener('webglcontextrestored', () => { this.contextLost = false; this.queries = []; this.freeQ = []; });
     this.sky = new Sky(r); this.post = new PostPipeline(r); this.sun.castShadow = true; this.sun.shadow.camera.layers.set(LAYER.Shadow); this.sun.shadow.camera.near = 1; this.sun.shadow.bias = -0.0006; this.sun.shadow.normalBias = 0.06; this.scene.add(this.sun, this.sky.dome); this.scene.matrixWorldAutoUpdate = true;
   }
-  get gpuDedicated(): boolean { return !/intel|uhd|iris|swiftshader|basic render/i.test(this.adapter); }
+  get gpuDedicated(): boolean { return gpuKind(this.adapter) === 'dedicated'; }
   /** Compila en paralelo los materiales de la escena con el mismo destino y las mismas luces que el fotograma real. */
   async precompile(): Promise<void> { const r = this.renderer; this.scene.environment = this.sky.environment; const t = r.getRenderTarget(); r.setRenderTarget(this.post.scene); const p = r.compileAsync(this.scene, this.camera); r.setRenderTarget(t); await p; }
   configure(g: GraphicsSettings): void {

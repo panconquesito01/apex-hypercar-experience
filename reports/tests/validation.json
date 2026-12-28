@@ -1,53 +1,53 @@
 {
- "date": "2026-12-28T08:04:44.536Z",
+ "date": "2026-12-28T11:30:18.441Z",
  "results": [
   {
    "name": "tipos",
    "state": "PASS",
-   "seconds": 11,
+   "seconds": 13.3,
    "tail": ""
   },
   {
    "name": "lint",
    "state": "PASS",
-   "seconds": 9.8,
+   "seconds": 11.4,
    "tail": ""
   },
   {
    "name": "unitarias e integración",
    "state": "PASS",
-   "seconds": 12.3,
-   "tail": "RUN  v5.1.2 C:/GENERAL/PERSONAL/APEX — HYPERCAR EXPERIENCE\n\n\n Test Files  6 passed (6)\n      Tests  128 passed (128)\n   Start at  03:00:35\n   Duration  9.88s (tests 82%, import 14%, transform 3%, worker 1%)"
+   "seconds": 14.8,
+   "tail": "RUN  v5.1.2 C:/GENERAL/PERSONAL/APEX — HYPERCAR EXPERIENCE\n\n\n Test Files  7 passed (7)\n      Tests  146 passed (146)\n   Start at  06:24:21\n   Duration  11.85s (tests 67%, transform 19%, import 13%, worker 1%)"
   },
   {
    "name": "recursos",
    "state": "PASS",
-   "seconds": 0.8,
+   "seconds": 1,
    "tail": "PASS agera-rs \nPASS cc850 \nPASS ccx \nPASS gemera \nPASS jesko-absolut \nPASS jesko-attack \nPASS one-1 \nPASS regera"
   },
   {
    "name": "compilación",
    "state": "PASS",
-   "seconds": 3.5,
-   "tail": "dist/assets/Lab-CKbbB5yC.js                                                      4.58 kB │ gzip:     2.28 kB\ndist/assets/react-D4j8zQAA.js                                                  217.54 kB │ gzip:    68.03 kB\ndist/assets/index-DJt5Z7VG.js                                                  543.04 kB │ gzip:   199.73 kB\ndist/assets/three-BCpsgR7V.js                                                  654.59 kB │ gzip:   163.56 kB\ndist/assets/rapier-MvAxsVN8.js                                               4,332.58 kB │ gzip: 1,668.93 kB\n\n\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 3500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n\u001b[32m✓ built in 1.37s\u001b[39m"
+   "seconds": 3.8,
+   "tail": "dist/assets/Lab-CBX13Zg_.js                                                      4.58 kB │ gzip:     2.28 kB\ndist/assets/react-D4j8zQAA.js                                                  217.54 kB │ gzip:    68.03 kB\ndist/assets/index-DoWORQxG.js                                                  546.88 kB │ gzip:   201.28 kB\ndist/assets/three-BCpsgR7V.js                                                  654.59 kB │ gzip:   163.56 kB\ndist/assets/rapier-MvAxsVN8.js                                               4,332.58 kB │ gzip: 1,668.93 kB\n\n\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 3500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n\u001b[32m✓ built in 1.28s\u001b[39m"
   },
   {
    "name": "e2e",
    "state": "PASS",
-   "seconds": 76.1,
-   "tail": "  ✓   3 tests\\e2e\\game.spec.ts:11:1 › persecución: captura con multa (5.2s)\n  ✓   4 tests\\e2e\\game.spec.ts:14:1 › persecución: evasión al perder a las patrullas (4.0s)\n  ✓   5 tests\\e2e\\game.spec.ts:17:1 › garaje: comprar, pintar y mejorar cambian el auto y el saldo (2.6s)\n  ✓   6 tests\\e2e\\game.spec.ts:20:1 › clima, hora y calidad cambian en caliente (7.6s)\n  ✓   7 tests\\e2e\\game.spec.ts:23:1 › exportar e importar partida; un archivo ajeno se rechaza (2.6s)\n  ✓   8 tests\\e2e\\game.spec.ts:26:1 › las paredes detienen el auto (3.2s)\n  ✓   9 tests\\e2e\\game.spec.ts:29:1 › las 14 vistas de depuración se activan sin errores (6.4s)\n  ✓  10 tests\\e2e\\game.spec.ts:32:1 › una compra sobrevive a recargar de inmediato (6.3s)\n  ✓  11 tests\\e2e\\game.spec.ts:35:1 › reiniciar tras cruzar la línea hacia atrás no resta una vuelta (3.8s)\n  ✓  12 tests\\e2e\\game.spec.ts:38:1 › en evasión, R no devuelve a la salida y la lluvia afecta a todos (4.0s)\n\n  12 passed (1.2m)"
+   "seconds": 134.4,
+   "tail": "  ✓   7 tests\\e2e\\game.spec.ts:23:1 › exportar e importar partida; un archivo ajeno se rechaza (3.6s)\n  ✓   8 tests\\e2e\\game.spec.ts:26:1 › las paredes detienen el auto (4.1s)\n  ✓   9 tests\\e2e\\game.spec.ts:29:1 › las 14 vistas de depuración se activan sin errores (7.5s)\n  ✓  10 tests\\e2e\\game.spec.ts:32:1 › una compra sobrevive a recargar de inmediato (8.1s)\n  ✓  11 tests\\e2e\\game.spec.ts:35:1 › reiniciar tras cruzar la línea hacia atrás no resta una vuelta (4.6s)\n  ✓  12 tests\\e2e\\game.spec.ts:38:1 › en evasión, R no devuelve a la salida y la lluvia afecta a todos (4.7s)\n  ✓  13 tests\\e2e\\gpu.spec.ts:10:1 › en la ventana del lanzador, cambiar de gráfica pide confirmación y reabre (6.2s)\n  ✓  14 tests\\e2e\\gpu.spec.ts:15:1 › en una pestaña normal, abre la ventana de APEX con la otra gráfica (6.0s)\n  ✓  15 tests\\e2e\\gpu.spec.ts:18:1 › sin servidor, un navegador que respeta la preferencia cambia al recargar (17.3s)\n  ✓  16 tests\\e2e\\gpu.spec.ts:24:1 › con una sola gráfica no hay selector (8.1s)\n\n  16 passed (2.2m)"
   },
   {
    "name": "visual",
    "state": "PASS",
-   "seconds": 107.5,
-   "tail": "Running 3 tests using 1 worker\n\n  ✓  1 tests\\visual\\capture.spec.ts:13:1 › menú, garaje y los ocho vehículos por dentro y por fuera (1.3m)\n  ✓  2 tests\\visual\\capture.spec.ts:17:1 › mundo: hora, clima y lugares (18.4s)\n  ✓  3 tests\\visual\\capture.spec.ts:23:1 › carrera y persecución (6.2s)\n\n  3 passed (1.8m)"
+   "seconds": 144.2,
+   "tail": "Running 3 tests using 1 worker\n\n  ✓  1 tests\\visual\\capture.spec.ts:13:1 › menú, garaje y los ocho vehículos por dentro y por fuera (1.7m)\n  ✓  2 tests\\visual\\capture.spec.ts:18:1 › mundo: hora, clima y lugares (26.3s)\n  ✓  3 tests\\visual\\capture.spec.ts:24:1 › carrera y persecución (9.1s)\n\n  3 passed (2.4m)"
   },
   {
    "name": "rendimiento",
    "state": "PASS",
-   "seconds": 55.5,
-   "tail": "}\n  ✓  1 tests\\performance\\budget.spec.ts:4:1 › presupuesto a 1080p en calidad media (26.9s)\n[\n  { step: 'entrada', max: 30, programs: 1 },\n  { step: 'ocaso', max: 19, programs: 0 },\n  { step: 'alba', max: 48, programs: 1 },\n  { step: 'tormenta', max: 29, programs: 0 },\n  { step: 'persecución', max: 19, programs: 0 }\n]\n  ✓  2 tests\\performance\\budget.spec.ts:9:1 › ningún cambio del mundo congela la imagen (25.9s)\n\n  2 passed (53.8s)"
+   "seconds": 66.2,
+   "tail": "}\n  ✓  1 tests\\performance\\budget.spec.ts:4:1 › presupuesto a 1080p en calidad media (33.6s)\n[\n  { step: 'entrada', max: 44, programs: 1 },\n  { step: 'ocaso', max: 32, programs: 0 },\n  { step: 'alba', max: 113, programs: 1 },\n  { step: 'tormenta', max: 29, programs: 1 },\n  { step: 'persecución', max: 26, programs: 0 }\n]\n  ✓  2 tests\\performance\\budget.spec.ts:9:1 › ningún cambio del mundo congela la imagen (28.0s)\n\n  2 passed (1.1m)"
   }
  ]
 }
