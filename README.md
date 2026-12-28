@@ -1,0 +1,26 @@
+# APEX — Hypercar Experience
+
+Carreras callejeras en mundo abierto en el navegador: ocho Koenigsegg, la ciudad ficticia de Port Meridian (seis distritos, 65 km de calles), 20 eventos, seis rivales y persecuciones de cinco niveles.
+
+## Jugar
+```powershell
+.\Iniciar-APEX.ps1            # compila si hace falta, inicia el servidor local y abre Chrome con la GPU dedicada
+.\Iniciar-APEX.ps1 -Detener   # detiene el servidor
+```
+Si Windows bloquea el script: `powershell -ExecutionPolicy Bypass -File .\Iniciar-APEX.ps1` (solo afecta esa ejecución).
+
+Requisitos: Node.js 20+, Chrome o Edge con WebGL2.
+
+| Acción | Tecla | Mando |
+|---|---|---|
+| Acelerar / frenar | W / S o flechas | RT / LT |
+| Dirección | A / D o flechas | Stick izquierdo |
+| Freno de mano · nitro | Espacio · Mayús | A · X |
+
+El resto (cámara, mapa, luces, reinicio, cambios, bocina) se ve y se reasigna en Configuración → Controles. F3 abre el diagnóstico.
+
+## Desarrollar
+`npm ci`, `npm run dev`. Los modelos optimizados no están en git: `npm run assets:optimize` los regenera desde los GLB originales (`APEX_MODELS_DIR`, por defecto la carpeta indicada en `tools/shared/config.mjs`). Arquitectura en `docs/ARCHITECTURE.md`; estado en `npm run status`.
+
+## Licencias
+Los modelos son de Ddiaz Design (Sketchfab); cuatro son **no comerciales**. Lee `docs/LICENSES.md` antes de compartir el juego.

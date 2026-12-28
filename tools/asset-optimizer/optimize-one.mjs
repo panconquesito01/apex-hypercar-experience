@@ -201,7 +201,7 @@ const man = {
   id, pipelineKey: key, sourceFile: path.basename(file), sourceSha256: crypto.createHash('sha256').update(src).digest('hex'), sourceBytes: src.length, license: doc.getRoot().getAsset().extras ?? null,
   axes: 'metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes', scaleApplied: +scale.toFixed(4), sourceTriangles: triTotal, sourceDrawCalls: prims.length,
   dimensions: { length: r3(b[5]-b[4]), width: r3(b[1]-b[0]), height: r3(b[3]-ground), wheelbase: r3((wheels[0].z+wheels[1].z-wheels[2].z-wheels[3].z)/2), trackFront: r3(wheels[0].x-wheels[1].x), trackRear: r3(wheels[2].x-wheels[3].x), boundsMin: [b[0]-O[0], b[2]-O[1], b[4]-O[2]].map(r3), boundsMax: [b[1]-O[0], b[3]-O[1], b[5]-O[2]].map(r3) },
-  wheels: Object.fromEntries(W.map((w, i) => [KEYS[i], w])), estimatedCenterOfMassHeight: r3((b[3]-ground)*0.38), cockpitCamera: [0.34, r3(gl[3]-0.19), r3((gl[4]+gl[5])/2+0.05)],
+  wheels: Object.fromEntries(W.map((w, i) => [KEYS[i], w])), estimatedCenterOfMassHeight: r3((b[3]-ground)*0.38), cockpitCamera: [0.34, r3(gl[3]-0.19), r3(Math.min(0.1, (gl[4]+gl[5])/2+0.05))],
   lights: { head: center(['lightFront'], true), tail: center(['glassRed', 'lightRear'], false) },
   components: { body: 1, paint: conf(roles.paint, 0.95), wheels: 0.95, tires: 0.8, rims: 0.8, calipers: conf(roles.caliper, 0.8), discs: conf(roles.disc, 0.6), glass: conf(roles.glass, 0.95), headlights: conf(roles.lightFront, 0.7), taillights: conf(roles.glassRed || roles.lightRear, 0.6), interior: conf(roles.interior, 0.9), doors: 0, steeringWheel: 0, activeAero: 0 },
   roles: Object.fromEntries(Object.entries(roles).map(([k, v]) => [k, { triangles: v.triangles, materials: [...v.materials] }])), lods: lodInfo,

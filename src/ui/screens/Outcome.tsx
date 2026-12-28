@@ -23,7 +23,7 @@ export function Results() {
           <dl className="slats">
             {scored && <div><dt>Puntos</dt><dd>{fmtInt(r.score)}</dd></div>}
             <div><dt>Tiempo</dt><dd>{fmtTime(r.time)}</dd></div>
-            <div><dt>Mejor tiempo</dt><dd>{r.bestTime === null ? 'Sin marca previa' : fmtTime(r.bestTime)}</dd></div>
+            <div><dt>{scored ? 'Mejor puntuación' : 'Mejor tiempo'}</dt><dd>{r.bestTime === null ? 'Sin marca previa' : scored ? fmtInt(r.bestTime) : fmtTime(r.bestTime)}</dd></div>
             <div><dt>Velocidad máx.</dt><dd>{fmtInt(toSpeed(r.topSpeed, units))} <small>{speedUnit(units)}</small></dd></div>
             <div><dt>Medalla</dt><dd className={`medal m${r.medal}`}>{MEDAL[r.medal]}</dd></div>
           </dl>

@@ -126,6 +126,8 @@ export interface GameApi {
   updateSettings(patch: { [K in keyof Settings]?: Partial<Settings[K]> }): void; resetSettings(): void;
   exportSave(): Promise<Blob>; importSave(file: File): Promise<{ ok: boolean; error?: string }>; resetProfile(): Promise<void>;
   setWeather(kind: WeatherKind): void; setTime(hour: number): void;
+  /** Visualizaciones de F3. */
+  setDebugView(id: DebugViewId, on: boolean): void;
   uiSound(name: 'hover' | 'select' | 'back' | 'error' | 'purchase' | 'countdown' | 'go'): void;
 }
 
@@ -145,3 +147,6 @@ export interface IAudioEngine {
   start(): Promise<void>; setVolumes(v: AudioSettings): void; update(dt: number, frame: AudioFrame): void;
   play(name: OneShot, opts?: { gain?: number; x?: number; y?: number; z?: number; rate?: number }): void; dispose(): void; readonly running: boolean;
 }
+
+export const DEBUG_VIEWS = [{ id: 'wireframe', label: 'Malla' }, { id: 'colliders', label: 'Colisiones' }, { id: 'boxes', label: 'Cajas' }, { id: 'frustum', label: 'Frustum fijo' }, { id: 'occluders', label: 'Oclusores' }, { id: 'sectors', label: 'Sectores' }, { id: 'lod', label: 'LOD' }, { id: 'roads', label: 'Grafo vial' }, { id: 'raycasts', label: 'Rayos' }, { id: 'suspension', label: 'Suspensión' }, { id: 'paths', label: 'Rutas de IA' }, { id: 'pursuit', label: 'Persecución' }, { id: 'visibility', label: 'Visibilidad' }, { id: 'cascades', label: 'Cascadas' }] as const;
+export type DebugViewId = (typeof DEBUG_VIEWS)[number]['id'];

@@ -89,8 +89,9 @@ export class ChunkBuilder {
       if (tun.length) { const x = r.x0 + i * 4 + 2, z = r.z0 + j * 4 + 2; for (const t of tun) { const hs = [th(x - 2, z - 2), th(x + 2, z - 2), th(x - 2, z + 2), th(x + 2, z + 2)]; if (this.net.nearest(x, z, NaN, 24, near, (e) => e.id === t.e) && near.s > t.a - 2 && near.s < t.b + 2 && near.dist < t.half + 2 && Math.min(...hs) < near.y + 7.5) cut = true; } }
       if (cut) continue; g.tri(a, a + n + 1, a + 1); g.tri(a + 1, a + n + 1, a + n + 2);
     }
-    // Faldón para ocultar grietas entre niveles.
-    const edge = (list: number[], nx: number, nz: number): void => { let p = -1; for (const [x, z] of list.map((k) => [r.x0 + (k % (n + 1)) * 4, r.z0 + Math.floor(k / (n + 1)) * 4] as const)) { const y = th(x, z); g.data(128, 200, 0, 0); g.color([this.paved(x, z), 0, 0]); const v = g.vert(x, y, z, nx, 0, nz, x, z); g.vert(x, y - 4, z, nx, 0, nz, x, z); if (p >= 0) g.quadIdx(p, v, v + 1, p + 1); p = v; } };
+    // Faldón para ocultar grietas entre niveles; se omite donde colgaría dentro de un túnel.
+    const hangs = (x: number, z: number, y: number): boolean => tun.some((t) => this.net.nearest(x, z, NaN, 24, near, (e) => e.id === t.e) && near.s > t.a - 6 && near.s < t.b + 6 && near.dist < t.half + 6 && y - 4 < near.y + 8);
+    const edge = (list: number[], nx: number, nz: number): void => { let p = -1; for (const [x, z] of list.map((k) => [r.x0 + (k % (n + 1)) * 4, r.z0 + Math.floor(k / (n + 1)) * 4] as const)) { const y = th(x, z); if (tun.length && hangs(x, z, y)) { p = -1; continue; } g.data(128, 200, 0, 0); g.color([this.paved(x, z), 0, 0]); const v = g.vert(x, y, z, nx, 0, nz, x, z); g.vert(x, y - 4, z, nx, 0, nz, x, z); if (p >= 0) g.quadIdx(p, v, v + 1, p + 1); p = v; } };
     const seq = (f: (k: number) => number): number[] => Array.from({ length: n + 1 }, (_, k) => f(k)); edge(seq((k) => k), 0, -1); edge(seq((k) => n * (n + 1) + k), 0, 1); edge(seq((k) => k * (n + 1)), -1, 0); edge(seq((k) => k * (n + 1) + n), 1, 0);
     return g.finish()!;
   }

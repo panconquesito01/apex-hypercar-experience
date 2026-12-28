@@ -1,0 +1,101 @@
+{
+ "updated": "2026-12-28T08:04:45.091Z",
+ "tasks": [
+  {
+   "id": "T-01",
+   "name": "Escuchar y mezclar el audio",
+   "description": "Revisar motor, neumáticos, sirenas y música con altavoces",
+   "priority": "P2",
+   "state": "NOT TESTED",
+   "dependencies": [
+    "fase 10"
+   ],
+   "agent": "15-audio-engineer",
+   "files": "src/audio",
+   "acceptance": "Una persona confirma que nada satura ni molesta en 10 min de juego",
+   "evidence": null,
+   "updated": "2026-12-28T08:04:45.091Z",
+   "next": "Jugar con sonido y anotar niveles"
+  },
+  {
+   "id": "T-02",
+   "name": "Probar un mando físico",
+   "description": "Ejes, gatillos, vibración y menús",
+   "priority": "P2",
+   "state": "NOT TESTED",
+   "dependencies": [
+    "fase 10"
+   ],
+   "agent": "12-gameplay-engineer",
+   "files": "src/engine/input/Input.ts",
+   "acceptance": "Todo el flujo se completa solo con mando",
+   "evidence": null,
+   "updated": "2026-12-28T08:04:45.091Z",
+   "next": "Conectar un mando Xbox o PlayStation"
+  },
+  {
+   "id": "T-03",
+   "name": "Ajustar derrape y dificultad con jugadores",
+   "description": "El piloto automático no derrapa",
+   "priority": "P2",
+   "state": "NOT TESTED",
+   "dependencies": [
+    "fase 9"
+   ],
+   "agent": "11-racing-ai-engineer",
+   "files": "src/gameplay/races/data.ts",
+   "acceptance": "El bronce sale en 2–3 intentos",
+   "evidence": null,
+   "updated": "2026-12-28T08:04:45.091Z",
+   "next": "Jugar garganta-lateral y reto-indigo"
+  },
+  {
+   "id": "T-04",
+   "name": "Tirones sin límite de cuadros",
+   "description": "15–26 cuadros >33 ms por muestra a 120+ FPS; 0–1 a 60 Hz",
+   "priority": "P2",
+   "state": "PARTIAL",
+   "dependencies": [
+    "fase 11"
+   ],
+   "agent": "17-performance-engineer",
+   "files": "src/rendering/core/RenderEngine.ts",
+   "acceptance": "Causa identificada con traza de GPU",
+   "evidence": null,
+   "updated": "2026-12-28T08:04:45.091Z",
+   "next": "Capturar una traza de Chrome sin vsync"
+  },
+  {
+   "id": "T-05",
+   "name": "Resolver licencias",
+   "description": "Aclarar la procedencia de los modelos",
+   "priority": "P1",
+   "state": "BLOCKED",
+   "dependencies": [
+    "fase 1"
+   ],
+   "agent": "20-release-engineer",
+   "files": "docs/LICENSES.md",
+   "acceptance": "Confirmación del autor",
+   "evidence": null,
+   "updated": "2026-12-28T08:04:45.091Z",
+   "next": "Decisión del propietario antes de compartir el juego"
+  },
+  {
+   "id": "T-06",
+   "name": "Parallax occlusion mapping en muros cercanos",
+   "description": "Pedido en la sección 14, no implementado",
+   "priority": "P3",
+   "state": "PENDING",
+   "dependencies": [
+    "fase 7"
+   ],
+   "agent": "04-shader-engineer",
+   "files": "src/rendering/materials",
+   "acceptance": "Mejora visible con menos de 0.4 ms",
+   "evidence": null,
+   "updated": "2026-12-28T08:04:45.091Z",
+   "next": "Prototipo en adoquín de Oceanfront"
+  }
+ ]
+}

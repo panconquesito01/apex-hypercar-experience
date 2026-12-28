@@ -65,7 +65,7 @@ export class TrafficSystem {
   }
   private turnCache(a: Agent): number { return this.net.nodes[this.graph.endNode(a.leg)]!.kind === 'merge' ? 0 : Math.abs(this.graph.turn(a.leg, a.next)); }
   /** Tras el paso físico: convierte en restos a los golpeados. */
-  contact(handle: number, force: number): boolean { for (const a of this.agents) if (a.body?.body.handle === handle) { if (!a.hit && force > 14000) { a.hit = true; a.hitTime = 0; this.onHit?.({ x: a.x, z: a.z, speed: a.v, patrol: a.patrol }); } return true; } return false; }
+  contact(handle: number, force: number): boolean { for (const a of this.agents) if (a.body?.body.handle === handle) { if (!a.hit && force > 14000) { a.hit = true; a.hitTime = 0; a.body.read(); a.body.savePrevious(); this.onHit?.({ x: a.x, z: a.z, speed: a.v, patrol: a.patrol }); } return true; } return false; }
   manage(dt: number, px: number, pz: number, visible: (x: number, y: number, z: number) => boolean): void {
     for (let i = this.agents.length - 1; i >= 0; i--) { const a = this.agents[i]!, d = Math.hypot(a.x - px, a.z - pz); if (d > 400 || (a.hit && a.hitTime > 14 && !visible(a.x, a.y + 1, a.z)) || (this.agents.length > this.target + 2 && d > 120 && !visible(a.x, a.y + 1, a.z))) this.remove(i); } if ((this.spawnTimer -= dt) > 0) return; this.spawnTimer = 0.12; for (let k = 0; k < 5 && this.agents.length < this.target; k++) this.spawn(px, pz, visible, 90, 340);
   }

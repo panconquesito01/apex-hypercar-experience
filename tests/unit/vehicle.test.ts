@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest';
+import { Surface } from '@/world/roads/RoadNetwork';
+import { VEHICLES } from '@/vehicles/config/specs';
+import { car, flat } from './helpers';
+describe('física del vehículo', () => {
+  it.each(VEHICLES.map((v) => v.id))('%s reposa, acelera, frena y queda derecho', async (id) => {
+    const { v, run } = await car(id); run(2); expect(v.speed).toBeLessThan(0.05); expect(Math.abs(v.pos.y)).toBeLessThan(0.04); expect(v.wheels.every((w) => w.ground)).toBe(true);
+    v.input.throttle = 1; const t = run(9, () => v.forward * 3.6 > 100); expect(t).toBeGreaterThan(1.6); expect(t).toBeLessThan(4.6); v.input.throttle = 0; v.teleport(0, 0, 0, 0, 50); v.input.brake = 1; const z = v.pos.z; run(9, () => v.forward < 1); expect(v.pos.z - z).toBeGreaterThan(50); expect(v.pos.z - z).toBeLessThan(150); expect(Math.abs(v.driftAngle)).toBeLessThan(0.1); expect(v.upright).toBeGreaterThan(0.98);
+  });
+  it('es estable a alta velocidad y gira hacia el lado pedido', async () => { const { v, run } = await car('jesko-attack'); v.teleport(0, 0, 0, 0, 83); v.input.throttle = 0.6; run(3); expect(Math.abs(v.pos.x)).toBeLessThan(0.5); v.input.steer = 0.5; run(1); expect(v.pos.x).toBeGreaterThan(0.5); expect(v.upright).toBeGreaterThan(0.95); });
+  it('derrapa con freno de mano y se recupera al soltar', async () => { const { v, run } = await car('ccx'); v.teleport(0, 0, 0, 0, 25); v.input.throttle = 0.7; v.input.steer = 1; v.input.handbrake = true; run(0.7); v.input.handbrake = false; let m = 0; v.input.throttle = 1; run(1.4, () => { m = Math.max(m, Math.abs(v.driftAngle)); }); expect(m).toBeGreaterThan(0.3); v.input.steer = 0; run(2.2); expect(Math.abs(v.driftAngle)).toBeLessThan(0.15); });
+  it('mojado y pasto reducen el frenado', async () => { const dist = async (wet: number, kind: Surface): Promise<number> => { const { v, run } = await car('ccx', flat(kind)); v.wetness = wet; v.teleport(0, 0, 0, 0, 40); v.input.brake = 1; run(12, () => v.forward < 1); return v.pos.z; }; const dry = await dist(0, Surface.Asphalt), wet = await dist(1, Surface.Asphalt), grass = await dist(0, Surface.Terrain); expect(wet).toBeGreaterThan(dry * 1.1); expect(grass).toBeGreaterThan(dry * 1.2); });
+  it('el nitro empuja y se agota', async () => { const go = async (n: boolean): Promise<[number, number]> => { const { v, run } = await car('ccx'); v.teleport(0, 0, 0, 0, 30); v.nitro = 1; v.input.throttle = 1; v.input.nitro = n; run(2.5); return [v.speed, v.nitro]; }; const a = await go(false), b = await go(true); expect(b[0]).toBeGreaterThan(a[0] + 2); expect(b[1]).toBeLessThan(0.8); });
+  it('en manual, cada marcha tiene su tope aun con nitro', async () => { const { v, run } = await car('ccx'); v.assists = { ...v.assists, auto: false }; v.input.throttle = 1; v.input.nitro = true; run(12); expect(v.gear).toBe(1); expect(v.speed).toBeGreaterThan(v.spec.gears[0]! * 0.9); expect(v.speed).toBeLessThan(v.spec.gears[0]! * 1.06); });
+  it('es determinista', async () => { const go = async (): Promise<number[]> => { const { v, run } = await car('one-1'); v.input.throttle = 1; run(2); v.input.steer = 0.7; run(1); return [v.pos.x, v.pos.z, v.speed]; }; expect(await go()).toEqual(await go()); });
+});

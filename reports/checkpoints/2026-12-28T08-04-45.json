@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-28T08:04:45.226Z",
+ "note": "Validación final",
+ "sourceFiles": 89,
+ "sourceSha256": "b786cbb2c6ebd0434ee8aed2da765b9c34101a0a5b6f3e5a5587e7007a37523b",
+ "commit": "0382428",
+ "uncommitted": 58,
+ "phases": [
+  [
+   0,
+   "PASS"
+  ],
+  [
+   1,
+   "PASS"
+  ],
+  [
+   2,
+   "PASS"
+  ],
+  [
+   3,
+   "PASS"
+  ],
+  [
+   4,
+   "PASS"
+  ],
+  [
+   5,
+   "PASS"
+  ],
+  [
+   6,
+   "PASS"
+  ],
+  [
+   7,
+   "PARTIAL"
+  ],
+  [
+   8,
+   "PASS"
+  ],
+  [
+   9,
+   "PARTIAL"
+  ],
+  [
+   10,
+   "PARTIAL"
+  ],
+  [
+   11,
+   "PASS"
+  ],
+  [
+   12,
+   "PASS"
+  ]
+ ],
+ "validation": [
+  [
+   "tipos",
+   "PASS"
+  ],
+  [
+   "lint",
+   "PASS"
+  ],
+  [
+   "unitarias e integración",
+   "PASS"
+  ],
+  [
+   "recursos",
+   "PASS"
+  ],
+  [
+   "compilación",
+   "PASS"
+  ],
+  [
+   "e2e",
+   "PASS"
+  ],
+  [
+   "visual",
+   "PASS"
+  ],
+  [
+   "rendimiento",
+   "PASS"
+  ]
+ ]
+}

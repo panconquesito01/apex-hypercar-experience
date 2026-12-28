@@ -1,6 +1,6 @@
 import { clamp, lerp } from '@/shared/random';
 import { ROADS, laneOffset, type RoadEdge } from '../types';
-import { newPoint, type NearRoad, type RoadNetwork } from './RoadNetwork';
+import { newHit, newPoint, type NearRoad, type RoadNetwork } from './RoadNetwork';
 export interface Leg { edge: number; dir: 1 | -1 }
 /** Trayectoria muestreada: x,y,z + tangente xz + límites laterales derechos + velocidad objetivo. */
 export interface Path { n: number; step: number; closed: boolean; length: number; x: Float32Array; y: Float32Array; z: Float32Array; tx: Float32Array; tz: Float32Array; lo: Float32Array; hi: Float32Array; speed: Float32Array; legs: Leg[] }
@@ -37,7 +37,10 @@ export class RoadGraph {
     // Trazada: desplaza cada punto por su normal hacia el promedio de vecinos (curvatura mínima).
     const off = f(), cxs = X.slice(), czs = Z.slice(), nx = tx.slice(), nz = tz.slice(); for (let i = 0; i < n; i++) off[i] = clamp(o.lane ?? (lo[i]! > 0 ? (lo[i]! + hi[i]!) / 2 : 1.8), lo[i]!, hi[i]!); const pos = (i: number): void => { X[i] = cxs[i]! - nz[i]! * off[i]!; Z[i] = czs[i]! + nx[i]! * off[i]!; }; for (let i = 0; i < n; i++) pos(i);
     if (o.race !== false) for (let it = 0; it < 90; it++) for (let i = closed ? 0 : 1; i < (closed ? n : n - 1); i++) { const a = I(i - 1), b = I(i + 1), a2 = I(i - 2), b2 = I(i + 2), mx = (4 * (X[a]! + X[b]!) - X[a2]! - X[b2]!) / 6, mz = (4 * (Z[a]! + Z[b]!) - Z[a2]! - Z[b2]!) / 6, d = (mx - X[i]!) * -nz[i]! + (mz - Z[i]!) * nx[i]!; off[i] = clamp(off[i]! + d * 0.7, lo[i]!, hi[i]!); pos(i); }
-    tang(); for (let i = 0; i < n; i++) { const a = I(i - 2), b = I(i + 2), c = Math.abs(Math.atan2(tx[a]! * tz[b]! - tz[a]! * tx[b]!, tx[a]! * tx[b]! + tz[a]! * tz[b]!)) / (4 * st); sp[i] = c < 1e-4 ? 200 : Math.sqrt(1 / c); } // se escala por adherencia: v = sp·√(μg)
+    tang(); for (let i = 0; i < n; i++) { const a = I(i - 2), b = I(i + 2), c = Math.abs(Math.atan2(tx[a]! * tz[b]! - tz[a]! * tx[b]!, tx[a]! * tx[b]! + tz[a]! * tz[b]!)) / (4 * st); sp[i] = c; }
+    const gh = newHit(); for (let i = 0; i < n; i++) Y[i] = this.net.ground(X[i]!, Z[i]!, Y[i]! + 2.5, gh).y; // el peralte cambia la cota fuera del eje
+    // Los cambios de rasante descargan las ruedas: v²(c + μκ) ≤ μg; el consumidor escala por √(μg).
+    const cr = f(); for (let i = 0; i < n; i++) cr[i] = Math.max(0, (2 * Y[i]! - Y[I(i - 2)]! - Y[I(i + 2)]!) / (4 * st * st)); for (let i = 0; i < n; i++) { const k = Math.max(cr[i]!, (cr[I(i - 1)]! + cr[I(i + 1)]!) / 2), t = sp[i]! + 1.7 * k; sp[i] = t < 1e-4 ? 200 : Math.sqrt(1 / t); }
     return { n, step: st, closed, length: total, x: X, y: Y, z: Z, tx, tz, lo, hi, speed: sp, legs };
   }
   laneFor(e: RoadEdge, lane: number): number { return laneOffset(e.cls, lane); }

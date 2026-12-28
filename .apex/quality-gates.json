@@ -1,0 +1,55 @@
+{
+ "updated": "2026-12-28T08:04:45.091Z",
+ "gates": [
+  {
+   "name": "60 FPS a 1080p, calidad media, GTX 1650",
+   "state": "PASS",
+   "note": "medido a 60 Hz: P99 ≤ 19 ms"
+  },
+  {
+   "name": "Menos de 500 draw calls",
+   "state": "PARTIAL",
+   "note": "102–280 en escenarios; 520 puntual en parrilla de salida"
+  },
+  {
+   "name": "Menos de 2 M triángulos visibles",
+   "state": "PASS",
+   "note": "máximo medido 1.6 M"
+  },
+  {
+   "name": "Memoria de GPU < 2.5 GB",
+   "state": "PARTIAL",
+   "note": "≈250 MB, valor estimado, no medido"
+  },
+  {
+   "name": "Sin errores de consola ni peticiones externas",
+   "state": "PASS",
+   "note": "comprobado en e2e"
+  },
+  {
+   "name": "Originales intactos",
+   "state": "PASS",
+   "note": "SHA-256 de los 8 GLB"
+  },
+  {
+   "name": "Guardado y migraciones",
+   "state": "PASS",
+   "note": ""
+  },
+  {
+   "name": "Prueba prolongada de 15 min",
+   "state": "PASS",
+   "note": "reports/performance/soak.json"
+  },
+  {
+   "name": "Audio escuchado por una persona",
+   "state": "NOT TESTED",
+   "note": ""
+  },
+  {
+   "name": "Mando físico",
+   "state": "NOT TESTED",
+   "note": ""
+  }
+ ]
+}

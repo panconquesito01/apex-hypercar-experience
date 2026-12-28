@@ -26,7 +26,7 @@ export class WorldStreamer {
   readonly group = new THREE.Group(); readonly sectors = new Map<number, Sector>(); readonly pools = new Map<string, InstancePool>();
   readonly stats: StreamStats = { loaded: 0, active: 0, pending: 0, failed: 0, bytes: 0, lastBuildMs: 0, uploads: 0 };
   readonly cols: number; readonly rows: number; far!: THREE.BatchedMesh; farShadow!: THREE.BatchedMesh; private farId!: Int32Array; private shadowId!: Int32Array;
-  nearRadius = 420; vegRadius = 750; treeLod = 120; uploadBudgetMs = 2.5; vegetation = 1; hlod = true;
+  nearRadius = 420; vegRadius = 750; treeLod = 120; uploadBudgetMs = 2.5; vegetation = 1; hlod = true; smallObjects = true;
   onColliders: ((s: Sector) => void) | null = null; onUnload: ((s: Sector) => void) | null = null;
   private workers: { w: Worker; busy: number }[] = []; private inbox: ChunkResponse[] = []; private farWait: ((r: Extract<ChunkResponse, { type: 'far' }>) => void) | null = null; private impostor: THREE.WebGLRenderTarget | null = null; private poolDirty = true; private readonly materials: THREE.Material[] = []; private readonly tex: THREE.Texture[] = [];
   constructor(readonly world: WorldData, private readonly mats: WorldMaterials, private readonly renderer: THREE.WebGLRenderer) {
@@ -110,7 +110,7 @@ export class WorldStreamer {
   /** Compacta las instancias tras cambiar la visibilidad. Presupuesto: solo tipos afectados. */
   flushPools(): void {
     if (!this.poolDirty) return; this.poolDirty = false; const S = this.sectors;
-    for (const [name, p] of this.pools) { const imp = name.endsWith('#'), base = imp ? name.slice(0, -1) : name, tree = isTree(base), range = RANGE[base] ?? 400; p.rebuild((k) => { const s = S.get(k)!; if (tree) { const near = s.dist < this.treeLod; return imp ? !near && s.inFrustum && (s.state !== 'ACTIVE' || s.visible) : near && (s.inFrustum || s.dist < 60); } return s.dist < range && (s.visibleLow || (s.dist < 60 && p.mesh.castShadow)); }); }
+    for (const [name, p] of this.pools) { const imp = name.endsWith('#'), base = imp ? name.slice(0, -1) : name, tree = isTree(base), range = this.smallObjects ? (RANGE[base] ?? 400) : 2400; p.rebuild((k) => { const s = S.get(k)!; if (tree) { const near = s.dist < this.treeLod; return imp ? !near && s.inFrustum && (s.state !== 'ACTIVE' || s.visible) : near && (s.inFrustum || s.dist < 60); } return s.dist < range && (s.visibleLow || (s.dist < 60 && p.mesh.castShadow)); }); }
   }
   /** Tras cambiar densidad o radios: descarga todo y vuelve a pedir. */
   reset(): void { for (const s of this.sectors.values()) if (s.state === 'ACTIVE') this.unload(s); else if (s.veg === 'ready') this.dropProps(s); }

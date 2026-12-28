@@ -266,3 +266,7 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
 /* Botón de salida siempre a la vista aunque el detalle no quepa */
 .apex .board { padding-bottom: 0; } .apex .board-go { position: sticky; bottom: 0; padding-bottom: 1.6rem; background: linear-gradient(transparent, #000 1rem); }
 .apex .tower-row.is-active:not(.is-open) b { color: #fff; background: #30363a; }
+
+.diag-views { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.35rem; pointer-events: auto; }
+.apex .diag-views button { padding: 0.25rem 0.6rem; font-size: 0.8125rem; background: rgb(255 255 255 / 0.1); color: var(--paint); border: 0; cursor: pointer; }
+.apex .diag-views button[aria-pressed='true'] { background: var(--amber); color: #111; }

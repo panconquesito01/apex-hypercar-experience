@@ -1,0 +1,135 @@
+{
+ "updated": "2026-12-28T08:04:45.091Z",
+ "phases": [
+  {
+   "id": 0,
+   "name": "Reconocimiento y preparación",
+   "state": "PASS",
+   "agent": "sesión principal",
+   "done": "Inspección de equipo y herramientas, repositorio, 20 definiciones de agentes, documentación, estado persistente y lanzador",
+   "files": "CLAUDE.md, .claude/agents, .apex, docs, Iniciar-APEX.ps1",
+   "tests": "npm run status; ejecución real del lanzador",
+   "limits": "Las definiciones de agentes no implican que cada uno haya trabajado (ver docs/AGENTS.md)"
+  },
+  {
+   "id": 1,
+   "name": "Auditoría de GLB",
+   "state": "PASS",
+   "agent": "sesión principal",
+   "done": "Inventario, hashes, componentes, cuatro niveles de detalle y catálogo de los 8 autos",
+   "files": "tools/asset-*, public/assets/vehicles, reports/assets",
+   "tests": "npm run assets:validate: 8/8",
+   "limits": "Puertas, volante y aerodinámica activa no están separados en los modelos; procedencia dudosa (docs/LICENSES.md)"
+  },
+  {
+   "id": 2,
+   "name": "Motor y showroom",
+   "state": "PASS",
+   "agent": "sesión principal; subagente de interfaz",
+   "done": "Garaje reflectante, cámara orbital, frontal, trasera, rueda e interior, selección de los 8 autos",
+   "files": "src/rendering/garage, src/ui/screens",
+   "tests": "test:visual (24 vistas de autos), e2e de menú y garaje",
+   "limits": ""
+  },
+  {
+   "id": 3,
+   "name": "Conducción funcional",
+   "state": "PASS",
+   "agent": "sesión principal; subagente de audio",
+   "done": "Física de 4 ruedas, transmisión, ayudas, cámaras, HUD",
+   "files": "src/physics, src/engine",
+   "tests": "tests/unit/vehicle.test.ts, e2e con teclado real",
+   "limits": "Mando físico NOT TESTED; volante NOT TESTED"
+  },
+  {
+   "id": 4,
+   "name": "Streaming y visibilidad",
+   "state": "PASS",
+   "agent": "sesión principal",
+   "done": "Sectores de 128 m, precarga, frustum, oclusión, instancias, lotes, LOD y F3 con 14 vistas",
+   "files": "src/world/streaming, src/rendering/visibility",
+   "tests": "courses.test.ts, e2e de vistas, benchmark",
+   "limits": "La precarga predictiva no mostró diferencia medible en este disco"
+  },
+  {
+   "id": 5,
+   "name": "Primer distrito",
+   "state": "PASS",
+   "agent": "sesión principal",
+   "done": "Central Meridian: calles, edificios, cruces, vegetación y tráfico",
+   "files": "src/world, src/gameplay/traffic",
+   "tests": "world.test.ts, capturas",
+   "limits": ""
+  },
+  {
+   "id": 6,
+   "name": "Primera experiencia completa",
+   "state": "PASS",
+   "agent": "sesión principal",
+   "done": "Sprint, rival, checkpoints, persecución, evasión, captura, premios, guardado y garaje",
+   "files": "src/game, src/gameplay",
+   "tests": "e2e: 12/12",
+   "limits": ""
+  },
+  {
+   "id": 7,
+   "name": "Realismo gráfico",
+   "state": "PARTIAL",
+   "agent": "sesión principal",
+   "done": "PBR, atmósfera, sombras, SSR en mojado, interior mapping, clima, ciclo día/noche y posproceso",
+   "files": "src/rendering",
+   "tests": "capturas y A/B con costes medidos",
+   "limits": "Sin parallax occlusion mapping ni cinemática inversa; no se guardaron capturas «antes» de cada técnica"
+  },
+  {
+   "id": 8,
+   "name": "Expansión del mundo",
+   "state": "PASS",
+   "agent": "sesión principal",
+   "done": "Seis distritos, puerto, costa, montaña, bosque, puentes y túneles",
+   "files": "src/world",
+   "tests": "world.test.ts; la IA recorre los trazados en ambos entornos",
+   "limits": ""
+  },
+  {
+   "id": 9,
+   "name": "Competición y policía avanzada",
+   "state": "PARTIAL",
+   "agent": "sesión principal",
+   "done": "20 eventos, 6 rivales, economía, 5 niveles, bloqueos, clavos y personalización",
+   "files": "src/gameplay",
+   "tests": "20/20 eventos terminan; persecución de 8 casos: 7 evasiones y 1 captura",
+   "limits": "Los objetivos de derrape y la dificultad no fueron ajustados con una persona al volante"
+  },
+  {
+   "id": 10,
+   "name": "Experiencia audiovisual",
+   "state": "PARTIAL",
+   "agent": "subagentes de audio e interfaz; sesión principal",
+   "done": "Interfaz completa, audio procedural, efectos, accesibilidad, reasignación y mando",
+   "files": "src/ui, src/audio",
+   "tests": "pruebas unitarias de audio e interfaz, e2e",
+   "limits": "El audio nunca se escuchó: solo se verificó por señal. Mando físico y lector de pantalla NOT TESTED"
+  },
+  {
+   "id": 11,
+   "name": "Optimización avanzada",
+   "state": "PASS",
+   "agent": "sesión principal",
+   "done": "Laboratorio A/B, precompilación, resolución dinámica, WebGPU evaluado y descartado",
+   "files": "src/engine/diagnostics, tools/benchmark",
+   "tests": "reports/benchmarks, test:performance, prueba prolongada: PASS",
+   "limits": "Sin límite de cuadros aparecen tirones que no ocurren a 60 Hz; causa sin confirmar"
+  },
+  {
+   "id": 12,
+   "name": "QA y entrega",
+   "state": "PASS",
+   "agent": "sesión principal; subagente revisor",
+   "done": "Validación integral y documentación",
+   "files": "tests, reports",
+   "tests": "npm run validate",
+   "limits": ""
+  }
+ ]
+}

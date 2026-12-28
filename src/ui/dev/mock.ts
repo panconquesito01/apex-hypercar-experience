@@ -73,6 +73,6 @@ export function mockApi(): GameApi {
     updateSettings: (p) => { log('updateSettings', p); const s = useUi.getState().settings!; set({ settings: { graphics: { ...s.graphics, ...p.graphics }, audio: { ...s.audio, ...p.audio }, gameplay: { ...s.gameplay, ...p.gameplay }, keys: { ...s.keys, ...p.keys }, gamepad: { ...s.gamepad, ...p.gamepad } } }); },
     resetSettings: () => { log('resetSettings'); set({ settings: settings() }); },
     exportSave: async () => { log('exportSave'); return new Blob(['{}'], { type: 'application/json' }); }, importSave: async (f) => { log('importSave', f.name); return { ok: false, error: 'El archivo no es una partida de APEX.' }; }, resetProfile: async () => { log('resetProfile'); toast('Partida nueva'); },
-    setWeather: (k) => log('setWeather', k), setTime: (h) => log('setTime', h), uiSound: (n) => log('uiSound', n),
+    setWeather: (k) => log('setWeather', k), setTime: (h) => log('setTime', h), setDebugView: (i, o) => log('setDebugView', i, o), uiSound: (n) => log('uiSound', n),
   };
 }

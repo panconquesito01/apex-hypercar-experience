@@ -11,9 +11,10 @@ const HASH = 32;
 export const WALK_H = 0.15;
 
 /** Consulta analítica de carreteras y terreno: siempre disponible, no depende del streaming. */
+const CE = new Int32Array(24), CK = new Int32Array(24), CD = new Float64Array(24), CT = new Float64Array(24), CL = new Float64Array(24), CY = new Float64Array(24);
 export class RoadNetwork {
   readonly nodes: RoadNode[]; readonly edges: RoadEdge[];
-  private readonly pts: Float32Array[];
+  readonly pts: Float32Array[];
   private start!: Uint32Array; private items!: Uint32Array; private nodeStart!: Uint32Array; private nodeItems!: Uint32Array;
   private readonly hc: number; private readonly hr: number;
   constructor(readonly world: WorldData, public heights: Float32Array | null) {
@@ -65,17 +66,22 @@ export class RoadNetwork {
   ground(x: number, z: number, yRef: number, out: GroundHit): GroundHit {
     const top = yRef + 1.6, ty = this.terrainHeight(x, z);
     let py = -1e9, pe = -1, ps = 0, pl = 0, pn = 0, wy = -1e9, we = -1, ws = 0, wl = 0, flat = false;
-    const c = this.cell(x, z);
+    const c = this.cell(x, z); let cn = 0;
     if (c >= 0) {
       for (let q = this.start[c]!, qe = this.start[c + 1]!; q < qe; q++) {
         const it = this.items[q]!, ei = it >> 12, k = it & 4095, p = this.pts[ei]!, i = k * 4, e = this.edges[ei]!, r = ROADS[e.cls];
         const ax = p[i]!, az = p[i + 2]!, dx = p[i + 4]! - ax, dz = p[i + 6]! - az, l2 = dx * dx + dz * dz;
         const t = clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1), ox = x - ax - dx * t, oz = z - az - dz * t, d2 = ox * ox + oz * oz, lim = r.half + r.walk;
         if (d2 > lim * lim) continue;
-        const d = Math.sqrt(d2), lat = -dz * ox + dx * oz >= 0 ? d : -d; // + = derecha del sentido a→b
-        const y = p[i + 1]! + (p[i + 5]! - p[i + 1]!) * t + (p[i + 3]! + (p[i + 7]! - p[i + 3]!) * t) * lat;
-        if (d <= r.half) { if (y <= top && y > py) { py = y; pe = ei; ps = (k + t) * e.step; pl = lat; pn = i; flat = false; } }
-        else if (y + WALK_H <= top && y + WALK_H > wy) { wy = y + WALK_H; we = ei; ws = (k + t) * e.step; wl = lat; }
+        // De cada calle solo cuenta su tramo más cercano: los vecinos prolongarían su peralte fuera de sitio.
+        let n = 0; while (n < cn && CE[n] !== ei) n++; if (n === cn) { if (cn === CE.length) continue; cn++; } else if (d2 >= CD[n]!) continue;
+        const lat = (-dz * ox + dx * oz) / Math.sqrt(l2), y = p[i + 1]! + (p[i + 5]! - p[i + 1]!) * t + (p[i + 3]! + (p[i + 7]! - p[i + 3]!) * t) * lat;
+        CE[n] = ei; CD[n] = d2; CK[n] = k; CT[n] = t; CL[n] = lat; CY[n] = y;
+      }
+      for (let n = 0; n < cn; n++) {
+        const ei = CE[n]!, e = this.edges[ei]!, y = CY[n]!, d = Math.sqrt(CD[n]!);
+        if (d <= ROADS[e.cls].half) { if (y <= top && y > py) { py = y; pe = ei; ps = (CK[n]! + CT[n]!) * e.step; pl = CL[n]!; pn = CK[n]! * 4; flat = false; } }
+        else if (y + WALK_H <= top && y + WALK_H > wy) { wy = y + WALK_H; we = ei; ws = (CK[n]! + CT[n]!) * e.step; wl = CL[n]!; }
       }
       for (let q = this.nodeStart[c]!, qe = this.nodeStart[c + 1]!; q < qe; q++) {
         const nd = this.nodes[this.nodeItems[q]!]!;
@@ -85,7 +91,7 @@ export class RoadNetwork {
     out.nx = 0; out.ny = 1; out.nz = 0;
     const road = py > -1e8 && py > wy - 1, best = road ? py : wy;
     // El terreno excavado queda bajo la calzada; solo gana si realmente está encima (fuera de la vía) y es alcanzable.
-    if (best > -1e8 && !(ty <= top && ty > best + 0.6)) {
+    if (best > -1e8 && (road || !(ty <= top && ty > best + 0.6))) {
       if (road) { out.y = py; out.kind = Surface.Asphalt; out.edge = pe; out.s = ps; out.lat = pl; if (!flat) { const p = this.pts[pe]!, dx = p[pn + 4]! - p[pn]!, dy = p[pn + 5]! - p[pn + 1]!, dz = p[pn + 6]! - p[pn + 2]!, l = Math.hypot(dx, dz), b = p[pn + 3]!, sl = dy / l, rx = -dz / l, rz = dx / l; out.nx = -(dx / l) * sl - rx * b; out.nz = -(dz / l) * sl - rz * b; const m = Math.hypot(out.nx, 1, out.nz); out.nx /= m; out.ny = 1 / m; out.nz /= m; } }
       else { out.y = wy; out.kind = Surface.Walk; out.edge = we; out.s = ws; out.lat = wl; }
       return out;

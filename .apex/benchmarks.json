@@ -1,0 +1,9 @@
+{
+ "updated": "2026-12-28T08:04:45.091Z",
+ "source": "reports/benchmarks",
+ "hardware": "GTX 1650 4 GB, i5-10300H, 1920×1080, calidad media",
+ "scenarios60Hz": "scenarios-60hz.json",
+ "ab": "ab.json",
+ "load": "load.json",
+ "soak": "../performance/soak.json"
+}

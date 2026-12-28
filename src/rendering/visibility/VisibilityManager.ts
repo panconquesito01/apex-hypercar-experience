@@ -8,6 +8,8 @@ export class VisibilityManager {
   frustumEnabled = true; occlusionEnabled = true; distanceEnabled = true; frozen = false;
   readonly stats = { visible: 0, frustum: 0, occlusion: 0, distance: 0, ms: 0 };
   private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly box = new THREE.Box3(); private readonly horizon = new Float32Array(BINS); private readonly blockers: { x: number; z: number; r: number; top: number; d: number }[] = []; private readonly near: typeof this.blockers = []; private readonly list: Sector[] = [];
+  get activeBlockers(): readonly { x: number; z: number; r: number; top: number }[] { return this.near; }
+  get horizonMap(): Float32Array { return this.horizon; }
   constructor(private readonly s: WorldStreamer, lots: Lot[]) {
     // Oclusor conservador: disco inscrito al 72 % de la planta y 78 % de la altura.
     for (const l of lots) if (l.h > 11 && (l.kind === 'tower' || l.kind === 'midrise' || l.kind === 'hotel' || l.kind === 'warehouse' || l.kind === 'parking')) this.blockers.push({ x: l.x, z: l.z, r: Math.min(l.w, l.d) * 0.36, top: l.y + l.h * 0.78, d: 0 });

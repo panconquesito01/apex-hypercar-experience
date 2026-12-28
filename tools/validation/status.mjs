@@ -1,0 +1,5 @@
+// Resumen legible del estado persistente.
+import { readFileSync, existsSync } from 'node:fs'; import { ROOT } from '../shared/config.mjs';
+const J = (f) => JSON.parse(readFileSync(`${ROOT}/${f}`, 'utf8')), s = J('.apex/state.json'), ph = J('.apex/phases.json').phases, ta = J('.apex/tasks.json').tasks, q = J('.apex/quality-gates.json').gates;
+console.log(`\n${s.project} · actualizado ${s.updated}\n${s.summary}\n\nFases`); for (const p of ph) console.log(`  ${String(p.id).padStart(2)}  ${p.state.padEnd(11)} ${p.name}`); console.log('\nCriterios de calidad'); for (const g of q) console.log(`  ${g.state.padEnd(11)} ${g.name}${g.note ? ` — ${g.note}` : ''}`);
+const open = ta.filter((t) => t.state !== 'PASS'); console.log(`\nTareas: ${ta.length - open.length}/${ta.length} en PASS`); for (const t of open) console.log(`  ${t.state.padEnd(11)} ${t.id} ${t.name} → ${t.next}`); if (existsSync(`${ROOT}/reports/tests/validation.json`)) { const v = J('reports/tests/validation.json'); console.log(`\nÚltima validación (${v.date}): ${v.results.map((r) => `${r.name} ${r.state}`).join(' · ')}`); }

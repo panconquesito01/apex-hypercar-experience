@@ -152,7 +152,7 @@ void surfaceMain(){
   vec2 xz = vW.xz; float dist = length(cameraPosition - vW), k = 1. - smoothstep(25., 120., dist); vec4 a = texture2D(uNoise, xz / 67.), b = texture2D(uNoise, xz / 7.7), c = texture2D(uNoise, xz / 1.9);
   float rock = smoothstep(.25, .6, vD.y + (b.r - .5) * .5), sand = smoothstep(.2, .7, vD.w + (b.r - .5) * .3), pave = smoothstep(.35, .65, vT.r + (b.a - .5) * .25);
   float lawn = smoothstep(.47, .5, texture2D(uNoise, xz / 210.).r + (b.r - .5) * .03); pave *= mix(1., 1. - lawn, step(.5, vT.r)); float dry = clamp(vD.x + (a.r - .5) * .8, 0., 1.); vec3 grass = mix(vec3(.055, .085, .028), vec3(.19, .165, .075), dry) * (.7 + .5 * b.r) * mix(1., .6 + .8 * c.g, k);
-  vec3 dirt = vec3(.19, .14, .095) * (.7 + .5 * b.r); grass = mix(grass, dirt, smoothstep(.62, .8, b.a + a.a * .25) * .7);
+  vec3 dirt = vec3(.19, .14, .095) * (.7 + .5 * b.r); grass = mix(grass, dirt, smoothstep(.5, 1., b.a * .8 + a.a * .25 + (c.g - .5) * .5 * k) * .5);
   vec4 r1 = texture2D(uNoise, vec2(xz.x + xz.y, vW.y * 2.1) / 19.), r2 = texture2D(uNoise, vec2(xz.x - xz.y, vW.y * 1.4) / 4.3); vec3 rk = mix(vec3(.2, .185, .17), vec3(.36, .32, .27), r1.r) * (.55 + .7 * r2.r) * (1. - .5 * r2.b);
   gAlb = mix(grass, rk, rock); gAlb = mix(gAlb, vec3(.52, .44, .32) * (.85 + .25 * c.g * k + .1 * b.r), sand);
   vec2 g = abs(fract(xz / 3.) - .5); float j = smoothstep(.485, .495, max(g.x, g.y)) * k; gAlb = mix(gAlb, vec3(.27, .262, .25) * (.7 + .45 * a.r + .15 * b.r) * (1. - .35 * j), pave);

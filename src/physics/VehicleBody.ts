@@ -9,7 +9,7 @@ export interface DriveInput { throttle: number; brake: number; steer: number; ha
 export interface Assists { tc: boolean; abs: boolean; stability: number; auto: boolean }
 export const DEFAULT_ASSISTS: Assists = { tc: true, abs: true, stability: 0.6, auto: true };
 export interface WheelState { comp: number; ground: boolean; slip: number; spin: number; omega: number; x: number; y: number; z: number; load: number; surface: Surface; hit: GroundHit }
-const G = 9.81, SURF: Record<number, { mu: number; drag: number }> = { [Surface.Asphalt]: { mu: 1, drag: 0 }, [Surface.Walk]: { mu: 0.94, drag: 0 }, [Surface.Terrain]: { mu: 0.62, drag: 0.55 } };
+const G = 9.81, SURF: Record<number, { mu: number; drag: number }> = { [Surface.Asphalt]: { mu: 1, drag: 0 }, [Surface.Walk]: { mu: 0.94, drag: 0 }, [Surface.Terrain]: { mu: 0.55, drag: 0.6 } };
 
 /** Vehículo de cuatro ruedas con suspensión, elipse de fricción, transferencia de carga y ayudas. Determinista a paso fijo. */
 export class VehicleBody {
@@ -28,11 +28,13 @@ export class VehicleBody {
   }
   read(): void { const b = this.body, p = b.translation(), r = b.rotation(), v = b.linvel(), w = b.angvel(); Object.assign(this.pos, { x: p.x, y: p.y, z: p.z }); Object.assign(this.rot, { x: r.x, y: r.y, z: r.z, w: r.w }); Object.assign(this.vel, { x: v.x, y: v.y, z: v.z }); Object.assign(this.ang, { x: w.x, y: w.y, z: w.z }); }
   savePrevious(): void { Object.assign(this.prevPos, this.pos); Object.assign(this.prevRot, this.rot); }
+  /** Corte de encendido: por encima del régimen máximo de la marcha no hay tracción. */
+  private revLimit(v: number): number { const g = this.spec.gears; return this.gear >= g.length ? 1 : 1 - smoothstep(1, 1.04, v / g[Math.max(1, this.gear) - 1]!); }
   /** Fuerza motriz máxima a una velocidad dada (N), antes del límite de adherencia. */
   private engineForce(v: number, dt: number): number {
     const s = this.spec, top = s.gears[clamp(this.gear, 1, s.gears.length) - 1]!, r = clamp(v / top, 0, 1.2), one = s.gears.length === 1; const target = s.idle + (s.maxRpm - s.idle) * Math.min(1, Math.max(r, this.input.throttle * (this.airborne ? 0.9 : 0.24 * (1 - r)))); this.rpm = damp(this.rpm, target, this.shifting > 0 ? 9 : 16, dt);
     this.boost = damp(this.boost, this.throttleOut * smoothstep(0.18, 0.5, this.rpm / s.maxRpm), this.throttleOut > 0.1 ? 3.2 : 7, dt); const x = this.rpm / s.maxRpm, curve = one ? 1 : clamp(0.62 + 0.55 * Math.sin(Math.PI * clamp(x / (s.torquePeak * 2), 0, 1)) - 0.25 * smoothstep(0.93, 1.02, x), 0.3, 1.05);
-    const p = s.power * curve * (0.86 + 0.14 * this.boost) * this.powerScale * (this.nitroActive ? 1.42 : 1); return Math.min(p / Math.max(v, 9), s.mass * 14);
+    const p = s.power * curve * (0.86 + 0.14 * this.boost) * this.powerScale * (this.nitroActive ? 1.42 : 1); return Math.min(p / Math.max(v, 9), s.mass * 14) * this.revLimit(v);
   }
   private transmission(v: number, dt: number): void {
     const s = this.spec, n = s.gears.length; if (this.shifting > 0) { this.shifting -= dt; return; } if (!this.assists.auto || this.gear < 1) return;
@@ -49,7 +51,7 @@ export class VehicleBody {
     // Mandos: freno sostenido casi detenido engrana reversa.
     let throttle = I.throttle, brake = I.brake; if (this.gear === -1) { if (I.throttle > 0.05 && v > -1.5) { this.gear = 1; this.reverseHold = 0; } else { throttle = I.brake; brake = I.throttle; } } else if (I.brake > 0.3 && I.throttle < 0.05 && v < 0.8) { this.reverseHold += dt; if (this.reverseHold > 0.12) this.gear = -1; } else this.reverseHold = 0; const rev = this.gear === -1; if (this.assists.auto && this.gear === 0) this.gear = 1;
     this.nitroActive = I.nitro && this.nitro > 0.01 && throttle > 0.3 && !rev && !this.airborne; this.nitro = this.nitroActive ? Math.max(0, this.nitro - (dt * 0.19) / s.nitro) : Math.min(1, this.nitro + dt * (0.022 + (this.drifting ? 0.075 : 0) + (av > 55 ? 0.018 : 0)));
-    const muBase = s.grip * this.gripScale * lerp(1, 0.76, this.wetness);
+    const muBase = s.grip * this.gripScale * lerp(1, 0.7, this.wetness);
     // Dirección limitada por la adherencia disponible + contravolante asistido.
     const L = this.shape.wheelbase, geff = G + (s.downforce * v * v) / m, want = I.steer, lim = clamp(Math.atan((L * muBase * geff) / Math.max(v * v, 20)) * 1.12 + 0.068, 0.07, s.steer), _ = (this.steerLimit = lim), beta = av > 6 ? Math.atan2(vl, av) : 0; void _; this.driftAngle = beta; const counter = rev ? 0 : clamp(beta, -0.62, 0.62) * smoothstep(0.1, 0.3, Math.abs(beta)) * 0.85;
     this.steerAngle = damp(this.steerAngle, clamp(want * lim + counter, -s.steer * 1.15, s.steer * 1.15), Math.abs(want) > 0.02 ? lerp(13, 8, smoothstep(10, 70, av)) : 14, dt);
@@ -64,6 +66,7 @@ export class VehicleBody {
       if (!w.ground) { w.comp = damp(w.comp, 0, 12, dt); w.load = 0; w.y = wy - Math.max(0, rest - w.comp); w.omega = damp(w.omega, i > 1 ? (this.throttleOut * 120 + v) / a.radius : v / a.radius, 3, dt); w.spin = (w.spin + w.omega * dt) % 6.2831853; w.slip *= 0.9; continue; }
       const rate = clamp((comp - prevComp[i]!) / dt, -4, 4), roll = (prevComp[i ^ 1]! - comp) * k * 0.42, bump = comp > rest * 1.25 ? (comp - rest * 1.25) * k * 5 : 0; const N = clamp(k * comp + c * rate + bump - roll, 0, m * G * 3.4); w.comp = comp; w.load = N; grounded++; const h = w.hit; add(h.nx * N, h.ny * N, h.nz * N, wx - ux * (rest - comp), wy - uy * (rest - comp), wz - uz * (rest - comp)); w.y = w.hit.y; if (w.surface > roughAny) roughAny = w.surface;
     }
+    if (this.nitroActive && v < s.topSpeed * 1.07) { const push = m * 3.2 * this.revLimit(v); add(fx * push, fy * push, fz * push, cx, cy, cz); }
     this.airborne = grounded === 0; this.airTime = this.airborne ? this.airTime + dt : 0; this.surface = roughAny; const rearSlide = I.handbrake && av > 4;
     // Pase 2: neumáticos.
     for (let i = 0; i < 4; i++) {
