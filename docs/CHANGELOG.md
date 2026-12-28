@@ -1,6 +1,9 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- Manejo con peso: el freno manda sobre el gas (varios autos de tracción total no se detenían con los dos pedales), frena casi igual en curva y un roce ya no quita el control.
+- Los autos dejan de salir volando: ni la suspensión, ni un talud, ni un choque los disparan hacia arriba; en el aire caen con más peso y buscan caer sobre las ruedas.
+- Dirección con teclas más rápida al entrar y al contravolantear; menos agarre irreal a alta velocidad. La carrocería se hunde al frenar y se apoya en las curvas.
 - Paisaje rehecho: roca con fracturas y liquen, nieve en las cumbres, pasto en tres tonos con matas que se mueven, acotamiento de grava y asfalto con parches discretos.
 - Abetos, árboles, palmeras, arbustos y peñascos nuevos, y una especie más (álamo). Bosque lejano con el mismo color que el cercano.
 - Noche azulada con más estrellas y luna, y atardeceres menos oscuros en los valles.

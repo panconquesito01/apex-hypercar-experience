@@ -12,3 +12,10 @@
 - `npx tsx tests/handling.mts [autos]` mide todo esto; `npx tsx tests/drift-events.mts` estima los puntajes de los eventos de derrape.
 
 Los datos reales (potencia, par, masa, marchas) salen de koenigsegg.com; el comportamiento está ajustado para arcade. `tests/unit/vehicle.test.ts` cubre reposo, 0–100, frenado, giro, derrape, mojado, nitro y determinismo de los autos.
+
+## Peso y contacto (28-12-2026)
+- Freno: anula el gas en proporción al pedal; el neumático admite 1,16–1,18 veces su agarre al frenar y en curva cede parte del lateral.
+- Suspensión: si el auto ya se separa del suelo, el resorte no pasa de 1,7 veces la carga estática. Las esquinas del chasis solo cancelan la caída (salida ≤1,4 m/s); más de 0,6 m enterradas cuentan como talud y frenan.
+- Aire: 1,4 g adicionales de caída y par que endereza. Giro de vuelco limitado a 2 rad/s. Un choque aporta como máximo 0,4 m/s hacia arriba más el 12 % del resto.
+- `Car.sway` es solo imagen: cabeceo y balanceo con resorte, sin efecto en la física.
+- `tests/unit/feel.test.ts` cubre todo esto, incluida la salida a fondo por puntos al azar del mapa.
