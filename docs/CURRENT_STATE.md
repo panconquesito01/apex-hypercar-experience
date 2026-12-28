@@ -6,4 +6,5 @@ Juego completo y jugable: 28 autos de cinco marcas, multijugador por salas (hast
 - Rendimiento: 60 FPS a 1080p en calidad media con GTX 1650 (`docs/PERFORMANCE.md`).
 - Revisión independiente: 12 hallazgos, todos corregidos (`reports/agents/revision-tecnica.md`).
 - Multijugador probado con dos navegadores en este equipo; falta probarlo con dos equipos y con más de dos jugadores.
-- Sin verificar por una persona: audio, mando, dificultad, manejo de los 20 autos nuevos.
+- Manejo rehecho; cada auto tiene carácter, voz de motor y ajustes propios (306 pruebas de Vitest y 26 de navegador).
+- Sin verificar por una persona: audio (incluidas las 28 voces), mando, dificultad y sensación del manejo.

@@ -10,12 +10,13 @@ import { PathDriver, type Obstacle } from '@/ai/PathDriver';
 import type { CarDecals } from '@/rendering/effects/Effects';
 import { ROADS } from '@/world/types';
 import type { DriveSpec } from '@/vehicles/config/specs';
+import { PLAIN_FEEL, PLAIN_VOICE } from '@/vehicles/config/character';
 
 export type UnitState = 'PATROL' | 'CHASE' | 'INTERCEPT' | 'BLOCK' | 'SEARCH' | 'DISABLED';
 interface Unit { id: number; body: VehicleBody; driver: PathDriver | null; state: UnitState; role: number; health: number; repath: number; see: boolean; far: number; pos: THREE.Vector3; quat: THREE.Quaternion; stuck: number; rev: number; hitCool: number }
 /** Configuración por nivel: unidades, potencia relativa, bloqueos y segundos de evasión. */
 export const LEVELS = [{ units: 0, power: 0, block: 0, evade: 8, bounty: 0 }, { units: 2, power: 0.62, block: 0, evade: 9, bounty: 0 }, { units: 3, power: 0.74, block: 0, evade: 12, bounty: 2500 }, { units: 4, power: 0.86, block: 26, evade: 15, bounty: 7000 }, { units: 5, power: 0.96, block: 20, evade: 19, bounty: 15000 }, { units: 7, power: 1.08, block: 15, evade: 24, bounty: 30000 }] as const;
-const spec = (k: number): DriveSpec => ({ mass: 1750, power: 720 * 745.7 * k, idle: 850, maxRpm: 7000, gears: [22, 36, 52, 70, 92, 104], topSpeed: 82 + 20 * k, grip: 1.45 + 0.1 * k, downforce: 1.8, brake: 1.4, frontDrive: 0.4, steer: 0.6, spring: 1.1, damping: 1.1, travel: 0.15, comHeight: 0.42, nitro: 0, shiftTime: 0.12, torquePeak: 0.6, audio: { cylinders: 8, idleRpm: 850, maxRpm: 7000, turbo: 0.3, brightness: 0.6, pitch: 0.9 } });
+const spec = (k: number): DriveSpec => ({ ...PLAIN_FEEL, mass: 1750, power: 720 * 745.7 * k, idle: 850, maxRpm: 7000, gears: [22, 36, 52, 70, 92, 104], topSpeed: 82 + 20 * k, grip: 1.45 + 0.1 * k, downforce: 1.8, brake: 1.4, frontDrive: 0.4, steer: 0.6, spring: 1.1, damping: 1.1, travel: 0.15, comHeight: 0.42, nitro: 0, shiftTime: 0.12, torquePeak: 0.6, audio: { ...PLAIN_VOICE, idleRpm: 850, maxRpm: 7000, turbo: 0.3, pitch: 0.9 } });
 export const levelFor = (bounty: number, min: number): number => { let l = min; for (let i = 1; i <= 5; i++) if (bounty >= LEVELS[i]!.bounty) l = Math.max(l, i); return Math.min(5, l); };
 
 /** Persecuciones de cinco niveles: rutas por el grafo, intercepción con anticipación, bloqueos, búsqueda y captura. */

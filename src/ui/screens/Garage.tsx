@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { GameApi, Profile, UpgradeId, VehicleBuild, VehicleInfo } from '@/shared/contracts';
+import type { CarSetup, GameApi, Profile, UpgradeId, VehicleBuild, VehicleInfo } from '@/shared/contracts';
 import { Btn, H_BACK, H_MOVE, H_OK, H_TABS, Hints, Lock, Slider, Stepper, Swatches, Tabs, Wallet, cx } from '../components';
 import { fmtCredits, fmtInt, hexToHsl, hslToHex, type Hsl } from '../format';
 import { CALIPERS, DEFAULT_BUILD, FINISH, PAINTS, RIMS, STAGE, UPGRADE, UPGRADE_IDS } from '../labels';
@@ -7,7 +7,7 @@ import { snd, useBack } from '../nav';
 import { garageEntry, type GarageTab } from '../route';
 import { game, useUi } from '../store';
 
-const TABS: { id: GarageTab; label: string }[] = [{ id: 'ficha', label: 'Ficha' }, { id: 'comparar', label: 'Comparar' }, { id: 'apariencia', label: 'Apariencia' }, { id: 'taller', label: 'Taller' }];
+const TABS: { id: GarageTab; label: string }[] = [{ id: 'ficha', label: 'Ficha' }, { id: 'comparar', label: 'Comparar' }, { id: 'apariencia', label: 'Apariencia' }, { id: 'ajustes', label: 'Ajustes' }, { id: 'taller', label: 'Taller' }];
 type Focus = Parameters<GameApi['garageFocus']>[0];
 const FOCUS: { id: Focus; label: string }[] = [{ id: 'orbit', label: 'Órbita' }, { id: 'front', label: 'Frente' }, { id: 'rear', label: 'Trasera' }, { id: 'wheel', label: 'Rueda' }, { id: 'interior', label: 'Interior' }, { id: 'cinematic', label: 'Cine' }];
 
@@ -56,6 +56,7 @@ export function Garage() {
           {tab === 'ficha' && <Sheet v={car} />}
           {tab === 'comparar' && <Compare v={car} all={vehicles} current={profile.vehicle} />}
           {tab === 'apariencia' && (owned ? <Look id={car.id} build={profile.builds[car.id] ?? DEFAULT_BUILD} /> : <NotOwned what="personalizarlo" />)}
+          {tab === 'ajustes' && (owned ? <Setup id={car.id} build={profile.builds[car.id] ?? DEFAULT_BUILD} /> : <NotOwned what="ajustarlo" />)}
           {tab === 'taller' && (owned ? <Workshop key={car.id} id={car.id} build={profile.builds[car.id] ?? DEFAULT_BUILD} credits={profile.credits} /> : <NotOwned what="mejorarlo" />)}
         </div>
         {!owned && <Buy key={car.id} v={car} p={profile} />}
@@ -74,7 +75,7 @@ function CarRow({ v, p, active, auto }: { v: VehicleInfo; p: Profile; active: bo
   );
 }
 
-const RATINGS: { id: keyof VehicleInfo['ratings']; t: string }[] = [{ id: 'speed', t: 'Velocidad' }, { id: 'acceleration', t: 'Aceleración' }, { id: 'handling', t: 'Manejo' }, { id: 'braking', t: 'Frenado' }];
+const RATINGS: { id: keyof VehicleInfo['ratings']; t: string }[] = [{ id: 'speed', t: 'Velocidad' }, { id: 'acceleration', t: 'Aceleración' }, { id: 'handling', t: 'Manejo' }, { id: 'braking', t: 'Frenado' }, { id: 'drift', t: 'Derrape' }];
 function Sheet({ v }: { v: VehicleInfo }) {
   const imperial = useUi((s) => s.settings?.gameplay.units === 'mph');
   const n = (x: number | null, u: string) => (x === null ? <dd className="unv">sin verificar</dd> : <dd>{fmtInt(x)} <small>{u}</small></dd>);
@@ -82,6 +83,7 @@ function Sheet({ v }: { v: VehicleInfo }) {
   return (
     <>
       <p className="blurb">{v.blurb}</p>
+      <dl className="trait"><div><dt>Motor</dt><dd>{v.engine}</dd></div><div><dt>Carácter</dt><dd>{v.trait}</dd></div></dl>
       <div className="plate"><i /><i /><i /><i />
         <dl>
           <div><dt>Potencia</dt>{n(v.specs.powerHp, 'hp')}</div>
@@ -144,6 +146,24 @@ function Look({ id, build }: { id: string; build: VehicleBuild }) {
       <Swatches label="Rines" value={build.rims} items={RIMS} onChange={(rims) => set({ rims })} />
       <Swatches label="Pinzas de freno" value={build.calipers} items={CALIPERS} onChange={(calipers) => set({ calipers })} />
       <Slider label="Altura" value={build.rideHeight} min={-1} max={1} step={0.1} format={(v) => (v === 0 ? 'De serie' : `${v > 0 ? '+' : '−'}${Math.round(Math.abs(v) * 100)} %`)} onChange={(rideHeight) => set({ rideHeight })} />
+    </>
+  );
+}
+
+const SETUP: { id: keyof CarSetup; t: string; lo: string; hi: string; hint: string }[] = [
+  { id: 'steering', t: 'Dirección', lo: 'Suave', hi: 'Rápida', hint: 'Rápida gira antes; suave es más estable a fondo' },
+  { id: 'brakes', t: 'Freno', lo: 'Atrás', hi: 'Adelante', hint: 'Reparto: atrás gira más al frenar, pero necesita más metros' },
+  { id: 'drift', t: 'Derrape', lo: 'Corto', hi: 'Amplio', hint: 'Amplio abre más el ángulo y pierde más velocidad' },
+  { id: 'suspension', t: 'Suspensión', lo: 'Blanda', hi: 'Firme', hint: 'Los extremos restan un poco de agarre' },
+  { id: 'gearing', t: 'Marchas', lo: 'Cortas', hi: 'Largas', hint: 'Cortas empujan más a media velocidad; largas corren más' },
+];
+function Setup({ id, build }: { id: string; build: VehicleBuild }) {
+  const s = build.setup, set = (patch: Partial<CarSetup>): void => game().setBuild(id, { setup: { ...s, ...patch } }), stock = SETUP.every((q) => s[q.id] === 0);
+  return (
+    <>
+      <p className="fine">Se guardan solo para este auto. En salas con rendimiento igualado no cuentan.</p>
+      {SETUP.map((q) => <div className="tune" key={q.id}><Slider label={q.t} value={s[q.id]} min={-1} max={1} step={0.1} format={(v) => (v === 0 ? 'De fábrica' : `${v > 0 ? q.hi : q.lo} ${Math.round(Math.abs(v) * 100)} %`)} onChange={(v) => set({ [q.id]: v })} /><p className="fine">{q.hint}.</p></div>)}
+      <Btn locked={stock} onClick={() => set({ steering: 0, brakes: 0, drift: 0, suspension: 0, gearing: 0 })}>Volver a los de fábrica</Btn>
     </>
   );
 }

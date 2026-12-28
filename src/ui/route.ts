@@ -13,5 +13,5 @@ export function openSub(screen: Sub): void {
 export function closeSub(): void { useUi.setState({ screen: origin }); }
 export const openedFromPause = (): boolean => origin === 'paused';
 
-export type GarageTab = 'ficha' | 'comparar' | 'apariencia' | 'taller';
+export type GarageTab = 'ficha' | 'comparar' | 'apariencia' | 'ajustes' | 'taller';
 export const garageEntry: { tab: GarageTab } = { tab: 'ficha' };

@@ -164,9 +164,9 @@ export class ApexAudioEngine implements IAudioEngine {
     // Eventos derivados de la telemetría; comparten enfriamiento con play().
     if (frame.active) {
       const gear = finite(t.gear), turbo = clamp(frame.playerProfile.turbo, 0, 1), boost = clamp(t.boost, 0, 1) * turbo;
-      if (gear !== this.gear && gear !== 0) this.fire('shift', 'engine', 0.55 + 0.35 * clamp(t.throttle, 0, 1), 0, gear > this.gear ? 1.04 : 0.94);
+      if (gear !== this.gear && gear !== 0) this.fire('shift', 'engine', 0.55 + 0.35 * clamp(t.throttle, 0, 1), 0, (gear > this.gear ? 1.04 : 0.94) / Math.sqrt(clamp(frame.playerProfile.pipe, 0.5, 2, 1)));
       this.boostPeak = Math.max(boost, this.boostPeak - step * 1.5);
-      if (this.boostPeak > 0.35 && t.throttle < 0.2) { this.fire('blowoff', 'engine', 0.35 + 0.5 * this.boostPeak, 0, 1.12 - 0.2 * this.boostPeak); this.boostPeak = 0; }
+      if (this.boostPeak > 0.35 && t.throttle < 0.2) { this.fire('blowoff', 'engine', 0.35 + 0.5 * this.boostPeak, 0, (1.12 - 0.2 * this.boostPeak) * (0.6 + 0.4 * clamp(frame.playerProfile.spool, 0.4, 2, 1))); this.boostPeak = 0; }
       if (t.nitroActive !== this.nitro) { if (t.nitroActive) this.fire('nitroStart', 'effects', 0.8, 0, 1); else this.fire('nitroEnd', 'effects', 0.8, 0, 1); }
     }
     this.syncEvents(t.gear, t.nitroActive);

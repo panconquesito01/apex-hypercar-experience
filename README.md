@@ -17,6 +17,10 @@ Requisitos: Node.js 20+, Chrome o Edge con WebGL2.
 | Dirección | A / D o flechas | Stick izquierdo |
 | Freno de mano · nitro | Espacio · Mayús | A · X |
 
+**Derrapar:** gira y toca el freno de mano; sigue girando con el acelerador a fondo para sostenerlo y gira al lado contrario para salir.
+
+**Ajustar un auto:** Garaje → Ajustes. Cada auto guarda los suyos.
+
 **Tarjeta gráfica:** Configuración → Gráficos muestra solo las gráficas que tiene el equipo y permite cambiar entre la dedicada y la integrada. Chrome fija la GPU al arrancar, así que el juego se cierra y se reabre con la elegida. Desde una pestaña normal se abre la ventana de APEX, que guarda su propia partida.
 
 El resto (cámara, mapa, luces, reinicio, cambios, bocina) se ve y se reasigna en Configuración → Controles. F3 abre el diagnóstico.

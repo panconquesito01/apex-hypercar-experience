@@ -124,6 +124,20 @@
    "acceptance": "Carrera entre dos equipos físicos y con más de dos jugadores",
    "evidence": "tests/e2e/online.spec.ts, tests/unit/net.test.ts (dos navegadores en un equipo)",
    "next": "Probar con otro equipo de la red usando -Multijugador"
+  },
+  {
+   "id": "T-09",
+   "name": "Carácter y voz por auto",
+   "description": "Manejo, sonido y ajustes propios en los 28 autos",
+   "priority": "P1",
+   "state": "PARTIAL",
+   "dependencies": [],
+   "updated": "2026-12-28T16:00:00.000Z",
+   "agent": "02-vehicle-physics-engineer",
+   "files": "src/vehicles/config/character.ts, public/assets/audio/engine-worklet.js",
+   "acceptance": "Distintos entre sí por medición y aprobados por una persona al conducir y escuchar",
+   "evidence": "tests/unit/character.test.ts, tests/e2e/handling.spec.ts, tests/e2e/setup.spec.ts",
+   "next": "Que una persona los conduzca y escuche"
   }
  ]
 }

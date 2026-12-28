@@ -38,7 +38,7 @@ function mergeConfig(c, p) {
 }
 /** El identificador del auto se vuelve a comprobar en cada cliente contra su propio catálogo. */
 function cleanBuild(v) {
-	const b = v && typeof v === "object" ? v : {}, u = b.upgrades && typeof b.upgrades === "object" ? b.upgrades : {};
+	const b = v && typeof v === "object" ? v : {}, u = b.upgrades && typeof b.upgrades === "object" ? b.upgrades : {}, t = b.setup && typeof b.setup === "object" ? b.setup : {};
 	const hex = (x, d) => typeof x === "string" && /^#[0-9a-f]{6}$/i.test(x) ? x : d, num = (x, a, z, d) => typeof x === "number" && Number.isFinite(x) ? Math.min(z, Math.max(a, x)) : d, lv = (x) => Math.floor(num(x, 0, 3, 0));
 	return {
 		paint: hex(b.paint, "#8d9196"),
@@ -59,6 +59,13 @@ function cleanBuild(v) {
 			brakes: lv(u.brakes),
 			suspension: lv(u.suspension),
 			nitro: lv(u.nitro)
+		},
+		setup: {
+			steering: num(t.steering, -1, 1, 0),
+			brakes: num(t.brakes, -1, 1, 0),
+			drift: num(t.drift, -1, 1, 0),
+			suspension: num(t.suspension, -1, 1, 0),
+			gearing: num(t.gearing, -1, 1, 0)
 		}
 	};
 }

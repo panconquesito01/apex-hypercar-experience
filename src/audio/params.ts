@@ -58,14 +58,20 @@ export class NodeBag {
 }
 
 /** Onda de un ciclo de motor completo: armónicos fuertes en el orden de encendido y su mitad (bancada). */
-export function createEngineWave(ctx: BaseAudioContext, cylinders: number): PeriodicWave {
+export function createEngineWave(ctx: BaseAudioContext, cylinders: number, layout = 0): PeriodicWave {
   const size = 65, real = new Float32Array(size), imag = new Float32Array(size);
   for (let h = 1; h < size; h++) {
-    const order = h % cylinders === 0 ? 1 : h % (cylinders / 2) === 0 ? 0.4 : h % 2 === 0 ? 0.1 : 0.05;
+    const order = h % cylinders === 0 ? 1 : layout !== 2 && h % (cylinders / 2) === 0 ? 0.4 : h % 2 === 0 ? (layout === 1 ? 0.24 : 0.1) : layout === 1 ? 0.13 : 0.05;
     const a = (order * Math.exp(-h / (cylinders * 2.6))) / Math.sqrt(1 + h / cylinders), ph = (h * h * 0.61) % (Math.PI * 2);
     real[h] = a * Math.cos(ph); imag[h] = a * Math.sin(ph);
   }
   return ctx.createPeriodicWave(real, imag);
+}
+
+const waves = new WeakMap<BaseAudioContext, Map<string, PeriodicWave>>();
+/** La misma onda se comparte entre todos los autos con igual motor. */
+export function engineWave(ctx: BaseAudioContext, cylinders: number, layout: number): PeriodicWave {
+  let m = waves.get(ctx); if (!m) waves.set(ctx, (m = new Map())); const key = `${cylinders}:${layout}`; let w = m.get(key); if (!w) m.set(key, (w = createEngineWave(ctx, cylinders, layout))); return w;
 }
 
 export function toBuffer(ctx: BaseAudioContext, sampleRate: number, ...channels: Float32Array<ArrayBuffer>[]): AudioBuffer {

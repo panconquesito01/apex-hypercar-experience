@@ -81,8 +81,10 @@ export type UpgradeId = 'engine' | 'transmission' | 'tires' | 'brakes' | 'suspen
 export interface VehicleBuild {
   paint: string; finish: 'gloss' | 'metallic' | 'matte' | 'satin'; clearcoat: number; // #rrggbb
   rims: string; calipers: string; rideHeight: number; // -1..1
-  upgrades: Record<UpgradeId, 0 | 1 | 2 | 3>;
+  upgrades: Record<UpgradeId, 0 | 1 | 2 | 3>; setup: CarSetup;
 }
+/** Ajustes de manejo de cada auto, -1..1; 0 = de fábrica. */
+export interface CarSetup { steering: number; brakes: number; drift: number; suspension: number; gearing: number }
 export interface Profile {
   version: number; vehicle: string; owned: string[]; builds: Record<string, VehicleBuild>;
   credits: number; reputation: number; completed: Record<string, { best: number; medal: 0 | 1 | 2 | 3; wins: number }>;
@@ -95,7 +97,8 @@ export interface VehicleInfo {
   /** Cifras publicadas; null = sin verificar. */
   specs: { powerHp: number | null; torqueNm: number | null; massKg: number | null; topSpeedKmh: number | null; gears: number };
   /** 0..1 para barras comparativas, derivadas de la configuración arcade. */
-  ratings: { speed: number; acceleration: number; handling: number; braking: number };
+  ratings: { speed: number; acceleration: number; handling: number; braking: number; drift: number };
+  trait: string; engine: string;
   blurb: string; author: string; license: string; sourceUrl: string;
 }
 export interface RivalInfo { id: string; rank: number; name: string; alias: string; bio: string; specialty: RaceKind; vehicle: string; paint: string; skill: number; aggression: number; requiredReputation: number }
@@ -148,8 +151,8 @@ export interface AudioFrame {
   sources: AudioSource3D[]; rain: number; tunnel: number; wind: number; // 0..1
   /** 0..1 intensidad de persecución, para la música. */ pursuit: number; racing: boolean;
 }
-export interface AudioSource3D { id: number; kind: 'police' | 'rival' | 'traffic'; x: number; y: number; z: number; vx: number; vy: number; vz: number; rpmRatio: number; siren: boolean }
-export interface EngineAudioProfile { cylinders: number; idleRpm: number; maxRpm: number; turbo: number; brightness: number; pitch: number }
+export interface AudioSource3D { id: number; kind: 'police' | 'rival' | 'traffic'; x: number; y: number; z: number; vx: number; vy: number; vz: number; rpmRatio: number; siren: boolean; /** Motor propio; sin él suena el genérico de su clase. */ voice?: EngineAudioProfile }
+export interface EngineAudioProfile { cylinders: number; idleRpm: number; maxRpm: number; turbo: number; brightness: number; pitch: number; layout: 0 | 1 | 2; spool: number; pipe: number; growl: number; rasp: number; pops: number; whine: number; whineRatio: number }
 export type OneShot = 'impact' | 'scrape' | 'shift' | 'blowoff' | 'nitroStart' | 'checkpoint' | 'win' | 'lose' | 'busted' | 'thunder' | 'hover' | 'select' | 'back' | 'error' | 'purchase' | 'countdown' | 'go' | 'horn';
 export interface IAudioEngine {
   /** Llamar tras un gesto del usuario; idempotente. */

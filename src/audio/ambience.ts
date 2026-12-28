@@ -88,7 +88,7 @@ export class Ambience {
     this.brake.set(clamp(t.brake, 0, 1) * clamp(v / 45, 0, 1) * ground * 0.07); this.brakeHz.set(1700 + 22 * v);
 
     const turbo = clamp(f.playerProfile.turbo, 0, 1), boost = clamp(t.boost, 0, 1.2) * turbo;
-    const wh = 2000 + 4300 * clamp(t.boost, 0, 1.2);
+    const wh = (2000 + 4300 * clamp(t.boost, 0, 1.2)) * clamp(f.playerProfile.spool, 0.4, 2, 1);
     this.whistle.set(boost * boost * 0.03); this.whistleHz.set(wh);
     this.spool.set(boost * 0.16); this.spoolHz.set(wh * 0.93);
     this.nitro.set(t.nitroActive ? 0.34 : 0); this.nitroHz.set(t.nitroActive ? 3300 : 1500);

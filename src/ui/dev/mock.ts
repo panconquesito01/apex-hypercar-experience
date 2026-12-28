@@ -5,7 +5,7 @@ import { hudFrame, toast, useUi } from '../store';
 
 const car = (id: string, name: string, year: number, price: number, rep: number, hp: number | null, r: [number, number, number, number]): VehicleInfo => ({
   id, name, brand: name.split(' ')[0]!, year, price, requiredReputation: rep, drivetrain: id === 'gemera' ? 'AWD' : 'RWD', specs: { powerHp: hp, torqueNm: hp ? Math.round(hp * 0.95) : null, massKg: id === 'ccx' ? null : 1420, topSpeedKmh: id === 'cc850' ? null : 400, gears: 7 },
-  ratings: { speed: r[0], acceleration: r[1], handling: r[2], braking: r[3] }, blurb: 'Texto de muestra: carrocería baja, reacción inmediata y un final de recta que exige respeto.', author: 'Autor de prueba', license: 'CC-BY-4.0', sourceUrl: id === 'one-1' ? '' : 'https://example.com/modelo',
+  ratings: { speed: r[0], acceleration: r[1], handling: r[2], braking: r[3], drift: 0.6 }, trait: 'Carácter de muestra', engine: 'Motor de muestra', blurb: 'Texto de muestra: carrocería baja, reacción inmediata y un final de recta que exige respeto.', author: 'Autor de prueba', license: 'CC-BY-4.0', sourceUrl: id === 'one-1' ? '' : 'https://example.com/modelo',
 });
 export const vehicles: VehicleInfo[] = [
   car('ccx', 'Koenigsegg CCX', 2006, 0, 0, 806, [0.7, 0.66, 0.6, 0.62]), car('agera-rs', 'Koenigsegg Agera RS', 2015, 185000, 400, 1160, [0.84, 0.8, 0.78, 0.76]), car('one-1', 'Koenigsegg One:1', 2014, 240000, 900, 1341, [0.86, 0.86, 0.84, 0.82]),
