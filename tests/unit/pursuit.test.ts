@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { Rng } from '@/shared/random';
 import { PhysicsWorld, initPhysics } from '@/physics/PhysicsWorld';
 import { VehicleBody } from '@/physics/VehicleBody';
 import { DRIVE, STARTER, tuned, defaultBuild } from '@/vehicles/config/specs';
@@ -20,6 +21,8 @@ import { DT, car, loadNet, manifests } from './helpers';
 const net = loadNet(), graph = new RoadGraph(net), never = (): boolean => false;
 const report = (o: Partial<PursuitReport> = {}): PursuitReport => ({ duration: 0, level: 1, bounty: 0, cost: 0, taken: 0, paint: 0, blocks: 0, spikes: 0, breakers: 0, infractions: 0, ...o });
 beforeAll(() => initPhysics());
+/** Azar repetible: SEED=n prueba otra partida. */
+beforeEach(() => { const r = new Rng(Number(process.env.SEED ?? 7)); vi.spyOn(Math, 'random').mockImplementation(() => r.next()); });
 /** Jugador en una avenida con policía real sobre el mapa real, sin tráfico. */
 function scene(): { p: VehicleBody; pol: PoliceSystem; w: PhysicsWorld; news: string[]; run(s: number, each?: (t: number) => boolean | void): void } {
   const w = new PhysicsWorld(DT), traffic = new TrafficSystem(net, graph, w, new THREE.MeshBasicMaterial()); traffic.enabled = false; const pol = new PoliceSystem(net, graph, w, traffic), p = new VehicleBody(w, net, shapeOf(manifests().find((m) => m.id === 'ccx')!), DRIVE.get('ccx')!), news: string[] = []; pol.onNews = (t) => news.push(t);

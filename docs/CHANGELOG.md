@@ -1,6 +1,7 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- El HUD se adapta al tamaño y la forma de la ventana, desde 480×800 hasta 2560×1080, sin encimarse ni salirse. En ventanas verticales se reacomoda.
 - Frenos más fuertes: de 200 km/h a cero en 50–77 m según el auto (antes 88 m en el CCX), con humo, marcas y chillido.
 - Persecuciones nuevas: refuerzos con cuenta regresiva, embestidores, helicóptero, escondites, estructuras derribables, faltas y costo. Se pueden provocar desde la pausa.
 - Pulso (tecla X, LB): cámara lenta con más peso y agarre.
