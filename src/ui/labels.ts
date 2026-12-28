@@ -27,7 +27,7 @@ export const ACTION_GROUPS: { title: string; ids: ActionId[] }[] = [
   { title: 'Conducción', ids: ['throttle', 'brake', 'left', 'right', 'handbrake', 'nitro', 'pulse', 'shiftUp', 'shiftDown'] },
   { title: 'Vista y sistema', ids: ['camera', 'lookBack', 'lights', 'horn', 'interact', 'reset', 'map', 'pause', 'diagnostics'] },
 ];
-export const DEFAULT_BUILD: VehicleBuild = { paint: '#8d9196', finish: 'metallic', clearcoat: 1, rims: '#2a2c2e', calipers: '#ffb224', rideHeight: 0, upgrades: { engine: 0, transmission: 0, tires: 0, brakes: 0, suspension: 0, nitro: 0 }, setup: { steering: 0, brakes: 0, drift: 0, suspension: 0, gearing: 0, aero: 0, nitro: 0, turbo: 0 } };
+export const DEFAULT_BUILD: VehicleBuild = { paint: '#8d9196', finish: 'metallic', clearcoat: 1, rims: '#2a2c2e', calipers: '#ffb224', rideHeight: 0, upgrades: { engine: 0, transmission: 0, tires: 0, brakes: 0, suspension: 0, nitro: 0 }, setup: { steering: 0, brakes: 0, drift: 0, suspension: 0, gearing: 0, aero: 0, nitro: 0, turbo: 0 }, handling: 'grip' };
 
 export const PAINTS: { hex: string; name: string }[] = [
   { hex: '#f1efe8', name: 'Blanco cal' }, { hex: '#8d9196', name: 'Gris grúa' }, { hex: '#34383b', name: 'Grafito' }, { hex: '#0b0c0d', name: 'Negro asfalto' },

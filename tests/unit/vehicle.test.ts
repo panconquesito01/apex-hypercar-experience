@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Surface } from '@/world/roads/RoadNetwork';
-import { VEHICLES } from '@/vehicles/config/specs';
+import { DRIVE, VEHICLES, defaultBuild, tuned } from '@/vehicles/config/specs';
 import { car, flat } from './helpers';
 describe('física del vehículo', () => {
   it.each(VEHICLES.map((v) => v.id))('%s reposa, acelera, frena y queda derecho', async (id) => {
@@ -21,4 +21,15 @@ describe('física del vehículo', () => {
   it('el nitro empuja y se agota', async () => { const go = async (n: boolean): Promise<[number, number]> => { const { v, run } = await car('ccx'); v.teleport(0, 0, 0, 0, 30); v.nitro = 1; v.input.throttle = 1; v.input.nitro = n; run(2.5); return [v.speed, v.nitro]; }; const a = await go(false), b = await go(true); expect(b[0]).toBeGreaterThan(a[0] + 2); expect(b[1]).toBeLessThan(0.8); });
   it('en manual, cada marcha tiene su tope aun con nitro', async () => { const { v, run } = await car('ccx'); v.assists = { ...v.assists, auto: false }; v.input.throttle = 1; v.input.nitro = true; run(12); expect(v.gear).toBe(1); expect(v.speed).toBeGreaterThan(v.spec.gears[0]! * 0.9); expect(v.speed).toBeLessThan(v.spec.gears[0]! * 1.06); });
   it('es determinista', async () => { const go = async (): Promise<number[]> => { const { v, run } = await car('one-1'); v.input.throttle = 1; run(2); v.input.steer = 0.7; run(1); return [v.pos.x, v.pos.z, v.speed]; }; expect(await go()).toEqual(await go()); });
+});
+describe('preparación de drift', () => {
+  const ids = VEHICLES.map((v) => v.id), prep = async (id: string, speed: number) => { const c = await car(id); c.v.spec = tuned(DRIVE.get(id)!, { ...defaultBuild(id), handling: 'drift' }); c.v.teleport(0, 0, 0, 0, speed); return c; };
+  it.each(ids)('%s: aguanta más ángulo, a cualquier velocidad y sin trompos', async (id) => {
+    for (const kmh of [60, 120, 210]) { const { v, run, w } = await prep(id, kmh / 3.6); Object.assign(v.input, { throttle: 1, steer: 1, handbrake: true }); run(0.4); v.input.handbrake = false; let on = true, m = 0; run(2, () => { on &&= v.drifting; m = Math.max(m, Math.abs(v.driftAngle)); }); expect(on, `${kmh} km/h`).toBe(true); expect(m).toBeLessThan(1.15); expect(Math.abs(v.driftAngle)).toBeGreaterThan(0.45); w.dispose(); }
+  });
+  it.each(ids)('%s: entra sin freno de mano, enlaza de lado a lado y se endereza', async (id) => {
+    const { v, run, w } = await prep(id, 24); Object.assign(v.input, { throttle: 1, steer: 1 }); run(1.2); expect(v.drifting).toBe(true); expect(v.driftAngle).toBeLessThan(-0.4); v.input.steer = -1; let on = true; run(1.4, () => { on &&= v.drifting; }); expect(on, 'se corta al cambiar de lado').toBe(true); expect(v.driftAngle).toBeGreaterThan(0.4); Object.assign(v.input, { steer: 0, throttle: 0.3 }); run(2); expect(v.drifting).toBe(false); expect(Math.abs(v.driftAngle)).toBeLessThan(0.1); w.dispose();
+  });
+  it('con agarre no se va de cola solo por acelerar en curva, y la preparación de drift cuesta agarre y punta', async () => { for (const id of ['ccx', 'bmw-m4-csl', 'bugatti-chiron']) { const { v, run } = await car(id); v.teleport(0, 0, 0, 0, 24); Object.assign(v.input, { throttle: 1, steer: 1 }); run(1.5); expect(v.drifting).toBe(false); const g = DRIVE.get(id)!, d = tuned(g, { ...defaultBuild(id), handling: 'drift' }); expect(d.grip).toBeLessThan(g.grip); expect(d.topSpeed).toBeLessThan(g.topSpeed); expect(d.frontDrive).toBe(0); } });
+  it('el freno de mano en recta detiene el auto', async () => { const { v, run } = await car('ccx'); v.teleport(0, 0, 0, 0, 30.5); v.input.handbrake = true; run(8, () => v.speed < 0.6); expect(v.pos.z).toBeLessThan(60); expect(Math.abs(v.pos.x)).toBeLessThan(0.5); });
 });

@@ -1,13 +1,14 @@
-// Puntaje de un piloto automático que derrapa en las curvas de los eventos de derrape. Uso: npx tsx tests/drift-events.mts
+// Puntaje de un piloto automático que derrapa en las curvas de los eventos de derrape. Uso: [DRIFT=1] npx tsx tests/drift-events.mts
 import { EVENTS } from '../src/gameplay/races/data';
 import { PathDriver } from '../src/ai/PathDriver';
 import { RoadGraph, advance } from '../src/world/roads/RoadGraph';
 import { buildCourse } from '../src/gameplay/races/course';
 import { angleDelta, clamp } from '../src/shared/random';
+import { defaultBuild, tuned } from '../src/vehicles/config/specs';
 import { car, loadNet, DT } from './unit/helpers';
 const net = loadNet(), graph = new RoadGraph(net);
 for (const e of EVENTS.filter((q) => q.kind === 'drift')) for (const id of ['ccx', 'bmw-m3-e30', 'jesko-attack']) for (const pace of [0.7, 0.85, 1]) {
-  const p = buildCourse(graph, e), { v, run } = await car(id, net); v.teleport(p.x[2]!, p.y[2]!, p.z[2]!, Math.atan2(p.tx[2]!, p.tz[2]!)); const d = new PathDriver(v, p, 1); d.skill = 0.7; d.pace = pace; d.index = advance(p, v.pos.x, v.pos.z, 2); let score = 0, combo = 0, hb = 0, dir = 0, on = 0, gone = 0, resets = 0, next = 3;
+  const p = buildCourse(graph, e), { v, run } = await car(id, net); if (process.env.DRIFT) v.spec = tuned(v.spec, { ...defaultBuild(id), handling: 'drift' }); v.teleport(p.x[2]!, p.y[2]!, p.z[2]!, Math.atan2(p.tx[2]!, p.tz[2]!)); const d = new PathDriver(v, p, 1); d.skill = 0.7; d.pace = pace; d.index = advance(p, v.pos.x, v.pos.z, 2); let score = 0, combo = 0, hb = 0, dir = 0, on = 0, gone = 0, resets = 0, next = 3;
   const T = run(110, (q) => {
     d.update(DT, [], q); const i = Math.floor(d.index), j = Math.min(p.n - 1, i + Math.ceil((6 + v.speed * 0.45) / p.step)), hd = Math.atan2(p.tx[j]!, p.tz[j]!), turn = angleDelta(Math.atan2(p.tx[i]!, p.tz[i]!), hd), course = Math.atan2(v.vel.x, v.vel.z), la = Math.min(p.n - 1, i + Math.ceil((5 + v.speed * 0.5) / p.step)), err = angleDelta(course, Math.atan2(p.x[la]! - v.pos.x, p.z[la]! - v.pos.z));
     if (!v.drifting && hb <= 0 && v.speed > 13) { if (Math.abs(turn) > 0.2 && Math.abs(err) > 0.06 && q > next) { hb = 0.25; dir = Math.sign(turn); } }

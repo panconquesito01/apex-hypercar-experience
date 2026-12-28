@@ -168,11 +168,14 @@ const SETUP: { id: keyof CarSetup; t: string; lo: string; hi: string; hint: stri
   { id: 'nitro', t: 'Nitro', lo: 'Largo', hi: 'Fuerte', hint: 'Fuerte empuja más y se acaba antes' },
   { id: 'turbo', t: 'Turbo', lo: 'Abajo', hi: 'Arriba', hint: 'Abajo sale mejor de las curvas; arriba rinde más cerca de la zona roja' },
 ];
+const HANDLING: { v: VehicleBuild['handling']; t: string }[] = [{ v: 'grip', t: 'Agarre' }, { v: 'drift', t: 'Drift' }];
 function Setup({ id, build }: { id: string; build: VehicleBuild }) {
   const s = build.setup, set = (patch: Partial<CarSetup>): void => game().setBuild(id, { setup: { ...s, ...patch } }), stock = SETUP.every((q) => s[q.id] === 0);
   return (
     <>
-      <p className="fine">Se guardan solo para este auto. En salas con rendimiento igualado no cuentan.</p>
+      <Stepper label="Preparación" value={build.handling} options={HANDLING} onChange={(handling) => game().setBuild(id, { handling })} />
+      <p className="fine">{build.handling === 'drift' ? 'Drift: tracción atrás y más giro de ruedas. La cola se va con gas a fondo y volante, o tocando el freno al entrar; cambia de lado sin soltar el gas para enlazar. Agarra menos y corre 6 % menos.' : 'Agarre: para correr. Se derrapa con el freno de mano y el auto se endereza solo al soltar el volante.'}</p>
+      <p className="fine">Se guardan solo para este auto. En salas con rendimiento igualado solo cuenta la preparación.</p>
       {SETUP.map((q) => <div className="tune" key={q.id}><Slider label={q.t} value={s[q.id]} min={-1} max={1} step={0.1} format={(v) => (v === 0 ? 'De fábrica' : `${v > 0 ? q.hi : q.lo} ${Math.round(Math.abs(v) * 100)} %`)} onChange={(v) => set({ [q.id]: v })} /><p className="fine">{q.hint}.</p></div>)}
       <Btn locked={stock} onClick={() => set({ steering: 0, brakes: 0, drift: 0, suspension: 0, gearing: 0, aero: 0, nitro: 0, turbo: 0 })}>Volver a los de fábrica</Btn>
     </>

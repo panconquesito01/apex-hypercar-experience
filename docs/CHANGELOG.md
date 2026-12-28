@@ -1,6 +1,9 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- Preparación de drift para cualquier auto (Garaje › Ajustes): entra sin freno de mano, enlaza de lado a lado y aguanta más ángulo, a cambio de agarre y punta. También vale en línea.
+- Freno de mano más decidido: la cola se cruza en la mitad del tiempo y en recta el CCX para desde 110 km/h en 51 m (antes 73).
+- Un derrape que se pasa de ángulo se recoge solo en vez de terminar en trompo.
 - Mapa más grande: 93 km de calles (antes 65) y 60 % más de superficie. Dos zonas nuevas: Costa Vieja, un pueblo radial con plaza y Torre del Reloj, y Falcon Valley, con granjas, aeródromo, faro y dos pasos de montaña. Se llega por el Puente del Estuario, la Ruta 12 y la Ruta 9.
 - Seis eventos nuevos en esas zonas (30 en total).
 - Nitro nuevo: llama en la salida de escape real de cada auto, con anillos de choque, destello al abrirlo, luz sobre el piso y petardeo al soltar el gas o subir de marcha. También en rivales y en los autos de otros jugadores. La cámara y los bordes de la imagen acompañan; con movimiento reducido se atenúa.

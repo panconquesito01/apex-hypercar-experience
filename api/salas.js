@@ -69,7 +69,8 @@ function cleanBuild(v) {
 			aero: num(t.aero, -1, 1, 0),
 			nitro: num(t.nitro, -1, 1, 0),
 			turbo: num(t.turbo, -1, 1, 0)
-		}
+		},
+		handling: b.handling === "drift" ? "drift" : "grip"
 	};
 }
 // src/net/Hub.ts

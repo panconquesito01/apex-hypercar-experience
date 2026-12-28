@@ -10,3 +10,4 @@ Juego completo y jugable: 29 autos de cinco marcas, multijugador por salas (hast
 - Sin verificar por una persona: audio (incluidas las 29 voces), mando, dificultad y sensación del manejo.
 - Frenos más fuertes y mecánicas de persecución y liga nuevas (`docs/GAME_DESIGN.md`): cámara lenta, estructuras derribables, helicóptero, embestidores, refuerzos, escondites, incautación, requisitos, fichas, arrancones y peajes.
 - Patrullas y camionetas de policía con modelos propios y minimapa circular. Última validación: 392 pruebas unitarias, 45 de integración, 34 de navegador, 4 visuales (dos referencias renovadas por el HUD nuevo) y 2 de rendimiento.
+- Mapa ampliado (Costa Vieja y Falcon Valley), nitro y partículas nuevas, vías y casas apoyadas en el suelo, y preparación de drift por auto. Última validación: 473 pruebas unitarias, 51 de integración, 35 de navegador, 4 visuales y 2 de rendimiento (60 FPS, 1,87 M de triángulos).

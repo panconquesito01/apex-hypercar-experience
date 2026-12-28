@@ -7,6 +7,7 @@
 | P3 | Sin https (sala por red local) el navegador no guarda los autos: se descargan en cada visita | Límite del navegador |
 | P3 | Subir una loma de pasto a más de 200 km/h todavía termina en salto (sin volcar) | Aceptado |
 | P2 | Sensación de freno, dirección y peso ajustada con mediciones, sin comparar lado a lado con otro juego | NOT TESTED |
+| P2 | La preparación de drift da puntajes bastante más altos en los eventos de derrape (piloto automático); las metas no se reajustaron | NOT TESTED con jugadores |
 | P2 | Metas de derrape y dificultad ajustadas sin jugadores reales | NOT TESTED |
 | P2 | Mezcla de audio nunca escuchada; mando físico y lector de pantalla sin probar | NOT TESTED |
 | P3 | Hasta 520 draw calls momentáneos en una parrilla de seis autos | Aceptado |

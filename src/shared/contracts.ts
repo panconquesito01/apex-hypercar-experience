@@ -92,7 +92,7 @@ export type UpgradeId = 'engine' | 'transmission' | 'tires' | 'brakes' | 'suspen
 export interface VehicleBuild {
   paint: string; finish: 'gloss' | 'metallic' | 'matte' | 'satin'; clearcoat: number; // #rrggbb
   rims: string; calipers: string; rideHeight: number; // -1..1
-  upgrades: Record<UpgradeId, 0 | 1 | 2 | 3>; setup: CarSetup;
+  upgrades: Record<UpgradeId, 0 | 1 | 2 | 3>; setup: CarSetup; /** Preparación: agarre para correr o drift para ir de costado. */ handling: 'grip' | 'drift';
 }
 /** Ajustes de manejo de cada auto, -1..1; 0 = de fábrica. */
 export interface CarSetup { steering: number; brakes: number; drift: number; suspension: number; gearing: number; aero: number; nitro: number; turbo: number }

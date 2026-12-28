@@ -74,6 +74,7 @@ describe('ajustes del jugador', () => {
     const old = { ...defaultBuild('ccx') } as Partial<VehicleBuild>; delete old.setup;
     expect(sanitizeBuild('ccx', old).setup).toEqual(STOCK_SETUP); expect(netBuild(old).setup).toEqual(STOCK_SETUP);
     const bad = { ...old, setup: { steering: 9, brakes: 'x', drift: NaN, suspension: -4, gearing: 0.5 } };
+    expect(sanitizeBuild('ccx', old).handling).toBe('grip'); for (const h of ['drift', 'x']) for (const f of [sanitizeBuild('ccx', { ...old, handling: h }), netBuild({ ...old, handling: h })]) expect(f.handling).toBe(h === 'drift' ? 'drift' : 'grip');
     for (const f of [sanitizeBuild('ccx', bad), netBuild(bad)]) expect(f.setup).toEqual({ ...STOCK_SETUP, steering: 1, suspension: -1, gearing: 0.5 });
   });
 });
