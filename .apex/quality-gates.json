@@ -14,7 +14,7 @@
   {
    "name": "Menos de 2 M triángulos visibles",
    "state": "PASS",
-   "note": "máximo medido 1.6 M"
+   "note": "máximo medido 1.7 M"
   },
   {
    "name": "Memoria de GPU < 2.5 GB",
