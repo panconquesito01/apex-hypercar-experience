@@ -19,23 +19,47 @@ export interface VehicleManifest {
   cockpitCamera: [number, number, number];
   lights: { head: [number, number, number][]; tail: [number, number, number][] };
   components: Record<string, number>;
-  lods: { id: LodId; bytes: number; triangles: number; drawCalls: number; maxErrorMeters: number }[];
+  lods: { id: LodId; /** Huella del archivo: cambia cuando cambia el modelo. */ hash: string; bytes: number; triangles: number; drawCalls: number; maxErrorMeters: number }[];
 }
 
 export interface VehicleTemplate { id: string; lod: LodId; scene: THREE.Group; gpuBytes: number }
 interface Entry { promise: Promise<VehicleTemplate>; template: VehicleTemplate | null; refs: number; lastUsed: number }
 
+const STORE = 'apex-autos';
 /** Carga bajo demanda con conteo de referencias y expulsión LRU de plantillas GLB. */
 export class VehicleLibrary {
   readonly manifests = new Map<string, VehicleManifest>();
   private readonly loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  private readonly entries = new Map<string, Entry>();
+  private readonly entries = new Map<string, Entry>(); private readonly inflight = new Map<string, Promise<ArrayBuffer>>(); private box: Promise<Cache | null> | null = null;
   constructor(private readonly base: string, private readonly maxIdle = 6) {}
 
   async loadIndex(): Promise<void> {
     const res = await fetch(`${this.base}assets/vehicles/index.json`);
     if (!res.ok) throw new Error(`Faltan los vehículos optimizados (HTTP ${res.status}). Ejecuta: npm run assets:optimize`);
     for (const m of (await res.json()) as VehicleManifest[]) this.manifests.set(m.id, m);
+    void this.sweep();
+  }
+  private url(id: string, lod: LodId): string { return `${this.base}assets/vehicles/${id}/${lod}.glb?v=${this.manifest(id).lods.find((l) => l.id === lod)!.hash}`; }
+  /** Almacén persistente del navegador. No existe en http por red local ni en modo privado de algunos navegadores: ahí se descarga y ya. */
+  private store(): Promise<Cache | null> { return (this.box ??= 'caches' in globalThis ? caches.open(STORE).catch(() => null) : Promise.resolve(null)); }
+  /** Borra los modelos guardados que ya no corresponden a la versión publicada. */
+  private async sweep(): Promise<void> {
+    const c = await this.store(); if (!c) return; const ok = new Set([...this.manifests.values()].flatMap((m) => m.lods.map((l) => new URL(this.url(m.id, l.id), location.href).href)));
+    try { for (const k of await c.keys()) if (!ok.has(k.url)) await c.delete(k); } catch { /* sin almacén utilizable */ }
+  }
+  /** Archivo del auto: del almacén si está; si no, de la red, y queda guardado. */
+  private bytes(id: string, lod: LodId): Promise<ArrayBuffer> {
+    const url = this.url(id, lod), busy = this.inflight.get(url); if (busy) return busy;
+    const p = (async () => {
+      const c = await this.store(), hit = await c?.match(url).catch(() => undefined); if (hit) return hit.arrayBuffer();
+      const r = await fetch(url); if (!r.ok) throw new Error(`No se pudo descargar ${id}/${lod} (HTTP ${r.status})`); const b = await r.arrayBuffer(); void c?.put(url, new Response(b, { headers: { 'Content-Type': 'model/gltf-binary' } })).catch(() => undefined); return b;
+    })().finally(() => this.inflight.delete(url));
+    this.inflight.set(url, p); return p;
+  }
+  /** Deja guardado un auto que el jugador probablemente va a mirar. */
+  async prefetch(id: string, lod: LodId): Promise<void> {
+    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData || this.entries.has(`${id}/${lod}`)) return; const c = await this.store();
+    if (c && !(await c.match(this.url(id, lod)).catch(() => undefined))) await this.bytes(id, lod).catch(() => undefined);
   }
   manifest(id: string): VehicleManifest {
     const m = this.manifests.get(id);
@@ -68,7 +92,7 @@ export class VehicleLibrary {
     }
   }
   private async load(id: string, lod: LodId): Promise<VehicleTemplate> {
-    const gltf = await this.loader.loadAsync(`${this.base}assets/vehicles/${id}/${lod}.glb`);
+    const gltf = await this.loader.parseAsync(await this.bytes(id, lod), '');
     let gpuBytes = 0;
     const seen = new Set<THREE.Texture>();
     gltf.scene.traverse((o) => {

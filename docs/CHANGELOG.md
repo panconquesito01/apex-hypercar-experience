@@ -1,6 +1,9 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- Cambiar de auto en el garaje ya no congela el juego: de unos 3,5 s a menos de 0,1 s. Los 29 autos comparten los mismos shaders, que se preparan en segundo plano al abrir el menú.
+- Los modelos quedan guardados en el navegador (Cache Storage) con la huella del archivo; al publicar un modelo nuevo se borra el anterior.
+- Reputación para comprar autos bajada a cerca de un tercio (máximo 2.300, antes 6.500). Los precios no cambian.
 - Manejo con peso: el freno manda sobre el gas (varios autos de tracción total no se detenían con los dos pedales), frena casi igual en curva y un roce ya no quita el control.
 - Los autos dejan de salir volando: ni la suspensión, ni un talud, ni un choque los disparan hacia arriba; en el aire caen con más peso y buscan caer sobre las ruedas.
 - Dirección con teclas más rápida al entrar y al contravolantear; menos agarre irreal a alta velocidad. La carrocería se hunde al frenar y se apoya en las curvas.

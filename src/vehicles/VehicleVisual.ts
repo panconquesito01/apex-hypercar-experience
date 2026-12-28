@@ -17,6 +17,19 @@ const FINISH: Record<VehicleBuild['finish'], { metalness: number; roughness: num
 /** Autos cuya textura de carrocería trae una librea que se conserva al pintar. */
 const LIVERY = new Set(['bmw-m3-gtr']);
 
+const pixel = (r: number, g: number, b: number): THREE.DataTexture => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); t.needsUpdate = true; return t; };
+const WHITE = pixel(255, 255, 255), FLAT = pixel(128, 128, 255);
+/**
+ * Lleva cualquier material de los GLB a una forma común: mismas texturas presentes (neutras si faltan) y mismo tipo.
+ * Así los 29 autos comparten un puñado de shaders; antes cada auto nuevo compilaba los suyos y congelaba el juego unos 3 s.
+ */
+function canon(o: Mat, role: string, livery: boolean): Mat {
+  const m = new THREE.MeshPhysicalMaterial(); THREE.MeshStandardMaterial.prototype.copy.call(m, o); m.defines = { STANDARD: '', PHYSICAL: '' };
+  if (o instanceof THREE.MeshPhysicalMaterial) { m.specularIntensity = o.specularIntensity; m.specularColor.copy(o.specularColor); m.clearcoat = o.clearcoat; m.clearcoatRoughness = o.clearcoatRoughness; }
+  if (role === 'paint' && !livery) { m.map = m.normalMap = m.roughnessMap = m.metalnessMap = null; return m; }
+  m.map ??= WHITE; m.normalMap ??= FLAT; m.roughnessMap ??= WHITE; m.metalnessMap ??= WHITE; return m;
+}
+
 /** Escamas metálicas + oscurecimiento bicapa por ángulo sobre el PBR estándar. */
 function paintShader(m: Mat): void {
   const u = { uFlake: { value: 0 } }, livery = !!m.userData.livery && !!m.map;
@@ -123,8 +136,8 @@ export class VehicleVisual {
       let body = true; for (let q: THREE.Object3D | null = o; q; q = q.parent) if (/^(Wheel|Caliper)_/.test(q.name)) body = false;
       const ck = `${orig.uuid}|${body}`; let m = clones.get(ck);
       if (!m) {
-        m = orig.clone();
         const role = (orig.userData.role as string | undefined) ?? orig.name.split(':')[0]!;
+        m = canon(orig, role, LIVERY.has(this.manifest.id));
         m.userData = { role };
         this.tune(m, role); if (!role.startsWith('glass')) carLight(m, this.lamp, true);
         if (body && lod !== 'lod3') dentShader(m, this.dents, o.matrixWorld); clones.set(ck, m);
@@ -165,6 +178,17 @@ export class VehicleVisual {
     else if (role === 'lightFront') { m.emissive.setRGB(1, 0.95, 0.88); m.emissiveMap = m.map; m.emissiveIntensity = 0; }
     else if (role === 'lightRear') { m.emissive.setRGB(1, 0.05, 0.02); m.emissiveMap = m.map; m.emissiveIntensity = 0; }
   }
+  /** Una muestra mínima de cada material posible, para compilar los shaders antes de necesitarlos. Debe quedar viva: si se libera, se pierden. */
+  static swatches(library: VehicleLibrary): THREE.Group {
+    const out = new THREE.Group(), geo = new THREE.BufferGeometry(); for (const [n, k] of [['position', 3], ['normal', 3], ['uv', 2]] as const) geo.setAttribute(n, new THREE.BufferAttribute(new Float32Array(3 * k), k));
+    const F = THREE.FrontSide, D = THREE.DoubleSide, list: [string, THREE.Side, 'opaque' | 'mask' | 'blend'][] = [['trim', F, 'opaque'], ['trim', D, 'opaque'], ['trim', D, 'mask'], ['lightFront', D, 'opaque'], ['carbon', F, 'opaque'], ['carbon', D, 'opaque'], ['carbon', D, 'mask'], ['paint', F, 'opaque'], ['glass', F, 'blend'], ['glassLight', D, 'blend']];
+    for (const id of ['ccx', 'bmw-m3-gtr']) for (const lod of ['lod1', 'lod3'] as const) {
+      const src = new THREE.Group(), wheel = new THREE.Group(); wheel.name = 'Wheel_FL'; src.add(wheel);
+      for (const [role, side, kind] of list) { const m = new THREE.MeshPhysicalMaterial({ side, transparent: kind === 'blend', alphaTest: kind === 'mask' ? 0.5 : 0, clearcoat: role === 'paint' || role === 'carbon' ? 1 : 0 }); m.userData.role = role; if (id === 'bmw-m3-gtr' && role !== 'paint') continue; src.add(new THREE.Mesh(geo, m)); if (role === 'trim' || role === 'carbon') wheel.add(new THREE.Mesh(geo, m)); }
+      const v = new VehicleVisual(library, id); out.add(v.instantiate(src, lod).root);
+    }
+    return out;
+  }
   applyBuild(b: VehicleBuild): void {
     this.build = b;
     if (this.current) this.applyTo(this.current, b);
@@ -172,12 +196,12 @@ export class VehicleVisual {
   private applyTo(l: Level, b: VehicleBuild): void {
     const f = FINISH[b.finish];
     for (const m of l.mats.get('paint') ?? []) {
-      m.color.set(b.paint); if (!m.userData.livery) m.map = null; m.metalness = f.metalness; m.roughness = f.roughness;
-      if (m instanceof THREE.MeshPhysicalMaterial) { m.clearcoat = f.coat * b.clearcoat; m.clearcoatRoughness = 0.03 + (1 - b.clearcoat) * 0.2; }
+      m.color.set(b.paint); m.metalness = f.metalness; m.roughness = f.roughness;
+      if (m instanceof THREE.MeshPhysicalMaterial) { m.clearcoat = Math.max(1e-4, f.coat * b.clearcoat); /* en 0 cambiaría de shader */ m.clearcoatRoughness = 0.03 + (1 - b.clearcoat) * 0.2; }
       (m.userData.uniforms as { uFlake: { value: number } }).uFlake.value = l.lod === 'lod3' ? 0 : f.flake;
     }
     for (const m of l.mats.get('rim') ?? []) { m.color.set(b.rims); m.metalness = 0.85; m.roughness = 0.28; }
-    for (const m of l.mats.get('caliper') ?? []) { m.color.set(b.calipers); m.map = null; m.metalness = 0.2; m.roughness = 0.3; }
+    for (const m of l.mats.get('caliper') ?? []) { m.color.set(b.calipers); m.map = WHITE; m.metalness = 0.2; m.roughness = 0.3; }
   }
   setLights(head: number, brake: number): void {
     if (Math.abs(head - this.head) < 0.01 && Math.abs(brake - this.brake) < 0.01) return;

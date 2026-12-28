@@ -4,6 +4,7 @@
 |---|---|---|
 | P1 | Procedencia y licencia de los modelos sin aclarar; 19 de 28 son no comerciales | BLOCKED: decisión del propietario |
 | P2 | Sin límite de cuadros hay 0–26 cuadros de más de 33 ms por muestra; a 60 Hz no aparecen | Causa sin confirmar |
+| P3 | Sin https (sala por red local) el navegador no guarda los autos: se descargan en cada visita | Límite del navegador |
 | P3 | Subir una loma de pasto a más de 200 km/h todavía termina en salto (sin volcar) | Aceptado |
 | P2 | Sensación de freno, dirección y peso ajustada con mediciones, sin comparar lado a lado con otro juego | NOT TESTED |
 | P2 | Metas de derrape y dificultad ajustadas sin jugadores reales | NOT TESTED |

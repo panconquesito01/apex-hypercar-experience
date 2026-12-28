@@ -130,6 +130,7 @@ export interface OnlineApi {
 export interface GameApi {
   startFreeRoam(): void; continueGame(): void; startEvent(id: string): void; restartEvent(): void; abandonEvent(): void;
   enterGarage(): void; leaveGarage(): void; toMenu(): void; pause(): void; resume(): void;
+  /** El jugador apunta a un auto de la lista: se deja descargado. */ peekVehicle(id: string): void;
   selectVehicle(id: string): void; // previsualiza; si está en propiedad lo activa
   buyVehicle(id: string): boolean; setBuild(id: string, patch: Partial<VehicleBuild>): void; buyUpgrade(id: string, upgrade: UpgradeId): boolean; upgradeCost(id: string, upgrade: UpgradeId): number | null;
   garageEngine(on: boolean): void; garageLights(on: boolean): void; garageFocus(target: 'orbit' | 'wheel' | 'front' | 'rear' | 'interior' | 'cinematic'): void;

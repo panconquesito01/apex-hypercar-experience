@@ -1,53 +1,53 @@
 {
- "date": "2026-12-28T11:30:18.441Z",
+ "date": "2026-12-28T19:20:27.069Z",
  "results": [
   {
    "name": "tipos",
    "state": "PASS",
-   "seconds": 13.3,
+   "seconds": 43.6,
    "tail": ""
   },
   {
    "name": "lint",
    "state": "PASS",
-   "seconds": 11.4,
+   "seconds": 38.6,
    "tail": ""
   },
   {
    "name": "unitarias e integración",
    "state": "PASS",
-   "seconds": 14.8,
-   "tail": "RUN  v5.1.2 C:/GENERAL/PERSONAL/APEX — HYPERCAR EXPERIENCE\n\n\n Test Files  7 passed (7)\n      Tests  146 passed (146)\n   Start at  06:24:21\n   Duration  11.85s (tests 67%, transform 19%, import 13%, worker 1%)"
+   "seconds": 59.8,
+   "tail": "RUN  v5.1.2 C:/GENERAL/PERSONAL/APEX — HYPERCAR EXPERIENCE\n\n\n Test Files  13 passed (13)\n      Tests  399 passed (399)\n   Start at  14:11:38\n   Duration  54.51s (tests 89%, import 9%, transform 1%)"
   },
   {
    "name": "recursos",
    "state": "PASS",
-   "seconds": 1,
-   "tail": "PASS agera-rs \nPASS cc850 \nPASS ccx \nPASS gemera \nPASS jesko-absolut \nPASS jesko-attack \nPASS one-1 \nPASS regera"
+   "seconds": 6.2,
+   "tail": "PASS ferrari-f50 \nPASS ferrari-laferrari \nPASS gemera \nPASS jesko-absolut \nPASS jesko-attack \nPASS lamborghini-aventador-svj \nPASS lamborghini-countach \nPASS lamborghini-miura \nPASS lamborghini-murcielago \nPASS lamborghini-veneno \nPASS one-1 \nPASS regera"
   },
   {
    "name": "compilación",
    "state": "PASS",
-   "seconds": 3.8,
-   "tail": "dist/assets/Lab-CBX13Zg_.js                                                      4.58 kB │ gzip:     2.28 kB\ndist/assets/react-D4j8zQAA.js                                                  217.54 kB │ gzip:    68.03 kB\ndist/assets/index-DoWORQxG.js                                                  546.88 kB │ gzip:   201.28 kB\ndist/assets/three-BCpsgR7V.js                                                  654.59 kB │ gzip:   163.56 kB\ndist/assets/rapier-MvAxsVN8.js                                               4,332.58 kB │ gzip: 1,668.93 kB\n\n\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 3500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n\u001b[32m✓ built in 1.28s\u001b[39m"
+   "seconds": 9.7,
+   "tail": "dist/assets/Lab-6I4tjWRr.js                                                      4.58 kB │ gzip:     2.28 kB\ndist/assets/react-D4j8zQAA.js                                                  217.54 kB │ gzip:    68.03 kB\ndist/assets/three-Bzdcj6w-.js                                                  654.61 kB │ gzip:   163.57 kB\ndist/assets/index-D1EAh660.js                                                  669.94 kB │ gzip:   247.40 kB\ndist/assets/rapier-MvAxsVN8.js                                               4,332.58 kB │ gzip: 1,668.93 kB\n\n\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 3500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n\u001b[32m✓ built in 4.33s\u001b[39m"
   },
   {
    "name": "e2e",
    "state": "PASS",
-   "seconds": 134.4,
-   "tail": "  ✓   7 tests\\e2e\\game.spec.ts:23:1 › exportar e importar partida; un archivo ajeno se rechaza (3.6s)\n  ✓   8 tests\\e2e\\game.spec.ts:26:1 › las paredes detienen el auto (4.1s)\n  ✓   9 tests\\e2e\\game.spec.ts:29:1 › las 14 vistas de depuración se activan sin errores (7.5s)\n  ✓  10 tests\\e2e\\game.spec.ts:32:1 › una compra sobrevive a recargar de inmediato (8.1s)\n  ✓  11 tests\\e2e\\game.spec.ts:35:1 › reiniciar tras cruzar la línea hacia atrás no resta una vuelta (4.6s)\n  ✓  12 tests\\e2e\\game.spec.ts:38:1 › en evasión, R no devuelve a la salida y la lluvia afecta a todos (4.7s)\n  ✓  13 tests\\e2e\\gpu.spec.ts:10:1 › en la ventana del lanzador, cambiar de gráfica pide confirmación y reabre (6.2s)\n  ✓  14 tests\\e2e\\gpu.spec.ts:15:1 › en una pestaña normal, abre la ventana de APEX con la otra gráfica (6.0s)\n  ✓  15 tests\\e2e\\gpu.spec.ts:18:1 › sin servidor, un navegador que respeta la preferencia cambia al recargar (17.3s)\n  ✓  16 tests\\e2e\\gpu.spec.ts:24:1 › con una sola gráfica no hay selector (8.1s)\n\n  16 passed (2.2m)"
+   "seconds": 249.8,
+   "tail": "  ✓  23 tests\\e2e\\handling.spec.ts:2:1 › con el teclado: girar, derrapar, enderezar y frenar (7.8s)\n  ✓  24 tests\\e2e\\handling.spec.ts:10:1 › con el teclado: el freno gana al gas, sin importar la tracción, y la carrocería acusa el peso (5.7s)\n  ✓  25 tests\\e2e\\online.spec.ts:8:1 › dos jugadores: sala, carrera completa, resultados y paseo libre (1.2m)\n  ✓  26 tests\\e2e\\online.spec.ts:33:1 › desde otro equipo de la red (http sin origen seguro) el juego carga y se conecta (14.3s)\n{\n  out: [ 0.023330967147112282, 0.03568284147139961, 0.028266637376182416 ],\n  state: 'running',\n  worklet: true\n}\n  ✓  27 tests\\e2e\\setup.spec.ts:2:1 › ajustes: se mueven, llegan al auto, sobreviven a recargar y el motor de cada auto suena (10.7s)\n\n  27 passed (4.1m)"
   },
   {
    "name": "visual",
    "state": "PASS",
-   "seconds": 144.2,
-   "tail": "Running 3 tests using 1 worker\n\n  ✓  1 tests\\visual\\capture.spec.ts:13:1 › menú, garaje y los ocho vehículos por dentro y por fuera (1.7m)\n  ✓  2 tests\\visual\\capture.spec.ts:18:1 › mundo: hora, clima y lugares (26.3s)\n  ✓  3 tests\\visual\\capture.spec.ts:24:1 › carrera y persecución (9.1s)\n\n  3 passed (2.4m)"
+   "seconds": 156.8,
+   "tail": "Running 4 tests using 1 worker\n\n  ✓  1 tests\\visual\\capture.spec.ts:13:1 › menú, garaje y los Koenigsegg por dentro y por fuera (1.0m)\n  ✓  2 tests\\visual\\capture.spec.ts:18:1 › los veintiún autos de otras marcas (55.5s)\n  ✓  3 tests\\visual\\capture.spec.ts:22:1 › mundo: hora, clima y lugares (24.4s)\n  ✓  4 tests\\visual\\capture.spec.ts:28:1 › carrera y persecución (11.1s)\n\n  4 passed (2.6m)"
   },
   {
    "name": "rendimiento",
    "state": "PASS",
-   "seconds": 66.2,
-   "tail": "}\n  ✓  1 tests\\performance\\budget.spec.ts:4:1 › presupuesto a 1080p en calidad media (33.6s)\n[\n  { step: 'entrada', max: 44, programs: 1 },\n  { step: 'ocaso', max: 32, programs: 0 },\n  { step: 'alba', max: 113, programs: 1 },\n  { step: 'tormenta', max: 29, programs: 1 },\n  { step: 'persecución', max: 26, programs: 0 }\n]\n  ✓  2 tests\\performance\\budget.spec.ts:9:1 › ningún cambio del mundo congela la imagen (28.0s)\n\n  2 passed (1.1m)"
+   "seconds": 67.8,
+   "tail": "}\n  ✓  1 tests\\performance\\budget.spec.ts:4:1 › presupuesto a 1080p en calidad media (32.5s)\n[\n  { step: 'entrada', max: 52, programs: 1 },\n  { step: 'ocaso', max: 27, programs: 0 },\n  { step: 'alba', max: 64, programs: 1 },\n  { step: 'tormenta', max: 41, programs: 0 },\n  { step: 'persecución', max: 26, programs: 0 }\n]\n  ✓  2 tests\\performance\\budget.spec.ts:9:1 › ningún cambio del mundo congela la imagen (30.1s)\n\n  2 passed (1.1m)"
   }
  ]
 }

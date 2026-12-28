@@ -63,6 +63,7 @@ export function mockApi(): GameApi {
     startEvent: (id) => { log('startEvent', id); hudFrame.race = race(events.find((e) => e.id === id)?.kind ?? 'sprint'); set({ screen: 'driving' }); },
     restartEvent: to('restartEvent', { screen: 'driving' }), abandonEvent: () => { log('abandonEvent'); hudFrame.race = null; set({ screen: 'driving' }); },
     enterGarage: to('enterGarage', { screen: 'garage' }), leaveGarage: to('leaveGarage', { screen: 'menu', previewVehicle: null }), toMenu: to('toMenu', { screen: 'menu' }), pause: to('pause', { screen: 'paused' }), resume: to('resume', { screen: 'driving' }),
+    peekVehicle: () => undefined,
     selectVehicle: (id) => { log('selectVehicle', id); set({ previewVehicle: id, profile: P().owned.includes(id) ? { ...P(), vehicle: id } : P() }); },
     buyVehicle: (id) => { log('buyVehicle', id); const v = vehicles.find((x) => x.id === id)!; if (P().credits < v.price) return false; set({ profile: { ...P(), credits: P().credits - v.price, owned: [...P().owned, id], vehicle: id } }); return true; },
     setBuild: (id, patch) => { log('setBuild', id, patch); set({ profile: { ...P(), builds: { ...P().builds, [id]: { ...(P().builds[id] ?? DEFAULT_BUILD), ...patch } } } }); },

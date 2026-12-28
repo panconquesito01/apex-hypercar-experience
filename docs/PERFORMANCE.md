@@ -24,3 +24,12 @@ Mediana del coste de un cuadro sincronizado, tres pares por técnica (`ab.md`).
 
 ## Congelamiento al anochecer (corregido)
 La prueba prolongada promedió 48 y 54 FPS en dos muestras pese a un P99 de 17 ms. Midiendo cuadro a cuadro aparecieron pausas de 2.0 a 3.6 s: al ocultarse el sol se desactivaba `castShadow` y three.js recompilaba 23 programas. Ahora se congela el mapa de sombras sin cambiar el estado de la luz; el peor cuadro al cruzar el ocaso es de 20 ms. `tests/performance` lo vigila.
+
+## Cambio de auto en el garaje (28-12-2026)
+El 95 % de la espera era compilar shaders dentro del cuadro (`getProgramInfoLog`), no la descarga: los GLB traían 34 combinaciones de material. `canon()` en `VehicleVisual.ts` las reduce y `swatches()` las compila al inicio.
+
+| GTX 1650, Chrome sin caché previa | Antes | Ahora |
+|---|---|---|
+| Mediana hasta ver el auto | 3491 ms (9 autos, web publicada) | 70 ms (29 autos, local) |
+| Mediana del peor cuadro | 3331 ms | 35 ms |
+| GPU por cuadro en la calle | 5.7 ms | 5.8 ms |

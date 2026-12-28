@@ -1,8 +1,11 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { MIGRATIONS, PRESETS, SAVE_VERSION, checksum, defaultSettings, expandGraphics, fineFor, migrate, newProfile, rewardFor, sanitizeProfile, sanitizeSettings, upgradeCost } from '@/gameplay/progression/profile';
 import { DRIVE, UPGRADES, VEHICLES, defaultBuild, rivalPool, tuned } from '@/vehicles/config/specs';
 import { EVENTS, RIVALS } from '@/gameplay/races/data';
 import { medalFor } from '@/gameplay/races/RaceManager';
+import { manifests } from './helpers';
 import { levelFor, LEVELS } from '@/gameplay/police/PoliceSystem';
 const file = (p: object = {}, version = SAVE_VERSION): object => ({ app: 'apex-hypercar', version, savedAt: '2026-01-01T00:00:00.000Z', profile: { ...newProfile(), ...p }, settings: defaultSettings(), world: { hour: 12, weather: 'rain' } });
 describe('economía', () => {
@@ -14,6 +17,8 @@ describe('economía', () => {
   it('la carrera es completable: siempre hay eventos accesibles para llegar al siguiente umbral', () => { let rep = 0; for (;;) { const open = EVENTS.filter((e) => e.requiredReputation <= rep), sum = open.reduce((a, e) => a + e.reputation, 0); if (sum <= rep) break; rep = sum; } expect(rep).toBeGreaterThanOrEqual(Math.max(...EVENTS.map((e) => e.requiredReputation), ...VEHICLES.map((v) => v.requiredReputation))); });
 });
 describe('catálogo', () => {
+  it('la reputación no estorba: con las dos primeras victorias ya se abre media lista, y ningún auto pide más de 2.300', () => { const two = EVENTS.filter((e) => e.requiredReputation === 0).reduce((n, e) => n + e.reputation, 0); expect(VEHICLES.filter((v) => v.requiredReputation <= two).length).toBeGreaterThanOrEqual(14); expect(Math.max(...VEHICLES.map((v) => v.requiredReputation))).toBe(2300); });
+  it('la huella de cada modelo coincide con su archivo', () => { for (const m of manifests()) for (const l of m.lods) expect(createHash('sha256').update(readFileSync(`public/assets/vehicles/${m.id}/${l.id}.glb`)).digest('hex').slice(0, 12), `${m.id}/${l.id}`).toBe(l.hash); });
   it('veintinueve vehículos de cinco marcas con datos coherentes', () => { expect(VEHICLES).toHaveLength(29); expect(new Set(VEHICLES.map((v) => v.brand)).size).toBe(5); expect(new Set(VEHICLES.map((v) => v.id)).size).toBe(29); for (const v of VEHICLES) { const d = DRIVE.get(v.id)!; expect(d.topSpeed).toBeGreaterThan(70); expect(d.mass).toBeGreaterThan(1000); for (const r of Object.values(v.ratings)) { expect(r).toBeGreaterThan(0); expect(r).toBeLessThanOrEqual(100); } } });
   it('ids únicos y rivales con evento propio', () => { expect(new Set(EVENTS.map((e) => e.id)).size).toBe(EVENTS.length); for (const r of RIVALS) { expect(EVENTS.filter((e) => e.rivalId === r.id)).toHaveLength(1); expect(DRIVE.has(r.vehicle)).toBe(true); } expect(new Set(EVENTS.map((e) => e.kind)).size).toBe(7); });
   it('los rivales corren con autos de ritmo parecido', () => { for (const v of VEHICLES) { const p = rivalPool(v.id); expect(p.length).toBeGreaterThanOrEqual(4); expect(p.map((q) => q.id)).toContain(v.id); } const slow = rivalPool('bmw-m3-e30').map((v) => v.id); expect(slow).not.toContain('jesko-absolut'); expect(rivalPool('jesko-absolut').map((v) => v.id)).not.toContain('bmw-m1'); });

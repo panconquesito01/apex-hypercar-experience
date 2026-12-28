@@ -68,7 +68,7 @@ export function Garage() {
 function CarRow({ v, p, active, auto }: { v: VehicleInfo; p: Profile; active: boolean; auto: boolean }) {
   const owned = p.owned.includes(v.id), locked = !owned && p.reputation < v.requiredReputation;
   return (
-    <button type="button" className={cx('car-row', active && 'is-active')} aria-current={active || undefined} data-autofocus={auto || undefined} onClick={() => game().selectVehicle(v.id)}>
+    <button type="button" className={cx('car-row', active && 'is-active')} aria-current={active || undefined} data-autofocus={auto || undefined} onPointerEnter={() => game().peekVehicle(v.id)} onFocus={() => game().peekVehicle(v.id)} onClick={() => game().selectVehicle(v.id)}>
       <b>{v.name}</b><small>{v.year}</small>
       <span className={cx('car-state', owned && 'own')}>{p.vehicle === v.id ? 'En uso' : owned ? 'Tuyo' : locked ? <><Lock /> {fmtInt(v.requiredReputation)} REP</> : fmtCredits(v.price)}</span>
     </button>
