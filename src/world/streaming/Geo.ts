@@ -9,7 +9,7 @@ export class Geo {
   /** Iluminación horneada opcional evaluada por vértice. */
   lamp: ((x: number, y: number, z: number) => number) | null = null;
   data(d0: number, d1: number, d2: number, d3: number): this { this.d0 = d0; this.d1 = d1; this.d2 = d2; this.d3 = d3; return this; }
-  color(c: C3, ao = 1): this { this.r = c[0] * 255; this.g = c[1] * 255; this.b = c[2] * 255; this.a = ao * 255; return this; }
+  color(c: C3, ao = 1): this { this.r = Math.min(255, c[0] * 255); this.g = Math.min(255, c[1] * 255); this.b = Math.min(255, c[2] * 255); /* sin tope, el byte da la vuelta a oscuro */ this.a = ao * 255; return this; }
   vert(x: number, y: number, z: number, nx: number, ny: number, nz: number, u: number, v: number): number {
     const i = this.n++;
     if (i * 3 + 3 > this.pos.length) { const g = <T extends Float32Array | Int8Array | Uint8Array>(a: T): T => { const b = new (a.constructor as new (n: number) => T)(a.length * 2); b.set(a); return b; }; this.pos = g(this.pos); this.nor = g(this.nor); this.uvs = g(this.uvs); this.dat = g(this.dat); this.tin = g(this.tin); }

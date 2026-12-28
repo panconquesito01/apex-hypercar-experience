@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { WorldStreamer } from '../streaming/WorldStreamer';
 
 /** Masa (kg), medio ancho (m) y altura (m) de lo que un auto puede derribar. */
-const KINDS: Record<string, { mass: number; r: number; h: number }> = { lamp: { mass: 130, r: 0.16, h: 6 }, lamp2: { mass: 110, r: 0.14, h: 4 }, hydrant: { mass: 90, r: 0.2, h: 0.8 }, bin: { mass: 22, r: 0.32, h: 1 }, bench: { mass: 55, r: 0.6, h: 0.9 }, sign: { mass: 28, r: 0.1, h: 2.4 }, chevron: { mass: 24, r: 0.35, h: 1.2 } };
+const KINDS: Record<string, { mass: number; r: number; h: number }> = { lamp: { mass: 130, r: 0.16, h: 6 }, lamp2: { mass: 110, r: 0.14, h: 4 }, hydrant: { mass: 90, r: 0.2, h: 0.8 }, bin: { mass: 22, r: 0.32, h: 1 }, bench: { mass: 55, r: 0.6, h: 0.9 }, sign: { mass: 28, r: 0.1, h: 2.4 }, signal: { mass: 240, r: 0.15, h: 6 }, ad: { mass: 190, r: 0.55, h: 2.8 }, recycle: { mass: 70, r: 0.6, h: 1.2 }, mailbox: { mass: 110, r: 0.28, h: 1.2 }, cabinet: { mass: 160, r: 0.45, h: 1.3 }, meter: { mass: 24, r: 0.1, h: 1.4 }, newsbox: { mass: 40, r: 0.24, h: 1.1 }, planter: { mass: 260, r: 0.52, h: 0.8 }, shelter: { mass: 320, r: 1.3, h: 2.6 }, dumpster: { mass: 280, r: 0.85, h: 1.4 }, chevron: { mass: 24, r: 0.35, h: 1.2 } };
 const MAX = 10;
 interface Debris { mesh: THREE.InstancedMesh; p: THREE.Vector3; v: THREE.Vector3; q: THREE.Quaternion; axis: THREE.Vector3; w: number; s: number; life: number; h: number; floor: number }
 export interface KnockHit { x: number; y: number; z: number; mass: number }

@@ -1,10 +1,11 @@
+import { SIGN } from '../props/streetProps';
 import { clamp, fbm, hash2, noise2, Rng, smoothstep } from '@/shared/random';
 import { CHUNK, ROADS, type Lot } from '../types';
 import { coastZ, districtAt, urbanness } from '../generation/natural';
 import { armsOf } from '../roads/junctions';
-import { newPoint, WALK_H, type RoadNetwork } from '../roads/RoadNetwork';
+import { newHit, newPoint, WALK_H, type RoadNetwork } from '../roads/RoadNetwork';
 import { buildRoads, chunkRect, CK, edgesInRect, inRect, type ChunkRect, type ColliderList } from '../roads/roadMesh';
-import { buildFar, buildLot, NEON, type PropSink } from '../buildings/buildingMesh';
+import { buildFar, buildLot, CONTAINER, NEON, type PropSink } from '../buildings/buildingMesh';
 import { Geo, type C3, type RawGeo } from './Geo';
 
 export interface PropBatch { matrix: Float32Array; color: Float32Array | null }
@@ -25,6 +26,8 @@ class Sink implements PropSink {
 }
 interface Lamp { x: number; y: number; z: number; yaw: number; kind: 'lamp' | 'lamp2'; lx: number; lz: number }
 
+/** Señales que corresponden a cada tipo de vía. */
+const SPOT: Record<string, readonly number[]> = { highway: [SIGN.V120, SIGN.NoPass, SIGN.Info, SIGN.Hospital], avenue: [SIGN.V60, SIGN.NoPark, SIGN.Walk, SIGN.NoU, SIGN.Hospital, SIGN.Bike], street: [SIGN.V40, SIGN.NoPark, SIGN.Park, SIGN.School, SIGN.OneWay, SIGN.Bump], coastal: [SIGN.V80, SIGN.Bike, SIGN.Walk, SIGN.Info], mountain: [SIGN.Curve, SIGN.V40, SIGN.Rocks, SIGN.NoPass], ramp: [SIGN.V60, SIGN.Yield], alley: [SIGN.V40] };
 /** Constructor determinista de sectores. Vive en el worker y se reutiliza en pruebas. */
 export class ChunkBuilder {
   readonly lamps: Lamp[] = []; private readonly lampHash = new Map<number, Lamp[]>(); private readonly lotHash = new Map<number, Lot[]>();
@@ -96,23 +99,29 @@ export class ChunkBuilder {
     return g.finish()!;
   }
   private street(r: ChunkRect, s: Sink, col: ColliderList): void {
-    const net = this.net, p = newPoint(), near = { edge: -1, s: 0, lat: 0, dist: 0, y: 0 };
+    const net = this.net, p = newPoint(), sh = newHit(), near = { edge: -1, s: 0, lat: 0, dist: 0, y: 0 };
     const covered = (x: number, z: number, y: number): boolean => net.nearest(x, z, NaN, 22, near, (e) => e.elevated) && near.dist < ROADS[net.edges[near.edge]!.cls].half + 3 && near.y > y + 2;
+    const posts = this.lamps.filter((l) => l.x > r.x0 - 3 && l.x < r.x1 + 3 && l.z > r.z0 - 3 && l.z < r.z1 + 3);
     for (const l of this.lamps) if (inRect(r, l.x, l.z)) { s.add(l.kind, l.x, l.y, l.z, l.yaw, 1); if (l.kind === 'lamp') col.push(l.x, l.y + 3, l.z, 0.12, 3, 0.12, 0, CK.Prop); }
     for (const ei of edgesInRect(net, r)) {
-      const e = net.edges[ei]!, R = ROADS[e.cls], rng = new Rng(e.id * 977 + 5); if (e.elevated) continue;
+      const e = net.edges[ei]!, R = ROADS[e.cls], rng = new Rng(e.id * 977 + 5); if (e.elevated) continue; const kindOf = hash2(e.id, 1, 83), street = kindOf < 0.24 ? 'jacaranda' : kindOf < 0.5 ? 'oak' : 'tree', stops = e.cls === 'avenue' || e.cls === 'coastal', stopSide = (q: number): number => (Math.floor((q - e.trimA + 112) / 340) & 1 ? 1 : -1);
       if (R.walk > 0) for (let q = e.trimA + 17.5, i = 0; q < e.length - e.trimB - 4; q += 8.5, i++) for (const sd of [-1, 1]) {
         const u = rng.next(), v = rng.next(); net.pointAt(ei, q, p); const lat = sd * (R.half + 1.05), x = p.x - p.tz * lat, z = p.z + p.tx * lat, h = Math.atan2(p.tx, p.tz) + (sd > 0 ? 0 : Math.PI), y = p.y + WALK_H; if (!inRect(r, x, z)) continue;
-        const d = districtAt(x, z);
-        if (i % 2 === 0 && d !== 'harbor' && !covered(x, z, y)) { const palm = d === 'oceanfront'; if (palm) s.add('palm', x, y, z, u * 6.28, 0.85 + v * 0.4); else if (u < 0.82) s.add('tree', x, y, z, v * 6.28, 0.62 + v * 0.28); if (palm || u < 0.82) col.push(x, y + 1.5, z, 0.16, 1.5, 0.16, 0, CK.Tree); }
-        else if (i % 2 === 1) { const o = sd * (R.half + 0.9), X = p.x - p.tz * o, Z = p.z + p.tx * o; if (u < 0.13) s.add('bin', X, y, Z, h, 1); else if (u < 0.2) s.add('hydrant', X, y, Z, h, 1); else if (u < 0.32 && d !== 'harbor') s.add('bench', X - p.tz * sd * 1.6, y, Z + p.tx * sd * 1.6, h, 1); else if (u < 0.36) s.add('sign', X, y, Z, h + Math.PI / 2, 1); }
+        if (posts.some((l) => Math.hypot(l.x - x, l.z - z) < 1.5)) continue; const d = districtAt(x, z); if (stops && Math.abs(((q - e.trimA - 58 + 170) % 340) - 170) < 5 && stopSide(q) === sd) continue; // sitio del paradero
+        if (i % 2 === 0 && d !== 'harbor' && !covered(x, z, y)) { const palm = d === 'oceanfront', kind = palm ? 'palm' : street; if (palm || u < 0.86) { s.add(kind, x, y, z, v * 6.28, palm ? 0.85 + v * 0.4 : (kind === 'oak' ? 0.56 : 0.64) + v * 0.26); col.push(x, y + 1.5, z, 0.16, 1.5, 0.16, 0, CK.Tree); s.add('grate', x, y, z, h, 1); } }
+        else if (i % 2 === 1) { const o = sd * (R.half + 0.9), X = p.x - p.tz * o, Z = p.z + p.tx * o; const k = u < 0.12 ? 'bin' : u < 0.18 ? 'hydrant' : u < 0.28 && d !== 'harbor' ? 'bench' : u < 0.42 ? 'sign' : u < 0.46 ? 'recycle' : u < 0.5 ? 'mailbox' : u < 0.62 ? (d === 'harbor' ? 'dumpster' : 'planter') : u < 0.66 ? 'cabinet' : u < 0.7 ? 'newsbox' : u < 0.79 ? 'meter' : u < 0.83 && e.cls === 'street' ? 'dumpster' : '';
+          if (k === 'bench') s.add(k, X - p.tz * sd * 0.5, y, Z + p.tx * sd * 0.5, h, 1); else if (k === 'sign') s.add(k, X, y, Z, h, 1, [SPOT[e.cls]![Math.floor(v * SPOT[e.cls]!.length)]!, 0, 0]); else if (k === 'newsbox') s.add(k, X, y, Z, h, 1, CONTAINER[Math.floor(v * 5)]!.map((q) => q * 0.55) as unknown as C3); else if (k === 'dumpster') { const w = sd * (R.half + R.walk - 0.85); s.add(k, p.x - p.tz * w, y, p.z + p.tx * w, h, 1, v < 0.5 ? [0.05, 0.16, 0.1] : [0.07, 0.12, 0.2]); } else if (k) s.add(k, X, y, Z, h, 1); }
         // Coches aparcados junto al bordillo en calles anchas de un carril.
       }
       if (e.cls === 'mountain' || (e.cls === 'highway' && !e.elevated)) {
         for (let q = e.trimA + 30, k = 0; q < e.length - e.trimB - 20; q += 24, k++) { net.pointAt(ei, q, p); const a = Math.atan2(p.tx, p.tz); const x0 = p.x, z0 = p.z, y0 = p.y; if (!inRect(r, x0, z0)) continue; const nx = -p.tz, nz = p.tx; net.pointAt(ei, Math.min(q + 26, e.length), p); const dA = Math.atan2(Math.sin(Math.atan2(p.tx, p.tz) - a), Math.cos(Math.atan2(p.tx, p.tz) - a)); if (Math.abs(dA) > 0.3 && !e.tunnels.some((t) => q > t[0] - 20 && q < t[1] + 20)) { const sd = dA > 0 ? 1 : -1, o = sd * (R.half + 1.5); s.add('chevron', x0 + nx * o, y0 - 0.1, z0 + nz * o, a, 1, [dA > 0 ? 1 : 0, 0, 0]); } else if (e.cls === 'highway' && k % 12 === 6) { const o = R.half + 2.4; s.add('board', x0 + nx * o, y0, z0 + nz * o, a, 1); col.push(x0 + nx * o, y0 + 3, z0 + nz * o, 0.25, 3, 0.25, 0, CK.Prop); } }
       }
-      if (e.cls === 'avenue' || e.cls === 'coastal') for (let q = e.trimA + 58; q < e.length - e.trimB - 30; q += 170) { net.pointAt(ei, q, p); const sd = rng.next() < 0.5 ? 1 : -1, o = sd * (R.half + R.walk - 0.7), x = p.x - p.tz * o, z = p.z + p.tx * o; const c = rng.pick(NEON); if (inRect(r, x, z) && !covered(x, z, p.y)) s.add('ad', x, p.y + WALK_H, z, Math.atan2(p.tx, p.tz), 1, c); }
+      if (e.cls === 'avenue' || e.cls === 'coastal') for (let q = e.trimA + 143; q < e.length - e.trimB - 30; q += 170) { net.pointAt(ei, q, p); const sd = rng.next() < 0.5 ? 1 : -1, o = sd * (R.half + R.walk - 0.7), x = p.x - p.tz * o, z = p.z + p.tx * o; const c = rng.pick(NEON); if (inRect(r, x, z) && !covered(x, z, p.y)) s.add('ad', x, p.y + WALK_H, z, Math.atan2(p.tx, p.tz), 1, c); }
+      if (stops) for (let q = e.trimA + 58; q < e.length - e.trimB - 30; q += 340) { net.pointAt(ei, q, p); const sd = stopSide(q), o = sd * (R.half + 1.55), x = p.x - p.tz * o, z = p.z + p.tx * o; if (inRect(r, x, z) && !covered(x, z, p.y)) s.add('shelter', x, p.y + WALK_H, z, Math.atan2(p.tx, p.tz) + (sd > 0 ? 0 : Math.PI), 1); }
+      if (!R.walk) for (let q = e.trimA + 70, k = 0; q < e.length - e.trimB - 40; q += 230, k++) for (const sd of [-1, 1]) { net.pointAt(ei, q + (sd > 0 ? 0 : 90), p); const o = sd * (R.half + 1.7), x = p.x - p.tz * o, z = p.z + p.tx * o, L = SPOT[e.cls]!; if (inRect(r, x, z) && !e.tunnels.some((t) => q > t[0] - 120 && q < t[1] + 30)) s.add('sign', x, net.ground(x, z, p.y, sh).y - 0.05, z, Math.atan2(p.tx, p.tz) + (sd > 0 ? 0 : Math.PI), 1.15, [L[(k + (sd > 0 ? 0 : 2)) % L.length]!, 0, 0]); }
     }
+    // Cruces sin semáforo: PARE en calles menores y CEDA en avenidas.
+    for (const n of net.nodes) if (!n.signal && n.kind === 'junction' && inRect(r, n.x, n.z)) { const arms = armsOf(net, n.id, null); if (arms.length > 2) for (const a of arms) { const e = net.edges[a.edge]!; if (e.elevated || !ROADS[e.cls].walk) continue; const o = a.half + 0.9, x = a.x + a.uz * o + a.ux * 1.2, z = a.z - a.ux * o + a.uz * 1.2; s.add('sign', x, n.y + WALK_H, z, Math.atan2(-a.ux, -a.uz), 1, [e.cls === 'avenue' || e.cls === 'coastal' ? SIGN.Yield : SIGN.Stop, 0, 0]); } }
     for (const n of net.nodes) if (n.signal && inRect(r, n.x, n.z)) {
       const arms = armsOf(net, n.id, null), a0 = arms[0]!.angle;
       for (const a of arms) { const rx = a.uz, rz = -a.ux, x = a.x + rx * (a.half + 0.8), z = a.z + rz * (a.half + 0.8); s.add('signal', x, n.y + WALK_H, z, Math.atan2(-a.ux, -a.uz), 1, [Math.round((a.angle - a0) / (Math.PI / 2)) & 1, ((n.id * 3.7) % 24) / 24, 0]); col.push(x, n.y + 3, z, 0.14, 3, 0.14, 0, CK.Prop); }
@@ -128,11 +137,11 @@ export class ChunkBuilder {
       const ny = 1 / Math.hypot((th(x + 2, z) - th(x - 2, z)) / 4, 1, (th(x, z + 2) - th(x, z - 2)) / 4); if (ny < 0.74) { if (near && h1 < dens * 0.25) { const q = 0.6 + hash2(i, j, 5) ** 2 * 2.4; s.add('rock', x, y - q * 0.42, z, h1 * 90, q); } continue; }
       if (net.clearance(x, z) < 3.4 || this.inLot(x, z, 2.5)) continue;
       const v = hash2(i, j, 4), yaw = v * 6.28;
-      if (near && beach > 95 && hash2(i, j, 6) < (park > 0 ? 0.12 : 0.42)) { const a = hash2(i, j, 7) * 6.283, bx = x + Math.cos(a) * 2.6, bz = z + Math.sin(a) * 2.6; if (net.clearance(bx, bz) > 1.6 && !this.inLot(bx, bz, 1)) { if (hash2(i, j, 8) < 0.14 && d === 'ridge') s.add('rock', bx, th(bx, bz) - 0.25, bz, a, 0.35 + hash2(i, j, 5) * 0.5); else s.add('bush', bx, th(bx, bz) - 0.12, bz, a, 0.5 + hash2(i, j, 5) * 0.7); } }
+      if (near && beach > 95 && hash2(i, j, 6) < (park > 0 ? 0.12 : 0.42)) { const a = hash2(i, j, 7) * 6.283, bx = x + Math.cos(a) * 2.6, bz = z + Math.sin(a) * 2.6; if (net.clearance(bx, bz) > 1.6 && !this.inLot(bx, bz, 1)) { if (hash2(i, j, 8) < 0.14 && d === 'ridge') s.add('rock', bx, th(bx, bz) - 0.25, bz, a, 0.35 + hash2(i, j, 5) * 0.5); else s.add(hash2(i, j, 12) < 0.4 ? 'flowers' : 'bush', bx, th(bx, bz) - 0.08, bz, a, 0.6 + hash2(i, j, 5) * 0.8); } }
       if (beach < 95) { s.add('palm', x, y - 0.15, z, yaw, 0.85 + v * 0.5); if (near) col.push(x, y + 1.5, z, 0.2, 1.7, 0.2, 0, CK.Tree); continue; }
       const pine = smoothstep(-760, -1050, z) + smoothstep(38, 90, y) + noise2(x / 120, z / 120, 9) * 0.35 > 0.55;
       if (v < 0.16 && park === 0) { if (near) s.add('bush', x, y - 0.15, z, yaw, 0.8 + v * 4); continue; }
-      const slim = !pine && noise2(x / 90, z / 90, 14) > 0.22; s.add(pine ? 'pine' : slim ? 'poplar' : 'tree', x, y - 0.2, z, yaw, (pine ? 0.75 : 0.7) + v * 0.6); if (near) col.push(x, y + 1.5, z, 0.24, 1.8, 0.24, 0, CK.Tree);
+      const slim = !pine && noise2(x / 90, z / 90, 14) > 0.22; const kd = hash2(i, j, 15); s.add(pine ? 'pine' : slim ? 'poplar' : kd < (park > 0 ? 0.16 : 0.03) ? 'jacaranda' : kd < 0.42 ? 'oak' : 'tree', x, y - 0.2, z, yaw, (pine ? 0.75 : 0.7) + v * 0.6); if (near) col.push(x, y + 1.5, z, 0.24, 1.8, 0.24, 0, CK.Tree);
     }
   }
   /** Representación residente de coste mínimo: relieve a 16 m, calzadas y volúmenes. */

@@ -14,7 +14,7 @@ vec3 voro(vec2 p, float per){ vec2 c = floor(p), f = fract(p); float d1 = 9., d2
 void main(){
   vec2 u = vUv, w = vec2(vn(u * 8., vec2(8.)), vn(u * 8. + 3., vec2(8.))) - .5, w2 = vec2(fbm(u + .0, 6.), fbm(u.yx, 7.)) - .5;
   // Briznas: trazos finos deformados en dos direcciones, agrupados en matas.
-  float g1 = vn(vec2(u.x * 128. + w.y * 14., u.y * 16. + w.x * 3.), vec2(128., 16.)), g2 = vn(vec2(u.x * 14. + w.x * 3., u.y * 112. + w.y * 16.), vec2(14., 112.)), g3 = vn(vec2(u.x * 200. + w.x * 26., u.y * 26. + w.y * 6.), vec2(200., 26.));
+  float g1 = vn(vec2(u.x * 150. + w.y * 5., u.y * 30. + w.x * 2.), vec2(150., 30.)), g2 = vn(vec2(u.x * 27. + w.x * 2., u.y * 134. + w.y * 5.), vec2(27., 134.)), g3 = vn(vec2(u.x * 220. + w.x * 8., u.y * 48. + w.y * 3.), vec2(220., 48.));
   float tuft = fbm(u, 14.); float grass = clamp(max(g1, g2) * .55 + g3 * .3 + (tuft - .5) * .9 + .06, 0., 1.);
   // Roca: bloques fracturados con vetas y desgaste.
   vec2 q = u + w2 * .16; vec3 v1 = voro(q * 7., 7.), v2 = voro((u + w2 * .1) * 19., 19.); float blocks = v1.z * .5 + v2.z * .22, crack = smoothstep(.0, .13, v1.y - v1.x) * mix(.72, 1., smoothstep(.0, .16, v2.y - v2.x));

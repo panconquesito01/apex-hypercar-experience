@@ -1,0 +1,24 @@
+import { Frame, type C3, type Geo, type V3 } from '../streaming/Geo';
+/** Modos del shader de mobiliario (data.x). */
+export const PM = { Plain: 0, Lamp: 1, Red: 2, Yellow: 3, Green: 4, Ad: 5, Tint: 6, Chevron: 7, Board: 8, Glass: 9, HeadLight: 10, TailLight: 11, LightBar: 12, Corrugated: 13, Rock: 16, Sign: 17, Wood: 18, Paint: 19, Concrete: 20, Soil: 21, Icon: 22 } as const;
+export const O = new Frame(0, 0, 0, 0);
+export const set = (g: Geo, mode: number, rough: number, metal: number, c: C3): void => { g.data(mode, rough * 255, metal * 255, 0); g.color(c); };
+export function tube(g: Geo, x: number, y: number, z: number, r: number, axis: 'x' | 'y', len: number, n = 14, r2 = r): void {
+  const P = (a: number, t: number, q: number): [number, number, number] => axis === 'x' ? [x + t, y + Math.cos(a) * q, z + Math.sin(a) * q] : [x + Math.cos(a) * q, y + t, z + Math.sin(a) * q], N = (a: number): [number, number, number] => axis === 'x' ? [0, Math.cos(a), Math.sin(a)] : [Math.cos(a), 0, Math.sin(a)];
+  for (let i = 0; i < n; i++) { const a = (i / n) * 6.28319, b = ((i + 1) / n) * 6.28319; const v = g.vert(...P(a, 0, r), ...N(a), 0, 0); g.vert(...P(b, 0, r), ...N(b), 1, 0); g.vert(...P(b, len, r2), ...N(b), 1, 1); g.vert(...P(a, len, r2), ...N(a), 0, 1); g.quadIdx(v, v + 1, v + 2, v + 3); for (const [t, s, q] of [[0, -1, r], [len, 1, r2]] as const) { const m: [number, number, number] = axis === 'x' ? [s, 0, 0] : [0, s, 0], c = g.vert(...(axis === 'x' ? [x + t, y, z] : [x, y + t, z]) as [number, number, number], ...m, 0.5, 0.5); g.vert(...P(a, t, q), ...m, 0, 0); g.vert(...P(b, t, q), ...m, 1, 0); g.tri(c, c + 1, c + 2); } }
+}
+/** Sólido de revolución sobre Y: perfil [radio, altura] de abajo arriba, con aristas suavizadas entre tramos de pendiente parecida. */
+export function lathe(g: Geo, x: number, z: number, prof: readonly (readonly [number, number])[], n = 14): void {
+  const m = prof.length - 1, seg = Array.from({ length: m }, (_, i) => { const dr = prof[i + 1]![0] - prof[i]![0], dy = prof[i + 1]![1] - prof[i]![1], l = Math.hypot(dr, dy) || 1; return [dy / l, -dr / l] as const; });
+  const at = (i: number, k: number): readonly [number, number] => { const a = seg[i]!, b = seg[k]; if (!b || a[0] * b[0] + a[1] * b[1] < 0.72) return a; const l = Math.hypot(a[0] + b[0], a[1] + b[1]); return [(a[0] + b[0]) / l, (a[1] + b[1]) / l]; };
+  for (let i = 0; i < m; i++) { const [r0, y0] = prof[i]!, [r1, y1] = prof[i + 1]!, n0 = at(i, i - 1), n1 = at(i, i + 1); for (let k = 0; k < n; k++) { const a = (k / n) * 6.28319, b = ((k + 1) / n) * 6.28319, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b); const v = g.vert(x + ca * r0, y0, z + sa * r0, ca * n0[0], n0[1], sa * n0[0], k / n, y0); g.vert(x + cb * r0, y0, z + sb * r0, cb * n0[0], n0[1], sb * n0[0], (k + 1) / n, y0); g.vert(x + cb * r1, y1, z + sb * r1, cb * n1[0], n1[1], sb * n1[0], (k + 1) / n, y1); g.vert(x + ca * r1, y1, z + sa * r1, ca * n1[0], n1[1], sa * n1[0], k / n, y1); if (r0 > 1e-4) g.tri(v, v + 1, v + 2); if (r1 > 1e-4) g.tri(v, v + 2, v + 3); } }
+}
+/** Tubo entre dos puntos cualesquiera, con radio variable. */
+export function limb(g: Geo, a: V3, b: V3, r0: number, r1: number, n = 6, uv?: readonly [number, number, number, number]): void {
+  const d: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d) || 1, t: V3 = [d[0] / l, d[1] / l, d[2] / l], h: V3 = Math.abs(t[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]; let u: V3 = [t[1] * h[2] - t[2] * h[1], t[2] * h[0] - t[0] * h[2], t[0] * h[1] - t[1] * h[0]]; const q = Math.hypot(...u); u = [u[0] / q, u[1] / q, u[2] / q]; const w: V3 = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]], [u0, u1, v0, v1] = uv ?? [0, 1, 0, l];
+  for (let i = 0; i < n; i++) { const f = (k: number): V3 => { const c = Math.cos(k), s = Math.sin(k); return [u[0] * c + w[0] * s, u[1] * c + w[1] * s, u[2] * c + w[2] * s]; }, A = f((i / n) * 6.28319), B = f(((i + 1) / n) * 6.28319), p = (o: V3, m: V3, r: number): [number, number, number] => [o[0] + m[0] * r, o[1] + m[1] * r, o[2] + m[2] * r], x0 = u0 + ((u1 - u0) * i) / n, x1 = u0 + ((u1 - u0) * (i + 1)) / n; const v = g.vert(...p(a, A, r0), ...A, x0, v0); g.vert(...p(a, B, r0), ...B, x1, v0); g.vert(...p(b, B, r1), ...B, x1, v1); g.vert(...p(b, A, r1), ...A, x0, v1); g.quadIdx(v, v + 1, v + 2, v + 3); }
+}
+/** Placa vertical con uv 0..1 mirando a -Z (lo que ve quien circula hacia +Z). */
+export const plate = (g: Geo, x: number, y: number, z: number, w: number, h: number): void => { g.quad([x + w / 2, y, z], [x - w / 2, y, z], [x - w / 2, y + h, z], [x + w / 2, y + h, z], [0, 0, -1]); };
+/** Igual, mirando a ±X. */
+export const plateX = (g: Geo, x: number, y: number, z: number, w: number, h: number, s: 1 | -1): void => { g.quad([x, y, z + (s * w) / 2], [x, y, z - (s * w) / 2], [x, y + h, z - (s * w) / 2], [x, y + h, z + (s * w) / 2], [s, 0, 0]); };

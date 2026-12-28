@@ -12,6 +12,8 @@ import { ChunkBuilder } from '@/world/streaming/buildChunk';
 import { seenColliders } from '@/world/streaming/WorldStreamer';
 import { CHUNK } from '@/world/types';
 import { escapes, ghosts } from '../walls';
+import { propGeometries } from '@/world/props/propGeometry';
+import { SIGN } from '@/world/props/streetProps';
 import { DT, flat, loadNet, manifests } from './helpers';
 const net = loadNet(), graph = new RoadGraph(net), w = net.world;
 
@@ -25,6 +27,12 @@ describe('ninguna colisión invisible', () => {
     const m = (xs: number[]): Float32Array => Float32Array.from(xs.flatMap((x) => { const a = new Array<number>(16).fill(0); a[12] = x; a[14] = 5; return a; })), box = (x: number, k: number): number[] => [x, 1, 5, 0.2, 1, 0.2, 0, k], c = { colliders: Float32Array.from([...box(1.1, CK.Tree), ...box(2.2, CK.Tree), ...box(3.3, CK.Tree), ...box(4.4, CK.Tree), ...box(9, CK.Building)]), props: { tree: { matrix: m([1.1, 2.2, 3.3, 4.4]), color: null } } } as unknown as Parameters<typeof seenColliders>[0], n = (d: number): number => seenColliders(c, d).length / 8;
     expect([n(1), n(0.5), n(0)]).toEqual([5, 3, 1]);
   });
+});
+describe('mobiliario urbano', () => {
+  it('todo lo que se coloca en el mapa tiene modelo, y cada señal existe en el atlas', () => {
+    const b = new ChunkBuilder(net), geo = propGeometries(), used = new Set<string>(), signs = new Set<number>(), max = Object.keys(SIGN).length; for (let z = 0; z < Math.ceil(((w.rows - 1) * w.cell) / CHUNK); z += 2) for (let x = 0; x < Math.ceil(((w.cols - 1) * w.cell) / CHUNK); x += 2) for (const [k, q] of Object.entries(b.near(x, z).props)) { used.add(k); if (k === 'sign') for (let i = 0; i < q.color!.length; i += 3) signs.add(q.color![i]!); }
+    for (const k of used) expect(geo[k], k).toBeDefined(); for (const k of ['bin', 'sign', 'shelter', 'planter', 'mailbox', 'recycle', 'oak', 'jacaranda', 'flowers', 'dumpster']) expect(used, k).toContain(k); expect(signs.size).toBeGreaterThan(14); for (const i of signs) expect(Number.isInteger(i) && i >= 0 && i < max, `señal ${i}`).toBe(true);
+  }, 60000);
 });
 describe('barreras guía de las carreras', () => {
   const races = EVENTS.filter((e) => e.kind !== 'evasion').map((e) => [e.id, buildCourse(graph, e)] as const);

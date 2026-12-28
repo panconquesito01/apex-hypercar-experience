@@ -83,7 +83,11 @@ void surfaceMain(){
   } else if (t == 1) { asphalt(xz); gAlb *= .94; applyWet(1., pud); lampLight(2.6); }
   else if (t == 2) {
     vec2 g = abs(fract(xz / 1.5) - .5); float fw = fwidth(xz.x) + fwidth(xz.y), j = smoothstep(.488 - fw * .3, .497, max(g.x, g.y)) * (1. - smoothstep(.1, .5, fw)); float tile = h21(floor(xz / 1.5));
-    gAlb = vec3(.36, .345, .32) * (.78 + .3 * a.r + .12 * tile + .1 * (b.g - .5)) * (1. - .4 * j); gRough = .88; applyWet(.9, pud - .12); lampLight(2.2);
+    float nk = 1. - smoothstep(8., 42., length(cameraPosition - vW)); vec4 c1 = texture2D(uNoise, xz / 1.13), gr = texture2D(uGround, xz / 1.6); vec2 tc = floor(xz / 1.5); float kind = h21(tc + 40.);
+    gAlb = mix(vec3(.33, .315, .285), vec3(.3, .3, .295), kind) * (.72 + .34 * a.r + .2 * tile + .1 * (b.g - .5)); gAlb *= 1. + ((c1.g - .5) * .42 + (gr.b - .45) * .3) * nk; // árido visto
+    vec2 hf = abs(fract(xz / .75) - .5); float half2 = step(.72, kind) * smoothstep(.48, .495, max(hf.x, hf.y)) * nk; gAlb *= 1. - .3 * half2; // losas partidas en cuatro
+    float ck = smoothstep(.4, .9, texture2D(uNoise, xz / 6.7 + .3).b) * step(.62, h21(tc + 11.)); gAlb *= 1. - .5 * ck * nk; vec2 gp = fract(xz / .9 + tile) - .5; vec2 gc = h23(floor(xz / .9 + tile)).xy - .5; float gum = smoothstep(.045, .03, length(gp - gc * .7)) * step(.78, h21(floor(xz / .9 + tile) + 5.)); gAlb *= 1. - .42 * gum * nk; gAlb *= 1. - .22 * smoothstep(.5, .72, b.a * .6 + a.a * .45);
+    vec3 dn = texture2D(uDetail, xz / .8).xyz * 2. - 1.; gNrm = normalize(gNrm + vec3(dn.x, 0., dn.y) * .3 * nk); gAlb = mix(gAlb * (1. - .38 * j), vec3(.06, .075, .03), j * step(.8, h21(tc + 23.)) * .4 * nk); gRough = .88 - .1 * c1.a; applyWet(.9, pud - .12); lampLight(2.2);
   } else if (t == 3) { float st = texture2D(uNoise, vec2(xz.x + xz.y, vW.y * .2) / 9.).r; gAlb = vec3(.38, .37, .35) * (.62 + .5 * st + .1 * (b.g - .5)); gRough = .9; applyWet(.8, 0.); lampLight(1.8); if (gIndoor > .5) gAlb *= 1.1; }
   else if (t == 4) { vec2 q = vec2(vM.x / 1.2, vM.y / .6); float fw = fwidth(q.x) + fwidth(q.y); vec2 g = abs(fract(q) - .5); float j = smoothstep(.46, .49, max(g.x, g.y)) * (1. - smoothstep(.2, .8, fw)); gAlb = mix(vec3(.5, .49, .45), vec3(.62, .6, .55), h21(floor(q))) * (1. - .35 * j) * (.7 + .4 * a.r); gRough = .35; }
   else if (t == 5) { gAlb = vec3(.55, .57, .58) * (.8 + .3 * b.r); gMetal = .85; gRough = .42; lampLight(1.); }
@@ -133,9 +137,11 @@ void surfaceMain(){
     vec2 fe = min(X - l2, h2 - X); float mull = t == 2 || t == 8 || t == 9 ? abs(X.x - (l2.x + h2.x) * .5) : t == 3 ? abs(fract(X.x / 1.03) - .5) * 1.03 : 9.; if (t == 2 || t == 8) mull = min(mull, abs(X.y - mix(l2.y, h2.y, .68))); float fa = max(fwidth(uvm.x), .004); frame = (1. - isJamb) * (1. - smoothstep(.055, .055 + fa * 1.5, min(min(fe.x, fe.y), mull))) * step(1.5, float(t)) * k3; if (isJamb > .5 || frame > .5) win = 0.;
   }
   // Material del muro.
-  if (t == 8) { vec2 bq = vec2(uvm.x / .24, uvm.y / .08); bq.x += .5 * mod(floor(bq.y), 2.); float bf = max(fwidth(bq.x), fwidth(bq.y)), k = 1. - smoothstep(.25, .8, bf); vec2 g = abs(fract(bq) - .5); float m = smoothstep(.4, .47, max(g.x, g.y * .92)) * k; gAlb = mix(gAlb * (.8 + .4 * h21(floor(bq)) * k), vec3(.36, .33, .3) * grime, m * .7); }
+  if (t == 8) { vec2 bq = vec2(uvm.x / .24, uvm.y / .08); bq.x += .5 * mod(floor(bq.y), 2.); float bf = max(fwidth(bq.x), fwidth(bq.y)), k = 1. - smoothstep(.25, .8, bf); vec2 g = abs(fract(bq) - .5); float m = smoothstep(.4, .47, max(g.x, g.y * .92)) * k; float bt = h21(floor(bq)), burnt = step(.9, h21(floor(bq) + 7.)) * k; gNrm = normalize(gNrm + (wt * sign(fract(bq.x) - .5) * smoothstep(.36, .46, g.x) + vec3(0., 1., 0.) * sign(fract(bq.y) - .5) * smoothstep(.32, .44, g.y)) * .3 * k * (1. - smoothstep(12., 45., dist))); gAlb = mix(gAlb * mix(1., .62 + .7 * bt, k) * (1. - .45 * burnt), vec3(.36, .33, .3) * grime, m * .7); }
   else if (t == 1) { gAlb = base * 1.8 + .06; gMetal = .6; gRough = .35; }
-  else { float j = lineAA(f.y - .02, .012, e.y) * (1. - lodf); gAlb *= 1. - .3 * j; gAlb *= .92 + .16 * (b.g - .5); }
+  else { float j = lineAA(f.y - .02, .012, e.y) * (1. - lodf); gAlb *= 1. - .3 * j; float nk = (1. - smoothstep(10., 55., dist)) * (1. - hole); vec2 su = uvm / 1.35 + seed * .13; vec3 sn = texture2D(uDetail, su).xyz * 2. - 1.; vec4 sg = texture2D(uNoise, su * 1.9); gNrm = normalize(gNrm + (wt * sn.x + vec3(0., 1., 0.) * sn.y) * (t == 9 || t == 4 ? .34 : .16) * nk); gAlb *= 1. + (sg.g - .5) * .3 * nk; if (t == 2 || t == 3) gAlb *= mix(.93 + .13 * h21(cell + seed), 1., lodf); }
+  // Chorreado de lluvia bajo cornisas, humedad en el zócalo y pátina por zonas.
+  { float st = texture2D(uNoise, vec2(uvm.x / 5.5 + seed * .2, vW.y / 38.)).r, st2 = texture2D(uNoise, vec2(uvm.x / 2.1, vW.y / 21. + seed)).a, far2 = 1. - smoothstep(120., 260., dist); if (t != 1) { gAlb *= 1. - .16 * smoothstep(.46, .7, st * .85 + st2 * .15) * (.35 + .65 * a.a) * far2; gAlb = mix(gAlb, gAlb * vec3(.7, .72, .62), smoothstep(1.7, .1, uvm.y + (b.r - .5) * 1.6) * .75); gAlb *= mix(vec3(1.), vec3(1.07, 1., .9), smoothstep(.45, .7, a.a)); } }
   float under = smoothstep(.0, .22, w.z - f.y) * step(w.x, f.x) * step(f.x, w.y); gAlb *= 1. - .18 * under * a.a * (1. - lodf);
   gAlb *= mix(.6, 1., smoothstep(-.5, 5., uvm.y)) ;
   if (hole > .5) { if (isJamb > .5) { gAlb *= .8 * mix(1., shade, .8) * (jamb.y < -.5 ? .5 : jamb.y > .5 ? 1.15 : 1.); gNrm = jamb; } else if (frame > .01) { vec3 fc = mix(vec3(.05, .052, .055), vec3(.62, .6, .56), step(.45, h21(vec2(seed, 5.)))); gAlb = mix(gAlb, fc * shade, frame); gRough = .5; } }
@@ -195,7 +201,7 @@ void surfaceMain(){
   vec2 xz = vW.xz; float dist = length(cameraPosition - vW), k = 1. - smoothstep(20., 130., dist); vec4 a = texture2D(uNoise, xz / 67.), b = texture2D(uNoise, xz / 7.7);
   float sand = smoothstep(.2, .7, vD.w + (b.r - .5) * .3), pave = smoothstep(.35, .65, vT.r + (b.a - .5) * .25), lawn = smoothstep(.47, .5, texture2D(uNoise, xz / 210.).r + (b.r - .5) * .03); pave *= mix(1., 1. - lawn, step(.5, vT.r));
   gAlb = nature(vW, gNrm, vD.x, vD.y, sand, vT.b, k); gNrm = natN;
-  vec2 g = abs(fract(xz / 3.) - .5); float j = smoothstep(.485, .495, max(g.x, g.y)) * k; gAlb = mix(gAlb, vec3(.27, .262, .25) * (.7 + .45 * a.r + .15 * b.r) * (1. - .35 * j) * (.92 + .16 * h21(floor(xz / 3.))), pave); gNrm = normalize(mix(gNrm, normalize(vWN), pave * .85));
+  vec2 g = abs(fract(xz / 3.) - .5); float j = smoothstep(.485, .495, max(g.x, g.y)) * k; vec4 pg = texture2D(uGround, xz / 1.6), pn = texture2D(uNoise, xz / 1.13); gAlb = mix(gAlb, vec3(.255, .245, .23) * (.68 + .45 * a.r + .2 * b.r) * (1. - .45 * j) * (.88 + .24 * h21(floor(xz / 3.))) * (1. + ((pn.g - .5) * .4 + (pg.b - .45) * .3) * k) * (1. - .4 * smoothstep(.45, .95, b.b) * k), pave); gNrm = normalize(mix(gNrm, normalize(vWN), pave * .85));
   gRough = mix(natR, .85, pave); applyWet(.7, mix(0., a.r * .7 + b.a * .4, pave)); lampLight(2.2);
 }`;
 const FAR = /* glsl */ `${NATURE}

@@ -1,6 +1,7 @@
 import { CK } from '../roads/roadMesh';
 import * as THREE from 'three';
-import { LAYER } from '@/rendering/globals';
+import { G, LAYER } from '@/rendering/globals';
+import { createStreetAtlas } from '@/rendering/streetTexture';
 import type { WorldMaterials } from '@/rendering/materials/worldMaterials';
 import type { ChunkRequest, ChunkResponse } from '@/workers/chunk.worker';
 import { InstancePool, bakeImpostors, createFoliageTexture, createImpostorMaterial, createPropMaterial, impostorGeometry, propGeometries, rawBytes, toGeometry } from '../props/PropLibrary';
@@ -16,13 +17,15 @@ export interface Sector {
   lowMin: number; lowMax: number; top: number; veg: 'none' | 'requested' | 'ready'; visibleLow: boolean; visible: boolean; inFrustum: boolean; props: string[];
 }
 export interface StreamStats { loaded: number; active: number; pending: number; failed: number; bytes: number; lastBuildMs: number; uploads: number }
-const TREES = ['tree', 'pine', 'palm', 'poplar'] as const;
+const TREES = ['tree', 'pine', 'palm', 'poplar', 'oak', 'jacaranda'] as const;
+/** Con hojas: usan el material de follaje. */
+const LEAFY = new Set(['bush', 'flowers', 'planter']);
 /** Encuadre de cada especie al hornear su impostor (m). */
-const CROWN: Record<(typeof TREES)[number], { h: number; w: number }> = { tree: { h: 9.4, w: 7.6 }, pine: { h: 11.4, w: 6.2 }, palm: { h: 9, w: 7.4 }, poplar: { h: 11.6, w: 4.6 } };
+const CROWN: Record<(typeof TREES)[number], { h: number; w: number }> = { tree: { h: 9.4, w: 7.6 }, pine: { h: 11.4, w: 6.2 }, palm: { h: 9, w: 7.4 }, poplar: { h: 11.6, w: 4.6 }, oak: { h: 9, w: 9.4 }, jacaranda: { h: 8.8, w: 7.4 } };
 const isTree = (n: string): boolean => (TREES as readonly string[]).includes(n);
 /** Alcance por tipo: los objetos pequeños desaparecen antes. */
-const RANGE: Record<string, number> = { bin: 110, hydrant: 80, bench: 120, sign: 170, bush: 170, chevron: 260, rock: 260, parked: 260, ad: 300, lamp: 420, lamp2: 460, signal: 330, board: 460, container: 460 };
-const SHADOWED = new Set(['tree', 'pine', 'palm', 'poplar', 'rock', 'parked', 'container', 'lamp', 'lamp2', 'signal', 'board', 'bench', 'ad', 'bush']);
+const RANGE: Record<string, number> = { flowers: 90, grate: 70, recycle: 130, mailbox: 120, cabinet: 130, bollard: 90, meter: 90, newsbox: 110, planter: 150, shelter: 300, dumpster: 170, bin: 110, hydrant: 80, bench: 120, sign: 170, bush: 170, chevron: 260, rock: 260, parked: 260, ad: 300, lamp: 420, lamp2: 460, signal: 330, board: 460, container: 460 };
+const SHADOWED = new Set(['tree', 'pine', 'palm', 'poplar', 'rock', 'parked', 'container', 'lamp', 'lamp2', 'signal', 'board', 'bench', 'ad', 'bush', 'oak', 'jacaranda', 'shelter', 'dumpster', 'planter', 'mailbox', 'recycle', 'cabinet']);
 
 /** Árboles que se dibujan con esta densidad de vegetación. */
 const keptTrees = (m: Float32Array, density: number): number => (density < 0.98 ? Math.floor((m.length / 16) * density) : m.length / 16);
@@ -44,10 +47,10 @@ export class WorldStreamer {
     this.createPools();
   }
   private createPools(): void {
-    const max = this.renderer.capabilities.getMaxAnisotropy(), leaves = createFoliageTexture(Math.min(4, max)); this.tex.push(leaves);
+    const max = this.renderer.capabilities.getMaxAnisotropy(), leaves = createFoliageTexture(Math.min(4, max)); G.uStreet.value = createStreetAtlas(Math.min(8, max)); this.tex.push(leaves, G.uStreet.value);
     const prop = createPropMaterial(null), fol = createPropMaterial(leaves); this.materials.push(prop, fol);
     const geos = propGeometries(); const baked: { geometry: THREE.BufferGeometry; h: number; w: number }[] = [];
-    for (const [name, raw] of Object.entries(geos)) { const g = toGeometry(raw), leaf = isTree(name) || name === 'bush'; const p = new InstancePool(name, g, leaf ? fol : prop, SHADOWED.has(name)); this.pools.set(name, p); this.group.add(p.mesh); if (isTree(name)) baked[(TREES as readonly string[]).indexOf(name)] = { geometry: g, ...CROWN[name as (typeof TREES)[number]] }; }
+    for (const [name, raw] of Object.entries(geos)) { const g = toGeometry(raw), leaf = isTree(name) || LEAFY.has(name); const p = new InstancePool(name, g, leaf ? fol : prop, SHADOWED.has(name)); this.pools.set(name, p); this.group.add(p.mesh); if (isTree(name)) baked[(TREES as readonly string[]).indexOf(name)] = { geometry: g, ...CROWN[name as (typeof TREES)[number]] }; }
     this.impostor = bakeImpostors(this.renderer, baked, fol); const im = createImpostorMaterial(this.impostor.texture); this.materials.push(im);
     TREES.forEach((t, i) => { const b = baked[i]!; const p = new InstancePool(`${t}#`, impostorGeometry(i, TREES.length, b.w, b.h), im, false, 1024); this.pools.set(`${t}#`, p); this.group.add(p.mesh); });
   }
