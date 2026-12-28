@@ -14,6 +14,7 @@ Autor: Ddiaz Design (https://sketchfab.com/ddiaz-design), según los metadatos d
 | [2014 Koenigsegg One-1](https://sketchfab.com/3d-models/2014-koenigsegg-one-1-d21c0d3ee5094938889a26d7215b91e5) | CC-BY-NC-SA-4.0 |
 | [2015 Koenigsegg Regera](https://sketchfab.com/3d-models/2015-koenigsegg-regera-da2a656bf0714c1caac0863786764729) | CC-BY-4.0 |
 
+- **Cambios realizados**: los GLB de `public/assets/vehicles` son versiones modificadas de esos modelos (geometría simplificada en cuatro niveles de detalle y texturas optimizadas). Cada uno conserva la licencia de su original: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) o [CC-BY-NC-SA-4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - **CC-BY-NC-SA**: CCX, Gemera, Jesko Attack y One:1 no admiten uso comercial, y las obras derivadas (los modelos optimizados) deben compartirse con la misma licencia. En conjunto, el juego debe tratarse como **no comercial**.
 - **Procedencia dudosa**: algunos nombres internos de los archivos (por ejemplo «gemeraCSR2») sugieren que la geometría podría venir de un juego comercial. Si fuera así, la licencia declarada en Sketchfab no sería válida. No distribuyas el juego sin aclararlo.
 - **Marca**: Koenigsegg y los nombres de sus autos son marcas de su titular. Este proyecto no está afiliado.
