@@ -1,6 +1,6 @@
 # APEX — Hypercar Experience
 
-Carreras callejeras en mundo abierto en el navegador: 91 autos de Koenigsegg, BMW, Bugatti, Ferrari, Lamborghini, McLaren, Nissan, Pagani, Porsche y Toyota, la ciudad ficticia de Port Meridian (ocho distritos, 93 km de calles), 30 eventos, seis rivales y persecuciones de cinco niveles. Con salas para competir o pasear entre hasta ocho jugadores.
+Carreras callejeras en mundo abierto en el navegador: 163 autos de 22 marcas (Koenigsegg, Ferrari, Lamborghini, Porsche, Aston Martin, Mercedes-Benz, Ford, Chevrolet, Mazda, Mitsubishi y Subaru, entre otras), la ciudad ficticia de Port Meridian (ocho distritos, 93 km de calles), 30 eventos, seis rivales y persecuciones de cinco niveles. Con salas para competir o pasear entre hasta ocho jugadores.
 
 ## Jugar
 ```powershell

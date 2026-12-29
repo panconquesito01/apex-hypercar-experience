@@ -98,12 +98,84 @@ Autor: Ddiaz Design (https://sketchfab.com/ddiaz-design), según los metadatos d
 | [2021 Toyota GR Yaris](https://sketchfab.com/3d-models/2021-toyota-gr-yaris-98e6611ad034451982b6a9908c63fc47) | CC-BY-NC-SA-4.0 |
 | [Toyota MR2 SW20 Rev 2 (1993)](https://sketchfab.com/3d-models/toyota-mr2-sw20-rev-2-1993-2f371671ca984abea31e0f851e62918b), de [Nominous](https://sketchfab.com/nominous) | CC-BY-4.0 |
 | [1994 Toyota Supra SZ-R MK IV](https://sketchfab.com/3d-models/1994-toyota-supra-sz-r-mk-iv-6d7c991bd14542de85ea31b6233b859d) | CC-BY-NC-SA-4.0 |
+| [1964 Aston Martin DB5 Vantage](https://sketchfab.com/3d-models/1964-aston-martin-db5-vantage-dc926ee59c5b4556a7a0c05e39e22077) | CC-BY-NC-SA-4.0 |
+| [2009 Aston Martin DBS](https://sketchfab.com/3d-models/2009-aston-martin-dbs-f3bc617a1f384ed284d9f8bad12f1db1), de [OUTPISTON](https://sketchfab.com/outpiston) | CC-BY-NC-SA-4.0 |
+| [2011 Aston Martin One-77](https://sketchfab.com/3d-models/2011-aston-martin-one-77-f93cdfb6406f4f4dbc9f7b2dcb0f0ebd) | CC-BY-NC-SA-4.0 |
+| [2020 Aston Martin Victor](https://sketchfab.com/3d-models/2020-aston-martin-victor-c46e1668332d4de092eef421fd234662) | CC-BY-NC-SA-4.0 |
+| [2023 Aston Martin V12 Vantage](https://sketchfab.com/3d-models/2023-aston-martin-v12-vantage-66e1c58da9db4247ad08a8f69d84bf96) | CC-BY-NC-SA-4.0 |
+| [Aston martin valkyrie](https://sketchfab.com/3d-models/aston-martin-valkyrie-f8a34830d25a4cfba38ae9694773a386), de [Res1n](https://sketchfab.com/Res1n) | CC-BY-4.0 |
+| [ASTON MARTIN VULCAN](https://sketchfab.com/3d-models/aston-martin-vulcan-f84e8f459edb480490fb997db192b473), de [temich](https://sketchfab.com/temich_) | CC-BY-NC-4.0 |
+| [1986 Audi Quattro S1 #2 HB Audi TEAM Sport](https://sketchfab.com/3d-models/1986-audi-quattro-s1-2-hb-audi-team-sport-dad631d4a4674953beb03640dbc448cd), de [OUTPISTON](https://sketchfab.com/outpiston) | CC-BY-NC-SA-4.0 |
+| [1995 Audi RS2 Avant](https://sketchfab.com/3d-models/1995-audi-rs2-avant-a36e8d20554c4af1bea5170e43528aa3), de [OUTPISTON](https://sketchfab.com/outpiston) | CC-BY-NC-SA-4.0 |
+| [2006 Audi RS4](https://sketchfab.com/3d-models/2006-audi-rs4-336c9c8858aa4557935c663046fce36b), de [OUTPISTON](https://sketchfab.com/outpiston) | CC-BY-NC-SA-4.0 |
+| [2014 Audi R8 V10 Plus Coupé](https://sketchfab.com/3d-models/2014-audi-r8-v10-plus-coupe-19b92d11ac1e4f6fb772243b60f3f32b) | CC-BY-NC-SA-4.0 |
+| [2020 Audi RS6 Avant](https://sketchfab.com/3d-models/2020-audi-rs6-avant-980dbda2cbbb4bae8decaed2fa80aa0c) | CC-BY-NC-SA-4.0 |
+| [2020 Audi RS7 Sportback](https://sketchfab.com/3d-models/2020-audi-rs7-sportback-172b9cb92b704c31b9212ab0dc649bb5) | CC-BY-NC-SA-4.0 |
+| [2023 Audi TT RS Iconic Edition](https://sketchfab.com/3d-models/2023-audi-tt-rs-iconic-edition-025d11be16154a33afd60b39e104183c) | CC-BY-NC-SA-4.0 |
+| [1967 Chevrolet Corvette Sting Ray 427](https://sketchfab.com/3d-models/1967-chevrolet-corvette-sting-ray-427-e714490b01094f2e99b84ef37b2061e9), de [OUTPISTON](https://sketchfab.com/outpiston) | CC-BY-NC-SA-4.0 |
+| [1969 Chevrolet Camaro SS Coupe](https://sketchfab.com/3d-models/1969-chevrolet-camaro-ss-coupe-54110818552c43a5b7ce66fe82571226), de [OUTPISTON](https://sketchfab.com/outpiston) | CC-BY-NC-SA-4.0 |
+| [1970 Chevrolet Chevelle SS 454](https://sketchfab.com/3d-models/1970-chevrolet-chevelle-ss-454-a27a86ba9e4b43dcaf9cb5806775dd7e) | CC-BY-NC-SA-4.0 |
+| [2012 Chevrolet Corvette C6 ZR1](https://sketchfab.com/3d-models/2012-chevrolet-corvette-c6-zr1-149cab111ae341b890f2250121741b75), de [OUTPISTON](https://sketchfab.com/outpiston) | CC-BY-NC-SA-4.0 |
+| [2019 Chevrolet Camaro ZL1 1LE](https://sketchfab.com/3d-models/2019-chevrolet-camaro-zl1-1le-4c0be95d245f40fa87ddc71f8a6588c8), de [Galaxy Car Showroom](https://sketchfab.com/adrianaflak09) | CC-BY-4.0 |
+| [2019 Chevrolet Corvette ZR1](https://sketchfab.com/3d-models/2019-chevrolet-corvette-zr1-92b1b185b0d44847b0d099a787f8ed12) | CC-BY-4.0 |
+| [2023 Chevrolet Corvette Z06](https://sketchfab.com/3d-models/2023-chevrolet-corvette-z06-d2a8b148b1824f338d762ad3f101a906) | CC-BY-NC-SA-4.0 |
+| [2025 Chevrolet Corvette ZR1](https://sketchfab.com/3d-models/2025-chevrolet-corvette-zr1-9df7e489a49c4820b09d3fdde7271e78) | CC-BY-NC-SA-4.0 |
+| [1969 Ford Mustang Boss 429](https://sketchfab.com/3d-models/1969-ford-mustang-boss-429-d5f65553eec0435aa25a1f649c1dde8b), de [Kryox Shade](https://sketchfab.com/kryoxshade) | CC-BY-4.0 |
+| [2016 Ford Mustang Shelby GT350R](https://sketchfab.com/3d-models/2016-ford-mustang-shelby-gt350r-1d03bb121b6e4371b0978dc584b788d8) | CC-BY-NC-SA-4.0 |
+| [2017 Ford GT](https://sketchfab.com/3d-models/2017-ford-gt-7eb9c5aca1e84d428898bf88fa9ab8b7) | CC-BY-NC-SA-4.0 |
+| [2018 Ford Focus RS](https://sketchfab.com/3d-models/2018-ford-focus-rs-cfc8156424454f69a4c1bbe86e318e85) | CC-BY-NC-SA-4.0 |
+| [2020 Ford Mustang Shelby GT500](https://sketchfab.com/3d-models/2020-ford-mustang-shelby-gt500-5e864cfc33294b34b7a43c96646bc9f4) | CC-BY-NC-SA-4.0 |
+| [2025 Ford Mustang GTD](https://sketchfab.com/3d-models/2025-ford-mustang-gtd-754d0865531a4ce6a5872afa9bac74ec) | CC-BY-NC-SA-4.0 |
+| [Ford GT40 Mark II / www.vecarz.com](https://sketchfab.com/3d-models/ford-gt40-mark-ii-wwwvecarzcom-16e6376958604b3d83b541ee67f4b4c9), de [vecarz](https://sketchfab.com/heynic) | CC-BY-4.0 |
+| [ford_rs200_grb](https://sketchfab.com/3d-models/ford-rs200-grb-dba7fdc60c794c299926b4869cea470c), de [Dave Love SketchFab](https://sketchfab.com/Tyler_Dave) | CC-BY-4.0 |
+| [1992 Honda NSX-R](https://sketchfab.com/3d-models/1992-honda-nsx-r-a21edb35a7714774a10b74642e815ca2) | CC-BY-NC-SA-4.0 |
+| [1998 Honda Integra Type R DC2](https://sketchfab.com/3d-models/1998-honda-integra-type-r-dc2-db88d2cc21654a4eb73ec9f0c2a7e113) | CC-BY-NC-SA-4.0 |
+| [2000 Honda Civic Type R EK9](https://sketchfab.com/3d-models/2000-honda-civic-type-r-ek9-4012706636b843d49ad3974af8fba593) | CC-BY-NC-SA-4.0 |
+| [2001 Honda S2000](https://sketchfab.com/3d-models/2001-honda-s2000-f4db212b0ee24337bb6f3170fac1efd9) | CC-BY-NC-SA-4.0 |
+| [2022 Acura NSX Type S](https://sketchfab.com/3d-models/2022-acura-nsx-type-s-1cf01c6ecb8e4b6c92ddd33b45190f17) | CC-BY-NC-SA-4.0 |
+| [2023 Honda Civic Type R](https://sketchfab.com/3d-models/2023-honda-civic-type-r-8c9484184a2b4254aafd67418b8c18db) | CC-BY-NC-SA-4.0 |
+| [2011 Lexus LFA](https://sketchfab.com/3d-models/2011-lexus-lfa-83d062d1cd144e6a944c7415ef864889) | CC-BY-NC-SA-4.0 |
+| [2012 Lexus LFA Nurburgring Package](https://sketchfab.com/3d-models/2012-lexus-lfa-nurburgring-package-c9d725a16ea6424fa74403b5138808b2) | CC-BY-NC-SA-4.0 |
+| [2013 Lexus IS-F](https://sketchfab.com/3d-models/2013-lexus-is-f-9da178e523944b37bf70e2594e430c6d) | CC-BY-NC-SA-4.0 |
+| [2017 Lexus LC 500](https://sketchfab.com/3d-models/2017-lexus-lc-500-06f7ccfdf2aa4ef7afce64da59cacb16) | CC-BY-NC-SA-4.0 |
+| [Lexus RC F Performance Package (USC10)](https://sketchfab.com/3d-models/lexus-rc-f-performance-package-usc10-a27e4cd9b4114860a83f2b91afedcb64), de [Mona x Supercars](https://sketchfab.com/Car2022) | CC-BY-4.0 |
+| [2004 Maserati MC12 Stradale](https://sketchfab.com/3d-models/2004-maserati-mc12-stradale-a801759b1a2447869f1186372eb320f0) | CC-BY-NC-SA-4.0 |
+| [2014 Maserati GranTurismo MC Stradale](https://sketchfab.com/3d-models/2014-maserati-granturismo-mc-stradale-26675911273943969b14ef6df1f6b225) | CC-BY-NC-SA-4.0 |
+| [2021 Maserati MC20](https://sketchfab.com/3d-models/2021-maserati-mc20-6811b291cda74d468fab04298029135f) | CC-BY-NC-SA-4.0 |
+| [1989 Mazda Savanna RX-7 Infini III (FC3S)](https://sketchfab.com/3d-models/1989-mazda-savanna-rx-7-infini-iii-fc3s-3d2746f5446344628ce1559044ca3572) | CC-BY-NC-SA-4.0 |
+| [1990 Mazda Miata NA](https://sketchfab.com/3d-models/1990-mazda-miata-na-7acee5044310499f85df631b203227b5), de [Ricy](https://sketchfab.com/ngon_3d) | CC-BY-4.0 |
+| [1991 Mazda 787B](https://sketchfab.com/3d-models/1991-mazda-787b-50c0cac35c2144e887e60953c3b7d575), de [Dave Love SketchFab](https://sketchfab.com/Tyler_Dave) | CC-BY-4.0 |
+| [1993 Mazda RX-7](https://sketchfab.com/3d-models/1993-mazda-rx-7-0921f5c673cf45cdb737ee999f6d213e) | CC-BY-NC-SA-4.0 |
+| [2008 Mazda RX-8](https://sketchfab.com/3d-models/2008-mazda-rx-8-480dea16c0fa4291b6b1133ddfa9af76) | CC-BY-NC-SA-4.0 |
+| [2004 Mercedes-Benz SLR McLaren](https://sketchfab.com/3d-models/2004-mercedes-benz-slr-mclaren-6dd3f12d311d4d1f8a55ce0e1596a442) | CC-BY-NC-SA-4.0 |
+| [2013 Mercedes-Benz C63 AMG Coupe Black Series](https://sketchfab.com/3d-models/2013-mercedes-benz-c63-amg-coupe-black-series-1e043f59cf2545c88ba6c72fff1701ac) | CC-BY-NC-SA-4.0 |
+| [2014 Mercedes-Benz SLS AMG Black Series](https://sketchfab.com/3d-models/2014-mercedes-benz-sls-amg-black-series-0df7c77c207f49dcb372d4762169378a) | CC-BY-NC-SA-4.0 |
+| [2021 Mercedes-Benz AMG GT Black Series](https://sketchfab.com/3d-models/2021-mercedes-benz-amg-gt-black-series-df992f65277e4865a2531408a6f7c096) | CC-BY-NC-SA-4.0 |
+| [2023 Mercedes-Benz AMG ONE](https://sketchfab.com/3d-models/2023-mercedes-benz-amg-one-0f75e0705a1f455585813859d901458a) | CC-BY-NC-SA-4.0 |
+| [Mercedes-Benz 300sl Gullwing / www.vecarz.com](https://sketchfab.com/3d-models/mercedes-benz-300sl-gullwing-wwwvecarzcom-65edd5814c9842bb9c769388d13fa27f), de [Nic Cheung](https://sketchfab.com/heynic) | CC-BY-4.0 |
+| [Mercedes-Benz CLK GTR](https://sketchfab.com/3d-models/mercedes-benz-clk-gtr-fa5a62f49dff495fae5223762ca80553), de [Dave Bored SketchFab](https://sketchfab.com/Tyler_Dave) | CC-BY-4.0 |
+| [Mercedes 190E EVO 1982 3D Model Free](https://sketchfab.com/3d-models/mercedes-190e-evo-1982-3d-model-free-15e5576f4b724f2db357165caed3492b), de [Betier Models](https://sketchfab.com/betier) | CC-BY-4.0 |
+| [1999 Mitsubishi 3000GT VR4](https://sketchfab.com/3d-models/1999-mitsubishi-3000gt-vr4-7706b25bee564c2bbff5dd445e64ee1e) | CC-BY-NC-SA-4.0 |
+| [1999 Mitsubishi Eclipse GSX](https://sketchfab.com/3d-models/1999-mitsubishi-eclipse-gsx-38ea726a6aae496981069cdfdb140adc) | CC-BY-NC-SA-4.0 |
+| [1999 Mitsubishi Lancer Evolution 6 Tommi Makinen](https://sketchfab.com/3d-models/1999-mitsubishi-lancer-evolution-6-tommi-makinen-7e79b3c0e62d43b0b59d1ad80016ddcc) | CC-BY-NC-SA-4.0 |
+| [2015 Mitsubishi Lancer Evolution Final Edition](https://sketchfab.com/3d-models/2015-mitsubishi-lancer-evolution-final-edition-a31a821037c94684bbbd3312cd4d5896) | CC-BY-NC-SA-4.0 |
+| [Mitsubishi Lancer EVO8](https://sketchfab.com/3d-models/mitsubishi-lancer-evo8-6beaf46d972648a6bd368da1d7e8c0be), de [ᗩᒪE᙭. Kᗩ.🚗](https://sketchfab.com/Alex.Ka.) | CC-BY-NC-4.0 |
+| [Mitsubishi Lancer Evolution IX MR GSR '06](https://sketchfab.com/3d-models/mitsubishi-lancer-evolution-ix-mr-gsr-06-cac5584656b54560bf111d0a792a2458), de [Asadawut.Kaewma](https://sketchfab.com/Asadawut.Kaewma) | CC-BY-4.0 |
+| [1998 Subaru Impreza 22B STi](https://sketchfab.com/3d-models/1998-subaru-impreza-22b-sti-69fcc7e96cc74acc90daa03b0c133ea4) | CC-BY-NC-SA-4.0 |
+| [2006 Subaru Impreza WRX STi](https://sketchfab.com/3d-models/2006-subaru-impreza-wrx-sti-d5fb1b03ae724f7ba9dbbbaf0c16cdf8) | CC-BY-NC-SA-4.0 |
+| [2019 Rowen Subaru WRX Sti RR](https://sketchfab.com/3d-models/2019-rowen-subaru-wrx-sti-rr-6ae6a4dda8b0426b87dbdf3e7a5fa485) | CC-BY-NC-SA-4.0 |
+| [2024 Subaru BRZ tS](https://sketchfab.com/3d-models/2024-subaru-brz-ts-7bccb635920343d9b03823bf09cb0f43) | CC-BY-NC-SA-4.0 |
+| [1968 Volkswagen Beetle](https://sketchfab.com/3d-models/1968-volkswagen-beetle-969a477451ee40bb8e715ec0907d187e) | CC-BY-NC-SA-4.0 |
+| [1976 Volkswagen Golf GTI Mk1](https://sketchfab.com/3d-models/1976-volkswagen-golf-gti-mk1-1fc46cb37bd748e3bb9355fcedaf3817) | CC-BY-NC-SA-4.0 |
+| [2002 Volkswagen Golf R32 Mk4](https://sketchfab.com/3d-models/2002-volkswagen-golf-r32-mk4-57fa4f06ba3e4eb09572796a4d76f546) | CC-BY-NC-SA-4.0 |
+| [2015 Volkswagen Scirocco R](https://sketchfab.com/3d-models/2015-volkswagen-scirocco-r-65a3bacfe328426baaff2843c1884bf1) | CC-BY-NC-SA-4.0 |
+| [2025 Volkswagen Golf R](https://sketchfab.com/3d-models/2025-volkswagen-golf-r-d1a0e38cbb2b4cb3b0da13c2ccdcf730) | CC-BY-NC-SA-4.0 |
 
 - **Cambios realizados**: los GLB de `public/assets/vehicles` son versiones modificadas de esos modelos (geometría simplificada en cuatro niveles de detalle y texturas optimizadas). Cada uno conserva la licencia de su original: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/), [CC-BY-NC-4.0](https://creativecommons.org/licenses/by-nc/4.0/) o [CC-BY-NC-SA-4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). En los 62 añadidos el 28-12-2026 también se orientaron las caras hacia afuera y, donde venían mal, se recalcularon las normales.
-- **CC-BY-NC-SA y CC-BY-NC**: los 57 modelos así marcados no admiten uso comercial, y las obras derivadas (los modelos optimizados) de los NC-SA deben compartirse con la misma licencia. En conjunto, el juego debe tratarse como **no comercial**.
+- **CC-BY-NC-SA y CC-BY-NC**: los 116 modelos así marcados no admiten uso comercial, y las obras derivadas (los modelos optimizados) de los NC-SA deben compartirse con la misma licencia. En conjunto, el juego debe tratarse como **no comercial**.
 - **Procedencia dudosa**: algunos nombres internos de los archivos (por ejemplo «gemeraCSR2») sugieren que la geometría podría venir de un juego comercial. Si fuera así, la licencia declarada en Sketchfab no sería válida. No distribuyas el juego sin aclararlo.
 - **Libreas**: varios autos llevan dibujados patrocinadores y emblemas reales (por ejemplo el M3 GTR n.º 2); pertenecen a sus titulares y vienen en el modelo original.
-- **Marca**: Koenigsegg, BMW, Bugatti, Ferrari, Lamborghini, McLaren, Nissan, Pagani, Porsche, Toyota y los nombres de sus autos son marcas de sus titulares. Este proyecto no está afiliado.
+- **Marca**: Koenigsegg, BMW, Bugatti, Ferrari, Lamborghini, McLaren, Nissan, Pagani, Porsche, Toyota, Aston Martin, Audi, Chevrolet, Ford, Honda, Acura, Lexus, Maserati, Mazda, Mercedes-Benz, Mitsubishi, Subaru, Volkswagen y los nombres de sus autos son marcas de sus titulares. Este proyecto no está afiliado.
 
 ## Software
 three.js, React, zustand, Vite, ws (MIT) · Rapier (Apache-2.0) · Saira y Atkinson Hyperlegible Next (SIL OFL 1.1).
@@ -112,4 +184,4 @@ three.js, React, zustand, Vite, ws (MIT) · Rapier (Apache-2.0) · Saira y Atkin
 Ciudad, tráfico, letreros, efectos, interfaz, música y sonidos: generados por código en este repositorio.
 
 ## Datos de los autos
-Fichas técnicas de koenigsegg.com (`SPEC_SOURCES` en `src/vehicles/config/specs.ts`). Las otras marcas usan Wikipedia en inglés y la sala de prensa de Bugatti (`OTHER_SPEC_SOURCES`). Lo que no se pudo verificar se muestra como tal.
+Fichas técnicas de koenigsegg.com (`SPEC_SOURCES` en `src/vehicles/config/specs.ts`). Las otras marcas usan Wikipedia en inglés y la sala de prensa de Bugatti (`OTHER_SPEC_SOURCES`); los 72 añadidos el 29-12-2026 salen de fabricantes, prensa y fichas técnicas en línea. Lo que no se pudo verificar se muestra como tal.

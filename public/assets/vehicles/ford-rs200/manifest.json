@@ -1,0 +1,307 @@
+{
+ "id": "ford-rs200",
+ "pipelineKey": "fdefe08a67a16dc42b131a84c37f5a4aa7ad9ecda8a5fc906f34d8c29510d9de",
+ "sourceFile": "ford_rs200_grb.glb",
+ "sourceSha256": "8309d33893921ee7dcaf16d5cb1598a0bacea83ece7642e5c1ea9bacae1cb681",
+ "sourceBytes": 26182904,
+ "license": {
+  "author": "Dave Love SketchFab (https://sketchfab.com/Tyler_Dave)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/ford-rs200-grb-dba7fdc60c794c299926b4869cea470c",
+  "title": "ford_rs200_grb"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 330561,
+ "sourceDrawCalls": 62,
+ "dimensions": {
+  "length": 3.942,
+  "width": 1.904,
+  "height": 1.567,
+  "wheelbase": 2.525,
+  "trackFront": 1.467,
+  "trackRear": 1.487,
+  "boundsMin": [
+   -0.938,
+   -0.003,
+   -1.935
+  ],
+  "boundsMax": [
+   0.965,
+   1.567,
+   2.007
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7335,
+    0.3199,
+    1.2625
+   ],
+   "radius": 0.3199,
+   "width": 0.2735
+  },
+  "FR": {
+   "position": [
+    -0.7335,
+    0.3199,
+    1.2625
+   ],
+   "radius": 0.3199,
+   "width": 0.2735
+  },
+  "RL": {
+   "position": [
+    0.7435,
+    0.3199,
+    -1.2625
+   ],
+   "radius": 0.3199,
+   "width": 0.2735
+  },
+  "RR": {
+   "position": [
+    -0.7435,
+    0.3199,
+    -1.2625
+   ],
+   "radius": 0.3199,
+   "width": 0.2735
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.596,
+ "cockpitCamera": [
+  0.34,
+  0.943,
+  -0.317
+ ],
+ "lights": {
+  "head": [
+   [
+    0.554,
+    0.419,
+    1.869
+   ],
+   [
+    -0.552,
+    0.423,
+    1.862
+   ]
+  ],
+  "tail": [
+   [
+    0.456,
+    0.55,
+    -1.77
+   ],
+   [
+    -0.456,
+    0.551,
+    -1.77
+   ]
+  ]
+ },
+ "livery": [
+  0.0002,
+  0.0001,
+  0.0002
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 150866,
+   "materials": [
+    "plastic.005",
+    "steel.005",
+    "rubber.005",
+    "colors.005",
+    "carpaint_black.005",
+    "chrome.005",
+    "ghia.001",
+    "screw.003",
+    "titanium.005",
+    "black.005",
+    "aluminium.005",
+    "plastic_bump.005",
+    "Weld.005",
+    "colorsa1.005",
+    "aluminium1.005",
+    "rally_names.005",
+    "EXT_Rim.005",
+    "TYRES.005",
+    "hella.005",
+    "rally_banner.005"
+   ]
+  },
+  "rim": {
+   "triangles": 38540,
+   "materials": [
+    "plastic.005",
+    "carpaint_black.005",
+    "screw.003",
+    "aluminium.005",
+    "EXT_Rim.005"
+   ]
+  },
+  "mirror": {
+   "triangles": 92,
+   "materials": [
+    "mirror.005"
+   ]
+  },
+  "glass": {
+   "triangles": 4970,
+   "materials": [
+    "window_ext.005",
+    "int_glass.001",
+    "Window_Glass_ext.005"
+   ]
+  },
+  "detail": {
+   "triangles": 3265,
+   "materials": [
+    "grille.005",
+    "ford_logo.005",
+    "symbols_rs200.005",
+    "ext_plate.005",
+    "symbols.001",
+    "leather_stitch.001",
+    "INT_decals25.003"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2718,
+   "materials": [
+    "lights.005",
+    "Lights_Satin.003"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2310,
+   "materials": [
+    "lights.005",
+    "Lights_Satin.003"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3080,
+   "materials": [
+    "ext_glass_nm_circle.005",
+    "ext_glass_orange_nm.005",
+    "ext_glass_white_nm.005"
+   ]
+  },
+  "paint": {
+   "triangles": 67397,
+   "materials": [
+    "carpaint.005"
+   ]
+  },
+  "interior": {
+   "triangles": 41735,
+   "materials": [
+    "leather_black.005",
+    "cloth.005",
+    "int_gauges.001",
+    "leather_black_perf.003",
+    "INT_screws.001",
+    "INT_metal.001",
+    "INT_wheelLeather.003",
+    "INT_interiors_plastic.003",
+    "interior_metal_diamond.003",
+    "interior_metal_ref.001",
+    "interior_plastic.001",
+    "INTERIOR_ALUMINIUM.001",
+    "INT_plastic.003",
+    "INT_interiors_seat.005",
+    "INT_chassis.003",
+    "INT_belts.003",
+    "INT_displays.001",
+    "INT_metal26.003"
+   ]
+  },
+  "engine": {
+   "triangles": 38,
+   "materials": [
+    "Radiator.005"
+   ]
+  },
+  "glassRed": {
+   "triangles": 722,
+   "materials": [
+    "ext_glass_red_nm.005"
+   ]
+  },
+  "carbon": {
+   "triangles": 2116,
+   "materials": [
+    "carbon.005",
+    "INT_interiors_carbon.005"
+   ]
+  },
+  "disc": {
+   "triangles": 1680,
+   "materials": [
+    "EXT_Disc.003"
+   ]
+  },
+  "tire": {
+   "triangles": 5760,
+   "materials": [
+    "TYRES.005"
+   ]
+  },
+  "caliper": {
+   "triangles": 5272,
+   "materials": [
+    "EXT_calipers.003"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 5793960,
+   "triangles": 307474,
+   "drawCalls": 85,
+   "maxErrorMeters": 0.0077
+  },
+  {
+   "id": "lod1",
+   "bytes": 2559444,
+   "triangles": 86245,
+   "drawCalls": 85,
+   "maxErrorMeters": 0.0693
+  },
+  {
+   "id": "lod2",
+   "bytes": 868900,
+   "triangles": 26115,
+   "drawCalls": 65,
+   "maxErrorMeters": 0.1156
+  },
+  {
+   "id": "lod3",
+   "bytes": 96896,
+   "triangles": 5722,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1979
+  }
+ ]
+}

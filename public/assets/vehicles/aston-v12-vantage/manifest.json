@@ -1,0 +1,249 @@
+{
+ "id": "aston-v12-vantage",
+ "pipelineKey": "92ee582a5382991d17da6ab1225dd90150a33d075f6a34557a013fdf800bbd3e",
+ "sourceFile": "2023_aston_martin_v12_vantage.glb",
+ "sourceSha256": "eae3ac49dd90d5da192f2c35369c0f97c859310a191ed4d0d025afa52a079f39",
+ "sourceBytes": 16935384,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-aston-martin-v12-vantage-66e1c58da9db4247ad08a8f69d84bf96",
+  "title": "2023 Aston Martin V12 Vantage"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 275997,
+ "sourceDrawCalls": 1782,
+ "dimensions": {
+  "length": 4.514,
+  "width": 2.155,
+  "height": 1.266,
+  "wheelbase": 2.706,
+  "trackFront": 1.663,
+  "trackRear": 1.639,
+  "boundsMin": [
+   -1.077,
+   -0.02,
+   -2.215
+  ],
+  "boundsMax": [
+   1.077,
+   1.266,
+   2.299
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8316,
+    0.3453,
+    1.353
+   ],
+   "radius": 0.3422,
+   "width": 0.2872
+  },
+  "FR": {
+   "position": [
+    -0.8316,
+    0.3453,
+    1.353
+   ],
+   "radius": 0.3422,
+   "width": 0.2872
+  },
+  "RL": {
+   "position": [
+    0.8194,
+    0.341,
+    -1.353
+   ],
+   "radius": 0.341,
+   "width": 0.338
+  },
+  "RR": {
+   "position": [
+    -0.8194,
+    0.341,
+    -1.353
+   ],
+   "radius": 0.341,
+   "width": 0.338
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.481,
+ "cockpitCamera": [
+  0.34,
+  1.022,
+  -0.014
+ ],
+ "lights": {
+  "head": [
+   [
+    0.712,
+    0.604,
+    1.873
+   ],
+   [
+    -0.712,
+    0.604,
+    1.873
+   ]
+  ],
+  "tail": [
+   [
+    0.557,
+    0.753,
+    -2.031
+   ],
+   [
+    -0.547,
+    0.755,
+    -2.034
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 42117,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023Coloured_Material1",
+    "aAstonMartin_V12Vantage_2023TexturedA_Material1",
+    "aAstonMartin_V12Vantage_2023Base_Material1",
+    "aAstonMartin_V12Vantage_2023Paint_Material1",
+    "material_22",
+    "aAstonMartin_V12Vantage_2023_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 2374,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023Grille3A_Material1",
+    "aAstonMartin_V12Vantage_2023Grille6A_Material1",
+    "aAstonMartin_V12Vantage_2023Grille4A_Material1",
+    "aAstonMartin_V12Vantage_2023BadgeA_Material1",
+    "aAstonMartin_V12Vantage_2023Grille1A_Material1",
+    "aAstonMartin_V12Vantage_2023ManufacturerPlateA_Material1",
+    "aAstonMartin_V12Vantage_2023Grille2A_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 31801,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023EngineA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 9476,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 5266,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023LightA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 6322,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023Window_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 76183,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023InteriorA_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 124,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 316,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "carbon": {
+   "triangles": 26439,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023Carbon1_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 26111,
+   "materials": [
+    "material"
+   ]
+  },
+  "rim": {
+   "triangles": 28170,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 6248,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 15050,
+   "materials": [
+    "aAstonMartin_V12Vantage_2023_CallipersCalliperBadgeA_Material1",
+    "aAstonMartin_V12Vantage_2023_CallipersCalliperA_Zone_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3301676,
+   "triangles": 275997,
+   "drawCalls": 38,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1202628,
+   "triangles": 68381,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0246
+  },
+  {
+   "id": "lod2",
+   "bytes": 484444,
+   "triangles": 24222,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0453
+  },
+  {
+   "id": "lod3",
+   "bytes": 75928,
+   "triangles": 5215,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1997
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "id": "vw-beetle",
+ "pipelineKey": "959b3b7dd64fc6ae486fcb7806a985ddd94353c7183a29888033f1520f2bd70a",
+ "sourceFile": "1968_volkswagen_beetle.glb",
+ "sourceSha256": "27fda1be7492a9d36843be7d821fb490d59a0ca149c4d07d887d5357781ee23c",
+ "sourceBytes": 4810492,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1968-volkswagen-beetle-969a477451ee40bb8e715ec0907d187e",
+  "title": "1968 Volkswagen Beetle"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 84529,
+ "sourceDrawCalls": 35,
+ "dimensions": {
+  "length": 4.053,
+  "width": 1.583,
+  "height": 1.464,
+  "wheelbase": 2.41,
+  "trackFront": 1.33,
+  "trackRear": 1.369,
+  "boundsMin": [
+   -0.792,
+   0,
+   -2.168
+  ],
+  "boundsMax": [
+   0.792,
+   1.464,
+   1.884
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6648,
+    0.3218,
+    1.205
+   ],
+   "radius": 0.3218,
+   "width": 0.172
+  },
+  "FR": {
+   "position": [
+    -0.6648,
+    0.3218,
+    1.205
+   ],
+   "radius": 0.3218,
+   "width": 0.172
+  },
+  "RL": {
+   "position": [
+    0.6845,
+    0.3218,
+    -1.205
+   ],
+   "radius": 0.3218,
+   "width": 0.1718
+  },
+  "RR": {
+   "position": [
+    -0.6845,
+    0.3218,
+    -1.205
+   ],
+   "radius": 0.3218,
+   "width": 0.1718
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.556,
+ "cockpitCamera": [
+  0.34,
+  1.151,
+  0.006
+ ],
+ "lights": {
+  "head": [
+   [
+    0.52,
+    0.725,
+    1.435
+   ],
+   [
+    -0.52,
+    0.724,
+    1.436
+   ]
+  ],
+  "tail": [
+   [
+    0.547,
+    0.624,
+    -1.703
+   ],
+   [
+    -0.547,
+    0.624,
+    -1.703
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 27000,
+   "materials": [
+    "vMAT_Volkswagen_Beetle_1968_Base1"
+   ]
+  },
+  "glass": {
+   "triangles": 1856,
+   "materials": [
+    "vMAT_Glass_069"
+   ]
+  },
+  "trim": {
+   "triangles": 38488,
+   "materials": [
+    "vMAT_Details_EXT_092",
+    "vMAT_Details_MAT_127",
+    "vMAT_Details_Chassis1",
+    "vMAT_Details_Add_01_004"
+   ]
+  },
+  "disc": {
+   "triangles": 864,
+   "materials": [
+    "vMAT_Tire_Disk_045"
+   ]
+  },
+  "lightFront": {
+   "triangles": 568,
+   "materials": [
+    "vMAT_Lights_096"
+   ]
+  },
+  "glassLight": {
+   "triangles": 172,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "rim": {
+   "triangles": 11538,
+   "materials": [
+    "vMAT_Details_MAT_127",
+    "vMAT_Tire_Hub_055"
+   ]
+  },
+  "interior": {
+   "triangles": 589,
+   "materials": [
+    "vMAT_Details_INT_009"
+   ]
+  },
+  "lightRear": {
+   "triangles": 906,
+   "materials": [
+    "vMAT_Lights_096"
+   ]
+  },
+  "glassRed": {
+   "triangles": 508,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "tire": {
+   "triangles": 2040,
+   "materials": [
+    "llanta"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1023552,
+   "triangles": 84529,
+   "drawCalls": 25,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1006500,
+   "triangles": 77823,
+   "drawCalls": 25,
+   "maxErrorMeters": 0.003
+  },
+  {
+   "id": "lod2",
+   "bytes": 382368,
+   "triangles": 27009,
+   "drawCalls": 24,
+   "maxErrorMeters": 0.0216
+  },
+  {
+   "id": "lod3",
+   "bytes": 83744,
+   "triangles": 6110,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1312
+  }
+ ]
+}

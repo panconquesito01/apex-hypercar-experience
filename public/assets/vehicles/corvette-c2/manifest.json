@@ -1,0 +1,269 @@
+{
+ "id": "corvette-c2",
+ "pipelineKey": "9da85a1cfeeb291df8880a4c489378ebba88c6492c2a7e3cd8ba0e2ef2441341",
+ "sourceFile": "1967_chevrolet_corvette_sting_ray_427.glb",
+ "sourceSha256": "6bf8abc23d27fe6e6826288b5aba20157da12a852a3d4fde404baa34faae4ce7",
+ "sourceBytes": 7593252,
+ "license": {
+  "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1967-chevrolet-corvette-sting-ray-427-e714490b01094f2e99b84ef37b2061e9",
+  "title": "1967 Chevrolet Corvette Sting Ray 427"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 172394,
+ "sourceDrawCalls": 127,
+ "dimensions": {
+  "length": 4.442,
+  "width": 1.76,
+  "height": 1.286,
+  "wheelbase": 2.489,
+  "trackFront": 1.422,
+  "trackRear": 1.399,
+  "boundsMin": [
+   -0.88,
+   0,
+   -2.331
+  ],
+  "boundsMax": [
+   0.88,
+   1.286,
+   2.112
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7112,
+    0.3516,
+    1.2445
+   ],
+   "radius": 0.3443,
+   "width": 0.2053
+  },
+  "FR": {
+   "position": [
+    -0.7112,
+    0.3516,
+    1.2445
+   ],
+   "radius": 0.3443,
+   "width": 0.2053
+  },
+  "RL": {
+   "position": [
+    0.6995,
+    0.3443,
+    -1.2445
+   ],
+   "radius": 0.3443,
+   "width": 0.2053
+  },
+  "RR": {
+   "position": [
+    -0.6995,
+    0.3443,
+    -1.2445
+   ],
+   "radius": 0.3443,
+   "width": 0.2053
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.489,
+ "cockpitCamera": [
+  0.34,
+  1.046,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.515,
+    0.571,
+    1.891
+   ],
+   [
+    -0.515,
+    0.57,
+    1.892
+   ]
+  ],
+  "tail": [
+   [
+    0.415,
+    0.61,
+    -2.223
+   ],
+   [
+    -0.411,
+    0.61,
+    -2.224
+   ]
+  ]
+ },
+ "livery": [
+  0.9999,
+  0.9999,
+  0.9999
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 2240,
+   "materials": [
+    "caliper"
+   ]
+  },
+  "glass": {
+   "triangles": 1175,
+   "materials": [
+    "glass",
+    "window"
+   ]
+  },
+  "trim": {
+   "triangles": 76227,
+   "materials": [
+    "black",
+    "chrome",
+    "plastic2",
+    "chrome_2",
+    "misc",
+    "matte_colors",
+    "undercarriage",
+    "plastic",
+    "bump_plastic",
+    "bump_plastic3",
+    "metal",
+    "mottled"
+   ]
+  },
+  "paint": {
+   "triangles": 32972,
+   "materials": [
+    "body",
+    "body_2"
+   ]
+  },
+  "detail": {
+   "triangles": 3166,
+   "materials": [
+    "emblem",
+    "badge"
+   ]
+  },
+  "mirror": {
+   "triangles": 334,
+   "materials": [
+    "mirrorMiddle"
+   ]
+  },
+  "glassLight": {
+   "triangles": 18106,
+   "materials": [
+    "detail_glass_amber",
+    "detail_glass_clear"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2150,
+   "materials": [
+    "reverse_light_lod0",
+    "tail_light_lod0",
+    "reflector"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2028,
+   "materials": [
+    "textured_reflector",
+    "head_light",
+    "reflector"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1440,
+   "materials": [
+    "detail_glass_red"
+   ]
+  },
+  "rim": {
+   "triangles": 21006,
+   "materials": [
+    "undercarriage",
+    "material",
+    "material_42",
+    "outer_rim",
+    "wheel_black",
+    "inner_rim"
+   ]
+  },
+  "disc": {
+   "triangles": 568,
+   "materials": [
+    "rotor"
+   ]
+  },
+  "interior": {
+   "triangles": 8982,
+   "materials": [
+    "cloth",
+    "headliner",
+    "leather",
+    "wood"
+   ]
+  },
+  "tire": {
+   "triangles": 2000,
+   "materials": [
+    "tire"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1862500,
+   "triangles": 172394,
+   "drawCalls": 65,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1141532,
+   "triangles": 83421,
+   "drawCalls": 65,
+   "maxErrorMeters": 0.0288
+  },
+  {
+   "id": "lod2",
+   "bytes": 468980,
+   "triangles": 25126,
+   "drawCalls": 61,
+   "maxErrorMeters": 0.1085
+  },
+  {
+   "id": "lod3",
+   "bytes": 79888,
+   "triangles": 5581,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2192
+  }
+ ]
+}

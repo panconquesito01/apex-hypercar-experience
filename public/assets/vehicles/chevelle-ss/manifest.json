@@ -1,0 +1,229 @@
+{
+ "id": "chevelle-ss",
+ "pipelineKey": "6ea8470fc5b0cc4210f5aaa93ec40d9c94c481caf4e1f95808f901032e4c751d",
+ "sourceFile": "1970_chevrolet_chevelle_ss_454.glb",
+ "sourceSha256": "e4f32c461163c03d10ebb06827dd726556f618a8edd6d1f3a215f64b204bcf32",
+ "sourceBytes": 10124480,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1970-chevrolet-chevelle-ss-454-a27a86ba9e4b43dcaf9cb5806775dd7e",
+  "title": "1970 Chevrolet Chevelle SS 454"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 182376,
+ "sourceDrawCalls": 145,
+ "dimensions": {
+  "length": 5.018,
+  "width": 1.903,
+  "height": 1.396,
+  "wheelbase": 2.889,
+  "trackFront": 1.386,
+  "trackRear": 1.44,
+  "boundsMin": [
+   -0.95,
+   0,
+   -2.661
+  ],
+  "boundsMax": [
+   0.953,
+   1.396,
+   2.358
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6932,
+    0.324,
+    1.4444
+   ],
+   "radius": 0.3235,
+   "width": 0.2794
+  },
+  "FR": {
+   "position": [
+    -0.6932,
+    0.324,
+    1.4444
+   ],
+   "radius": 0.3235,
+   "width": 0.2794
+  },
+  "RL": {
+   "position": [
+    0.7199,
+    0.3235,
+    -1.4444
+   ],
+   "radius": 0.3235,
+   "width": 0.2794
+  },
+  "RR": {
+   "position": [
+    -0.7199,
+    0.3235,
+    -1.4444
+   ],
+   "radius": 0.3235,
+   "width": 0.2794
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.53,
+ "cockpitCamera": [
+  0.34,
+  1.141,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.66,
+    0.603,
+    2.131
+   ],
+   [
+    -0.662,
+    0.601,
+    2.131
+   ]
+  ],
+  "tail": [
+   [
+    0.742,
+    0.598,
+    -2.545
+   ],
+   [
+    -0.74,
+    0.598,
+    -2.547
+   ]
+  ]
+ },
+ "livery": [
+  0.5422,
+  0,
+  0
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 26104,
+   "materials": [
+    "Ext_Metal",
+    "material_12",
+    "zWheel5A1"
+   ]
+  },
+  "interior": {
+   "triangles": 32428,
+   "materials": [
+    "INT_Plastic",
+    "int_Metal",
+    "INT_Leather",
+    "Int_cloth",
+    "INt_T"
+   ]
+  },
+  "trim": {
+   "triangles": 69894,
+   "materials": [
+    "Ext_Metal",
+    "rubber",
+    "material",
+    "under",
+    "EXT_Plsatic"
+   ]
+  },
+  "mirror": {
+   "triangles": 92,
+   "materials": [
+    "mirror"
+   ]
+  },
+  "glass": {
+   "triangles": 1406,
+   "materials": [
+    "int_glass",
+    "window"
+   ]
+  },
+  "paint": {
+   "triangles": 33282,
+   "materials": [
+    "CarPaint"
+   ]
+  },
+  "glassLight": {
+   "triangles": 14534,
+   "materials": [
+    "Ligth_glass"
+   ]
+  },
+  "lightRear": {
+   "triangles": 542,
+   "materials": [
+    "light"
+   ]
+  },
+  "lightFront": {
+   "triangles": 830,
+   "materials": [
+    "light"
+   ]
+  },
+  "tire": {
+   "triangles": 3264,
+   "materials": [
+    "zWheel5A1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2578112,
+   "triangles": 182376,
+   "drawCalls": 33,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1307644,
+   "triangles": 79260,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0318
+  },
+  {
+   "id": "lod2",
+   "bytes": 457832,
+   "triangles": 25371,
+   "drawCalls": 28,
+   "maxErrorMeters": 0.0976
+  },
+  {
+   "id": "lod3",
+   "bytes": 80408,
+   "triangles": 5730,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1987
+  }
+ ]
+}

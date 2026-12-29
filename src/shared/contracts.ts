@@ -108,7 +108,7 @@ export interface Profile {
 }
 
 export interface VehicleInfo {
-  id: string; name: string; brand: string; year: number; price: number; requiredReputation: number; drivetrain: 'RWD' | 'AWD';
+  id: string; name: string; brand: string; year: number; price: number; requiredReputation: number; drivetrain: 'RWD' | 'AWD' | 'FWD';
   /** Cifras publicadas; null = sin verificar. */
   specs: { powerHp: number | null; torqueNm: number | null; massKg: number | null; topSpeedKmh: number | null; gears: number };
   /** 0..1 para barras comparativas, derivadas de la configuración arcade. */

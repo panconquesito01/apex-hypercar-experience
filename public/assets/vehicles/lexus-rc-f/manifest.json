@@ -1,0 +1,197 @@
+{
+ "id": "lexus-rc-f",
+ "pipelineKey": "6a43a0790365c3266c9ac30b0a76caa743cc38d26bb293026c33193d12aa5f40",
+ "sourceFile": "lexus_rc_f_performance_package_usc10.glb",
+ "sourceSha256": "704f9d11341325fbcebb693a24ccd7fa82be48987b69391c810e2110ca577511",
+ "sourceBytes": 2557280,
+ "license": {
+  "author": "Mona x Supercars (https://sketchfab.com/Car2022)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/lexus-rc-f-performance-package-usc10-a27e4cd9b4114860a83f2b91afedcb64",
+  "title": "Lexus RC F Performance Package (USC10)"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.256,
+ "sourceTriangles": 29747,
+ "sourceDrawCalls": 8,
+ "dimensions": {
+  "length": 4.71,
+  "width": 2.059,
+  "height": 1.367,
+  "wheelbase": 2.73,
+  "trackFront": 1.568,
+  "trackRear": 1.518,
+  "boundsMin": [
+   -1.029,
+   -0.003,
+   -2.41
+  ],
+  "boundsMax": [
+   1.029,
+   1.367,
+   2.3
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7838,
+    0.3002,
+    1.3649
+   ],
+   "radius": 0.3,
+   "width": 0.244
+  },
+  "FR": {
+   "position": [
+    -0.7838,
+    0.3002,
+    1.3649
+   ],
+   "radius": 0.3,
+   "width": 0.244
+  },
+  "RL": {
+   "position": [
+    0.7588,
+    0.3,
+    -1.3649
+   ],
+   "radius": 0.3,
+   "width": 0.264
+  },
+  "RR": {
+   "position": [
+    -0.7588,
+    0.3,
+    -1.3649
+   ],
+   "radius": 0.3,
+   "width": 0.2639
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.519,
+ "cockpitCamera": [
+  0.34,
+  1.084,
+  -0.041
+ ],
+ "lights": {
+  "head": [
+   [
+    0.569,
+    0.621,
+    1.976
+   ],
+   [
+    -0.569,
+    0.621,
+    1.976
+   ]
+  ],
+  "tail": [
+   [
+    0.57,
+    0.816,
+    -2.181
+   ],
+   [
+    -0.581,
+    0.817,
+    -2.179
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "glass": {
+   "triangles": 844,
+   "materials": [
+    "Glass1Mtl"
+   ]
+  },
+  "paint": {
+   "triangles": 7460,
+   "materials": [
+    "Bodyrefblend11Mtl"
+   ]
+  },
+  "rim": {
+   "triangles": 4760,
+   "materials": [
+    "Bodyunrefunblend10041Mtl"
+   ]
+  },
+  "tire": {
+   "triangles": 768,
+   "materials": [
+    "Bodyunrefunblend10041Mtl"
+   ]
+  },
+  "trim": {
+   "triangles": 15404,
+   "materials": [
+    "Bodyunrefunblend11Mtl",
+    "Bonnetrefunblend1Mtl",
+    "Puncheffnuminnernalphaalphaita1Mtl"
+   ]
+  },
+  "lightRear": {
+   "triangles": 288,
+   "materials": [
+    "Puncheffnuminnernaddlightaddita1Mtl"
+   ]
+  },
+  "lightFront": {
+   "triangles": 223,
+   "materials": [
+    "Puncheffnuminnernaddlightaddita1Mtl"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 709364,
+   "triangles": 29747,
+   "drawCalls": 15,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 641136,
+   "triangles": 29747,
+   "drawCalls": 15,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 416236,
+   "triangles": 23931,
+   "drawCalls": 15,
+   "maxErrorMeters": 0.0107
+  },
+  {
+   "id": "lod3",
+   "bytes": 92736,
+   "triangles": 5868,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.0699
+  }
+ ]
+}

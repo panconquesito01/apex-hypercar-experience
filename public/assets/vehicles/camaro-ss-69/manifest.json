@@ -1,0 +1,270 @@
+{
+ "id": "camaro-ss-69",
+ "pipelineKey": "e10e5239f75ac045f2ef3f18cda22eaad3d705615ec767565f0f9f77acb16129",
+ "sourceFile": "1969_chevrolet_camaro_ss_coupe.glb",
+ "sourceSha256": "bc4e68cba3d591203314cf448a0e1347998c6e055d2ee8b88f00f588497511a7",
+ "sourceBytes": 8799708,
+ "license": {
+  "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1969-chevrolet-camaro-ss-coupe-54110818552c43a5b7ce66fe82571226",
+  "title": "1969 Chevrolet Camaro SS Coupe"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 183343,
+ "sourceDrawCalls": 120,
+ "dimensions": {
+  "length": 4.751,
+  "width": 1.922,
+  "height": 1.266,
+  "wheelbase": 2.743,
+  "trackFront": 1.575,
+  "trackRear": 1.575,
+  "boundsMin": [
+   -0.95,
+   0,
+   -2.389
+  ],
+  "boundsMax": [
+   0.971,
+   1.266,
+   2.362
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7873,
+    0.3285,
+    1.3713
+   ],
+   "radius": 0.3285,
+   "width": 0.2165
+  },
+  "FR": {
+   "position": [
+    -0.7873,
+    0.3285,
+    1.3713
+   ],
+   "radius": 0.3285,
+   "width": 0.2165
+  },
+  "RL": {
+   "position": [
+    0.7873,
+    0.3285,
+    -1.3713
+   ],
+   "radius": 0.3285,
+   "width": 0.2165
+  },
+  "RR": {
+   "position": [
+    -0.7873,
+    0.3285,
+    -1.3713
+   ],
+   "radius": 0.3285,
+   "width": 0.2165
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.481,
+ "cockpitCamera": [
+  0.34,
+  1.03,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.601,
+    0.55,
+    2.117
+   ],
+   [
+    -0.6,
+    0.55,
+    2.117
+   ]
+  ],
+  "tail": [
+   [
+    0.525,
+    0.677,
+    -2.281
+   ],
+   [
+    -0.526,
+    0.677,
+    -2.281
+   ]
+  ]
+ },
+ "livery": [
+  0.9998,
+  0.9998,
+  0.9998
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 5376,
+   "materials": [
+    "caliper"
+   ]
+  },
+  "glass": {
+   "triangles": 1840,
+   "materials": [
+    "window",
+    "glass"
+   ]
+  },
+  "paint": {
+   "triangles": 37806,
+   "materials": [
+    "body",
+    "body_2"
+   ]
+  },
+  "trim": {
+   "triangles": 76493,
+   "materials": [
+    "chrome",
+    "frame",
+    "plastic2",
+    "black",
+    "matte_colors",
+    "chrome_2",
+    "undercarriage",
+    "bump_plastic",
+    "metal",
+    "plastic"
+   ]
+  },
+  "detail": {
+   "triangles": 1271,
+   "materials": [
+    "grille1_alpha",
+    "emblem",
+    "badge"
+   ]
+  },
+  "mirror": {
+   "triangles": 60,
+   "materials": [
+    "mirrorLeft"
+   ]
+  },
+  "glassLight": {
+   "triangles": 12536,
+   "materials": [
+    "detail_glass_clear",
+    "lights_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 7048,
+   "materials": [
+    "detail_glass_red"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1164,
+   "materials": [
+    "head_light",
+    "reflector",
+    "reflector_cp"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1100,
+   "materials": [
+    "reflector",
+    "reverse_light_lod0",
+    "tail_light_lod0",
+    "textured_reflector",
+    "reflector_cp"
+   ]
+  },
+  "rim": {
+   "triangles": 24192,
+   "materials": [
+    "material",
+    "material_41",
+    "wheel_black",
+    "inner_rim",
+    "outer_rim"
+   ]
+  },
+  "disc": {
+   "triangles": 496,
+   "materials": [
+    "rotor"
+   ]
+  },
+  "interior": {
+   "triangles": 11201,
+   "materials": [
+    "gauge_emissive",
+    "cloth",
+    "headliner",
+    "leather",
+    "wood"
+   ]
+  },
+  "tire": {
+   "triangles": 2760,
+   "materials": [
+    "tire"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2138480,
+   "triangles": 183343,
+   "drawCalls": 66,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1136984,
+   "triangles": 83965,
+   "drawCalls": 66,
+   "maxErrorMeters": 0.0287
+  },
+  {
+   "id": "lod2",
+   "bytes": 445564,
+   "triangles": 25642,
+   "drawCalls": 61,
+   "maxErrorMeters": 0.0956
+  },
+  {
+   "id": "lod3",
+   "bytes": 75916,
+   "triangles": 5617,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1995
+  }
+ ]
+}

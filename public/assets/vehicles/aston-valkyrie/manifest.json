@@ -1,0 +1,271 @@
+{
+ "id": "aston-valkyrie",
+ "pipelineKey": "84aaafaba60c46d03cfe9f8dd97584b44b87c0718af5a6f2f67f0cf379ebcca1",
+ "sourceFile": "aston_martin_valkyrie.glb",
+ "sourceSha256": "71c6579d6e856115ccabfeb4bd3f9df1dfe9ca1088ff80fa52e1f517bb57e3ad",
+ "sourceBytes": 12644064,
+ "license": {
+  "author": "Res1n (https://sketchfab.com/Res1n)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/aston-martin-valkyrie-f8a34830d25a4cfba38ae9694773a386",
+  "title": "Aston martin valkyrie"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.3581,
+ "sourceTriangles": 248398,
+ "sourceDrawCalls": 424,
+ "dimensions": {
+  "length": 4.506,
+  "width": 1.98,
+  "height": 1.073,
+  "wheelbase": 2.775,
+  "trackFront": 1.656,
+  "trackRear": 1.605,
+  "boundsMin": [
+   -0.989,
+   0,
+   -2.184
+  ],
+  "boundsMax": [
+   0.991,
+   1.073,
+   2.322
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8282,
+    0.347,
+    1.3877
+   ],
+   "radius": 0.347,
+   "width": 0.28
+  },
+  "FR": {
+   "position": [
+    -0.8282,
+    0.347,
+    1.3877
+   ],
+   "radius": 0.347,
+   "width": 0.28
+  },
+  "RL": {
+   "position": [
+    0.8027,
+    0.3662,
+    -1.3877
+   ],
+   "radius": 0.3642,
+   "width": 0.3359
+  },
+  "RR": {
+   "position": [
+    -0.8027,
+    0.3662,
+    -1.3877
+   ],
+   "radius": 0.3642,
+   "width": 0.3359
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.408,
+ "cockpitCamera": [
+  0.34,
+  0.809,
+  -0.013
+ ],
+ "lights": {
+  "head": [
+   [
+    0.817,
+    0.537,
+    1.842
+   ],
+   [
+    -0.814,
+    0.537,
+    1.843
+   ]
+  ],
+  "tail": [
+   [
+    0.733,
+    0.633,
+    -1.961
+   ],
+   [
+    -0.732,
+    0.634,
+    -1.961
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "carbon": {
+   "triangles": 67018,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Carbon1M_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Carbon1_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Carbon2_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 852,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Grille1A_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Grille2A_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Grille4A_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 42779,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020InteriorTillingA_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020InteriorA_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020InteriorA_Material1",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020SeatBelt_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 53114,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Base_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Coloured_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Textured2A_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020TexturedA_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 33284,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Base_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Coloured_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Wheels_AstonMartin_ValkyrieSpirit_2020_Wheel1A_3D_3DWheel2A_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Wheels_AstonMartin_ValkyrieSpirit_2020_Wheel1A_3D_3DWheel2A_Material1",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Wheels_AstonMartin_ValkyrieSpirit_2020_Wheel1A_3D_3DWheel2A_Material2",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Wheels_AstonMartin_ValkyrieSpirit_2020_Wheel1A_3D_3DWheel2A_Material3",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Wheels_AstonMartin_ValkyrieSpirit_2020_Wheel1A_3D_3DWheel2A_Material4"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2570,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material1",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material2",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material3",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material4",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material5"
+   ]
+  },
+  "lightFront": {
+   "triangles": 19774,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material1",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material2",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material3",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material4",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material5",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material6",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material7",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material8",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material9",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material10",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material11",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material12",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material13",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material14",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material15",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material16",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material17",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material18",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material19",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material20",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material21",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material22",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material23",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material24",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material25",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material26",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material27",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material28",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020LightA_Material29"
+   ]
+  },
+  "paint": {
+   "triangles": 18019,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Ethanol_Silver"
+   ]
+  },
+  "glass": {
+   "triangles": 3924,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_AstonMartin_ValkyrieSpirit_2020Window_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 1048,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Wheels_AstonMartin_ValkyrieSpirit_2020_CallipersCalliperGloss_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Wheels_AstonMartin_ValkyrieSpirit_2020_CallipersCalliperBadgeA_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 6016,
+   "materials": [
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Wheels_AstonMartin_ValkyrieSpirit_2020_Wheel1A_3D_3DWheel2A_Material",
+    "M_2020_Aston_Martin_Valkyrie_Spirit_Wheels_AstonMartin_ValkyrieSpirit_2020_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3920988,
+   "triangles": 248398,
+   "drawCalls": 94,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1341100,
+   "triangles": 74332,
+   "drawCalls": 94,
+   "maxErrorMeters": 0.0195
+  },
+  {
+   "id": "lod2",
+   "bytes": 510812,
+   "triangles": 23946,
+   "drawCalls": 90,
+   "maxErrorMeters": 0.0576
+  },
+  {
+   "id": "lod3",
+   "bytes": 83220,
+   "triangles": 5317,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2266
+  }
+ ]
+}

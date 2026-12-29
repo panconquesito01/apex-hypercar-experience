@@ -1,0 +1,172 @@
+{
+ "id": "mercedes-300sl",
+ "pipelineKey": "7ac0f74d0983d2d915e401ff4977ae8b2cc3904484dbaa24df6deddbdb310b4c",
+ "sourceFile": "mercedes-benz_300sl_gullwing__www.vecarz.com.glb",
+ "sourceSha256": "77b4987ddd9e1c85f2ff8974ebeed402dfb6ed9cccc8002df66c1c6fab7830bb",
+ "sourceBytes": 9086236,
+ "license": {
+  "author": "Nic Cheung (https://sketchfab.com/heynic)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/mercedes-benz-300sl-gullwing-wwwvecarzcom-65edd5814c9842bb9c769388d13fa27f",
+  "title": "Mercedes-Benz 300sl Gullwing | www.vecarz.com"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.6638,
+ "sourceTriangles": 111413,
+ "sourceDrawCalls": 11,
+ "dimensions": {
+  "length": 4.52,
+  "width": 1.807,
+  "height": 1.253,
+  "wheelbase": 2.444,
+  "trackFront": 1.4,
+  "trackRear": 1.4,
+  "boundsMin": [
+   -0.903,
+   0,
+   -2.52
+  ],
+  "boundsMax": [
+   0.903,
+   1.253,
+   2
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6999,
+    0.3286,
+    1.2222
+   ],
+   "radius": 0.3286,
+   "width": 0.2378
+  },
+  "FR": {
+   "position": [
+    -0.6999,
+    0.3286,
+    1.2222
+   ],
+   "radius": 0.3286,
+   "width": 0.2378
+  },
+  "RL": {
+   "position": [
+    0.6999,
+    0.3286,
+    -1.2222
+   ],
+   "radius": 0.3286,
+   "width": 0.2378
+  },
+  "RR": {
+   "position": [
+    -0.6999,
+    0.3286,
+    -1.2222
+   ],
+   "radius": 0.3286,
+   "width": 0.2378
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.476,
+ "cockpitCamera": [
+  0.34,
+  0.991,
+  -0.184
+ ],
+ "lights": {
+  "head": [],
+  "tail": []
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 33766,
+   "materials": [
+    "300sl_chrome",
+    "300sl_chassis",
+    "blackness",
+    "300sl_seal"
+   ]
+  },
+  "interior": {
+   "triangles": 38297,
+   "materials": [
+    "gauges",
+    "300sl_interior"
+   ]
+  },
+  "paint": {
+   "triangles": 19552,
+   "materials": [
+    "300sl_paintjob"
+   ]
+  },
+  "rim": {
+   "triangles": 14792,
+   "materials": [
+    "300sl_paintjob",
+    "300sl_wheels"
+   ]
+  },
+  "glass": {
+   "triangles": 3214,
+   "materials": [
+    "300sl_glass"
+   ]
+  },
+  "tire": {
+   "triangles": 1792,
+   "materials": [
+    "300sl_wheels"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1597116,
+   "triangles": 111413,
+   "drawCalls": 20,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 886584,
+   "triangles": 71067,
+   "drawCalls": 20,
+   "maxErrorMeters": 0.0505
+  },
+  {
+   "id": "lod2",
+   "bytes": 317268,
+   "triangles": 26101,
+   "drawCalls": 18,
+   "maxErrorMeters": 0.1048
+  },
+  {
+   "id": "lod3",
+   "bytes": 70764,
+   "triangles": 5898,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.1185
+  }
+ ]
+}

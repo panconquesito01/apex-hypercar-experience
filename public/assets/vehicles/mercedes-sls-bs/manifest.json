@@ -1,0 +1,235 @@
+{
+ "id": "mercedes-sls-bs",
+ "pipelineKey": "48334cada1217aeb04def7ecd656d6ead79a4f6288882900ddf0e996a99f2c42",
+ "sourceFile": "2014_mercedes-benz_sls_amg_black_series.glb",
+ "sourceSha256": "5367e983a3ee5728836ef3b05a0966780ccb31e0b363ea0f3980b76cb08d30fd",
+ "sourceBytes": 5886724,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2014-mercedes-benz-sls-amg-black-series-0df7c77c207f49dcb372d4762169378a",
+  "title": "2014 Mercedes-Benz SLS AMG Black Series"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 86630,
+ "sourceDrawCalls": 50,
+ "dimensions": {
+  "length": 4.652,
+  "width": 2.071,
+  "height": 1.262,
+  "wheelbase": 2.686,
+  "trackFront": 1.666,
+  "trackRear": 1.646,
+  "boundsMin": [
+   -1.036,
+   0,
+   -2.352
+  ],
+  "boundsMax": [
+   1.036,
+   1.262,
+   2.3
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8329,
+    0.338,
+    1.3429
+   ],
+   "radius": 0.3379,
+   "width": 0.2749
+  },
+  "FR": {
+   "position": [
+    -0.8329,
+    0.338,
+    1.3429
+   ],
+   "radius": 0.3379,
+   "width": 0.2749
+  },
+  "RL": {
+   "position": [
+    0.8226,
+    0.3521,
+    -1.3429
+   ],
+   "radius": 0.3521,
+   "width": 0.325
+  },
+  "RR": {
+   "position": [
+    -0.8231,
+    0.3521,
+    -1.3429
+   ],
+   "radius": 0.3521,
+   "width": 0.325
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.48,
+ "cockpitCamera": [
+  0.34,
+  1.032,
+  0.034
+ ],
+ "lights": {
+  "head": [
+   [
+    0.775,
+    0.616,
+    1.826
+   ],
+   [
+    -0.775,
+    0.616,
+    1.826
+   ]
+  ],
+  "tail": [
+   [
+    0.459,
+    0.62,
+    -2.102
+   ],
+   [
+    -0.485,
+    0.629,
+    -2.105
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 4800,
+   "materials": [
+    "tire"
+   ]
+  },
+  "caliper": {
+   "triangles": 2478,
+   "materials": [
+    "SLSBMAT_Tire_Brake_257"
+   ]
+  },
+  "disc": {
+   "triangles": 736,
+   "materials": [
+    "SLSBMAT_Tire_Disk_103"
+   ]
+  },
+  "rim": {
+   "triangles": 9472,
+   "materials": [
+    "SLSBMAT_Tire_Hub_163"
+   ]
+  },
+  "paint": {
+   "triangles": 22642,
+   "materials": [
+    "SLSBMAT_SLSAMGBlackSeries_Base_067"
+   ]
+  },
+  "trim": {
+   "triangles": 16651,
+   "materials": [
+    "SLSBMAT_Details_MAT_272",
+    "SLSBMAT_Details_EXT_164",
+    "SLSBMAT_Details_Chassis_0001_080"
+   ]
+  },
+  "lightRear": {
+   "triangles": 886,
+   "materials": [
+    "SLSBMAT_Lights_143"
+   ]
+  },
+  "glass": {
+   "triangles": 388,
+   "materials": [
+    "SLSBMAT_Glass_130"
+   ]
+  },
+  "carbon": {
+   "triangles": 8827,
+   "materials": [
+    "SLSBMAT_SLSAMGBlackSeries_Carbon_023"
+   ]
+  },
+  "detail": {
+   "triangles": 436,
+   "materials": [
+    "SLSBMAT_Details_Grid_02_041",
+    "SLSBMAT_Details_Grid_01_030"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1424,
+   "materials": [
+    "SLSBMAT_Lights_143"
+   ]
+  },
+  "glassLight": {
+   "triangles": 896,
+   "materials": [
+    "glass_light"
+   ]
+  },
+  "interior": {
+   "triangles": 16994,
+   "materials": [
+    "SLSBinterior",
+    "SLSBMAT_Details_INT_028"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1528552,
+   "triangles": 86630,
+   "drawCalls": 29,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1279980,
+   "triangles": 72128,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.0072
+  },
+  {
+   "id": "lod2",
+   "bytes": 522064,
+   "triangles": 26990,
+   "drawCalls": 27,
+   "maxErrorMeters": 0.0249
+  },
+  {
+   "id": "lod3",
+   "bytes": 82832,
+   "triangles": 5900,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.0866
+  }
+ ]
+}

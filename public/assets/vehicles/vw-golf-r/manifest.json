@@ -1,0 +1,257 @@
+{
+ "id": "vw-golf-r",
+ "pipelineKey": "69b14a525887072e18484146b7a4e3dfe69c23b459cf0d9c690702e447e13f56",
+ "sourceFile": "2025_volkswagen_golf_r.glb",
+ "sourceSha256": "844ad83b8c45cf0ddfc69ea2daa702539fd5d2d0e33586eb5d8e14110815723f",
+ "sourceBytes": 21812472,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2025-volkswagen-golf-r-d1a0e38cbb2b4cb3b0da13c2ccdcf730",
+  "title": "2025 Volkswagen Golf R"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 474643,
+ "sourceDrawCalls": 186,
+ "dimensions": {
+  "length": 4.295,
+  "width": 2.094,
+  "height": 1.489,
+  "wheelbase": 2.631,
+  "trackFront": 1.531,
+  "trackRear": 1.497,
+  "boundsMin": [
+   -1.047,
+   0,
+   -2.095
+  ],
+  "boundsMax": [
+   1.047,
+   1.489,
+   2.199
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7654,
+    0.3275,
+    1.3155
+   ],
+   "radius": 0.3275,
+   "width": 0.2259
+  },
+  "FR": {
+   "position": [
+    -0.7654,
+    0.3275,
+    1.316
+   ],
+   "radius": 0.3275,
+   "width": 0.2259
+  },
+  "RL": {
+   "position": [
+    0.7486,
+    0.3275,
+    -1.3155
+   ],
+   "radius": 0.3275,
+   "width": 0.2259
+  },
+  "RR": {
+   "position": [
+    -0.7486,
+    0.3275,
+    -1.315
+   ],
+   "radius": 0.3275,
+   "width": 0.2259
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.566,
+ "cockpitCamera": [
+  0.34,
+  1.28,
+  -0.366
+ ],
+ "lights": {
+  "head": [
+   [
+    0.666,
+    0.675,
+    1.857
+   ],
+   [
+    -0.667,
+    0.675,
+    1.857
+   ]
+  ],
+  "tail": [
+   [
+    0.62,
+    0.917,
+    -1.874
+   ],
+   [
+    -0.613,
+    0.923,
+    -1.872
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "disc": {
+   "triangles": 240,
+   "materials": [
+    "rotor"
+   ]
+  },
+  "trim": {
+   "triangles": 219443,
+   "materials": [
+    "Glow",
+    "black_T",
+    "atlas",
+    "red_glow",
+    "Costura_W",
+    "SW_Costura",
+    "Costuras_Black",
+    "Costura_B",
+    "black",
+    "blue",
+    "red_plastic",
+    "plastic_Gr",
+    "black_stripes",
+    "rough"
+   ]
+  },
+  "interior": {
+   "triangles": 110739,
+   "materials": [
+    "leather_color",
+    "Leather_grey",
+    "leather_motN",
+    "Display_2",
+    "leather_Black_R",
+    "Leather_D_Grey",
+    "Carpet",
+    "fabric",
+    "seatb"
+   ]
+  },
+  "rim": {
+   "triangles": 50394,
+   "materials": [
+    "atlas"
+   ]
+  },
+  "glass": {
+   "triangles": 6874,
+   "materials": [
+    "windows",
+    "D_glass"
+   ]
+  },
+  "paint": {
+   "triangles": 71849,
+   "materials": [
+    "CarPaint"
+   ]
+  },
+  "tire": {
+   "triangles": 7600,
+   "materials": [
+    "tire"
+   ]
+  },
+  "carbon": {
+   "triangles": 1298,
+   "materials": [
+    "Carbon"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3662,
+   "materials": [
+    "glass_light"
+   ]
+  },
+  "lightFront": {
+   "triangles": 678,
+   "materials": [
+    "Light",
+    "chrome_reflector_Squ"
+   ]
+  },
+  "lightRear": {
+   "triangles": 752,
+   "materials": [
+    "chrome_reflector_Squ",
+    "Reflector",
+    "red_reflector",
+    "Light"
+   ]
+  },
+  "mirror": {
+   "triangles": 120,
+   "materials": [
+    "mirror"
+   ]
+  },
+  "glassRed": {
+   "triangles": 994,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3506632,
+   "triangles": 313584,
+   "drawCalls": 48,
+   "maxErrorMeters": 0.0081
+  },
+  {
+   "id": "lod1",
+   "bytes": 1395428,
+   "triangles": 76629,
+   "drawCalls": 48,
+   "maxErrorMeters": 0.0573
+  },
+  {
+   "id": "lod2",
+   "bytes": 465416,
+   "triangles": 25170,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0861
+  },
+  {
+   "id": "lod3",
+   "bytes": 94372,
+   "triangles": 5799,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.3012
+  }
+ ]
+}

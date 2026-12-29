@@ -1,0 +1,225 @@
+{
+ "id": "mitsubishi-evo-6",
+ "pipelineKey": "93fa0f9d25e59ed9f2dd06fa34abaa0ab742a13a2cac6b275037210ef3e992a1",
+ "sourceFile": "1999_mitsubishi_lancer_evolution_6_tommi_makinen.glb",
+ "sourceSha256": "4a623fa481e2fad9042a3f8372fdbb3c893df24b07bb13ca5b267cc45191dbf2",
+ "sourceBytes": 5348960,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1999-mitsubishi-lancer-evolution-6-tommi-makinen-7e79b3c0e62d43b0b59d1ad80016ddcc",
+  "title": "1999 Mitsubishi Lancer Evolution 6 Tommi Makinen"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 80904,
+ "sourceDrawCalls": 99,
+ "dimensions": {
+  "length": 4.32,
+  "width": 1.905,
+  "height": 1.437,
+  "wheelbase": 2.493,
+  "trackFront": 1.494,
+  "trackRear": 1.494,
+  "boundsMin": [
+   -0.953,
+   0,
+   -2.186
+  ],
+  "boundsMax": [
+   0.952,
+   1.437,
+   2.134
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7472,
+    0.3156,
+    1.2465
+   ],
+   "radius": 0.3156,
+   "width": 0.2441
+  },
+  "FR": {
+   "position": [
+    -0.7472,
+    0.3156,
+    1.2465
+   ],
+   "radius": 0.3156,
+   "width": 0.2441
+  },
+  "RL": {
+   "position": [
+    0.7472,
+    0.3156,
+    -1.2465
+   ],
+   "radius": 0.3156,
+   "width": 0.2441
+  },
+  "RR": {
+   "position": [
+    -0.7472,
+    0.3156,
+    -1.2465
+   ],
+   "radius": 0.3156,
+   "width": 0.2441
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.546,
+ "cockpitCamera": [
+  0.34,
+  1.178,
+  -0.073
+ ],
+ "lights": {
+  "head": [
+   [
+    0.538,
+    0.61,
+    1.878
+   ],
+   [
+    -0.539,
+    0.61,
+    1.878
+   ]
+  ],
+  "tail": [
+   [
+    0.561,
+    0.873,
+    -2.064
+   ],
+   [
+    -0.553,
+    0.878,
+    -2.065
+   ]
+  ]
+ },
+ "livery": [
+  0.5781,
+  0.0131,
+  0.0131
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 28703,
+   "materials": [
+    "phong1",
+    "misc",
+    "standardSurface1",
+    "glass_surr",
+    "material_7",
+    "mat01",
+    "mat04",
+    "mat05",
+    "mat00",
+    "mat02",
+    "mat03",
+    "mat02_2",
+    "material_19"
+   ]
+  },
+  "paint": {
+   "triangles": 23525,
+   "materials": [
+    "material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2280,
+   "materials": [
+    "lights"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1232,
+   "materials": [
+    "lights"
+   ]
+  },
+  "glass": {
+   "triangles": 1376,
+   "materials": [
+    "windows"
+   ]
+  },
+  "rim": {
+   "triangles": 7520,
+   "materials": [
+    "misc",
+    "wheel"
+   ]
+  },
+  "disc": {
+   "triangles": 432,
+   "materials": [
+    "disk"
+   ]
+  },
+  "tire": {
+   "triangles": 2016,
+   "materials": [
+    "tire"
+   ]
+  },
+  "interior": {
+   "triangles": 13820,
+   "materials": [
+    "int1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1522832,
+   "triangles": 80904,
+   "drawCalls": 34,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1320668,
+   "triangles": 71550,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0051
+  },
+  {
+   "id": "lod2",
+   "bytes": 584344,
+   "triangles": 27329,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0515
+  },
+  {
+   "id": "lod3",
+   "bytes": 90280,
+   "triangles": 6118,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.19
+  }
+ ]
+}

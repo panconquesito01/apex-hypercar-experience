@@ -1,0 +1,255 @@
+{
+ "id": "corvette-c8-zr1",
+ "pipelineKey": "b2da2da034bcbb85200170c4454c26523858a6d0a7f83048801ed4a4ae28ea06",
+ "sourceFile": "2025_chevrolet_corvette_zr1.glb",
+ "sourceSha256": "da89d4a0f0ccb2023623d4a001685b606a898c4bee71e61c7a2715efcf76d0be",
+ "sourceBytes": 19735224,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2025-chevrolet-corvette-zr1-9df7e489a49c4820b09d3fdde7271e78",
+  "title": "2025 Chevrolet Corvette ZR1"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 372660,
+ "sourceDrawCalls": 978,
+ "dimensions": {
+  "length": 4.895,
+  "width": 2.147,
+  "height": 1.277,
+  "wheelbase": 2.72,
+  "trackFront": 1.67,
+  "trackRear": 1.651,
+  "boundsMin": [
+   -1.073,
+   -0.018,
+   -2.409
+  ],
+  "boundsMax": [
+   1.073,
+   1.277,
+   2.486
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8348,
+    0.3239,
+    1.36
+   ],
+   "radius": 0.3225,
+   "width": 0.2875
+  },
+  "FR": {
+   "position": [
+    -0.8348,
+    0.3239,
+    1.36
+   ],
+   "radius": 0.3225,
+   "width": 0.2875
+  },
+  "RL": {
+   "position": [
+    0.8256,
+    0.3392,
+    -1.36
+   ],
+   "radius": 0.3392,
+   "width": 0.3509
+  },
+  "RR": {
+   "position": [
+    -0.8256,
+    0.3392,
+    -1.3599
+   ],
+   "radius": 0.3392,
+   "width": 0.3509
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.485,
+ "cockpitCamera": [
+  0.34,
+  0.952,
+  0.094
+ ],
+ "lights": {
+  "head": [
+   [
+    0.723,
+    0.652,
+    1.854
+   ],
+   [
+    -0.723,
+    0.652,
+    1.854
+   ]
+  ],
+  "tail": [
+   [
+    0.626,
+    0.826,
+    -2.025
+   ],
+   [
+    -0.628,
+    0.826,
+    -2.025
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 6414,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024GrilleNoAlpha9A_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024GrilleAlpha1A_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024GrilleAlpha5A_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024GrilleAlpha6A_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024GrilleNoAlpha2A_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024GrilleNoAlpha3A_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024GrilleNoAlpha4A_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024GrilleNoAlpha7A_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024ManufacturerPlateA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 66731,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024Base_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024Coloured_Material1",
+    "emis",
+    "cChevrolet_CorvetteC8ZR1_2024SpecularTintA_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024TexturedA_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 36069,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024Carbon1_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 63132,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 81411,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024InteriorTillingA_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024InteriorA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 13051,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 8612,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 45038,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 4722,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2160,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 5754,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024Carbon1_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 5350,
+   "materials": [
+    "Chevrolet_CorvetteC8ZR1_2024_Wheel1A_3DCarbon2_Material",
+    "cChevrolet_CorvetteC8ZR1_2024_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 32390,
+   "materials": [
+    "Chevrolet_CorvetteC8ZR1_2024_Wheel1A_3DCarbon2_Material",
+    "cChevrolet_CorvetteC8ZR1_2024_Wheel1A_3D_3DWheel1A_Material1",
+    "cphong1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1826,
+   "materials": [
+    "cChevrolet_CorvetteC8ZR1_2024_CallipersCalliperBadgeA_Material1",
+    "cChevrolet_CorvetteC8ZR1_2024_CallipersCalliperA_Zone_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3164692,
+   "triangles": 276674,
+   "drawCalls": 56,
+   "maxErrorMeters": 0.0032
+  },
+  {
+   "id": "lod1",
+   "bytes": 1203220,
+   "triangles": 70556,
+   "drawCalls": 56,
+   "maxErrorMeters": 0.0257
+  },
+  {
+   "id": "lod2",
+   "bytes": 483868,
+   "triangles": 25342,
+   "drawCalls": 53,
+   "maxErrorMeters": 0.0656
+  },
+  {
+   "id": "lod3",
+   "bytes": 82260,
+   "triangles": 5813,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2443
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "id": "mercedes-190e",
+ "pipelineKey": "8727336c0e76d2a6d31d6a8c7806f8be01220243d30e7db601030dcbbe719002",
+ "sourceFile": "mercedes_190e_evo_1982_3d_model_free.glb",
+ "sourceSha256": "917f2cc15afcfa96cfff655f63a744a6b762166da1f5654b1ac38bc266872d9c",
+ "sourceBytes": 8266884,
+ "license": {
+  "author": "Betier Models (https://sketchfab.com/betier)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/mercedes-190e-evo-1982-3d-model-free-15e5576f4b724f2db357165caed3492b",
+  "title": "Mercedes 190E EVO 1982 3D Model Free"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 178477,
+ "sourceDrawCalls": 176,
+ "dimensions": {
+  "length": 4.441,
+  "width": 1.896,
+  "height": 1.503,
+  "wheelbase": 2.672,
+  "trackFront": 1.455,
+  "trackRear": 1.455,
+  "boundsMin": [
+   -0.945,
+   0,
+   -2.35
+  ],
+  "boundsMax": [
+   0.951,
+   1.503,
+   2.091
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7275,
+    0.3111,
+    1.3359
+   ],
+   "radius": 0.3101,
+   "width": 0.2474
+  },
+  "FR": {
+   "position": [
+    -0.7275,
+    0.3111,
+    1.3359
+   ],
+   "radius": 0.3101,
+   "width": 0.2474
+  },
+  "RL": {
+   "position": [
+    0.7275,
+    0.3101,
+    -1.3359
+   ],
+   "radius": 0.3101,
+   "width": 0.2461
+  },
+  "RR": {
+   "position": [
+    -0.7275,
+    0.3101,
+    -1.3359
+   ],
+   "radius": 0.3101,
+   "width": 0.2461
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.571,
+ "cockpitCamera": [
+  0.34,
+  1.078,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.594,
+    0.561,
+    1.806
+   ],
+   [
+    -0.588,
+    0.561,
+    1.806
+   ]
+  ],
+  "tail": [
+   [
+    0.441,
+    0.722,
+    -2.2
+   ],
+   [
+    -0.436,
+    0.72,
+    -2.205
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "glassRed": {
+   "triangles": 1350,
+   "materials": [
+    "Car_backlight_glass_red",
+    "Car_backlight_glass_red.001"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1282,
+   "materials": [
+    "intlighty",
+    "head_light",
+    "reflector"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2244,
+   "materials": [
+    "reflector",
+    "head_light",
+    "intlighty"
+   ]
+  },
+  "detail": {
+   "triangles": 1662,
+   "materials": [
+    "grille",
+    "emblem",
+    "grille1_alpha",
+    "badge"
+   ]
+  },
+  "interior": {
+   "triangles": 19355,
+   "materials": [
+    "cloth",
+    "bump_leather3",
+    "gauge_emissive"
+   ]
+  },
+  "trim": {
+   "triangles": 61807,
+   "materials": [
+    "plastic",
+    "black",
+    "Car_Windows_All_black",
+    "tett",
+    "Car_Plastic_Detail_Ext_Door",
+    "Car_exterior_metal",
+    "matte_colors",
+    "bottom",
+    "metal"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3458,
+   "materials": [
+    "Car_Mirror",
+    "Car_backlight_glass",
+    "Car_backight_glass_orange",
+    "Car_turn_light",
+    "Car_headlight_glass"
+   ]
+  },
+  "paint": {
+   "triangles": 54559,
+   "materials": [
+    "Car_body_color"
+   ]
+  },
+  "glass": {
+   "triangles": 1080,
+   "materials": [
+    "Car_Windows_All"
+   ]
+  },
+  "caliper": {
+   "triangles": 5168,
+   "materials": [
+    "caliper"
+   ]
+  },
+  "tire": {
+   "triangles": 3240,
+   "materials": [
+    "Tyre"
+   ]
+  },
+  "rim": {
+   "triangles": 22696,
+   "materials": [
+    "material_43",
+    "black",
+    "material_45"
+   ]
+  },
+  "disc": {
+   "triangles": 576,
+   "materials": [
+    "rotor"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1823288,
+   "triangles": 178477,
+   "drawCalls": 55,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1055496,
+   "triangles": 87724,
+   "drawCalls": 55,
+   "maxErrorMeters": 0.0233
+  },
+  {
+   "id": "lod2",
+   "bytes": 425580,
+   "triangles": 27318,
+   "drawCalls": 52,
+   "maxErrorMeters": 0.0515
+  },
+  {
+   "id": "lod3",
+   "bytes": 96004,
+   "triangles": 6048,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1626
+  }
+ ]
+}

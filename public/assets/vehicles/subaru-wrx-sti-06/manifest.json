@@ -1,0 +1,234 @@
+{
+ "id": "subaru-wrx-sti-06",
+ "pipelineKey": "085af6a99bc75d127fb54de39863a93147de0d5c0d265e684768c02c8c2eca97",
+ "sourceFile": "2006_subaru_impreza_wrx_sti.glb",
+ "sourceSha256": "1e71074fd06679126424e99a4384041c5299febd7b402296966377c265bf6bb5",
+ "sourceBytes": 5378308,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2006-subaru-impreza-wrx-sti-d5fb1b03ae724f7ba9dbbbaf0c16cdf8",
+  "title": "2006 Subaru Impreza WRX STi"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 93439,
+ "sourceDrawCalls": 41,
+ "dimensions": {
+  "length": 4.442,
+  "width": 1.959,
+  "height": 1.427,
+  "wheelbase": 2.504,
+  "trackFront": 1.485,
+  "trackRear": 1.485,
+  "boundsMin": [
+   -0.98,
+   -0.001,
+   -2.197
+  ],
+  "boundsMax": [
+   0.98,
+   1.427,
+   2.245
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7425,
+    0.3278,
+    1.252
+   ],
+   "radius": 0.3268,
+   "width": 0.2657
+  },
+  "FR": {
+   "position": [
+    -0.7425,
+    0.3278,
+    1.252
+   ],
+   "radius": 0.3268,
+   "width": 0.2657
+  },
+  "RL": {
+   "position": [
+    0.7426,
+    0.3266,
+    -1.252
+   ],
+   "radius": 0.3266,
+   "width": 0.2748
+  },
+  "RR": {
+   "position": [
+    -0.7426,
+    0.3266,
+    -1.252
+   ],
+   "radius": 0.3266,
+   "width": 0.2748
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.542,
+ "cockpitCamera": [
+  0.34,
+  1.169,
+  -0.378
+ ],
+ "lights": {
+  "head": [
+   [
+    0.611,
+    0.629,
+    1.916
+   ],
+   [
+    -0.611,
+    0.629,
+    1.916
+   ]
+  ],
+  "tail": [
+   [
+    0.626,
+    0.819,
+    -1.988
+   ],
+   [
+    -0.628,
+    0.818,
+    -1.988
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "disc": {
+   "triangles": 1152,
+   "materials": [
+    "sub_1MAT_Tire_Disk_045"
+   ]
+  },
+  "caliper": {
+   "triangles": 3156,
+   "materials": [
+    "sub_1MAT_Tire_Brake_089"
+   ]
+  },
+  "tire": {
+   "triangles": 2394,
+   "materials": [
+    "WSubaru_ImprezaWRXSTI_2014_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 11054,
+   "materials": [
+    "WSubaru_ImprezaWRXSTI_2014_Wheel1A_3D_3DWheel1A_Material1",
+    "sub_1MAT_Tire_Hub_037"
+   ]
+  },
+  "trim": {
+   "triangles": 33420,
+   "materials": [
+    "sub_1MAT_Details_MAT_069",
+    "sub_1MAT_Details_EXT_045",
+    "sub_1MAT_Details_Chassis_006"
+   ]
+  },
+  "interior": {
+   "triangles": 334,
+   "materials": [
+    "sub_1MAT_Details_INT_009"
+   ]
+  },
+  "paint": {
+   "triangles": 28805,
+   "materials": [
+    "sub_1MAT_Impreza_WRX_Base_067"
+   ]
+  },
+  "detail": {
+   "triangles": 94,
+   "materials": [
+    "sub_1MAT_Details_Grid_01_010"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4744,
+   "materials": [
+    "spMAT_Lights_055"
+   ]
+  },
+  "lightRear": {
+   "triangles": 5258,
+   "materials": [
+    "spMAT_Lights_055"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1942,
+   "materials": [
+    "glass_light"
+   ]
+  },
+  "glassRed": {
+   "triangles": 557,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glass": {
+   "triangles": 529,
+   "materials": [
+    "sub_1MAT_Glass_049"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1349504,
+   "triangles": 93439,
+   "drawCalls": 31,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1264120,
+   "triangles": 80551,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.0046
+  },
+  {
+   "id": "lod2",
+   "bytes": 518172,
+   "triangles": 26742,
+   "drawCalls": 30,
+   "maxErrorMeters": 0.1184
+  },
+  {
+   "id": "lod3",
+   "bytes": 93232,
+   "triangles": 5890,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1635
+  }
+ ]
+}

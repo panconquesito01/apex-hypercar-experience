@@ -1,0 +1,245 @@
+{
+ "id": "mitsubishi-3000gt",
+ "pipelineKey": "65465d8406f2101bdbcdd509709d9b103e5f783d6477a359289d67621656a36e",
+ "sourceFile": "1999_mitsubishi_3000gt_vr4.glb",
+ "sourceSha256": "71bcddf27c27fafed37c6392934d78f0d1621f8d8e09a03548220c29af3d7407",
+ "sourceBytes": 3451548,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1999-mitsubishi-3000gt-vr4-7706b25bee564c2bbff5dd445e64ee1e",
+  "title": "1999 Mitsubishi 3000GT VR4"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 38433,
+ "sourceDrawCalls": 56,
+ "dimensions": {
+  "length": 4.573,
+  "width": 2.058,
+  "height": 1.27,
+  "wheelbase": 2.476,
+  "trackFront": 1.573,
+  "trackRear": 1.59,
+  "boundsMin": [
+   -1.029,
+   0,
+   -2.294
+  ],
+  "boundsMax": [
+   1.029,
+   1.27,
+   2.279
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7863,
+    0.3243,
+    1.2379
+   ],
+   "radius": 0.3193,
+   "width": 0.2472
+  },
+  "FR": {
+   "position": [
+    -0.7863,
+    0.3243,
+    1.2379
+   ],
+   "radius": 0.3193,
+   "width": 0.2472
+  },
+  "RL": {
+   "position": [
+    0.7951,
+    0.3185,
+    -1.2379
+   ],
+   "radius": 0.3185,
+   "width": 0.2472
+  },
+  "RR": {
+   "position": [
+    -0.7953,
+    0.3185,
+    -1.2379
+   ],
+   "radius": 0.3185,
+   "width": 0.2472
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.483,
+ "cockpitCamera": [
+  0.34,
+  1.037,
+  -0.374
+ ],
+ "lights": {
+  "head": [
+   [
+    0.604,
+    0.615,
+    1.989
+   ],
+   [
+    -0.605,
+    0.615,
+    1.989
+   ]
+  ],
+  "tail": [
+   [
+    0.69,
+    0.804,
+    -2.037
+   ],
+   [
+    -0.69,
+    0.804,
+    -2.037
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 40,
+   "materials": [
+    "numberplate_alpha"
+   ]
+  },
+  "trim": {
+   "triangles": 5313,
+   "materials": [
+    "plastic_dull_opaque",
+    "badging_alpha",
+    "chassis_opaque",
+    "chrome_opaque",
+    "glass_window_black_opaque_twosided_shatter"
+   ]
+  },
+  "paint": {
+   "triangles": 14344,
+   "materials": [
+    "paint_shader_opaque"
+   ]
+  },
+  "lightRear": {
+   "triangles": 46,
+   "materials": [
+    "taillight_type_a_opaque"
+   ]
+  },
+  "glassRed": {
+   "triangles": 94,
+   "materials": [
+    "glass_taillight_tint_alpha_shatter_cull_nozwrite_layer65"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1508,
+   "materials": [
+    "taillight_alphaadd_layer70_nozwrite",
+    "glass_headlight_tint_alpha_shatter_cull_nozwrite_layer65",
+    "headlight_type_a_alphaadd_nozwrite_twosided_layer70"
+   ]
+  },
+  "interior": {
+   "triangles": 2414,
+   "materials": [
+    "interior_opaque"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1284,
+   "materials": [
+    "headlight_type_a_opaque"
+   ]
+  },
+  "glass": {
+   "triangles": 270,
+   "materials": [
+    "glass_window_tint_alpha_shatter_cull_nozwrite_layer65"
+   ]
+  },
+  "engine": {
+   "triangles": 832,
+   "materials": [
+    "exhaust_opaque"
+   ]
+  },
+  "disc": {
+   "triangles": 640,
+   "materials": [
+    "brake_rotor_opaque"
+   ]
+  },
+  "caliper": {
+   "triangles": 1072,
+   "materials": [
+    "brake_caliper_opaque",
+    "brake_caliper_alpha"
+   ]
+  },
+  "tire": {
+   "triangles": 3248,
+   "materials": [
+    "wheel_tire_opaque",
+    "wheel_rim_tint"
+   ]
+  },
+  "rim": {
+   "triangles": 7328,
+   "materials": [
+    "wheel_rim_tint"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 844724,
+   "triangles": 38433,
+   "drawCalls": 40,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 727248,
+   "triangles": 38433,
+   "drawCalls": 40,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 549204,
+   "triangles": 27351,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0227
+  },
+  {
+   "id": "lod3",
+   "bytes": 93444,
+   "triangles": 6268,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.0479
+  }
+ ]
+}

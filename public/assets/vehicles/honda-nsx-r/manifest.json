@@ -1,0 +1,253 @@
+{
+ "id": "honda-nsx-r",
+ "pipelineKey": "0a510bd37b5989346f31867bf76caf69c5e956d915bd7c05eb6f88c69559d880",
+ "sourceFile": "1992_honda_nsx-r.glb",
+ "sourceSha256": "11e24c83d839b12f458d840393c92ce07e00f1b2c7836490fed88e667d523c23",
+ "sourceBytes": 18587696,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1992-honda-nsx-r-a21edb35a7714774a10b74642e815ca2",
+  "title": "1992 Honda NSX-R"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 349458,
+ "sourceDrawCalls": 103,
+ "dimensions": {
+  "length": 4.401,
+  "width": 1.943,
+  "height": 1.161,
+  "wheelbase": 2.516,
+  "trackFront": 1.515,
+  "trackRear": 1.548,
+  "boundsMin": [
+   -0.972,
+   0,
+   -2.219
+  ],
+  "boundsMax": [
+   0.972,
+   1.161,
+   2.182
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7574,
+    0.293,
+    1.2579
+   ],
+   "radius": 0.2926,
+   "width": 0.206
+  },
+  "FR": {
+   "position": [
+    -0.7574,
+    0.2927,
+    1.2577
+   ],
+   "radius": 0.2927,
+   "width": 0.206
+  },
+  "RL": {
+   "position": [
+    0.7738,
+    0.3163,
+    -1.2579
+   ],
+   "radius": 0.3151,
+   "width": 0.227
+  },
+  "RR": {
+   "position": [
+    -0.7738,
+    0.3167,
+    -1.2583
+   ],
+   "radius": 0.3152,
+   "width": 0.227
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.441,
+ "cockpitCamera": [
+  0.34,
+  0.949,
+  -0.048
+ ],
+ "lights": {
+  "head": [
+   [
+    0.579,
+    0.479,
+    1.842
+   ],
+   [
+    -0.58,
+    0.48,
+    1.844
+   ]
+  ],
+  "tail": [
+   [
+    0.437,
+    0.756,
+    -2.069
+   ],
+   [
+    -0.44,
+    0.756,
+    -2.071
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 52193,
+   "materials": [
+    "untitledMI_Cabin1",
+    "untitledMI_Cabin_A1",
+    "untitledMI_Cabin_Leather_A1",
+    "untitledMI_Dashboard1"
+   ]
+  },
+  "engine": {
+   "triangles": 123172,
+   "materials": [
+    "untitledMI_Exhaust1",
+    "untitledMI_Engine_Fablic_2_002",
+    "untitledMI_Engine1",
+    "untitledMI_Engine_Plastic_A1"
+   ]
+  },
+  "trim": {
+   "triangles": 30166,
+   "materials": [
+    "untitledMI_1213Fablic1",
+    "untitledMI_1213010002",
+    "untitledMI_Rim1",
+    "untitledMI_Tyre1"
+   ]
+  },
+  "paint": {
+   "triangles": 73032,
+   "materials": [
+    "untitledMI_1213_Body_Paint_006"
+   ]
+  },
+  "glass": {
+   "triangles": 2632,
+   "materials": [
+    "untitledMI_Glass1"
+   ]
+  },
+  "detail": {
+   "triangles": 1330,
+   "materials": [
+    "untitledMI_Grid_B1",
+    "untitledMI_LOGO1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 10420,
+   "materials": [
+    "glass_light"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2905,
+   "materials": [
+    "untitledMI_Light1"
+   ]
+  },
+  "carbon": {
+   "triangles": 5652,
+   "materials": [
+    "untitledMI_Cabin_Carbon1"
+   ]
+  },
+  "mirror": {
+   "triangles": 100,
+   "materials": [
+    "untitledMI_Mirror_002"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3770,
+   "materials": [
+    "untitledMI_Light1"
+   ]
+  },
+  "caliper": {
+   "triangles": 6906,
+   "materials": [
+    "untitledMI_BrakeDisc1"
+   ]
+  },
+  "tire": {
+   "triangles": 7200,
+   "materials": [
+    "untitledMI_Tyre1"
+   ]
+  },
+  "rim": {
+   "triangles": 24200,
+   "materials": [
+    "untitledMI_Rim1"
+   ]
+  },
+  "disc": {
+   "triangles": 5780,
+   "materials": [
+    "untitledMI_BrakeDisc1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2879516,
+   "triangles": 261898,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0031
+  },
+  {
+   "id": "lod1",
+   "bytes": 1181912,
+   "triangles": 71847,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0334
+  },
+  {
+   "id": "lod2",
+   "bytes": 425148,
+   "triangles": 28361,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.0334
+  },
+  {
+   "id": "lod3",
+   "bytes": 79244,
+   "triangles": 6248,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2506
+  }
+ ]
+}

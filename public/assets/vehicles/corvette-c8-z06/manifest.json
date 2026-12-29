@@ -1,0 +1,242 @@
+{
+ "id": "corvette-c8-z06",
+ "pipelineKey": "fea0fa600e3d10547f6316e9dbcb1d7ff409b45a4c9a8760fabd3b09968b0021",
+ "sourceFile": "2023_chevrolet_corvette_z06.glb",
+ "sourceSha256": "d2accf37740537851509ec67521fb124eab3e1673b1483f3b7e042def669530f",
+ "sourceBytes": 19672264,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-chevrolet-corvette-z06-d2a8b148b1824f338d762ad3f101a906",
+  "title": "2023 Chevrolet Corvette Z06"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 246649,
+ "sourceDrawCalls": 1190,
+ "dimensions": {
+  "length": 4.694,
+  "width": 2.148,
+  "height": 1.216,
+  "wheelbase": 2.721,
+  "trackFront": 1.671,
+  "trackRear": 1.677,
+  "boundsMin": [
+   -1.074,
+   -0.014,
+   -2.256
+  ],
+  "boundsMax": [
+   1.074,
+   1.216,
+   2.438
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8355,
+    0.3254,
+    1.3605
+   ],
+   "radius": 0.3254,
+   "width": 0.2872
+  },
+  "FR": {
+   "position": [
+    -0.8355,
+    0.3254,
+    1.3605
+   ],
+   "radius": 0.3254,
+   "width": 0.2872
+  },
+  "RL": {
+   "position": [
+    0.8386,
+    0.3468,
+    -1.3605
+   ],
+   "radius": 0.342,
+   "width": 0.3576
+  },
+  "RR": {
+   "position": [
+    -0.8386,
+    0.3468,
+    -1.3605
+   ],
+   "radius": 0.342,
+   "width": 0.3576
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.462,
+ "cockpitCamera": [
+  0.34,
+  0.943,
+  0.03
+ ],
+ "lights": {
+  "head": [
+   [
+    0.714,
+    0.65,
+    1.859
+   ],
+   [
+    -0.711,
+    0.65,
+    1.861
+   ]
+  ],
+  "tail": [
+   [
+    0.632,
+    0.825,
+    -2.029
+   ],
+   [
+    -0.633,
+    0.825,
+    -2.029
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 4569,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023BadgeA_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Grille1A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Grille2A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Grille3A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Grille4A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Grille5A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Grille6A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Grille7A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Grille8A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Grille9A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 59143,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Base_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Coloured_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Textured2A_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023TexturedA_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023_Wheel1A_3D_3DWheel1B_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 7055,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 33203,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 54561,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023InteriorColourZoneA_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023InteriorTillingA_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023InteriorA_Material",
+    "Chevrolet_CorvetteZ06RewardRecycled_2023SeatBelt_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 4080,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 11050,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023LightA_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 29055,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Paint_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 4505,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023Window_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 26772,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023_Wheel1A_3D_3DWheel1B_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 11404,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023_Wheel1A_3D_3DWheel1B_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 1252,
+   "materials": [
+    "Chevrolet_CorvetteZ06RewardRecycled_2023_CallipersCalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2988772,
+   "triangles": 246649,
+   "drawCalls": 38,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1322948,
+   "triangles": 70812,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0776
+  },
+  {
+   "id": "lod2",
+   "bytes": 465540,
+   "triangles": 24860,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.2765
+  },
+  {
+   "id": "lod3",
+   "bytes": 81712,
+   "triangles": 5602,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2187
+  }
+ ]
+}

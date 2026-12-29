@@ -1,0 +1,246 @@
+{
+ "id": "aston-db5",
+ "pipelineKey": "889c18dc9e83ea4bbab7423094beb6181b0587c4f6cbd823f196aa4ac86b955d",
+ "sourceFile": "1964_aston_martin_db5_vantage.glb",
+ "sourceSha256": "f47e9f2b115df28bebacdcefbe1cb25440a2d90881dde8e64ecad30e0e73a3bf",
+ "sourceBytes": 19915860,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1964-aston-martin-db5-vantage-dc926ee59c5b4556a7a0c05e39e22077",
+  "title": "1964 Aston Martin DB5 Vantage"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 361026,
+ "sourceDrawCalls": 84,
+ "dimensions": {
+  "length": 4.547,
+  "width": 1.694,
+  "height": 1.349,
+  "wheelbase": 2.493,
+  "trackFront": 1.423,
+  "trackRear": 1.423,
+  "boundsMin": [
+   -0.847,
+   0,
+   -2.514
+  ],
+  "boundsMax": [
+   0.847,
+   1.349,
+   2.034
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7116,
+    0.3342,
+    1.2461
+   ],
+   "radius": 0.3342,
+   "width": 0.1842
+  },
+  "FR": {
+   "position": [
+    -0.7116,
+    0.3346,
+    1.2464
+   ],
+   "radius": 0.3342,
+   "width": 0.1842
+  },
+  "RL": {
+   "position": [
+    0.7116,
+    0.3344,
+    -1.2461
+   ],
+   "radius": 0.3343,
+   "width": 0.1842
+  },
+  "RR": {
+   "position": [
+    -0.7116,
+    0.3346,
+    -1.2466
+   ],
+   "radius": 0.3343,
+   "width": 0.1842
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.513,
+ "cockpitCamera": [
+  0.34,
+  1.088,
+  -0.618
+ ],
+ "lights": {
+  "head": [
+   [
+    0.662,
+    0.638,
+    1.842
+   ],
+   [
+    -0.662,
+    0.638,
+    1.842
+   ]
+  ],
+  "tail": [
+   [
+    0.521,
+    0.641,
+    -2.421
+   ],
+   [
+    -0.522,
+    0.641,
+    -2.422
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 119093,
+   "materials": [
+    "DB5MI_Cabin_plastics_A1",
+    "DB5MI_Cabin_wood_A1",
+    "DB5MI_Cabin_Leather_B1",
+    "DB5MI_Cabin_Leather_D1",
+    "DB5MI_Engine_Carpet_A1",
+    "DB5MI_Cabin1",
+    "DB5MI_Cabin_Carpet_A1",
+    "DB5MI_Cabin_Leather_A1",
+    "DB5MI_Cabin_Leather_C1",
+    "DB5MI_Dashboard1",
+    "DB5MI_Cabin_Belt_A1",
+    "DB5MI_Cabin_A1"
+   ]
+  },
+  "engine": {
+   "triangles": 127233,
+   "materials": [
+    "DB5MI_Exhaust1",
+    "DB5MI_Engine1",
+    "DB5MI_Engine_Tinfoil_B1",
+    "DB5MI_Engine_A1"
+   ]
+  },
+  "paint": {
+   "triangles": 35639,
+   "materials": [
+    "DB5MI_1330010001_004"
+   ]
+  },
+  "detail": {
+   "triangles": 912,
+   "materials": [
+    "DB5MI_Logo1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2708,
+   "materials": [
+    "DB5MI_Light1"
+   ]
+  },
+  "glass": {
+   "triangles": 2592,
+   "materials": [
+    "DB5MI_Glass1",
+    "DB5MI_Cabin_Glass1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 6570,
+   "materials": [
+    "glass_L"
+   ]
+  },
+  "mirror": {
+   "triangles": 451,
+   "materials": [
+    "DB5MI_Mirror_002"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3832,
+   "materials": [
+    "DB5MI_Light1"
+   ]
+  },
+  "caliper": {
+   "triangles": 4284,
+   "materials": [
+    "DB5MI_Change_Brake1"
+   ]
+  },
+  "tire": {
+   "triangles": 3120,
+   "materials": [
+    "DB5MI_Classic_Tyre1"
+   ]
+  },
+  "disc": {
+   "triangles": 1536,
+   "materials": [
+    "DB5MI_Change_Brake1"
+   ]
+  },
+  "rim": {
+   "triangles": 53056,
+   "materials": [
+    "DB5MI_ChangeA_Rim1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2900296,
+   "triangles": 236733,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0076
+  },
+  {
+   "id": "lod1",
+   "bytes": 1337412,
+   "triangles": 60995,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0319
+  },
+  {
+   "id": "lod2",
+   "bytes": 412144,
+   "triangles": 26768,
+   "drawCalls": 24,
+   "maxErrorMeters": 0.0248
+  },
+  {
+   "id": "lod3",
+   "bytes": 68932,
+   "triangles": 5440,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1658
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "id": "corvette-c6-zr1",
+ "pipelineKey": "5436cda5094e6420366789e36ca9ff068eaa0226f1a99614279b4f9691c3e6c1",
+ "sourceFile": "2012_chevrolet_corvette_c6_zr1.glb",
+ "sourceSha256": "95f9c2372a586c0b2b753c4e00e5187b0579db6d1cfbeced4e4fb297d602ab22",
+ "sourceBytes": 17792920,
+ "license": {
+  "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2012-chevrolet-corvette-c6-zr1-149cab111ae341b890f2250121741b75",
+  "title": "2012 Chevrolet Corvette C6 ZR1"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.2491,
+ "sourceTriangles": 344570,
+ "sourceDrawCalls": 38,
+ "dimensions": {
+  "length": 4.476,
+  "width": 2.097,
+  "height": 1.218,
+  "wheelbase": 2.687,
+  "trackFront": 1.64,
+  "trackRear": 1.64,
+  "boundsMin": [
+   -1.048,
+   0,
+   -2.188
+  ],
+  "boundsMax": [
+   1.048,
+   1.218,
+   2.288
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8199,
+    0.3278,
+    1.3435
+   ],
+   "radius": 0.3278,
+   "width": 0.3286
+  },
+  "FR": {
+   "position": [
+    -0.8199,
+    0.3278,
+    1.3435
+   ],
+   "radius": 0.3278,
+   "width": 0.3286
+  },
+  "RL": {
+   "position": [
+    0.8199,
+    0.3461,
+    -1.3435
+   ],
+   "radius": 0.3461,
+   "width": 0.3286
+  },
+  "RR": {
+   "position": [
+    -0.8199,
+    0.3461,
+    -1.3435
+   ],
+   "radius": 0.3461,
+   "width": 0.3286
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.463,
+ "cockpitCamera": [
+  0.34,
+  0.966,
+  0.009
+ ],
+ "lights": {
+  "head": [
+   [
+    0.697,
+    0.466,
+    1.869
+   ],
+   [
+    -0.697,
+    0.466,
+    1.869
+   ]
+  ],
+  "tail": [
+   [
+    0.54,
+    0.767,
+    -2.072
+   ],
+   [
+    -0.54,
+    0.767,
+    -2.071
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 20328,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012_Wheel1A_3D_3DWheel1A_Material",
+    "Chevrolet_CorvetteC6ZR1_2012_Wheel1A_3D_3DWheel1A_Material.001"
+   ]
+  },
+  "rim": {
+   "triangles": 54592,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012_Wheel1A_3D_3DWheel1A_Material",
+    "Chevrolet_CorvetteC6ZR1_2012_Wheel1A_3D_3DWheel1A_Material.001",
+    "Chevrolet_CorvetteC6ZR1_2012BadgeA_Material",
+    "Chevrolet_CorvetteC6ZR1_2012Coloured_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 18984,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012_CallipersCalliperA_Zone_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 7571,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012BadgeA_Material",
+    "Chevrolet_CorvetteC6ZR1_2012GrilleNoAlpha2A_Material",
+    "Chevrolet_CorvetteC6ZR1_2012GrilleNoAlpha1A_Material",
+    "Chevrolet_CorvetteC6ZR1_2012GrilleNoAlpha4A_Material",
+    "Chevrolet_CorvetteC6ZR1_2012GrilleNoAlpha5A_Material",
+    "Chevrolet_CorvetteC6ZR1_2012GrilleNoAlpha6A_Material",
+    "Chevrolet_CorvetteC6ZR1_2012GrilleNoAlpha9A_Material",
+    "Chevrolet_CorvetteC6ZR1_2012ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 40006,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012Base_Material",
+    "Chevrolet_CorvetteC6ZR1_2012Coloured_Material",
+    "Chevrolet_CorvetteC6ZR1_2012Coloured_Material.001"
+   ]
+  },
+  "carbon": {
+   "triangles": 10164,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 42196,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 90851,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012InteriorA_Material",
+    "Chevrolet_CorvetteC6ZR1_2012InteriorTillingA_Material",
+    "Chevrolet_CorvetteC6ZR1_2012SeatBelt_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4658,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012LightA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 6502,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012LightA_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 42150,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012Paint_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 4138,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2072,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012Window_Material.001"
+   ]
+  },
+  "glassLight": {
+   "triangles": 358,
+   "materials": [
+    "Chevrolet_CorvetteC6ZR1_2012Window_Material.002"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3361772,
+   "triangles": 272625,
+   "drawCalls": 46,
+   "maxErrorMeters": 0.003
+  },
+  {
+   "id": "lod1",
+   "bytes": 1335764,
+   "triangles": 77097,
+   "drawCalls": 46,
+   "maxErrorMeters": 0.0358
+  },
+  {
+   "id": "lod2",
+   "bytes": 436764,
+   "triangles": 25917,
+   "drawCalls": 42,
+   "maxErrorMeters": 0.132
+  },
+  {
+   "id": "lod3",
+   "bytes": 75376,
+   "triangles": 5356,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2161
+  }
+ ]
+}

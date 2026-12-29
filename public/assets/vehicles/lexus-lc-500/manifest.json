@@ -1,0 +1,240 @@
+{
+ "id": "lexus-lc-500",
+ "pipelineKey": "2717bccd5ff41ce5d98156222d610144b1c5842cfd3032df107509d2358097b2",
+ "sourceFile": "2017_lexus_lc_500.glb",
+ "sourceSha256": "06c2a7115244546858a1a7b98d8333b8ba1d06ac5345998e53ce72462c6061d4",
+ "sourceBytes": 16518200,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2017-lexus-lc-500-06f7ccfdf2aa4ef7afce64da59cacb16",
+  "title": "2017 Lexus LC 500"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 280971,
+ "sourceDrawCalls": 128,
+ "dimensions": {
+  "length": 4.763,
+  "width": 2.2,
+  "height": 1.35,
+  "wheelbase": 2.875,
+  "trackFront": 1.565,
+  "trackRear": 1.598,
+  "boundsMin": [
+   -1.1,
+   0,
+   -2.4
+  ],
+  "boundsMax": [
+   1.1,
+   1.35,
+   2.363
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7825,
+    0.3714,
+    1.4376
+   ],
+   "radius": 0.3714,
+   "width": 0.2876
+  },
+  "FR": {
+   "position": [
+    -0.7825,
+    0.3714,
+    1.4376
+   ],
+   "radius": 0.3714,
+   "width": 0.2876
+  },
+  "RL": {
+   "position": [
+    0.7988,
+    0.3712,
+    -1.4376
+   ],
+   "radius": 0.3712,
+   "width": 0.2876
+  },
+  "RR": {
+   "position": [
+    -0.7988,
+    0.3712,
+    -1.4376
+   ],
+   "radius": 0.3712,
+   "width": 0.2876
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.513,
+ "cockpitCamera": [
+  0.34,
+  1.102,
+  -0.002
+ ],
+ "lights": {
+  "head": [
+   [
+    0.766,
+    0.673,
+    1.909
+   ],
+   [
+    -0.766,
+    0.672,
+    1.91
+   ]
+  ],
+  "tail": [
+   [
+    0.627,
+    0.818,
+    -2.115
+   ],
+   [
+    -0.626,
+    0.82,
+    -2.11
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "engine": {
+   "triangles": 25838,
+   "materials": [
+    "Lexus_LC500TNR0_2018EngineA_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 1140,
+   "materials": [
+    "Lexus_LC500TNR0_2018Grille5A_Material",
+    "Lexus_LC500TNR0_2018Grille6A_Material",
+    "Lexus_LC500TNR0_2018Grille7A_Material",
+    "Lexus_LC500TNR0_2018Grille8A_Material",
+    "Lexus_LC500TNR0_2018BadgeA_Material",
+    "Lexus_LC500TNR0_2018ManufacturerPlateA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 57266,
+   "materials": [
+    "Lexus_LC500TNR0_2018InteriorTillingA_Material",
+    "CUERO",
+    "TELA",
+    "Lexus_LC500TNR0_2018InteriorA_Material",
+    "Lexus_LC500TNR0_2018SeatBelt_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 95079,
+   "materials": [
+    "CHROME",
+    "Lexus_LC500TNR0_2018Base_Material",
+    "Lexus_LC500TNR0_2018TexturedA_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 643,
+   "materials": [
+    "Lexus_LC500TNR0_2018Carbon1_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 10082,
+   "materials": [
+    "Lexus_LC500TNR0_2018LightA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3200,
+   "materials": [
+    "Lexus_LC500TNR0_2018LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 3760,
+   "materials": [
+    "Lexus_LC500TNR0_2018Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 560,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 30275,
+   "materials": [
+    "Lexus_LC500TNR0_2018PaintTNR_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 52144,
+   "materials": [
+    "phong7",
+    "Lexus_LC500TNR0_2018Base_Material",
+    "phong9",
+    "CHROME",
+    "phong6"
+   ]
+  },
+  "caliper": {
+   "triangles": 984,
+   "materials": [
+    "Lexus_LC500TNR0_2018_CallipersCalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3072964,
+   "triangles": 280971,
+   "drawCalls": 45,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1174820,
+   "triangles": 72208,
+   "drawCalls": 45,
+   "maxErrorMeters": 0.0254
+  },
+  {
+   "id": "lod2",
+   "bytes": 433024,
+   "triangles": 24315,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0627
+  },
+  {
+   "id": "lod3",
+   "bytes": 82332,
+   "triangles": 5501,
+   "drawCalls": 9,
+   "maxErrorMeters": 0.1221
+  }
+ ]
+}

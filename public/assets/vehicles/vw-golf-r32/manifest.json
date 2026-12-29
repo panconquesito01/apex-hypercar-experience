@@ -1,0 +1,221 @@
+{
+ "id": "vw-golf-r32",
+ "pipelineKey": "19004365065180194cd51bd3555c6e500e0d3759b1f794e8feadb09aced0fb0a",
+ "sourceFile": "2002_volkswagen_golf_r32_mk4.glb",
+ "sourceSha256": "5207aea1220216cd0df94dc8472b881df829e4e3ea4b835743dacc72f207a067",
+ "sourceBytes": 4984672,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2002-volkswagen-golf-r32-mk4-57fa4f06ba3e4eb09572796a4d76f546",
+  "title": "2002 Volkswagen Golf R32 Mk4"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 81853,
+ "sourceDrawCalls": 34,
+ "dimensions": {
+  "length": 4.143,
+  "width": 2.019,
+  "height": 1.72,
+  "wheelbase": 2.502,
+  "trackFront": 1.482,
+  "trackRear": 1.467,
+  "boundsMin": [
+   -1.009,
+   0,
+   -2.014
+  ],
+  "boundsMax": [
+   1.009,
+   1.72,
+   2.129
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7412,
+    0.3069,
+    1.2511
+   ],
+   "radius": 0.3069,
+   "width": 0.2119
+  },
+  "FR": {
+   "position": [
+    -0.7412,
+    0.3069,
+    1.2511
+   ],
+   "radius": 0.3069,
+   "width": 0.2119
+  },
+  "RL": {
+   "position": [
+    0.7336,
+    0.3069,
+    -1.2511
+   ],
+   "radius": 0.3069,
+   "width": 0.2119
+  },
+  "RR": {
+   "position": [
+    -0.7336,
+    0.3069,
+    -1.2511
+   ],
+   "radius": 0.3069,
+   "width": 0.2119
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.653,
+ "cockpitCamera": [
+  0.34,
+  1.214,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.542,
+    0.627,
+    1.888
+   ],
+   [
+    -0.542,
+    0.627,
+    1.888
+   ]
+  ],
+  "tail": [
+   [
+    0.625,
+    0.782,
+    -1.797
+   ],
+   [
+    -0.624,
+    0.782,
+    -1.797
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 1360,
+   "materials": [
+    "wTARMAC_TYRE_TREAD1",
+    "wTARMAC_TYRE_WALL1"
+   ]
+  },
+  "paint": {
+   "triangles": 28347,
+   "materials": [
+    "carPaint"
+   ]
+  },
+  "glass": {
+   "triangles": 2744,
+   "materials": [
+    "glass"
+   ]
+  },
+  "trim": {
+   "triangles": 31299,
+   "materials": [
+    "material",
+    "chassis"
+   ]
+  },
+  "caliper": {
+   "triangles": 1995,
+   "materials": [
+    "brake"
+   ]
+  },
+  "disc": {
+   "triangles": 768,
+   "materials": [
+    "Disk"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3564,
+   "materials": [
+    "Lights"
+   ]
+  },
+  "detail": {
+   "triangles": 166,
+   "materials": [
+    "grille"
+   ]
+  },
+  "rim": {
+   "triangles": 8776,
+   "materials": [
+    "tire"
+   ]
+  },
+  "interior": {
+   "triangles": 1254,
+   "materials": [
+    "interior"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1580,
+   "materials": [
+    "Lights"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1235072,
+   "triangles": 81853,
+   "drawCalls": 28,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1206596,
+   "triangles": 76891,
+   "drawCalls": 28,
+   "maxErrorMeters": 0.0067
+  },
+  {
+   "id": "lod2",
+   "bytes": 497612,
+   "triangles": 27431,
+   "drawCalls": 27,
+   "maxErrorMeters": 0.0201
+  },
+  {
+   "id": "lod3",
+   "bytes": 91148,
+   "triangles": 6098,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1828
+  }
+ ]
+}

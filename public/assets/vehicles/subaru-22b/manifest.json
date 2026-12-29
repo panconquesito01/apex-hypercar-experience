@@ -1,0 +1,237 @@
+{
+ "id": "subaru-22b",
+ "pipelineKey": "17171df96b204c105a2771fb8823208bf1b6001194860750d9212e216b14a61d",
+ "sourceFile": "1998_subaru_impreza_22b_sti.glb",
+ "sourceSha256": "019930964f035e4054b98f7a80e3f966f6738763297882fcb78e82b861709284",
+ "sourceBytes": 5735720,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1998-subaru-impreza-22b-sti-69fcc7e96cc74acc90daa03b0c133ea4",
+  "title": "1998 Subaru Impreza 22B STi"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 80038,
+ "sourceDrawCalls": 93,
+ "dimensions": {
+  "length": 4.361,
+  "width": 1.923,
+  "height": 1.353,
+  "wheelbase": 2.505,
+  "trackFront": 1.501,
+  "trackRear": 1.483,
+  "boundsMin": [
+   -0.961,
+   0,
+   -2.208
+  ],
+  "boundsMax": [
+   0.961,
+   1.353,
+   2.154
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7506,
+    0.2988,
+    1.2523
+   ],
+   "radius": 0.2984,
+   "width": 0.2307
+  },
+  "FR": {
+   "position": [
+    -0.7506,
+    0.2984,
+    1.2527
+   ],
+   "radius": 0.2984,
+   "width": 0.2307
+  },
+  "RL": {
+   "position": [
+    0.7415,
+    0.2984,
+    -1.2523
+   ],
+   "radius": 0.2984,
+   "width": 0.2307
+  },
+  "RR": {
+   "position": [
+    -0.7416,
+    0.2984,
+    -1.2523
+   ],
+   "radius": 0.2984,
+   "width": 0.2307
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.514,
+ "cockpitCamera": [
+  0.34,
+  1.078,
+  -0.278
+ ],
+ "lights": {
+  "head": [
+   [
+    0.633,
+    0.546,
+    1.929
+   ],
+   [
+    -0.634,
+    0.545,
+    1.928
+   ]
+  ],
+  "tail": [
+   [
+    0.59,
+    0.706,
+    -1.998
+   ],
+   [
+    -0.599,
+    0.702,
+    -1.997
+   ]
+  ]
+ },
+ "livery": [
+  0,
+  0.1215,
+  0.5252
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 134,
+   "materials": [
+    "badges"
+   ]
+  },
+  "paint": {
+   "triangles": 26026,
+   "materials": [
+    "material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1600,
+   "materials": [
+    "light"
+   ]
+  },
+  "trim": {
+   "triangles": 21794,
+   "materials": [
+    "misc",
+    "chassis",
+    "glass_suu",
+    "material_9",
+    "Mat00",
+    "mat_01",
+    "mat05",
+    "mat02",
+    "mat03",
+    "mat04",
+    "mat06",
+    "material_21"
+   ]
+  },
+  "lightRear": {
+   "triangles": 904,
+   "materials": [
+    "light",
+    "Emiss_light"
+   ]
+  },
+  "glass": {
+   "triangles": 436,
+   "materials": [
+    "windiws"
+   ]
+  },
+  "glassLight": {
+   "triangles": 904,
+   "materials": [
+    "light_glass"
+   ]
+  },
+  "rim": {
+   "triangles": 10330,
+   "materials": [
+    "misc",
+    "wheel"
+   ]
+  },
+  "disc": {
+   "triangles": 528,
+   "materials": [
+    "rotor"
+   ]
+  },
+  "tire": {
+   "triangles": 2016,
+   "materials": [
+    "tire"
+   ]
+  },
+  "interior": {
+   "triangles": 15366,
+   "materials": [
+    "int1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1696932,
+   "triangles": 80038,
+   "drawCalls": 36,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1381552,
+   "triangles": 70860,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0037
+  },
+  {
+   "id": "lod2",
+   "bytes": 641776,
+   "triangles": 28188,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0545
+  },
+  {
+   "id": "lod3",
+   "bytes": 90056,
+   "triangles": 6306,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1726
+  }
+ ]
+}

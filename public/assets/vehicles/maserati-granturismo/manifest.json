@@ -1,0 +1,184 @@
+{
+ "id": "maserati-granturismo",
+ "pipelineKey": "cdb60c2d78f56c3fb19154eaee15f89d7de171215d404615955a9160607d965b",
+ "sourceFile": "2014_maserati_granturismo_mc_stradale.glb",
+ "sourceSha256": "7ccbfb75f80e038e1b8d8e2b129312d80841f4894ad572d8946e25c4bf5f6535",
+ "sourceBytes": 6095352,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2014-maserati-granturismo-mc-stradale-26675911273943969b14ef6df1f6b225",
+  "title": "2014 Maserati GranTurismo MC Stradale"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 78226,
+ "sourceDrawCalls": 22,
+ "dimensions": {
+  "length": 4.934,
+  "width": 2.066,
+  "height": 1.388,
+  "wheelbase": 2.939,
+  "trackFront": 1.58,
+  "trackRear": 1.587,
+  "boundsMin": [
+   -1.033,
+   0,
+   -2.537
+  ],
+  "boundsMax": [
+   1.033,
+   1.388,
+   2.396
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7901,
+    0.343,
+    1.4696
+   ],
+   "radius": 0.343,
+   "width": 0.2551
+  },
+  "FR": {
+   "position": [
+    -0.7901,
+    0.343,
+    1.4696
+   ],
+   "radius": 0.343,
+   "width": 0.2551
+  },
+  "RL": {
+   "position": [
+    0.7936,
+    0.3576,
+    -1.4696
+   ],
+   "radius": 0.3569,
+   "width": 0.2944
+  },
+  "RR": {
+   "position": [
+    -0.7936,
+    0.3576,
+    -1.4696
+   ],
+   "radius": 0.3569,
+   "width": 0.2944
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.527,
+ "cockpitCamera": [
+  0.34,
+  1.103,
+  -0.064
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.626,
+    0.837,
+    -2.315
+   ],
+   [
+    -0.624,
+    0.837,
+    -2.316
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 23136,
+   "materials": [
+    "Gphong4SG1",
+    "Gphong17SG1",
+    "Gphong7SG1",
+    "Gphong8SG1",
+    "Gphong10SG1",
+    "Gphong16SG1"
+   ]
+  },
+  "trim": {
+   "triangles": 36371,
+   "materials": [
+    "Gphong5SG1",
+    "Gphong17SG1",
+    "Gphong9SG1",
+    "Gphong10SG1",
+    "Gphong13SG1",
+    "Gphong14SG1",
+    "Gphong15SG1",
+    "Gphong2SG1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1766,
+   "materials": [
+    "Gphong6SG1"
+   ]
+  },
+  "glass": {
+   "triangles": 1787,
+   "materials": [
+    "Gphong3SG1"
+   ]
+  },
+  "paint": {
+   "triangles": 15166,
+   "materials": [
+    "Gphong1SG1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1409224,
+   "triangles": 78226,
+   "drawCalls": 35,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1234888,
+   "triangles": 75577,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0034
+  },
+  {
+   "id": "lod2",
+   "bytes": 545224,
+   "triangles": 24981,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0451
+  },
+  {
+   "id": "lod3",
+   "bytes": 85424,
+   "triangles": 5658,
+   "drawCalls": 8,
+   "maxErrorMeters": 0.1212
+  }
+ ]
+}

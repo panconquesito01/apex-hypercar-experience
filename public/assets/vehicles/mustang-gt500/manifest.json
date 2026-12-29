@@ -1,0 +1,256 @@
+{
+ "id": "mustang-gt500",
+ "pipelineKey": "14429eec529207be6844dbc693a3ba733576010214795f08e34ace427bd9c4a0",
+ "sourceFile": "2020_ford_mustang_shelby_gt500.glb",
+ "sourceSha256": "7a194fedd79d643641db040110d4d30fa06b30d8b54c6e4a61e306760c9ed008",
+ "sourceBytes": 12985996,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2020-ford-mustang-shelby-gt500-5e864cfc33294b34b7a43c96646bc9f4",
+  "title": "2020 Ford Mustang Shelby GT500"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 214191,
+ "sourceDrawCalls": 909,
+ "dimensions": {
+  "length": 4.83,
+  "width": 2.083,
+  "height": 1.364,
+  "wheelbase": 2.719,
+  "trackFront": 1.629,
+  "trackRear": 1.593,
+  "boundsMin": [
+   -1.041,
+   -0.013,
+   -2.483
+  ],
+  "boundsMax": [
+   1.041,
+   1.364,
+   2.346
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8145,
+    0.3377,
+    1.3595
+   ],
+   "radius": 0.3355,
+   "width": 0.3174
+  },
+  "FR": {
+   "position": [
+    -0.8145,
+    0.3377,
+    1.3595
+   ],
+   "radius": 0.3355,
+   "width": 0.3174
+  },
+  "RL": {
+   "position": [
+    0.7966,
+    0.339,
+    -1.3595
+   ],
+   "radius": 0.339,
+   "width": 0.3273
+  },
+  "RR": {
+   "position": [
+    -0.7966,
+    0.339,
+    -1.3595
+   ],
+   "radius": 0.339,
+   "width": 0.3273
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.518,
+ "cockpitCamera": [
+  0.34,
+  1.097,
+  -0.119
+ ],
+ "lights": {
+  "head": [
+   [
+    0.761,
+    0.663,
+    1.876
+   ],
+   [
+    -0.761,
+    0.663,
+    1.876
+   ]
+  ],
+  "tail": [
+   [
+    0.61,
+    0.788,
+    -2.228
+   ],
+   [
+    -0.61,
+    0.788,
+    -2.228
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 1223,
+   "materials": [
+    "cCalliperBadge_Front_LSG1",
+    "cCalliperBody_Front_LSG1",
+    "Ford_MustangShelbyGT500RewardRecycled_2019CalliperGloss_Material"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 13556,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019Carbon1_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 8369,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019_Wheel1A_3D_3_d9d615f1"
+   ]
+  },
+  "trim": {
+   "triangles": 43848,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019_Wheel1A_3D_3_d9d615f1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019Base_Material1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019Coloured_Material1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019ManufacturerP_1dce741",
+    "material"
+   ]
+  },
+  "tire": {
+   "triangles": 1936,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019_Wheel1A_3D_3_d9d615f1"
+   ]
+  },
+  "detail": {
+   "triangles": 1595,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019BadgeA_Material1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019Grille1A_Material1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019Grille2A_Material1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019Grille3A_Material1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019Grille4A_Material1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019Grille5A_Material1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019Grille6A_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 6714,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019Carbon1_Material1",
+    "fFord_MustangShelbyGT500RewardRecycled_2019Carbon1M_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 26146,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 56970,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019InteriorA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 4384,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8350,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 36474,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2961,
+   "materials": [
+    "fFord_MustangShelbyGT500RewardRecycled_2019Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 130,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1535,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2566872,
+   "triangles": 214191,
+   "drawCalls": 44,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1260388,
+   "triangles": 72590,
+   "drawCalls": 44,
+   "maxErrorMeters": 0.0205
+  },
+  {
+   "id": "lod2",
+   "bytes": 506548,
+   "triangles": 26432,
+   "drawCalls": 42,
+   "maxErrorMeters": 0.0441
+  },
+  {
+   "id": "lod3",
+   "bytes": 80688,
+   "triangles": 5916,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2154
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "id": "mustang-boss-429",
+ "pipelineKey": "c44bd0283d782307727161e0165bfbf67fe0ccab6cca625e88490334b61f6434",
+ "sourceFile": "1969_ford_mustang_boss_429.glb",
+ "sourceSha256": "21e494fada1ec536b4a3acd0005b2f1dac23928f49666d6bec542c390acc3153",
+ "sourceBytes": 84071840,
+ "license": {
+  "author": "Kryox Shade (https://sketchfab.com/kryoxshade)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1969-ford-mustang-boss-429-d5f65553eec0435aa25a1f649c1dde8b",
+  "title": "1969 Ford Mustang Boss 429"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1.514,
+ "sourceTriangles": 2106301,
+ "sourceDrawCalls": 78,
+ "dimensions": {
+  "length": 4.76,
+  "width": 1.928,
+  "height": 1.349,
+  "wheelbase": 2.821,
+  "trackFront": 1.542,
+  "trackRear": 1.542,
+  "boundsMin": [
+   -0.964,
+   0,
+   -2.343
+  ],
+  "boundsMax": [
+   0.964,
+   1.349,
+   2.417
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7708,
+    0.3507,
+    1.4104
+   ],
+   "radius": 0.3507,
+   "width": 0.3
+  },
+  "FR": {
+   "position": [
+    -0.7708,
+    0.3507,
+    1.4104
+   ],
+   "radius": 0.3507,
+   "width": 0.3
+  },
+  "RL": {
+   "position": [
+    0.7708,
+    0.3507,
+    -1.4104
+   ],
+   "radius": 0.3507,
+   "width": 0.3
+  },
+  "RR": {
+   "position": [
+    -0.7708,
+    0.3507,
+    -1.4104
+   ],
+   "radius": 0.3507,
+   "width": 0.3
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.513,
+ "cockpitCamera": [
+  0.34,
+  null,
+  null
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.633,
+    0.726,
+    -2.29
+   ],
+   [
+    -0.633,
+    0.726,
+    -2.29
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 206221,
+   "materials": [
+    "CP-BritishRacingGreen"
+   ]
+  },
+  "trim": {
+   "triangles": 208968,
+   "materials": [
+    "Material.009",
+    "Aluminium_Worn",
+    "Material.004",
+    "Material.008",
+    "Material.005"
+   ]
+  },
+  "glassLight": {
+   "triangles": 13904,
+   "materials": [
+    "Headlight_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 36,
+   "materials": [
+    "Material.002"
+   ]
+  },
+  "rim": {
+   "triangles": 319862,
+   "materials": [
+    "Material.009",
+    "Material.005",
+    "SVGMat.001"
+   ]
+  },
+  "tire": {
+   "triangles": 90464,
+   "materials": [
+    "Cw-Rubber"
+   ]
+  },
+  "interior": {
+   "triangles": 1257188,
+   "materials": [
+    "Scene_-_Root"
+   ]
+  },
+  "detail": {
+   "triangles": 9658,
+   "materials": [
+    ".FreeDecals_053_BOSS_DECAL"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3437920,
+   "triangles": 299873,
+   "drawCalls": 26,
+   "maxErrorMeters": 0.0161
+  },
+  {
+   "id": "lod1",
+   "bytes": 828752,
+   "triangles": 70040,
+   "drawCalls": 26,
+   "maxErrorMeters": 0.0678
+  },
+  {
+   "id": "lod2",
+   "bytes": 340076,
+   "triangles": 25538,
+   "drawCalls": 25,
+   "maxErrorMeters": 0.201
+  },
+  {
+   "id": "lod3",
+   "bytes": 79076,
+   "triangles": 5811,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.1132
+  }
+ ]
+}

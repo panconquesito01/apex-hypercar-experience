@@ -1,0 +1,230 @@
+{
+ "id": "mazda-rx7-fc",
+ "pipelineKey": "c6e4fedfa122f5d1dd0ab33b979f2846cf59276cd0db3792044ee255721df3ea",
+ "sourceFile": "1989_mazda_savanna_rx-7_infini_iii_fc3s.glb",
+ "sourceSha256": "9cd293e41a05b120b17f90b2a0f3f4d1993912338598f11c2168b9a622eba1cb",
+ "sourceBytes": 5686012,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1989-mazda-savanna-rx-7-infini-iii-fc3s-3d2746f5446344628ce1559044ca3572",
+  "title": "1989 Mazda Savanna RX-7 Infini III (FC3S)"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 83430,
+ "sourceDrawCalls": 44,
+ "dimensions": {
+  "length": 4.297,
+  "width": 1.904,
+  "height": 1.261,
+  "wheelbase": 2.436,
+  "trackFront": 1.415,
+  "trackRear": 1.415,
+  "boundsMin": [
+   -0.952,
+   0,
+   -2.159
+  ],
+  "boundsMax": [
+   0.952,
+   1.261,
+   2.138
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7077,
+    0.309,
+    1.2182
+   ],
+   "radius": 0.309,
+   "width": 0.2241
+  },
+  "FR": {
+   "position": [
+    -0.7077,
+    0.309,
+    1.2182
+   ],
+   "radius": 0.309,
+   "width": 0.2241
+  },
+  "RL": {
+   "position": [
+    0.7077,
+    0.309,
+    -1.2182
+   ],
+   "radius": 0.309,
+   "width": 0.2241
+  },
+  "RR": {
+   "position": [
+    -0.7077,
+    0.309,
+    -1.2182
+   ],
+   "radius": 0.309,
+   "width": 0.2241
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.479,
+ "cockpitCamera": [
+  0.34,
+  1.026,
+  -0.541
+ ],
+ "lights": {
+  "head": [
+   [
+    0.588,
+    0.478,
+    1.904
+   ],
+   [
+    -0.588,
+    0.478,
+    1.905
+   ]
+  ],
+  "tail": [
+   [
+    0.454,
+    0.685,
+    -2.022
+   ],
+   [
+    -0.449,
+    0.686,
+    -2.022
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 1440,
+   "materials": [
+    "tire"
+   ]
+  },
+  "paint": {
+   "triangles": 32195,
+   "materials": [
+    "FCMAT_Mazda_RX_7_Carpaint_075"
+   ]
+  },
+  "glass": {
+   "triangles": 544,
+   "materials": [
+    "FCMAT_Glass_109"
+   ]
+  },
+  "trim": {
+   "triangles": 28911,
+   "materials": [
+    "FCMAT_Details_Add_02_024",
+    "FCMAT_Details_MAT_237",
+    "FCMAT_Details_Chassis_026",
+    "FCMAT_Details_MAT_252",
+    "FCMAT_Details_Add_01_012"
+   ]
+  },
+  "caliper": {
+   "triangles": 906,
+   "materials": [
+    "FCMAT_Tire_Brake_133"
+   ]
+  },
+  "disc": {
+   "triangles": 736,
+   "materials": [
+    "FCMAT_Tire_Disk_067"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1406,
+   "materials": [
+    "FCMAT_Lights_150"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1956,
+   "materials": [
+    "light_glass",
+    "orange_glass"
+   ]
+  },
+  "rim": {
+   "triangles": 12452,
+   "materials": [
+    "FCMAT_Tire_Hub_091"
+   ]
+  },
+  "interior": {
+   "triangles": 756,
+   "materials": [
+    "FCMAT_Details_INT_017"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1568,
+   "materials": [
+    "FCMAT_Lights_150"
+   ]
+  },
+  "glassRed": {
+   "triangles": 560,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1111760,
+   "triangles": 83430,
+   "drawCalls": 29,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1058508,
+   "triangles": 77948,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.0071
+  },
+  {
+   "id": "lod2",
+   "bytes": 440264,
+   "triangles": 28083,
+   "drawCalls": 28,
+   "maxErrorMeters": 0.0496
+  },
+  {
+   "id": "lod3",
+   "bytes": 84800,
+   "triangles": 6347,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1749
+  }
+ ]
+}

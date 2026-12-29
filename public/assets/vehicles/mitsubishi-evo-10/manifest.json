@@ -1,0 +1,252 @@
+{
+ "id": "mitsubishi-evo-10",
+ "pipelineKey": "4d2713ee3d62fa2984f64880c7adc4138986d43f97e377248149321b067460ed",
+ "sourceFile": "2015_mitsubishi_lancer_evolution_final_edition.glb",
+ "sourceSha256": "cb2e05ef9248015ba496d4d869a081b4474b45d937e27677824a13e40c43ede3",
+ "sourceBytes": 12912796,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2015-mitsubishi-lancer-evolution-final-edition-a31a821037c94684bbbd3312cd4d5896",
+  "title": "2015 Mitsubishi Lancer Evolution Final Edition"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 225046,
+ "sourceDrawCalls": 52,
+ "dimensions": {
+  "length": 4.492,
+  "width": 2.056,
+  "height": 1.577,
+  "wheelbase": 2.644,
+  "trackFront": 1.565,
+  "trackRear": 1.547,
+  "boundsMin": [
+   -1.028,
+   0,
+   -2.252
+  ],
+  "boundsMax": [
+   1.028,
+   1.577,
+   2.241
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7823,
+    0.3254,
+    1.322
+   ],
+   "radius": 0.3254,
+   "width": 0.2692
+  },
+  "FR": {
+   "position": [
+    -0.7823,
+    0.3254,
+    1.322
+   ],
+   "radius": 0.3254,
+   "width": 0.2692
+  },
+  "RL": {
+   "position": [
+    0.7736,
+    0.3265,
+    -1.322
+   ],
+   "radius": 0.3252,
+   "width": 0.2692
+  },
+  "RR": {
+   "position": [
+    -0.7736,
+    0.3265,
+    -1.3219
+   ],
+   "radius": 0.3252,
+   "width": 0.2692
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.599,
+ "cockpitCamera": [
+  0.34,
+  1.196,
+  0.005
+ ],
+ "lights": {
+  "head": [
+   [
+    0.671,
+    0.63,
+    1.923
+   ],
+   [
+    -0.67,
+    0.63,
+    1.923
+   ]
+  ],
+  "tail": [
+   [
+    0.561,
+    0.948,
+    -2.082
+   ],
+   [
+    -0.56,
+    0.948,
+    -2.082
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 10504,
+   "materials": [
+    "mMitsubishi_LancerEvolutionVIIF2_2002_Wheel1A_3D_3DWheel_cf8b655",
+    "rM_Rim_NoTint_Max1",
+    "Lancer_1phong4"
+   ]
+  },
+  "tire": {
+   "triangles": 3144,
+   "materials": [
+    "mMitsubishi_LancerEvolutionVIIF2_2002_Wheel1A_3D_3DWheel_cf8b655"
+   ]
+  },
+  "engine": {
+   "triangles": 27133,
+   "materials": [
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015EngineA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 1090,
+   "materials": [
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015Grille8A_Material1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015Grille9A_Material1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015BadgeA_Material1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015Grille1A_Material1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015Grille2A_Material1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015Grille7A_Material1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015ManufacturerPlateA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 62537,
+   "materials": [
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015InteriorTillingColourZone_57a99b2",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015InteriorA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 57808,
+   "materials": [
+    "Lancer_1phong5",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015Base_Material1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015Coloured_Material1",
+    "Lancer_1chrome"
+   ]
+  },
+  "carbon": {
+   "triangles": 2906,
+   "materials": [
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015Carbon1_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 5886,
+   "materials": [
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 10548,
+   "materials": [
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 37939,
+   "materials": [
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015PaintTNR_Material_002"
+   ]
+  },
+  "glassLight": {
+   "triangles": 374,
+   "materials": [
+    "Lancer_1orange_glass"
+   ]
+  },
+  "glass": {
+   "triangles": 3911,
+   "materials": [
+    "mM_Glass_WindowFront_Low1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015Window_Material1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015WindowInside_Material_002"
+   ]
+  },
+  "glassRed": {
+   "triangles": 662,
+   "materials": [
+    "Lancer_1red_glass"
+   ]
+  },
+  "caliper": {
+   "triangles": 604,
+   "materials": [
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015_CallipersCalliperGloss_Material1",
+    "Lancer_1Mitsubishi_LancerEVOXTNR0_2015_CallipersCalliperBadgeA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3062100,
+   "triangles": 225046,
+   "drawCalls": 47,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1562764,
+   "triangles": 72632,
+   "drawCalls": 47,
+   "maxErrorMeters": 0.0305
+  },
+  {
+   "id": "lod2",
+   "bytes": 521364,
+   "triangles": 26335,
+   "drawCalls": 44,
+   "maxErrorMeters": 0.0498
+  },
+  {
+   "id": "lod3",
+   "bytes": 81556,
+   "triangles": 5942,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1832
+  }
+ ]
+}

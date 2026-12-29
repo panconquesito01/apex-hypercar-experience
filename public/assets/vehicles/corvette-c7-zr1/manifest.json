@@ -1,0 +1,245 @@
+{
+ "id": "corvette-c7-zr1",
+ "pipelineKey": "3c530316ee4e318d6d078aad5999d3310b2eff7a54dad464643d09a876049d33",
+ "sourceFile": "2019_chevrolet_corvette_zr1.glb",
+ "sourceSha256": "12fbf0426979fcf0e9d7940ddee1ff23facd811e40159b6eb027f6959ad44a82",
+ "sourceBytes": 9819496,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2019-chevrolet-corvette-zr1-92b1b185b0d44847b0d099a787f8ed12",
+  "title": "2019 Chevrolet Corvette ZR1"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 159732,
+ "sourceDrawCalls": 652,
+ "dimensions": {
+  "length": 4.643,
+  "width": 2.152,
+  "height": 1.182,
+  "wheelbase": 2.71,
+  "trackFront": 1.924,
+  "trackRear": 1.964,
+  "boundsMin": [
+   -1.076,
+   -0.027,
+   -2.346
+  ],
+  "boundsMax": [
+   1.076,
+   1.182,
+   2.297
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.9621,
+    0.311,
+    1.355
+   ],
+   "radius": 0.3105,
+   "width": 0.0111
+  },
+  "FR": {
+   "position": [
+    -0.9621,
+    0.311,
+    1.355
+   ],
+   "radius": 0.3105,
+   "width": 0.0111
+  },
+  "RL": {
+   "position": [
+    0.9821,
+    0.3237,
+    -1.355
+   ],
+   "radius": 0.3237,
+   "width": 0.0117
+  },
+  "RR": {
+   "position": [
+    -0.9821,
+    0.3237,
+    -1.355
+   ],
+   "radius": 0.3237,
+   "width": 0.0117
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.449,
+ "cockpitCamera": [
+  0.34,
+  0.928,
+  -0.036
+ ],
+ "lights": {
+  "head": [
+   [
+    0.758,
+    0.634,
+    1.718
+   ],
+   [
+    -0.758,
+    0.634,
+    1.718
+   ]
+  ],
+  "tail": [
+   [
+    0.587,
+    0.705,
+    -2.039
+   ],
+   [
+    -0.585,
+    0.706,
+    -2.04
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 53162,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018Coloured_Material1",
+    "cChevrolet_CorvetteZR1SH1_2018Base_Material1",
+    "cChevrolet_CorvetteZR1SH1_2018_Wheel1A_3D_3DWheel2A_Material1",
+    "calChevrolet_CorvetteZR1SH1_2018CalliperBadgeB_Material1",
+    "phong3",
+    "calChevrolet_CorvetteZR1SH1_2018CalliperGloss_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 603,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018BadgeA_Material1",
+    "cChevrolet_CorvetteZR1SH1_2018Grille2A_Material1",
+    "cChevrolet_CorvetteZR1SH1_2018Grille3A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 34621,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018InteriorA_Material1",
+    "cChevrolet_CorvetteZR1SH1_2018InteriorTillingA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 27291,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018Carbon1_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 1080,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 274,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 834,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "engine": {
+   "triangles": 12945,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018EngineA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 17692,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018Paint_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3286,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 824,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018LightA_Material1"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 5156,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018Carbon1_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 1736,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 228,
+   "materials": [
+    "cChevrolet_CorvetteZR1SH1_2018_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2492880,
+   "triangles": 159732,
+   "drawCalls": 31,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1429536,
+   "triangles": 71828,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.0206
+  },
+  {
+   "id": "lod2",
+   "bytes": 537404,
+   "triangles": 24417,
+   "drawCalls": 28,
+   "maxErrorMeters": 0.0615
+  },
+  {
+   "id": "lod3",
+   "bytes": 85300,
+   "triangles": 5555,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1682
+  }
+ ]
+}

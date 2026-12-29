@@ -1,0 +1,246 @@
+{
+ "id": "audi-r8",
+ "pipelineKey": "9980ceb367df2619eefc387e01e92a2b301fa6a0519987e96e5964e5861fe965",
+ "sourceFile": "2014_audi_r8_v10_plus_coupe.glb",
+ "sourceSha256": "99444750739c541ed9287270ccdccae1658935895c71a530881cfbc2a44242c4",
+ "sourceBytes": 7580716,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2014-audi-r8-v10-plus-coupe-19b92d11ac1e4f6fb772243b60f3f32b",
+  "title": "2014 Audi R8 V10 Plus Coupé"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 109472,
+ "sourceDrawCalls": 38,
+ "dimensions": {
+  "length": 4.447,
+  "width": 2.042,
+  "height": 1.25,
+  "wheelbase": 2.662,
+  "trackFront": 1.605,
+  "trackRear": 1.586,
+  "boundsMin": [
+   -1.021,
+   -0.002,
+   -2.117
+  ],
+  "boundsMax": [
+   1.021,
+   1.25,
+   2.33
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8023,
+    0.329,
+    1.331
+   ],
+   "radius": 0.3238,
+   "width": 0.2603
+  },
+  "FR": {
+   "position": [
+    -0.8023,
+    0.329,
+    1.331
+   ],
+   "radius": 0.3238,
+   "width": 0.2603
+  },
+  "RL": {
+   "position": [
+    0.7931,
+    0.3299,
+    -1.331
+   ],
+   "radius": 0.3299,
+   "width": 0.3093
+  },
+  "RR": {
+   "position": [
+    -0.7931,
+    0.3299,
+    -1.331
+   ],
+   "radius": 0.3299,
+   "width": 0.3093
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.475,
+ "cockpitCamera": [
+  0.34,
+  0.969,
+  -0.076
+ ],
+ "lights": {
+  "head": [
+   [
+    0.679,
+    0.544,
+    1.925
+   ],
+   [
+    -0.679,
+    0.544,
+    1.925
+   ]
+  ],
+  "tail": [
+   [
+    0.62,
+    0.737,
+    -1.848
+   ],
+   [
+    -0.614,
+    0.732,
+    -1.85
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 4324,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 9040,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1260,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014CalliperBadgeA_Material1",
+    "r8Audi_R8V10PlusCoupe_2014CalliperGloss_Material1",
+    "Caliper_Color"
+   ]
+  },
+  "trim": {
+   "triangles": 19974,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014Coloured_Material1",
+    "r8Audi_R8V10PlusCoupe_2014Base_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 744,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014ManufacturerPlateA_Material1",
+    "r8Audi_R8V10PlusCoupe_2014BadgeA_Material1",
+    "r8Audi_R8V10PlusCoupe_2014Grille3A_Material1",
+    "r8Audi_R8V10PlusCoupe_2014Grille1A_Material1",
+    "r8Audi_R8V10PlusCoupe_2014Grille2A_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 487,
+   "materials": [
+    "Lgiht_glasas"
+   ]
+  },
+  "glass": {
+   "triangles": 664,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 553,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "paint": {
+   "triangles": 16133,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014Paint_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 9098,
+   "materials": [
+    "Caron_body",
+    "r8Audi_R8V10PlusCoupe_2014Carbon1_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 17528,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 26921,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014InteriorA_Material1",
+    "int_color_2"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1308,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1438,
+   "materials": [
+    "r8Audi_R8V10PlusCoupe_2014LightA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1765016,
+   "triangles": 109472,
+   "drawCalls": 38,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1358020,
+   "triangles": 67973,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.013
+  },
+  {
+   "id": "lod2",
+   "bytes": 523148,
+   "triangles": 25824,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0619
+  },
+  {
+   "id": "lod3",
+   "bytes": 83764,
+   "triangles": 5679,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.127
+  }
+ ]
+}

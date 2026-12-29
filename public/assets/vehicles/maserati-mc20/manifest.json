@@ -1,0 +1,254 @@
+{
+ "id": "maserati-mc20",
+ "pipelineKey": "177f60534efe426b3a9e9bca57038854910ea96e8f0c419210919346d50a0b48",
+ "sourceFile": "2021_maserati_mc20.glb",
+ "sourceSha256": "a963b5683cc3cbfbc72206f8bae428c16eede4816f0e06de20b0f2847b0eb3b1",
+ "sourceBytes": 19791980,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2021-maserati-mc20-6811b291cda74d468fab04298029135f",
+  "title": "2021 Maserati MC20"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 253403,
+ "sourceDrawCalls": 1122,
+ "dimensions": {
+  "length": 4.668,
+  "width": 2.178,
+  "height": 1.187,
+  "wheelbase": 2.7,
+  "trackFront": 1.685,
+  "trackRear": 1.646,
+  "boundsMin": [
+   -1.089,
+   -0.026,
+   -2.244
+  ],
+  "boundsMax": [
+   1.089,
+   1.187,
+   2.424
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8425,
+    0.319,
+    1.35
+   ],
+   "radius": 0.3175,
+   "width": 0.2575
+  },
+  "FR": {
+   "position": [
+    -0.8425,
+    0.319,
+    1.3499
+   ],
+   "radius": 0.3175,
+   "width": 0.2575
+  },
+  "RL": {
+   "position": [
+    0.8232,
+    0.3235,
+    -1.35
+   ],
+   "radius": 0.3235,
+   "width": 0.3178
+  },
+  "RR": {
+   "position": [
+    -0.8232,
+    0.3235,
+    -1.3502
+   ],
+   "radius": 0.3235,
+   "width": 0.3178
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.451,
+ "cockpitCamera": [
+  0.34,
+  0.916,
+  0.05
+ ],
+ "lights": {
+  "head": [
+   [
+    0.769,
+    0.581,
+    1.909
+   ],
+   [
+    -0.769,
+    0.581,
+    1.909
+   ]
+  ],
+  "tail": [
+   [
+    0.406,
+    0.778,
+    -1.863
+   ],
+   [
+    -0.402,
+    0.78,
+    -1.86
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "glass": {
+   "triangles": 5256,
+   "materials": [
+    "Maserati_MC20_2021Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 206,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 20892,
+   "materials": [
+    "Maserati_MC20_2021Paint_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 49954,
+   "materials": [
+    "Maserati_MC20_2021TexturedA_Material",
+    "Maserati_MC20_2021Textured2A_Material",
+    "Maserati_MC20_2021Coloured_Material",
+    "CHROME",
+    "Maserati_MC20_2021Base_Material",
+    "Maserati_MC20_2021_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 63887,
+   "materials": [
+    "Maserati_MC20_2021SeatBelt_Material",
+    "Maserati_MC20_2021InteriorA_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 4651,
+   "materials": [
+    "Maserati_MC20_2021ManufacturerPlateA_Material",
+    "Maserati_MC20_2021Grille8A_Material",
+    "Maserati_MC20_2021Grille7A_Material",
+    "Maserati_MC20_2021Grille6A_Material",
+    "Maserati_MC20_2021Grille5A_Material",
+    "Maserati_MC20_2021Grille4A_Material",
+    "Maserati_MC20_2021Grille3A_Material",
+    "Maserati_MC20_2021Grille2A_Material",
+    "Maserati_MC20_2021Grille1A_Material",
+    "Maserati_MC20_2021BadgeA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 9288,
+   "materials": [
+    "Maserati_MC20_2021LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 12914,
+   "materials": [
+    "Maserati_MC20_2021LightA_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 24122,
+   "materials": [
+    "Maserati_MC20_2021EngineA_Material"
+   ]
+  },
+  "mirror": {
+   "triangles": 123,
+   "materials": [
+    "MIRROR"
+   ]
+  },
+  "carbon": {
+   "triangles": 11520,
+   "materials": [
+    "Maserati_MC20_2021Carbon1_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 27338,
+   "materials": [
+    "Maserati_MC20_2021_Wheel1A_3D_3DWheel1A_Material",
+    "CHROME",
+    "Maserati_MC20_2021Coloured_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 7708,
+   "materials": [
+    "Maserati_MC20_2021_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 15544,
+   "materials": [
+    "Maserati_MC20_2021_CallipersCalliperA_Zone_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3240152,
+   "triangles": 253403,
+   "drawCalls": 43,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1266460,
+   "triangles": 68888,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0278
+  },
+  {
+   "id": "lod2",
+   "bytes": 465772,
+   "triangles": 23919,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0902
+  },
+  {
+   "id": "lod3",
+   "bytes": 74828,
+   "triangles": 4970,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1925
+  }
+ ]
+}

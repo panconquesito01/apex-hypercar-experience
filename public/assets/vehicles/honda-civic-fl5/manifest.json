@@ -1,0 +1,247 @@
+{
+ "id": "honda-civic-fl5",
+ "pipelineKey": "8a5234b99cd9a75f48e2cf6b36cc830591c29ae089eebb2d7ddf881b26997a74",
+ "sourceFile": "2023_honda_civic_type_r.glb",
+ "sourceSha256": "5ebf9080a1823c57538c376a1f57258d01cacc5667cdc51fa3b3bc5f05a4d3f1",
+ "sourceBytes": 17663716,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-honda-civic-type-r-8c9484184a2b4254aafd67418b8c18db",
+  "title": "2023 Honda Civic Type R"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 236517,
+ "sourceDrawCalls": 941,
+ "dimensions": {
+  "length": 4.574,
+  "width": 2.095,
+  "height": 1.38,
+  "wheelbase": 2.739,
+  "trackFront": 1.624,
+  "trackRear": 1.616,
+  "boundsMin": [
+   -1.048,
+   -0.023,
+   -2.269
+  ],
+  "boundsMax": [
+   1.048,
+   1.38,
+   2.304
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8118,
+    0.2996,
+    1.3695
+   ],
+   "radius": 0.2986,
+   "width": 0.2769
+  },
+  "FR": {
+   "position": [
+    -0.8118,
+    0.2996,
+    1.3695
+   ],
+   "radius": 0.2986,
+   "width": 0.2769
+  },
+  "RL": {
+   "position": [
+    0.8078,
+    0.2987,
+    -1.3695
+   ],
+   "radius": 0.2987,
+   "width": 0.2862
+  },
+  "RR": {
+   "position": [
+    -0.8078,
+    0.2987,
+    -1.3695
+   ],
+   "radius": 0.2987,
+   "width": 0.2862
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.524,
+ "cockpitCamera": [
+  0.34,
+  1.148,
+  0.039
+ ],
+ "lights": {
+  "head": [
+   [
+    0.648,
+    0.637,
+    1.937
+   ],
+   [
+    -0.645,
+    0.635,
+    1.941
+   ]
+  ],
+  "tail": [
+   [
+    0.598,
+    0.861,
+    -1.999
+   ],
+   [
+    -0.603,
+    0.86,
+    -1.996
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 4368,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023BadgeA_Material",
+    "Honda_CivicTypeRRewardRecycled_2023GrilleAlpha1A_Material",
+    "Honda_CivicTypeRRewardRecycled_2023GrilleAlpha3A_Material",
+    "Honda_CivicTypeRRewardRecycled_2023GrilleAlpha8A_Material",
+    "Honda_CivicTypeRRewardRecycled_2023GrilleNoAlpha2A_Material",
+    "Honda_CivicTypeRRewardRecycled_2023GrilleNoAlpha4A_Material",
+    "Honda_CivicTypeRRewardRecycled_2023GrilleNoAlpha5A_Material",
+    "Honda_CivicTypeRRewardRecycled_2023GrilleNoAlpha6A_Material",
+    "Honda_CivicTypeRRewardRecycled_2023GrilleNoAlpha7A_Material",
+    "Honda_CivicTypeRRewardRecycled_2023GrilleNoAlpha9A_Material",
+    "Honda_CivicTypeRRewardRecycled_2023ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 48483,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023Base_Material",
+    "Honda_CivicTypeRRewardRecycled_2023Coloured_Material",
+    "Honda_CivicTypeRRewardRecycled_2023TexturedA_Material",
+    "Honda_CivicTypeRRewardRecycled_2023_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 774,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 27866,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 53991,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023InteriorColourZoneA_Material",
+    "Honda_CivicTypeRRewardRecycled_2023InteriorTillingColourZoneA_Material",
+    "Honda_CivicTypeRRewardRecycled_2023InteriorTillingA_Material",
+    "Honda_CivicTypeRRewardRecycled_2023InteriorA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 9911,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023LightA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 9850,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 5184,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 3050,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 45532,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023Paint_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 18378,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 5174,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 3956,
+   "materials": [
+    "Honda_CivicTypeRRewardRecycled_2023_CallipersCalliperA_Zone_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2966688,
+   "triangles": 236517,
+   "drawCalls": 38,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1423396,
+   "triangles": 75431,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0284
+  },
+  {
+   "id": "lod2",
+   "bytes": 536796,
+   "triangles": 26681,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0892
+  },
+  {
+   "id": "lod3",
+   "bytes": 86608,
+   "triangles": 5906,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1901
+  }
+ ]
+}

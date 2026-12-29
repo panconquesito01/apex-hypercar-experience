@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.0.0-rc (29-12-2026)
+- 72 autos nuevos: 163 en total, de 22 marcas. Llegan Aston Martin, Audi, Chevrolet, Ford, Honda, Lexus, Maserati, Mazda, Mercedes-Benz, Mitsubishi, Subaru y Volkswagen, cada auto con ficha, precio, manejo, voz de motor, escapes y colores propios. Por primera vez hay tracción delantera (Civic, Integra, Golf GTI y Scirocco).
+
 ## 1.0.0-rc (28-12-2026)
 - Se juega en teléfonos y tabletas desde la misma web: pedales, nitro, freno de mano y dirección en pantalla (deslizar, botones o inclinar), HUD y menús para pantallas bajas, gráficos propios y opción de instalarla como app a pantalla completa.
 - Importar una partida ya no cambia los gráficos del equipo: la copia puede venir de un teléfono o de una PC.

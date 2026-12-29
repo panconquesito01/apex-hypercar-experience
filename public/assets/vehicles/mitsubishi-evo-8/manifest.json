@@ -1,0 +1,277 @@
+{
+ "id": "mitsubishi-evo-8",
+ "pipelineKey": "9f60ce4ea2ef496c4405b3d8f1ba51c3d6ef1ac7533b36866efb7cc2f359a3d8",
+ "sourceFile": "mitsubishi_lancer_evo8.glb",
+ "sourceSha256": "970f1bf814cf17b7a101e74eec565db533de456bb8bf4069b768063a8fd0158c",
+ "sourceBytes": 8289496,
+ "license": {
+  "author": "ᗩᒪE᙭. Kᗩ.🚗 (https://sketchfab.com/Alex.Ka.)",
+  "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+  "source": "https://sketchfab.com/3d-models/mitsubishi-lancer-evo8-6beaf46d972648a6bd368da1d7e8c0be",
+  "title": "Mitsubishi Lancer EVO8"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.8647,
+ "sourceTriangles": 91796,
+ "sourceDrawCalls": 54,
+ "dimensions": {
+  "length": 4.49,
+  "width": 1.941,
+  "height": 1.32,
+  "wheelbase": 2.56,
+  "trackFront": 1.522,
+  "trackRear": 1.488,
+  "boundsMin": [
+   -0.97,
+   0,
+   -2.264
+  ],
+  "boundsMax": [
+   0.97,
+   1.32,
+   2.226
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7609,
+    0.2946,
+    1.28
+   ],
+   "radius": 0.2936,
+   "width": 0.2021
+  },
+  "FR": {
+   "position": [
+    -0.7609,
+    0.2946,
+    1.2799
+   ],
+   "radius": 0.2936,
+   "width": 0.2021
+  },
+  "RL": {
+   "position": [
+    0.7438,
+    0.2936,
+    -1.28
+   ],
+   "radius": 0.2936,
+   "width": 0.2343
+  },
+  "RR": {
+   "position": [
+    -0.7438,
+    0.2936,
+    -1.2796
+   ],
+   "radius": 0.2936,
+   "width": 0.2343
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.502,
+ "cockpitCamera": [
+  0.34,
+  null,
+  null
+ ],
+ "lights": {
+  "head": [
+   [
+    0.582,
+    0.536,
+    1.888
+   ],
+   [
+    -0.582,
+    0.536,
+    1.888
+   ]
+  ],
+  "tail": [
+   [
+    0.563,
+    0.669,
+    -2.066
+   ],
+   [
+    -0.563,
+    0.669,
+    -2.066
+   ]
+  ]
+ },
+ "livery": [
+  0,
+  0.0001,
+  0.0003
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0.6,
+  "glass": 0,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 6067,
+   "materials": [
+    "Lancer_EVO8_NFS2015SKIN_by_AlexKa"
+   ]
+  },
+  "trim": {
+   "triangles": 50779,
+   "materials": [
+    "material",
+    "material_4",
+    "blackmatte",
+    "blackchrome",
+    "bottom",
+    "chrome",
+    "turnside",
+    "detailsmatte",
+    "detailsplastic",
+    "doorline1",
+    "doorline2",
+    "material_24",
+    "floormats",
+    "hood",
+    "plastic2",
+    "rainguard",
+    "spoilerbolts",
+    "turnF",
+    "turnR"
+   ]
+  },
+  "detail": {
+   "triangles": 474,
+   "materials": [
+    "badge",
+    "emblem",
+    "grill",
+    "hoodgrill"
+   ]
+  },
+  "rim": {
+   "triangles": 18388,
+   "materials": [
+    "blackmatte",
+    "blackchrome",
+    "chrome",
+    "turnside",
+    "material_43",
+    "rimbolts",
+    "rimemblem",
+    "suport1",
+    "suport2",
+    "supportlogo"
+   ]
+  },
+  "disc": {
+   "triangles": 3584,
+   "materials": [
+    "brakedisc"
+   ]
+  },
+  "glassRed": {
+   "triangles": 96,
+   "materials": [
+    "brakelightglass"
+   ]
+  },
+  "lightRear": {
+   "triangles": 466,
+   "materials": [
+    "brakelightplastic",
+    "brakelightsOFF",
+    "brakelightsON",
+    "reverselight",
+    "reverselights",
+    "stoplight"
+   ]
+  },
+  "engine": {
+   "triangles": 1357,
+   "materials": [
+    "exhaust",
+    "exhaustgold",
+    "radiator"
+   ]
+  },
+  "glassLight": {
+   "triangles": 88,
+   "materials": [
+    "headlightglass"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1450,
+   "materials": [
+    "headlightplastic",
+    "headlights"
+   ]
+  },
+  "interior": {
+   "triangles": 1277,
+   "materials": [
+    "interior"
+   ]
+  },
+  "mirror": {
+   "triangles": 90,
+   "materials": [
+    "mirrors"
+   ]
+  },
+  "tire": {
+   "triangles": 7680,
+   "materials": [
+    "tireL",
+    "tireR",
+    "tireSIDEL",
+    "tireSIDER"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2159724,
+   "triangles": 91796,
+   "drawCalls": 89,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1446184,
+   "triangles": 75253,
+   "drawCalls": 89,
+   "maxErrorMeters": 0.037
+  },
+  {
+   "id": "lod2",
+   "bytes": 584744,
+   "triangles": 23033,
+   "drawCalls": 85,
+   "maxErrorMeters": 0.0509
+  },
+  {
+   "id": "lod3",
+   "bytes": 88260,
+   "triangles": 5225,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.081
+  }
+ ]
+}

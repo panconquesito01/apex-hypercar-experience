@@ -30,7 +30,7 @@ export function Garage() {
     <main className="garage" data-layer aria-label="Garaje">
       <section className="g-left panel" aria-label="Vehículos">
         <h1>Garaje</h1><Wallet />
-        <Stepper label="Marca" value={brand} options={[{ v: '', t: `Todas (${vehicles.length})` }, ...[...new Set(vehicles.map((v) => v.brand))].map((b) => ({ v: b, t: b }))]} onChange={setBrand} />
+        <Stepper label="Marca" value={brand} options={[{ v: '', t: `Todas (${vehicles.length})` }, ...[...new Set(vehicles.map((v) => v.brand))].sort().map((b) => ({ v: b, t: b }))]} onChange={setBrand} />
         <ul className="car-list">
           {vehicles.filter((v) => !brand || v.brand === brand).map((v) => <li key={v.id}><CarRow v={v} p={profile} active={v.id === car.id} auto={listFirst && v.id === car.id} /></li>)}
         </ul>
@@ -98,7 +98,7 @@ function Sheet({ v }: { v: VehicleInfo }) {
           <div><dt>Par motor</dt>{n(v.specs.torqueNm, 'Nm')}</div>
           <div><dt>Masa</dt>{n(v.specs.massKg, 'kg')}</div>
           <div><dt>Velocidad máx.</dt>{n(top !== null && imperial ? top / 1.609344 : top, imperial ? 'mph' : 'km/h')}</div>
-          <div><dt>Tracción</dt><dd>{v.drivetrain === 'AWD' ? 'Integral' : 'Trasera'}</dd></div>
+          <div><dt>Tracción</dt><dd>{{ AWD: 'Integral', RWD: 'Trasera', FWD: 'Delantera' }[v.drivetrain]}</dd></div>
           <div><dt>Marchas</dt><dd>{v.specs.gears}</dd></div>
         </dl>
       </div>

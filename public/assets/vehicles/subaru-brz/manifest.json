@@ -1,0 +1,245 @@
+{
+ "id": "subaru-brz",
+ "pipelineKey": "54a9c39324371ba32b08a992e4941bb733c86ae76f0f4510cd5d1ea7bd8db65c",
+ "sourceFile": "2024_subaru_brz_ts.glb",
+ "sourceSha256": "c729df66fa5984dd038e5ba973e298e036d5e48db741020b95e1f9ae7fbddaa5",
+ "sourceBytes": 19777652,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2024-subaru-brz-ts-7bccb635920343d9b03823bf09cb0f43",
+  "title": "2024 Subaru BRZ tS"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 408656,
+ "sourceDrawCalls": 36,
+ "dimensions": {
+  "length": 4.266,
+  "width": 2.007,
+  "height": 1.292,
+  "wheelbase": 2.571,
+  "trackFront": 1.532,
+  "trackRear": 1.545,
+  "boundsMin": [
+   -1.003,
+   0,
+   -2.123
+  ],
+  "boundsMax": [
+   1.003,
+   1.292,
+   2.144
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7661,
+    0.314,
+    1.2855
+   ],
+   "radius": 0.314,
+   "width": 0.239
+  },
+  "FR": {
+   "position": [
+    -0.7661,
+    0.314,
+    1.2855
+   ],
+   "radius": 0.314,
+   "width": 0.239
+  },
+  "RL": {
+   "position": [
+    0.7724,
+    0.3163,
+    -1.2855
+   ],
+   "radius": 0.3144,
+   "width": 0.2276
+  },
+  "RR": {
+   "position": [
+    -0.7724,
+    0.3163,
+    -1.2855
+   ],
+   "radius": 0.3144,
+   "width": 0.2276
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.491,
+ "cockpitCamera": [
+  0.34,
+  1.011,
+  0.054
+ ],
+ "lights": {
+  "head": [
+   [
+    0.621,
+    0.634,
+    1.74
+   ],
+   [
+    -0.621,
+    0.634,
+    1.74
+   ]
+  ],
+  "tail": [
+   [
+    0.527,
+    0.775,
+    -1.888
+   ],
+   [
+    -0.532,
+    0.775,
+    -1.887
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 3970,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024_CallipersCalliperBadgeA_49a691a1",
+    "SSubaru_BRZtSRewardRecycled_2024_CallipersCalliperA_Zone_a77a2b4"
+   ]
+  },
+  "trim": {
+   "triangles": 82435,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024_Wheel1A_3D_3DWheel1A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024Base_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024Coloured_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024TexturedA_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 20384,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 3252,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 12970,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024BadgeA_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024GrilleAlpha8A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024GrilleAlphaTest7A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024GrilleNoAlpha1A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024GrilleNoAlpha2A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024GrilleNoAlpha3A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024GrilleNoAlpha4A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024GrilleNoAlpha5A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024GrilleNoAlpha6A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024GrilleNoAlpha9A_Material1",
+    "SSubaru_BRZtSRewardRecycled_2024ManufacturerPlateA_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 61983,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 110789,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024InteriorA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 17826,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 4186,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 85909,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 3978,
+   "materials": [
+    "SSubaru_BRZtSRewardRecycled_2024Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 732,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 242,
+   "materials": [
+    "orange_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3210120,
+   "triangles": 284492,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0045
+  },
+  {
+   "id": "lod1",
+   "bytes": 1230352,
+   "triangles": 73909,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0282
+  },
+  {
+   "id": "lod2",
+   "bytes": 459156,
+   "triangles": 27716,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0982
+  },
+  {
+   "id": "lod3",
+   "bytes": 76624,
+   "triangles": 6203,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.3092
+  }
+ ]
+}

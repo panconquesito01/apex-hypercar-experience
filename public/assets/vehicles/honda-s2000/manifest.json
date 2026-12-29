@@ -1,0 +1,255 @@
+{
+ "id": "honda-s2000",
+ "pipelineKey": "a43049a4acc1d0e83e7fe1bede198d1b162df71772a3a3d1d8b36ef4a091390b",
+ "sourceFile": "2001_honda_s2000.glb",
+ "sourceSha256": "19071e545992b3d1dddeab8a586948719ebcdda193519a280a56a0e3404455c8",
+ "sourceBytes": 12347416,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2001-honda-s2000-f4db212b0ee24337bb6f3170fac1efd9",
+  "title": "2001 Honda S2000"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 217370,
+ "sourceDrawCalls": 727,
+ "dimensions": {
+  "length": 4.141,
+  "width": 1.764,
+  "height": 1.312,
+  "wheelbase": 2.396,
+  "trackFront": 1.375,
+  "trackRear": 1.437,
+  "boundsMin": [
+   -0.882,
+   -0.017,
+   -2.113
+  ],
+  "boundsMax": [
+   0.882,
+   1.312,
+   2.028
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6874,
+    0.3098,
+    1.198
+   ],
+   "radius": 0.3098,
+   "width": 0.2635
+  },
+  "FR": {
+   "position": [
+    -0.6874,
+    0.3098,
+    1.198
+   ],
+   "radius": 0.3098,
+   "width": 0.2635
+  },
+  "RL": {
+   "position": [
+    0.7184,
+    0.3098,
+    -1.198
+   ],
+   "radius": 0.3098,
+   "width": 0.2635
+  },
+  "RR": {
+   "position": [
+    -0.7184,
+    0.3098,
+    -1.198
+   ],
+   "radius": 0.3098,
+   "width": 0.2635
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.499,
+ "cockpitCamera": [
+  0.34,
+  1.026,
+  -0.022
+ ],
+ "lights": {
+  "head": [
+   [
+    0.565,
+    0.605,
+    1.669
+   ],
+   [
+    -0.565,
+    0.605,
+    1.669
+   ]
+  ],
+  "tail": [
+   [
+    0.528,
+    0.755,
+    -1.918
+   ],
+   [
+    -0.52,
+    0.757,
+    -1.919
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 2272,
+   "materials": [
+    "w_TNRRims_91A18NaBrakeDisc_ForgedDrilled_Material1",
+    "hHonda_S2000TNR0_2001_CallipersCalliperGloss_Material1",
+    "hHonda_S2000TNR0_2001_CallipersCalliperBadgeA_Material1"
+   ]
+  },
+  "disc": {
+   "triangles": 1660,
+   "materials": [
+    "w_TNRRims_91A18NaBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 23140,
+   "materials": [
+    "w_TNRRims_91A18NaTNR_Rim91A_Material1",
+    "hHonda_S2000TNR0_2001Coloured_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 43425,
+   "materials": [
+    "w_TNRRims_91A18NaTireBlur_Material1",
+    "hHonda_S2000TNR0_2001Base_Material1",
+    "hHonda_S2000TNR0_2001Coloured_Material1",
+    "glass_surr"
+   ]
+  },
+  "tire": {
+   "triangles": 3100,
+   "materials": [
+    "w_TNRRims_91A18NaTireBlur_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 46983,
+   "materials": [
+    "hHonda_S2000TNR0_2001EngineA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 630,
+   "materials": [
+    "hHonda_S2000TNR0_2001Grille7A_Material1",
+    "hHonda_S2000TNR0_2001Grille9A_Material1",
+    "hHonda_S2000TNR0_2001BadgeA_Material1",
+    "hHonda_S2000TNR0_2001Grille8A_Material1",
+    "hHonda_S2000TNR0_2001ManufacturerPlateA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 52770,
+   "materials": [
+    "hHonda_S2000TNR0_2001InteriorTillingColourZoneA_Material1",
+    "hHonda_S2000TNR0_2001InteriorTillingA_Material1",
+    "hHonda_S2000TNR0_2001InteriorA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 100,
+   "materials": [
+    "hHonda_S2000TNR0_2001Carbon1_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3500,
+   "materials": [
+    "hHonda_S2000TNR0_2001LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4224,
+   "materials": [
+    "hHonda_S2000TNR0_2001LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 30342,
+   "materials": [
+    "hHonda_S2000TNR0_2001PaintTNR_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 3158,
+   "materials": [
+    "hHonda_S2000TNR0_2001Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1450,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 616,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2626748,
+   "triangles": 217370,
+   "drawCalls": 46,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1209472,
+   "triangles": 68859,
+   "drawCalls": 46,
+   "maxErrorMeters": 0.024
+  },
+  {
+   "id": "lod2",
+   "bytes": 473584,
+   "triangles": 25990,
+   "drawCalls": 42,
+   "maxErrorMeters": 0.0446
+  },
+  {
+   "id": "lod3",
+   "bytes": 80852,
+   "triangles": 5799,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1931
+  }
+ ]
+}

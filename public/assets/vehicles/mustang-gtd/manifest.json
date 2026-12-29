@@ -1,0 +1,244 @@
+{
+ "id": "mustang-gtd",
+ "pipelineKey": "a2b79829c5d9f3b3ab85af43643d0f0f185f90eb9fd6f85d938219e693835378",
+ "sourceFile": "2025_ford_mustang_gtd.glb",
+ "sourceSha256": "702dc52d4426a462c608c163ddc9c220dfe3a7b9d5a41d8c4d66f40a22ab5954",
+ "sourceBytes": 13443584,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2025-ford-mustang-gtd-754d0865531a4ce6a5872afa9bac74ec",
+  "title": "2025 Ford Mustang GTD"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 234057,
+ "sourceDrawCalls": 1101,
+ "dimensions": {
+  "length": 4.92,
+  "width": 2.085,
+  "height": 1.358,
+  "wheelbase": 2.717,
+  "trackFront": 1.709,
+  "trackRear": 1.708,
+  "boundsMin": [
+   -1.042,
+   -0.016,
+   -2.49
+  ],
+  "boundsMax": [
+   1.042,
+   1.358,
+   2.43
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8544,
+    0.3423,
+    1.3587
+   ],
+   "radius": 0.3386,
+   "width": 0.3374
+  },
+  "FR": {
+   "position": [
+    -0.8544,
+    0.3423,
+    1.3586
+   ],
+   "radius": 0.3386,
+   "width": 0.3374
+  },
+  "RL": {
+   "position": [
+    0.854,
+    0.3456,
+    -1.3587
+   ],
+   "radius": 0.3456,
+   "width": 0.3573
+  },
+  "RR": {
+   "position": [
+    -0.854,
+    0.3456,
+    -1.3587
+   ],
+   "radius": 0.3456,
+   "width": 0.3573
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.516,
+ "cockpitCamera": [
+  0.34,
+  1.084,
+  -0.099
+ ],
+ "lights": {
+  "head": [
+   [
+    0.722,
+    0.641,
+    1.958
+   ],
+   [
+    -0.722,
+    0.641,
+    1.958
+   ]
+  ],
+  "tail": [
+   [
+    0.606,
+    0.703,
+    -2.202
+   ],
+   [
+    -0.613,
+    0.7,
+    -2.209
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 3794,
+   "materials": [
+    "FFord_MustangGTD_2025_CallipersCalliperBadgeA_Material1",
+    "FFord_MustangGTD_2025_CallipersCalliperA_Zone_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 28310,
+   "materials": [
+    "FFord_MustangGTD_2025_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 4028,
+   "materials": [
+    "FFord_MustangGTD_2025_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 77356,
+   "materials": [
+    "FFord_MustangGTD_2025_Wheel1A_3D_3DWheel1A_Material1",
+    "FFord_MustangGTD_2025Base_Material1",
+    "FFord_MustangGTD_2025Coloured_Material1",
+    "FFord_MustangGTD_2025Textured2A_Material1",
+    "FFord_MustangGTD_2025TexturedA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 6945,
+   "materials": [
+    "FFord_MustangGTD_2025GrilleAlpha1A_Material1",
+    "FFord_MustangGTD_2025GrilleNoAlpha5A_Material1",
+    "FFord_MustangGTD_2025BadgeA_Material1",
+    "FFord_MustangGTD_2025GrilleAlpha2A_Material1",
+    "FFord_MustangGTD_2025GrilleNoAlpha6A_Material1",
+    "FFord_MustangGTD_2025GrilleNoAlpha7A_Material1",
+    "FFord_MustangGTD_2025GrilleNoAlpha4A_Material1",
+    "FFord_MustangGTD_2025ManufacturerPlateA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 26128,
+   "materials": [
+    "FFord_MustangGTD_2025Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 4862,
+   "materials": [
+    "FFord_MustangGTD_2025Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1106,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 146,
+   "materials": [
+    "orange_GLASS"
+   ]
+  },
+  "carbon": {
+   "triangles": 14335,
+   "materials": [
+    "FFord_MustangGTD_2025Carbon1M_Material1",
+    "FFord_MustangGTD_2025Carbon1_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8574,
+   "materials": [
+    "FFord_MustangGTD_2025LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1056,
+   "materials": [
+    "FFord_MustangGTD_2025LightA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 57417,
+   "materials": [
+    "FFord_MustangGTD_2025InteriorA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2711420,
+   "triangles": 234057,
+   "drawCalls": 36,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1222040,
+   "triangles": 74124,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0145
+  },
+  {
+   "id": "lod2",
+   "bytes": 479028,
+   "triangles": 24619,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0693
+  },
+  {
+   "id": "lod3",
+   "bytes": 76184,
+   "triangles": 5528,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2154
+  }
+ ]
+}

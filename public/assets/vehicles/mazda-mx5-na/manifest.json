@@ -1,0 +1,214 @@
+{
+ "id": "mazda-mx5-na",
+ "pipelineKey": "3f90ce3b3d98a14d8d26160e6a2c8100c54411e7cd7c09ff508176cda1ac2d43",
+ "sourceFile": "1990_mazda_miata_na.glb",
+ "sourceSha256": "358adae1d7eeb47ae5b1c7b1b429dc0be45ebe1384c0c16c3884ff1661e69c82",
+ "sourceBytes": 9617608,
+ "license": {
+  "author": "Ricy (https://sketchfab.com/ngon_3d)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1990-mazda-miata-na-7acee5044310499f85df631b203227b5",
+  "title": "1990 Mazda Miata NA"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.5776,
+ "sourceTriangles": 115107,
+ "sourceDrawCalls": 249,
+ "dimensions": {
+  "length": 3.97,
+  "width": 1.812,
+  "height": 1.153,
+  "wheelbase": 2.302,
+  "trackFront": 1.445,
+  "trackRear": 1.445,
+  "boundsMin": [
+   -0.905,
+   0,
+   -2.015
+  ],
+  "boundsMax": [
+   0.907,
+   1.153,
+   1.955
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7223,
+    0.2985,
+    1.1512
+   ],
+   "radius": 0.2985,
+   "width": 0.2561
+  },
+  "FR": {
+   "position": [
+    -0.7223,
+    0.2985,
+    1.1512
+   ],
+   "radius": 0.2985,
+   "width": 0.2561
+  },
+  "RL": {
+   "position": [
+    0.7223,
+    0.2985,
+    -1.1512
+   ],
+   "radius": 0.2985,
+   "width": 0.2561
+  },
+  "RR": {
+   "position": [
+    -0.7223,
+    0.2985,
+    -1.1513
+   ],
+   "radius": 0.2985,
+   "width": 0.2561
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.438,
+ "cockpitCamera": [
+  0.34,
+  0.92,
+  0.047
+ ],
+ "lights": {
+  "head": [
+   [
+    0.112,
+    0.496,
+    1.393
+   ],
+   [
+    -0.095,
+    0.52,
+    1.239
+   ]
+  ],
+  "tail": [
+   [
+    0.188,
+    0.601,
+    -1.896
+   ],
+   [
+    -0.182,
+    0.605,
+    -1.896
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 9387,
+   "materials": [
+    "Material_71",
+    "Material_70"
+   ]
+  },
+  "trim": {
+   "triangles": 69120,
+   "materials": [
+    "Material_168",
+    "Material_100",
+    "Material_84",
+    "Material_170",
+    "Material_82",
+    "Material_96",
+    "Material_199",
+    "Material_232",
+    "Material_155",
+    "Material_47",
+    "Material_230",
+    "Material_42",
+    "Material_101",
+    "Material_99",
+    "Material_106",
+    "Material_107",
+    "Material_121",
+    "Material_122",
+    "Material_164"
+   ]
+  },
+  "glass": {
+   "triangles": 548,
+   "materials": [
+    "glass"
+   ]
+  },
+  "lightRear": {
+   "triangles": 32,
+   "materials": [
+    "bwhlightamericanjapanese__0"
+   ]
+  },
+  "lightFront": {
+   "triangles": 22980,
+   "materials": [
+    "bwhlightamericanjapanese__0"
+   ]
+  },
+  "tire": {
+   "triangles": 3072,
+   "materials": [
+    "Material_170"
+   ]
+  },
+  "rim": {
+   "triangles": 9968,
+   "materials": [
+    "Material_230"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1121640,
+   "triangles": 115107,
+   "drawCalls": 32,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 894228,
+   "triangles": 78245,
+   "drawCalls": 32,
+   "maxErrorMeters": 0.0049
+  },
+  {
+   "id": "lod2",
+   "bytes": 349040,
+   "triangles": 23260,
+   "drawCalls": 32,
+   "maxErrorMeters": 0.0381
+  },
+  {
+   "id": "lod3",
+   "bytes": 85488,
+   "triangles": 5300,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1736
+  }
+ ]
+}

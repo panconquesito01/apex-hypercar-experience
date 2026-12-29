@@ -2,7 +2,7 @@
 
 | Gravedad | Problema | Estado |
 |---|---|---|
-| P1 | Procedencia y licencia de los modelos sin aclarar; 19 de 28 son no comerciales | BLOCKED: decisión del propietario |
+| P1 | Procedencia y licencia de los modelos sin aclarar; 116 de 165 son no comerciales | BLOCKED: decisión del propietario |
 | P2 | Sin límite de cuadros hay 0–26 cuadros de más de 33 ms por muestra; a 60 Hz no aparecen | Causa sin confirmar |
 | P3 | Sin https (sala por red local) el navegador no guarda los autos: se descargan en cada visita | Límite del navegador |
 | P3 | Subir una loma de pasto a más de 200 km/h todavía termina en salto (sin volcar) | Aceptado |
@@ -29,7 +29,7 @@
 | P3 | Helicóptero, embestidores, cámara lenta y estructuras existen solo en un jugador | Límite del diseño |
 | P2 | Dificultad de los requisitos de rivales, refuerzos y tiempos de peaje ajustada con la IA, sin jugadores reales | NOT TESTED |
 | P2 | Al empezar a conducir hay un tirón de 0,2–0,5 s (más con el equipo ocupado) si se entra antes de que termine la preparación del menú. Ya existía | Pendiente |
-| P3 | Los autos ocupan 420 MB en total; cada uno se descarga solo al verlo (hasta unos 5 MB) | Aceptado |
-| P3 | Manejo, precio y voz de los 62 autos nuevos ajustados por criterio propio, sin una persona jugando | NOT TESTED |
+| P3 | Los autos ocupan unos 720 MB en total; cada uno se descarga solo al verlo (hasta unos 5 MB) | Aceptado |
+| P3 | Manejo, precio y voz de los 134 autos de las dos últimas tandas ajustados por criterio propio, sin una persona jugando | NOT TESTED |
 | P1 | Teléfono: controles, sensor de inclinación, memoria, calor y FPS solo probados con emulación de Chrome; ningún Android ni iPhone real | NOT TESTED |
 | P3 | iPhone: Safari no permite pantalla completa ni vibración desde la página; a pantalla completa solo instalado con «Agregar a inicio» | Límite del navegador |

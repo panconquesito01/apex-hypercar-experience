@@ -1,0 +1,244 @@
+{
+ "id": "acura-nsx-type-s",
+ "pipelineKey": "cc437db39d39cfea919b142780e2527f4ddf5c0891c79d418ad8bcc819c7c24f",
+ "sourceFile": "2022_acura_nsx_type_s.glb",
+ "sourceSha256": "e29c97c8ff45d2c476d30f2fccca8d4b0ad736e4a9b727bba9c3ec1695813e37",
+ "sourceBytes": 18201016,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2022-acura-nsx-type-s-1cf01c6ecb8e4b6c92ddd33b45190f17",
+  "title": "2022 Acura NSX Type S"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 214837,
+ "sourceDrawCalls": 1446,
+ "dimensions": {
+  "length": 4.534,
+  "width": 2.216,
+  "height": 1.19,
+  "wheelbase": 2.631,
+  "trackFront": 1.609,
+  "trackRear": 1.563,
+  "boundsMin": [
+   -1.108,
+   -0.021,
+   -2.176
+  ],
+  "boundsMax": [
+   1.108,
+   1.19,
+   2.358
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8045,
+    0.3059,
+    1.3155
+   ],
+   "radius": 0.3059,
+   "width": 0.2671
+  },
+  "FR": {
+   "position": [
+    -0.8045,
+    0.3059,
+    1.3158
+   ],
+   "radius": 0.3059,
+   "width": 0.2671
+  },
+  "RL": {
+   "position": [
+    0.7815,
+    0.3283,
+    -1.3155
+   ],
+   "radius": 0.3242,
+   "width": 0.3104
+  },
+  "RR": {
+   "position": [
+    -0.7815,
+    0.3283,
+    -1.3152
+   ],
+   "radius": 0.3242,
+   "width": 0.3104
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.452,
+ "cockpitCamera": [
+  0.34,
+  0.967,
+  0.031
+ ],
+ "lights": {
+  "head": [
+   [
+    0.723,
+    0.541,
+    1.869
+   ],
+   [
+    -0.722,
+    0.541,
+    1.869
+   ]
+  ],
+  "tail": [
+   [
+    0.521,
+    0.762,
+    -1.904
+   ],
+   [
+    -0.528,
+    0.761,
+    -1.902
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 2885,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022BadgeA_Material",
+    "Acura_NSXTypeSRewardRecycled_2022Grille1A_Material",
+    "Acura_NSXTypeSRewardRecycled_2022Grille2A_Material",
+    "Acura_NSXTypeSRewardRecycled_2022Grille3A_Material",
+    "Acura_NSXTypeSRewardRecycled_2022Grille4A_Material",
+    "Acura_NSXTypeSRewardRecycled_2022Grille5A_Material",
+    "Acura_NSXTypeSRewardRecycled_2022Grille6A_Material",
+    "Acura_NSXTypeSRewardRecycled_2022Grille7A_Material",
+    "Acura_NSXTypeSRewardRecycled_2022Grille8A_Material",
+    "Acura_NSXTypeSRewardRecycled_2022ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 42654,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022Base_Material",
+    "Acura_NSXTypeSRewardRecycled_2022Coloured_Material",
+    "Acura_NSXTypeSRewardRecycled_2022_Wheel1B_3D_3DWheel1B_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 13623,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 36023,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 44039,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022InteriorTillingA_Material",
+    "Acura_NSXTypeSRewardRecycled_2022InteriorA_Material",
+    "Acura_NSXTypeSRewardRecycled_2022SeatBelt_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 5536,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022LightA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2423,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 2158,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1429,
+   "materials": [
+    "RED_Glass"
+   ]
+  },
+  "paint": {
+   "triangles": 28259,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022Paint_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 12122,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022_Wheel1B_3D_3DWheel1B_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 5530,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022_Wheel1B_3D_3DWheel1B_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 18156,
+   "materials": [
+    "Acura_NSXTypeSRewardRecycled_2022_CallipersCalliperA_Zone_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2834704,
+   "triangles": 214837,
+   "drawCalls": 35,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1210264,
+   "triangles": 70778,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0244
+  },
+  {
+   "id": "lod2",
+   "bytes": 425156,
+   "triangles": 25082,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.0791
+  },
+  {
+   "id": "lod3",
+   "bytes": 80912,
+   "triangles": 5126,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1911
+  }
+ ]
+}

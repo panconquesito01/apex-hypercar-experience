@@ -1,0 +1,248 @@
+{
+ "id": "mercedes-c63-bs",
+ "pipelineKey": "49dbc96dfe46717782d4a8fb993aa388d96f668f7f69348f1d2fca32e866ba57",
+ "sourceFile": "2013_mercedes-benz_c63_amg_coupe_black_series.glb",
+ "sourceSha256": "25f80211d69b2ff3e0c9f299db2c0bababbddfc8c0430fa369a686acaecc2636",
+ "sourceBytes": 9640508,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2013-mercedes-benz-c63-amg-coupe-black-series-1e043f59cf2545c88ba6c72fff1701ac",
+  "title": "2013 Mercedes-Benz C63 AMG Coupe Black Series"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 141225,
+ "sourceDrawCalls": 39,
+ "dimensions": {
+  "length": 4.744,
+  "width": 1.998,
+  "height": 1.406,
+  "wheelbase": 2.76,
+  "trackFront": 1.582,
+  "trackRear": 1.565,
+  "boundsMin": [
+   -0.999,
+   0,
+   -2.47
+  ],
+  "boundsMax": [
+   0.999,
+   1.406,
+   2.274
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7911,
+    0.333,
+    1.3799
+   ],
+   "radius": 0.331,
+   "width": 0.2668
+  },
+  "FR": {
+   "position": [
+    -0.7911,
+    0.333,
+    1.3801
+   ],
+   "radius": 0.331,
+   "width": 0.2668
+  },
+  "RL": {
+   "position": [
+    0.7825,
+    0.3265,
+    -1.3799
+   ],
+   "radius": 0.3265,
+   "width": 0.2942
+  },
+  "RR": {
+   "position": [
+    -0.7825,
+    0.3265,
+    -1.3801
+   ],
+   "radius": 0.3265,
+   "width": 0.2942
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.534,
+ "cockpitCamera": [
+  0.34,
+  1.216,
+  -0.517
+ ],
+ "lights": {
+  "head": [
+   [
+    0.625,
+    0.659,
+    1.912
+   ],
+   [
+    -0.625,
+    0.659,
+    1.912
+   ]
+  ],
+  "tail": [
+   [
+    0.649,
+    0.792,
+    -2.18
+   ],
+   [
+    -0.648,
+    0.792,
+    -2.179
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 3990,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014_Wheel1A_3D_3DW_461d2d1"
+   ]
+  },
+  "rim": {
+   "triangles": 18042,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014_Wheel1A_3D_3DW_461d2d1"
+   ]
+  },
+  "caliper": {
+   "triangles": 992,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014CalliperBadgeA_Material1",
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014CalliperGloss_Material1",
+    "Calipoer_Color"
+   ]
+  },
+  "trim": {
+   "triangles": 20918,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014ManufacturerPla_0c896ed1",
+    "Black_Paint",
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014Coloured_Material1",
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014Base_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 20755,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 860,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014Window_Material1",
+    "D_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 536,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "detail": {
+   "triangles": 917,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014Grille3A_Material1",
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014BadgeB_Material1",
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014Grille1A_Material1",
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014Grille2A_Material1",
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014Grille4A_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 6063,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014Carbon1_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3828,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3662,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014LightA_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 608,
+   "materials": [
+    "Light_Glass"
+   ]
+  },
+  "interior": {
+   "triangles": 44483,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014InteriorA_Material1",
+    "Int_Color"
+   ]
+  },
+  "engine": {
+   "triangles": 15571,
+   "materials": [
+    "C65BMercedesBenz_C63AMGCoupeBlackSeries_2014EngineA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2203112,
+   "triangles": 141225,
+   "drawCalls": 40,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1527904,
+   "triangles": 70048,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0168
+  },
+  {
+   "id": "lod2",
+   "bytes": 495396,
+   "triangles": 25939,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0323
+  },
+  {
+   "id": "lod3",
+   "bytes": 80016,
+   "triangles": 5802,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1825
+  }
+ ]
+}

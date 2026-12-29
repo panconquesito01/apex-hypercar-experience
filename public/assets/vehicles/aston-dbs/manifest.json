@@ -1,0 +1,280 @@
+{
+ "id": "aston-dbs",
+ "pipelineKey": "9ae25f9fcffbbc1f51e44b02b3627fa3427012047932b58a7994ed3d40df7b36",
+ "sourceFile": "2009_aston_martin_dbs.glb",
+ "sourceSha256": "9cfea966df764d47739bfaef76ddbaa20519a980bb8d4f3785e05b1216e07571",
+ "sourceBytes": 7678308,
+ "license": {
+  "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2009-aston-martin-dbs-f3bc617a1f384ed284d9f8bad12f1db1",
+  "title": "2009 Aston Martin DBS"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 144853,
+ "sourceDrawCalls": 166,
+ "dimensions": {
+  "length": 4.69,
+  "width": 2.078,
+  "height": 1.26,
+  "wheelbase": 2.745,
+  "trackFront": 1.592,
+  "trackRear": 1.631,
+  "boundsMin": [
+   -1.039,
+   0,
+   -2.356
+  ],
+  "boundsMax": [
+   1.039,
+   1.26,
+   2.334
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7962,
+    0.337,
+    1.3723
+   ],
+   "radius": 0.337,
+   "width": 0.245
+  },
+  "FR": {
+   "position": [
+    -0.7962,
+    0.337,
+    1.3723
+   ],
+   "radius": 0.337,
+   "width": 0.245
+  },
+  "RL": {
+   "position": [
+    0.8153,
+    0.3467,
+    -1.3723
+   ],
+   "radius": 0.337,
+   "width": 0.245
+  },
+  "RR": {
+   "position": [
+    -0.8153,
+    0.3467,
+    -1.3723
+   ],
+   "radius": 0.337,
+   "width": 0.245
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.479,
+ "cockpitCamera": [
+  0.34,
+  1.013,
+  -0.015
+ ],
+ "lights": {
+  "head": [
+   [
+    0.666,
+    0.621,
+    1.869
+   ],
+   [
+    -0.666,
+    0.621,
+    1.869
+   ]
+  ],
+  "tail": [
+   [
+    0.4,
+    0.768,
+    -2.171
+   ],
+   [
+    -0.409,
+    0.765,
+    -2.168
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 8196,
+   "materials": [
+    "caliper"
+   ]
+  },
+  "glass": {
+   "triangles": 2209,
+   "materials": [
+    "window",
+    "glass"
+   ]
+  },
+  "trim": {
+   "triangles": 46641,
+   "materials": [
+    "black",
+    "plastic2",
+    "black_glass",
+    "material_52",
+    "frame",
+    "matte_colors",
+    "misc",
+    "weatherstrip",
+    "bumper_frame",
+    "bottom",
+    "chrome_2",
+    "undercarriage",
+    "plastic",
+    "bump_plastic2",
+    "metal",
+    "mottled",
+    "bump_plastic"
+   ]
+  },
+  "paint": {
+   "triangles": 36149,
+   "materials": [
+    "body",
+    "body_2"
+   ]
+  },
+  "detail": {
+   "triangles": 2073,
+   "materials": [
+    "emblem",
+    "grille1_alpha",
+    "grille2_alpha",
+    "badge",
+    "bump_stitching"
+   ]
+  },
+  "mirror": {
+   "triangles": 106,
+   "materials": [
+    "mirrorRight",
+    "mirrorMiddle"
+   ]
+  },
+  "carbon": {
+   "triangles": 7066,
+   "materials": [
+    "carbon_fiber"
+   ]
+  },
+  "glassLight": {
+   "triangles": 2814,
+   "materials": [
+    "detail_glass_clear",
+    "detail_glass_amber"
+   ]
+  },
+  "lightFront": {
+   "triangles": 5822,
+   "materials": [
+    "textured_reflector",
+    "head_light",
+    "reflector",
+    "reflector_cp"
+   ]
+  },
+  "glassRed": {
+   "triangles": 412,
+   "materials": [
+    "detail_glass_red"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3044,
+   "materials": [
+    "reflector",
+    "textured_reflector",
+    "reverse_light_lod0",
+    "tail_light_lod0"
+   ]
+  },
+  "rim": {
+   "triangles": 9464,
+   "materials": [
+    "material",
+    "material_52",
+    "inner_rim"
+   ]
+  },
+  "interior": {
+   "triangles": 16401,
+   "materials": [
+    "bump_leather2",
+    "bump_leather",
+    "digital_gauge",
+    "headliner",
+    "leather",
+    "cloth"
+   ]
+  },
+  "tire": {
+   "triangles": 3000,
+   "materials": [
+    "tire"
+   ]
+  },
+  "disc": {
+   "triangles": 1456,
+   "materials": [
+    "rotor"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1740916,
+   "triangles": 144853,
+   "drawCalls": 69,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1171596,
+   "triangles": 84674,
+   "drawCalls": 69,
+   "maxErrorMeters": 0.026
+  },
+  {
+   "id": "lod2",
+   "bytes": 495260,
+   "triangles": 26302,
+   "drawCalls": 63,
+   "maxErrorMeters": 0.0944
+  },
+  {
+   "id": "lod3",
+   "bytes": 80820,
+   "triangles": 5637,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2082
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "id": "mazda-787b",
+ "pipelineKey": "54f6da4a5fccc96254c6f9df7ede71fd28d5c627fc8e93d3436cd7a689dc0374",
+ "sourceFile": "1991_mazda_787b.glb",
+ "sourceSha256": "e813897523b10d4a49a024fdcb5776229584453bf259e76ff8a533db6567d5f3",
+ "sourceBytes": 14465604,
+ "license": {
+  "author": "Dave Love SketchFab (https://sketchfab.com/Tyler_Dave)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1991-mazda-787b-50c0cac35c2144e887e60953c3b7d575",
+  "title": "1991 Mazda 787B"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 93007,
+ "sourceDrawCalls": 37,
+ "dimensions": {
+  "length": 4.721,
+  "width": 2.025,
+  "height": 1.393,
+  "wheelbase": 2.652,
+  "trackFront": 1.581,
+  "trackRear": 1.536,
+  "boundsMin": [
+   -1.013,
+   0,
+   -2.456
+  ],
+  "boundsMax": [
+   1.013,
+   1.393,
+   2.265
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7905,
+    0.3134,
+    1.3259
+   ],
+   "radius": 0.3134,
+   "width": 0.3148
+  },
+  "FR": {
+   "position": [
+    -0.7905,
+    0.3134,
+    1.3242
+   ],
+   "radius": 0.3134,
+   "width": 0.3148
+  },
+  "RL": {
+   "position": [
+    0.7677,
+    0.3514,
+    -1.3259
+   ],
+   "radius": 0.3497,
+   "width": 0.359
+  },
+  "RR": {
+   "position": [
+    -0.7678,
+    0.3514,
+    -1.327
+   ],
+   "radius": 0.3497,
+   "width": 0.359
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.529,
+ "cockpitCamera": [
+  0.34,
+  0.743,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.7,
+    0.351,
+    1.846
+   ],
+   [
+    -0.7,
+    0.351,
+    1.846
+   ]
+  ],
+  "tail": [
+   [
+    0.285,
+    0.442,
+    -1.796
+   ],
+   [
+    -0.283,
+    0.443,
+    -1.796
+   ]
+  ]
+ },
+ "livery": [
+  0.0269,
+  0.0008,
+  0
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 4048,
+   "materials": [
+    "tire.007"
+   ]
+  },
+  "rim": {
+   "triangles": 9520,
+   "materials": [
+    "rims.007",
+    "engineparts.005"
+   ]
+  },
+  "disc": {
+   "triangles": 576,
+   "materials": [
+    "brakedisc.003"
+   ]
+  },
+  "caliper": {
+   "triangles": 2568,
+   "materials": [
+    "caliper.003"
+   ]
+  },
+  "carbon": {
+   "triangles": 6687,
+   "materials": [
+    "carbon_roof.003",
+    "carbon_cockpit.001",
+    "carbon_diff.005"
+   ]
+  },
+  "engine": {
+   "triangles": 10287,
+   "materials": [
+    "engineparts.005"
+   ]
+  },
+  "interior": {
+   "triangles": 27934,
+   "materials": [
+    "seatshell.001",
+    "seattextile.001",
+    "dashboard.001",
+    "Interior_parts.001",
+    "steeringseam.003",
+    "steerrim.003",
+    "seatbelt.001",
+    "handlebelt.003"
+   ]
+  },
+  "trim": {
+   "triangles": 15488,
+   "materials": [
+    "plastic.001",
+    "textilemat.001",
+    "rollbar.001",
+    "blackglass.005",
+    "led.001",
+    "exterior_parts.005",
+    "airinlet.005"
+   ]
+  },
+  "glass": {
+   "triangles": 934,
+   "materials": [
+    "glassinsinside.003",
+    "glasslabel_inside.003",
+    "glass.005"
+   ]
+  },
+  "detail": {
+   "triangles": 56,
+   "materials": [
+    "beltlogo.001"
+   ]
+  },
+  "paint": {
+   "triangles": 12763,
+   "materials": [
+    "chassi_787b.007"
+   ]
+  },
+  "glassLight": {
+   "triangles": 274,
+   "materials": [
+    "lightglass.005"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1412,
+   "materials": [
+    "headlights.007",
+    "headlights_chrome.001",
+    "headlights_case.003"
+   ]
+  },
+  "lightRear": {
+   "triangles": 460,
+   "materials": [
+    "headlights.007"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2443536,
+   "triangles": 93007,
+   "drawCalls": 47,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1580868,
+   "triangles": 64993,
+   "drawCalls": 47,
+   "maxErrorMeters": 0.0137
+  },
+  {
+   "id": "lod2",
+   "bytes": 573024,
+   "triangles": 25667,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0286
+  },
+  {
+   "id": "lod3",
+   "bytes": 86144,
+   "triangles": 5563,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.06
+  }
+ ]
+}

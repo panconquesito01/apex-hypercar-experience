@@ -1,0 +1,249 @@
+{
+ "id": "mercedes-gt-bs",
+ "pipelineKey": "d00b5b0d6032616d3b5b8b7c18315fac20c1be03f768854638dcc924631321fc",
+ "sourceFile": "2021_mercedes-benz_amg_gt_black_series.glb",
+ "sourceSha256": "70fe5e33064b83a69692b1b9de03036d37598ba7fbcb08dbc794056e7c789c0e",
+ "sourceBytes": 14553252,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2021-mercedes-benz-amg-gt-black-series-df992f65277e4865a2531408a6f7c096",
+  "title": "2021 Mercedes-Benz AMG GT Black Series"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 230426,
+ "sourceDrawCalls": 39,
+ "dimensions": {
+  "length": 4.599,
+  "width": 2.074,
+  "height": 1.29,
+  "wheelbase": 2.629,
+  "trackFront": 1.663,
+  "trackRear": 1.659,
+  "boundsMin": [
+   -1.037,
+   0,
+   -2.343
+  ],
+  "boundsMax": [
+   1.037,
+   1.29,
+   2.256
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8317,
+    0.3433,
+    1.3147
+   ],
+   "radius": 0.3411,
+   "width": 0.3069
+  },
+  "FR": {
+   "position": [
+    -0.8317,
+    0.3433,
+    1.3147
+   ],
+   "radius": 0.3411,
+   "width": 0.3069
+  },
+  "RL": {
+   "position": [
+    0.8296,
+    0.3552,
+    -1.3147
+   ],
+   "radius": 0.3552,
+   "width": 0.3559
+  },
+  "RR": {
+   "position": [
+    -0.8296,
+    0.3552,
+    -1.3147
+   ],
+   "radius": 0.3552,
+   "width": 0.3559
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.49,
+ "cockpitCamera": [
+  0.34,
+  1.009,
+  -0.649
+ ],
+ "lights": {
+  "head": [
+   [
+    0.709,
+    0.563,
+    1.825
+   ],
+   [
+    -0.709,
+    0.563,
+    1.825
+   ]
+  ],
+  "tail": [
+   [
+    0.594,
+    0.739,
+    -2.085
+   ],
+   [
+    -0.592,
+    0.738,
+    -2.086
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 3772,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020_CallipersC_ac57809",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020_CallipersC_b84caf6",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020_Wheel1A_3D_57c6090"
+   ]
+  },
+  "caliper": {
+   "triangles": 596,
+   "materials": [
+    "Caliper_Color"
+   ]
+  },
+  "trim": {
+   "triangles": 62305,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020_Wheel1A_3D_57c6090",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Base_Material1",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Coloured_Material1",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Manufacture_205bf72"
+   ]
+  },
+  "tire": {
+   "triangles": 80,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020_Wheel1A_3D_57c6090"
+   ]
+  },
+  "detail": {
+   "triangles": 3748,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020BadgeA_Material1",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Grille1A_Material1",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Grille2A_Material1",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Grille3A_Material1",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Grille4A_Material1",
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Grille5A_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 22627,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Carbon1M_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 27923,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 59006,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020InteriorA_Material1",
+    "Int_color_2",
+    "int_color_1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 6158,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 14088,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 26571,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 1106,
+   "materials": [
+    "merMercedesAMG_GTBlackSeriesRewardRecycled_2020Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 946,
+   "materials": [
+    "red_glaass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1500,
+   "materials": [
+    "glass_light"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2928508,
+   "triangles": 230426,
+   "drawCalls": 39,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1325532,
+   "triangles": 70211,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0244
+  },
+  {
+   "id": "lod2",
+   "bytes": 483188,
+   "triangles": 24845,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.065
+  },
+  {
+   "id": "lod3",
+   "bytes": 76260,
+   "triangles": 5486,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.1495
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "id": "mercedes-clk-gtr",
+ "pipelineKey": "79d9d8f364578e53a886d9f315297ee093783a7e9b29ce4e53870d27f0cb76ab",
+ "sourceFile": "mercedes-benz_clk_gtr.glb",
+ "sourceSha256": "f2c1002f1c0401f9ae6c25c0cf068bd17d8c037099c8142fb9a38d4ca5dd199c",
+ "sourceBytes": 14682400,
+ "license": {
+  "author": "Dave Bored SketchFab (https://sketchfab.com/Tyler_Dave)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/mercedes-benz-clk-gtr-fa5a62f49dff495fae5223762ca80553",
+  "title": "Mercedes-Benz CLK GTR"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 209669,
+ "sourceDrawCalls": 55,
+ "dimensions": {
+  "length": 4.868,
+  "width": 2.159,
+  "height": 1.534,
+  "wheelbase": 2.654,
+  "trackFront": 1.64,
+  "trackRear": 1.56,
+  "boundsMin": [
+   -1.08,
+   0,
+   -2.42
+  ],
+  "boundsMax": [
+   1.079,
+   1.534,
+   2.448
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8199,
+    0.3336,
+    1.3272
+   ],
+   "radius": 0.3336,
+   "width": 0.3044
+  },
+  "FR": {
+   "position": [
+    -0.8199,
+    0.3336,
+    1.3272
+   ],
+   "radius": 0.3334,
+   "width": 0.3037
+  },
+  "RL": {
+   "position": [
+    0.7795,
+    0.3593,
+    -1.3272
+   ],
+   "radius": 0.3564,
+   "width": 0.4015
+  },
+  "RR": {
+   "position": [
+    -0.78,
+    0.3593,
+    -1.3272
+   ],
+   "radius": 0.3564,
+   "width": 0.4022
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.583,
+ "cockpitCamera": [
+  0.34,
+  0.808,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.628,
+    0.459,
+    1.977
+   ],
+   [
+    -0.628,
+    0.459,
+    1.977
+   ]
+  ],
+  "tail": [
+   [
+    0.68,
+    0.561,
+    -2.237
+   ],
+   [
+    -0.677,
+    0.562,
+    -2.238
+   ]
+  ]
+ },
+ "livery": [
+  0.8939,
+  0.8939,
+  0.8939
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "glass": {
+   "triangles": 1342,
+   "materials": [
+    "window",
+    "glass"
+   ]
+  },
+  "trim": {
+   "triangles": 38547,
+   "materials": [
+    "black",
+    "chrome",
+    "frame",
+    "matte_colors",
+    "plastic2",
+    "rubber_trim",
+    "misc",
+    "weatherstrip",
+    "bumper_frame",
+    "bottom",
+    "undercarriage",
+    "metal",
+    "plastic",
+    "solid",
+    "bump_plastic2",
+    "RED_ON",
+    "Material_62",
+    "01_-_Default"
+   ]
+  },
+  "paint": {
+   "triangles": 64382,
+   "materials": [
+    "body"
+   ]
+  },
+  "glassLight": {
+   "triangles": 7420,
+   "materials": [
+    "detail_glass_clear",
+    "black_glass",
+    "lights_glass"
+   ]
+  },
+  "detail": {
+   "triangles": 3681,
+   "materials": [
+    "grille1_alpha",
+    "emblem",
+    "badge",
+    "EXT_PLATE_plasti"
+   ]
+  },
+  "mirror": {
+   "triangles": 96,
+   "materials": [
+    "mirrorLeft"
+   ]
+  },
+  "lightFront": {
+   "triangles": 5260,
+   "materials": [
+    "reflector",
+    "textured_reflector",
+    "reflector_cp",
+    "lampa"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2376,
+   "materials": [
+    "detail_glass_red"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1736,
+   "materials": [
+    "textured_reflector",
+    "reverse_light_lod0",
+    "tail_light_lod0",
+    "tail_light2"
+   ]
+  },
+  "carbon": {
+   "triangles": 1532,
+   "materials": [
+    "carbon_fiber.002"
+   ]
+  },
+  "interior": {
+   "triangles": 12325,
+   "materials": [
+    "alcantara_2",
+    "headliner",
+    "leather",
+    "alcantara_3",
+    "alcantara"
+   ]
+  },
+  "caliper": {
+   "triangles": 6612,
+   "materials": [
+    "caliper"
+   ]
+  },
+  "rim": {
+   "triangles": 55720,
+   "materials": [
+    "solid",
+    "EXT_Rim",
+    "WHEEL"
+   ]
+  },
+  "tire": {
+   "triangles": 7520,
+   "materials": [
+    "WHEEL"
+   ]
+  },
+  "disc": {
+   "triangles": 1120,
+   "materials": [
+    "EXT_DISK_BRAKE"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3405200,
+   "triangles": 209669,
+   "drawCalls": 68,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1845152,
+   "triangles": 89426,
+   "drawCalls": 68,
+   "maxErrorMeters": 0.0343
+  },
+  {
+   "id": "lod2",
+   "bytes": 657736,
+   "triangles": 27168,
+   "drawCalls": 63,
+   "maxErrorMeters": 0.2164
+  },
+  {
+   "id": "lod3",
+   "bytes": 87124,
+   "triangles": 5953,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1857
+  }
+ ]
+}

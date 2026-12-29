@@ -1,0 +1,254 @@
+{
+ "id": "maserati-mc12",
+ "pipelineKey": "7807fa32c473e03ed3d744750cc09218d10891371ced1169d1ef32672bfeebda",
+ "sourceFile": "2004_maserati_mc12_stradale.glb",
+ "sourceSha256": "7b583a083e6d60e88ef4e0534216364704af014fd60f9a0631f73f7e94e70140",
+ "sourceBytes": 12790084,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2004-maserati-mc12-stradale-a801759b1a2447869f1186372eb320f0",
+  "title": "2004 Maserati MC12 Stradale"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 226406,
+ "sourceDrawCalls": 533,
+ "dimensions": {
+  "length": 5.133,
+  "width": 2.252,
+  "height": 1.172,
+  "wheelbase": 2.801,
+  "trackFront": 1.912,
+  "trackRear": 1.972,
+  "boundsMin": [
+   -1.126,
+   -0.028,
+   -2.488
+  ],
+  "boundsMax": [
+   1.126,
+   1.172,
+   2.645
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.9562,
+    0.3028,
+    1.4005
+   ],
+   "radius": 0.3028,
+   "width": 0.0265
+  },
+  "FR": {
+   "position": [
+    -0.9562,
+    0.3028,
+    1.4005
+   ],
+   "radius": 0.3028,
+   "width": 0.0265
+  },
+  "RL": {
+   "position": [
+    0.9862,
+    0.3395,
+    -1.4005
+   ],
+   "radius": 0.3359,
+   "width": 0.0247
+  },
+  "RR": {
+   "position": [
+    -0.9862,
+    0.3395,
+    -1.4005
+   ],
+   "radius": 0.3359,
+   "width": 0.0247
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.446,
+ "cockpitCamera": [
+  0.34,
+  0.877,
+  -0.015
+ ],
+ "lights": {
+  "head": [
+   [
+    0.788,
+    0.521,
+    2.045
+   ],
+   [
+    -0.788,
+    0.521,
+    2.045
+   ]
+  ],
+  "tail": [
+   [
+    0.709,
+    0.647,
+    -2.46
+   ],
+   [
+    -0.706,
+    0.647,
+    -2.461
+   ]
+  ]
+ },
+ "livery": [
+  1,
+  1,
+  1
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 11419,
+   "materials": [
+    "mMaserati_MC12BC_2004_Wheel1A_3D_3DWheel1B_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 48974,
+   "materials": [
+    "mMaserati_MC12BC_2004_Wheel1A_3D_3DWheel1B_Material1",
+    "mMaserati_MC12BC_2004CalliperGloss_Material1",
+    "mMaserati_MC12BC_2004CalliperBadgeA_Material1",
+    "mMaserati_MC12BC_2004Base_Material1",
+    "mMaserati_MC12BC_2004Coloured_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 3920,
+   "materials": [
+    "mMaserati_MC12BC_2004_Wheel1A_3D_3DWheel1B_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 82,
+   "materials": [
+    "mMaserati_MC12BC_2004CalliperBadgeA_Material1",
+    "mMaserati_MC12BC_2004CalliperGloss_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 7946,
+   "materials": [
+    "mMaserati_MC12BC_2004BadgeA_Material1",
+    "mMaserati_MC12BC_2004Grille1A_Material1",
+    "mMaserati_MC12BC_2004Grille2A_Material1",
+    "mMaserati_MC12BC_2004Grille3A_Material1",
+    "mMaserati_MC12BC_2004Grille4A_Material1",
+    "mMaserati_MC12BC_2004Grille5A_Material1",
+    "mMaserati_MC12BC_2004ManufacturerPlateA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 14947,
+   "materials": [
+    "mMaserati_MC12BC_2004Carbon1_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 50511,
+   "materials": [
+    "mMaserati_MC12BC_2004EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 42238,
+   "materials": [
+    "mMaserati_MC12BC_2004InteriorTillingColourZoneA_Material1",
+    "mMaserati_MC12BC_2004InteriorA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 38893,
+   "materials": [
+    "mMaserati_MC12BC_2004Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2012,
+   "materials": [
+    "mMaserati_MC12BC_2004Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 528,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 814,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2504,
+   "materials": [
+    "mMaserati_MC12BC_2004LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1618,
+   "materials": [
+    "mMaserati_MC12BC_2004LightA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2845980,
+   "triangles": 226406,
+   "drawCalls": 34,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1214252,
+   "triangles": 71710,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0344
+  },
+  {
+   "id": "lod2",
+   "bytes": 487164,
+   "triangles": 26425,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.1193
+  },
+  {
+   "id": "lod3",
+   "bytes": 82092,
+   "triangles": 5991,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1265
+  }
+ ]
+}

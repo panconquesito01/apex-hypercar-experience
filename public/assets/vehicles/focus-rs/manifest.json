@@ -1,0 +1,259 @@
+{
+ "id": "focus-rs",
+ "pipelineKey": "73a037f0897f5a1719e8adc24143f2f635914ded26e9e8e20a375eb1fbe90e40",
+ "sourceFile": "2018_ford_focus_rs.glb",
+ "sourceSha256": "129ad3c289f1a8dc904f1b8c3a3683dba2b2b84f9ef9248e9d3f6b353c964fac",
+ "sourceBytes": 19133724,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2018-ford-focus-rs-cfc8156424454f69a4c1bbe86e318e85",
+  "title": "2018 Ford Focus RS"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 309894,
+ "sourceDrawCalls": 136,
+ "dimensions": {
+  "length": 4.387,
+  "width": 2.024,
+  "height": 1.686,
+  "wheelbase": 2.64,
+  "trackFront": 1.527,
+  "trackRear": 1.519,
+  "boundsMin": [
+   -1.012,
+   0,
+   -2.15
+  ],
+  "boundsMax": [
+   1.012,
+   1.686,
+   2.238
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7637,
+    0.3309,
+    1.3198
+   ],
+   "radius": 0.3309,
+   "width": 0.239
+  },
+  "FR": {
+   "position": [
+    -0.7637,
+    0.3311,
+    1.3201
+   ],
+   "radius": 0.331,
+   "width": 0.239
+  },
+  "RL": {
+   "position": [
+    0.7593,
+    0.3311,
+    -1.3198
+   ],
+   "radius": 0.3307,
+   "width": 0.237
+  },
+  "RR": {
+   "position": [
+    -0.7593,
+    0.3311,
+    -1.3199
+   ],
+   "radius": 0.3308,
+   "width": 0.237
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.641,
+ "cockpitCamera": [
+  0.34,
+  1.203,
+  -0.318
+ ],
+ "lights": {
+  "head": [
+   [
+    0.64,
+    0.708,
+    1.89
+   ],
+   [
+    -0.64,
+    0.708,
+    1.89
+   ]
+  ],
+  "tail": [
+   [
+    0.639,
+    0.995,
+    -1.768
+   ],
+   [
+    -0.642,
+    0.993,
+    -1.769
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 109786,
+   "materials": [
+    "RsMI_Cabin_C1",
+    "RsMI_Cabin_A1",
+    "RsMI_ChangeA_Cabin1",
+    "RsMI_Leather_B1",
+    "RsMI_Cabin_Suede_A1",
+    "RsMI_Cabin_Leather_D1",
+    "RsMI_Cabin_Leather_C1",
+    "RsMI_Cabin_Cloth_A1"
+   ]
+  },
+  "glass": {
+   "triangles": 5148,
+   "materials": [
+    "RsMI_Glass1"
+   ]
+  },
+  "engine": {
+   "triangles": 60452,
+   "materials": [
+    "RsMI_Exhaust1",
+    "RsMI_Engine_A1",
+    "RsMI_Engine1"
+   ]
+  },
+  "paint": {
+   "triangles": 56442,
+   "materials": [
+    "RsMI_ChangeB_Decals_Paint1"
+   ]
+  },
+  "trim": {
+   "triangles": 7574,
+   "materials": [
+    "RsMI_Hight_Gloss_Black1",
+    "RsMI_Rough_plastic1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3514,
+   "materials": [
+    "RsMI_Light1"
+   ]
+  },
+  "detail": {
+   "triangles": 9337,
+   "materials": [
+    "RsMI_ChangeB_Paint1",
+    "RsMI_Logo1",
+    "RsMI_Grid_A1",
+    "uvMI_Grid_B1",
+    "uvMI_Cabin_Grid_A_006"
+   ]
+  },
+  "rim": {
+   "triangles": 27220,
+   "materials": [
+    "RsMI_Exhaust1",
+    "RsMI_ChangeA_Rim1"
+   ]
+  },
+  "mirror": {
+   "triangles": 384,
+   "materials": [
+    "RsMI_Mirror_002"
+   ]
+  },
+  "glassLight": {
+   "triangles": 4112,
+   "materials": [
+    "RsMI_Glass_012"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8760,
+   "materials": [
+    "RsMI_Light1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2172,
+   "materials": [
+    "RsMI_MI_Glass_Light1"
+   ]
+  },
+  "caliper": {
+   "triangles": 6193,
+   "materials": [
+    "RsMI_Change_Brake1",
+    "Caliper_B"
+   ]
+  },
+  "tire": {
+   "triangles": 7200,
+   "materials": [
+    "RsMI_Tyre_02"
+   ]
+  },
+  "disc": {
+   "triangles": 1600,
+   "materials": [
+    "RsMI_Change_Brake1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3531588,
+   "triangles": 309894,
+   "drawCalls": 45,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1352572,
+   "triangles": 68827,
+   "drawCalls": 45,
+   "maxErrorMeters": 0.026
+  },
+  {
+   "id": "lod2",
+   "bytes": 501340,
+   "triangles": 28321,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0231
+  },
+  {
+   "id": "lod3",
+   "bytes": 83060,
+   "triangles": 6180,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.083
+  }
+ ]
+}

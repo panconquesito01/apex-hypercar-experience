@@ -1,0 +1,256 @@
+{
+ "id": "lexus-lfa",
+ "pipelineKey": "d9809bda0a2805223e19e675aa1d96b86bfac28490466ca9c0b265f81767809a",
+ "sourceFile": "2011_lexus_lfa.glb",
+ "sourceSha256": "b06a4b23e32d08c549c9ceff9dd17f48558f83b93f7125677783685e72500b47",
+ "sourceBytes": 13142076,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2011-lexus-lfa-83d062d1cd144e6a944c7415ef864889",
+  "title": "2011 Lexus LFA"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 216869,
+ "sourceDrawCalls": 457,
+ "dimensions": {
+  "length": 4.542,
+  "width": 2.08,
+  "height": 1.214,
+  "wheelbase": 2.62,
+  "trackFront": 1.601,
+  "trackRear": 1.908,
+  "boundsMin": [
+   -1.04,
+   -0.033,
+   -2.314
+  ],
+  "boundsMax": [
+   1.04,
+   1.214,
+   2.228
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8004,
+    0.3182,
+    1.31
+   ],
+   "radius": 0.3182,
+   "width": 0.2875
+  },
+  "FR": {
+   "position": [
+    -0.8004,
+    0.3182,
+    1.3103
+   ],
+   "radius": 0.3182,
+   "width": 0.2875
+  },
+  "RL": {
+   "position": [
+    0.9541,
+    0.3188,
+    -1.31
+   ],
+   "radius": 0.317,
+   "width": 0.0162
+  },
+  "RR": {
+   "position": [
+    -0.9541,
+    0.3188,
+    -1.3097
+   ],
+   "radius": 0.317,
+   "width": 0.0162
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.461,
+ "cockpitCamera": [
+  0.34,
+  0.936,
+  -0.037
+ ],
+ "lights": {
+  "head": [
+   [
+    0.627,
+    0.578,
+    1.804
+   ],
+   [
+    -0.627,
+    0.578,
+    1.804
+   ]
+  ],
+  "tail": [
+   [
+    0.665,
+    0.789,
+    -2.022
+   ],
+   [
+    -0.667,
+    0.789,
+    -2.021
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 2771,
+   "materials": [
+    "Lexus_LFAGold_2011BadgeA_Material",
+    "Lexus_LFAGold_2011Grille1A_Material",
+    "Lexus_LFAGold_2011Grille2A_Material",
+    "Lexus_LFAGold_2011Grille3A_Material",
+    "Lexus_LFAGold_2011Grille4A_Material",
+    "Lexus_LFAGold_2011Grille5A_Material",
+    "Lexus_LFAGold_2011Grille6A_Material",
+    "Lexus_LFAGold_2011Grille7A_Material",
+    "Lexus_LFAGold_2011ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 57720,
+   "materials": [
+    "Lexus_LFAGold_2011Base_Material",
+    "Lexus_LFAGold_2011Coloured_Material",
+    "CHROME",
+    "Lexus_LFAGold_2011_Wheel1A_3D_3DWheel1A_Material",
+    "Lexus_LFAGold_2011_CallipersCalliperGloss_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 7222,
+   "materials": [
+    "Lexus_LFAGold_2011Carbon1_Material"
+   ]
+  },
+  "mirror": {
+   "triangles": 108,
+   "materials": [
+    "MIRROR"
+   ]
+  },
+  "engine": {
+   "triangles": 23637,
+   "materials": [
+    "Lexus_LFAGold_2011EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 55711,
+   "materials": [
+    "Lexus_LFAGold_2011InteriorA_Material",
+    "Lexus_LFAGold_2011SeatBelt_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 6156,
+   "materials": [
+    "Lexus_LFAGold_2011LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 6516,
+   "materials": [
+    "Lexus_LFAGold_2011LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 2274,
+   "materials": [
+    "Lexus_LFAGold_2011Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 986,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "glassLight": {
+   "triangles": 512,
+   "materials": [
+    "ORANGE_GLASS"
+   ]
+  },
+  "rim": {
+   "triangles": 16712,
+   "materials": [
+    "Lexus_LFAGold_2011_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 5844,
+   "materials": [
+    "Lexus_LFAGold_2011_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 566,
+   "materials": [
+    "Lexus_LFAGold_2011_CallipersCalliperGloss_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 30134,
+   "materials": [
+    "Lexus_LFAGold_2011Paint_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2192916,
+   "triangles": 216869,
+   "drawCalls": 37,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 998472,
+   "triangles": 71406,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.017
+  },
+  {
+   "id": "lod2",
+   "bytes": 356772,
+   "triangles": 25381,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0582
+  },
+  {
+   "id": "lod3",
+   "bytes": 75844,
+   "triangles": 5758,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1889
+  }
+ ]
+}

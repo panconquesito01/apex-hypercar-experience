@@ -100,7 +100,7 @@
   {
    "id": "T-07",
    "name": "Autos de otras marcas",
-   "description": "82 autos más de BMW, Bugatti, Ferrari, Lamborghini, McLaren, Nissan, Pagani, Porsche y Toyota (83 con el M3 GTR)",
+   "description": "155 autos más de 21 marcas; en total 163 autos y 22 marcas",
    "priority": "P1",
    "state": "PASS",
    "dependencies": [],

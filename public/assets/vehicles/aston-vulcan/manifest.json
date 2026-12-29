@@ -1,0 +1,250 @@
+{
+ "id": "aston-vulcan",
+ "pipelineKey": "f99f2f6e775fa1a27a98aa8841decab20b9ff17ab523e32c9ecc170d5181bd36",
+ "sourceFile": "aston_martin_vulcan.glb",
+ "sourceSha256": "95a140a4c1f96febbaf6acba9a4cdf41c2cf80848cf7e47b9d7032f8b0d84730",
+ "sourceBytes": 9276568,
+ "license": {
+  "author": "temich (https://sketchfab.com/temich_)",
+  "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+  "source": "https://sketchfab.com/3d-models/aston-martin-vulcan-f84e8f459edb480490fb997db192b473",
+  "title": "ASTON MARTIN VULCAN"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 71620,
+ "sourceDrawCalls": 115,
+ "dimensions": {
+  "length": 4.557,
+  "width": 2.136,
+  "height": 1.117,
+  "wheelbase": 2.621,
+  "trackFront": 1.654,
+  "trackRear": 1.654,
+  "boundsMin": [
+   -1.068,
+   0,
+   -2.299
+  ],
+  "boundsMax": [
+   1.067,
+   1.117,
+   2.258
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8269,
+    0.324,
+    1.3106
+   ],
+   "radius": 0.3237,
+   "width": 0.2872
+  },
+  "FR": {
+   "position": [
+    -0.8269,
+    0.3237,
+    1.3106
+   ],
+   "radius": 0.3237,
+   "width": 0.2872
+  },
+  "RL": {
+   "position": [
+    0.8269,
+    0.3268,
+    -1.3106
+   ],
+   "radius": 0.3237,
+   "width": 0.2872
+  },
+  "RR": {
+   "position": [
+    -0.8269,
+    0.3265,
+    -1.3106
+   ],
+   "radius": 0.3237,
+   "width": 0.2872
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.425,
+ "cockpitCamera": [
+  0.34,
+  0.884,
+  0.1
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.644,
+    0.662,
+    -1.908
+   ],
+   [
+    -0.645,
+    0.662,
+    -1.908
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 2016,
+   "materials": [
+    "CALIPERGLOSS",
+    "CALIPERGLOSSPAINT",
+    "DISK"
+   ]
+  },
+  "carbon": {
+   "triangles": 12019,
+   "materials": [
+    "CARBON_INT",
+    "CAR_PAINT_CARBON"
+   ]
+  },
+  "interior": {
+   "triangles": 4276,
+   "materials": [
+    "Vehicle_Interior_mm_mat01",
+    "Vehicle_Interior_mm_int",
+    "Vehicle_Interior_mm_sw",
+    "Vehicle_Interior_mm_mat03"
+   ]
+  },
+  "trim": {
+   "triangles": 6722,
+   "materials": [
+    "SKELETON",
+    "ALCANTRA",
+    "Vehicle_Exterior_mm_cab",
+    "BLACKBODY",
+    "Mechanics",
+    "leds_aston",
+    "material",
+    "FUELB",
+    "BUMPER_INNER",
+    "Material_3",
+    "Material_14",
+    "Material_6"
+   ]
+  },
+  "paint": {
+   "triangles": 4528,
+   "materials": [
+    "CAR_PAINT"
+   ]
+  },
+  "glassLight": {
+   "triangles": 2570,
+   "materials": [
+    "TAILLIGHTS_INNER",
+    "REFLECTOR",
+    "HEADLIGHT"
+   ]
+  },
+  "lightRear": {
+   "triangles": 50,
+   "materials": [
+    "TAILLIGHT_REFL"
+   ]
+  },
+  "detail": {
+   "triangles": 70,
+   "materials": [
+    "Vehicle_Exterior_mm_badges",
+    "GRILLE"
+   ]
+  },
+  "engine": {
+   "triangles": 192,
+   "materials": [
+    "EXHAUST.001"
+   ]
+  },
+  "glass": {
+   "triangles": 796,
+   "materials": [
+    "GLASS",
+    "GLASS_BANNERS"
+   ]
+  },
+  "mirror": {
+   "triangles": 225,
+   "materials": [
+    "MIRROR"
+   ]
+  },
+  "rim": {
+   "triangles": 31976,
+   "materials": [
+    "material_30",
+    "BUMPER_INNER",
+    "Mechanics",
+    "WHEEL"
+   ]
+  },
+  "tire": {
+   "triangles": 4956,
+   "materials": [
+    "WHEEL"
+   ]
+  },
+  "disc": {
+   "triangles": 1224,
+   "materials": [
+    "DISK"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1611860,
+   "triangles": 71620,
+   "drawCalls": 63,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1578956,
+   "triangles": 71620,
+   "drawCalls": 63,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 600980,
+   "triangles": 23152,
+   "drawCalls": 58,
+   "maxErrorMeters": 0.0495
+  },
+  {
+   "id": "lod3",
+   "bytes": 87260,
+   "triangles": 5076,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.1065
+  }
+ ]
+}

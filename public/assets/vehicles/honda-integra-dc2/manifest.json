@@ -1,0 +1,212 @@
+{
+ "id": "honda-integra-dc2",
+ "pipelineKey": "20ba45bd9c65d072560f7bddbe2407b3e53c29a63cab4afffdfd86b8a6d3ad2a",
+ "sourceFile": "1998_honda_integra_type_r_dc2.glb",
+ "sourceSha256": "47408a9e73e0296a6cf4b1b0f0df58eccb0d6c3946ba9b0a06429be2eab36e77",
+ "sourceBytes": 10920544,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1998-honda-integra-type-r-dc2-db88d2cc21654a4eb73ec9f0c2a7e113",
+  "title": "1998 Honda Integra Type R DC2"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 144245,
+ "sourceDrawCalls": 44,
+ "dimensions": {
+  "length": 4.384,
+  "width": 1.901,
+  "height": 1.519,
+  "wheelbase": 2.57,
+  "trackFront": 1.439,
+  "trackRear": 1.439,
+  "boundsMin": [
+   -0.951,
+   0,
+   -2.182
+  ],
+  "boundsMax": [
+   0.951,
+   1.519,
+   2.202
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7194,
+    0.3193,
+    1.2849
+   ],
+   "radius": 0.3193,
+   "width": 0.2468
+  },
+  "FR": {
+   "position": [
+    -0.7194,
+    0.3193,
+    1.2849
+   ],
+   "radius": 0.3193,
+   "width": 0.2468
+  },
+  "RL": {
+   "position": [
+    0.7194,
+    0.3193,
+    -1.2849
+   ],
+   "radius": 0.3193,
+   "width": 0.2468
+  },
+  "RR": {
+   "position": [
+    -0.7194,
+    0.3193,
+    -1.2847
+   ],
+   "radius": 0.3193,
+   "width": 0.2468
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.577,
+ "cockpitCamera": [
+  0.34,
+  1.085,
+  -0.382
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.525,
+    0.779,
+    -2.011
+   ],
+   [
+    -0.524,
+    0.779,
+    -2.011
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 2016,
+   "materials": [
+    "integraVehicle_Exterior_mm_tyre1"
+   ]
+  },
+  "caliper": {
+   "triangles": 3236,
+   "materials": [
+    "metal"
+   ]
+  },
+  "disc": {
+   "triangles": 1272,
+   "materials": [
+    "metal"
+   ]
+  },
+  "interior": {
+   "triangles": 77847,
+   "materials": [
+    "Integraphong7SG1",
+    "Integraphong22SG1",
+    "Integraphong5SG1",
+    "Integraphong6SG1",
+    "Integraphong12SG1",
+    "Integraphong13SG1",
+    "Integraphong11SG1",
+    "Integraphong1SG1",
+    "Integraphong2SG1",
+    "Integraphong4SG1",
+    "Integraphong20SG1",
+    "Integraphong21SG1",
+    "Integraphong19SG1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3390,
+   "materials": [
+    "Integraphong10SG1",
+    "Integraphong15SG1"
+   ]
+  },
+  "rim": {
+   "triangles": 15412,
+   "materials": [
+    "Integraphong5SG1",
+    "Integraphong4SG1",
+    "Integraphong23SG1",
+    "Integraphong22SG1"
+   ]
+  },
+  "glass": {
+   "triangles": 1288,
+   "materials": [
+    "Integraphong14SG1"
+   ]
+  },
+  "paint": {
+   "triangles": 37330,
+   "materials": [
+    "Integraphong3SG1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2454,
+   "materials": [
+    "Integraphong16SG1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2637556,
+   "triangles": 144245,
+   "drawCalls": 41,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1366724,
+   "triangles": 72403,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.0241
+  },
+  {
+   "id": "lod2",
+   "bytes": 402440,
+   "triangles": 30666,
+   "drawCalls": 28,
+   "maxErrorMeters": 0.0204
+  },
+  {
+   "id": "lod3",
+   "bytes": 78856,
+   "triangles": 6687,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.1862
+  }
+ ]
+}

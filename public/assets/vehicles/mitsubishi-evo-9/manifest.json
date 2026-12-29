@@ -1,0 +1,253 @@
+{
+ "id": "mitsubishi-evo-9",
+ "pipelineKey": "f27012884ff54dd08a43bf707ef94748cbade6ad4d222054704c2dc1eaf4b20a",
+ "sourceFile": "mitsubishi_lancer_evolution_ix_mr_gsr_06.glb",
+ "sourceSha256": "c85a75abbb8b6eccc4bc69112099b9cd33a2f2f0043472cf7b54a30ca14a891c",
+ "sourceBytes": 47578508,
+ "license": {
+  "author": "Asadawut.Kaewma (https://sketchfab.com/Asadawut.Kaewma)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/mitsubishi-lancer-evolution-ix-mr-gsr-06-cac5584656b54560bf111d0a792a2458",
+  "title": "Mitsubishi Lancer Evolution IX MR GSR '06"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 1327296,
+ "sourceDrawCalls": 281,
+ "dimensions": {
+  "length": 4.511,
+  "width": 1.954,
+  "height": 1.569,
+  "wheelbase": 2.624,
+  "trackFront": 1.518,
+  "trackRear": 1.518,
+  "boundsMin": [
+   -0.977,
+   0,
+   -2.253
+  ],
+  "boundsMax": [
+   0.977,
+   1.569,
+   2.258
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7589,
+    0.3168,
+    1.3118
+   ],
+   "radius": 0.3168,
+   "width": 0.2407
+  },
+  "FR": {
+   "position": [
+    -0.7589,
+    0.3169,
+    1.312
+   ],
+   "radius": 0.3168,
+   "width": 0.2407
+  },
+  "RL": {
+   "position": [
+    0.7585,
+    0.3196,
+    -1.3118
+   ],
+   "radius": 0.3168,
+   "width": 0.2405
+  },
+  "RR": {
+   "position": [
+    -0.7596,
+    0.3196,
+    -1.3118
+   ],
+   "radius": 0.3168,
+   "width": 0.2405
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.596,
+ "cockpitCamera": [
+  0.34,
+  1.205,
+  -0.244
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.663,
+    0.832,
+    -2.068
+   ],
+   [
+    -0.664,
+    0.832,
+    -2.068
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 378643,
+   "materials": [
+    "black",
+    "Material_143",
+    "Material_37",
+    "Material_26",
+    "Material_32",
+    "chrome",
+    "Material_38",
+    "Material_148",
+    "Material_112",
+    "Material_144",
+    "Material_153",
+    "Material_149",
+    "Material_30",
+    "Material_54",
+    "Material_156",
+    "Material_34",
+    "Material_43",
+    "Material_35",
+    "Material_123",
+    "Material_141",
+    "Material_136",
+    "Material_129",
+    "bulb_projetor",
+    "keyhole",
+    "Material_145",
+    "Material_175",
+    "Material_122",
+    "Material_121",
+    "Material_169",
+    "Material_177",
+    "Material_146",
+    "Material_124",
+    "Material_151",
+    "Material_176"
+   ]
+  },
+  "paint": {
+   "triangles": 107739,
+   "materials": [
+    "carpaint"
+   ]
+  },
+  "engine": {
+   "triangles": 39296,
+   "materials": [
+    "exhaust"
+   ]
+  },
+  "glassRed": {
+   "triangles": 4032,
+   "materials": [
+    "redglass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 8374,
+   "materials": [
+    "Material_40",
+    "Material_41",
+    "clearglass",
+    "Material_45",
+    "Material_46",
+    "Material_86"
+   ]
+  },
+  "glass": {
+   "triangles": 1008,
+   "materials": [
+    "windows_glass"
+   ]
+  },
+  "mirror": {
+   "triangles": 784,
+   "materials": [
+    "mirror"
+   ]
+  },
+  "interior": {
+   "triangles": 508857,
+   "materials": [
+    "int_plastic",
+    "seat",
+    "int_alct",
+    "int_chrome",
+    "int_leather"
+   ]
+  },
+  "tire": {
+   "triangles": 9728,
+   "materials": [
+    "EXT_TIRE_TREAD"
+   ]
+  },
+  "rim": {
+   "triangles": 268835,
+   "materials": [
+    "Material_59",
+    "Material_60",
+    "Material_56",
+    "black",
+    "Material_136",
+    "Material_58",
+    "rim_main",
+    "Material_112",
+    "Material_113",
+    "chrome"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3422100,
+   "triangles": 288185,
+   "drawCalls": 94,
+   "maxErrorMeters": 0.0258
+  },
+  {
+   "id": "lod1",
+   "bytes": 1300996,
+   "triangles": 69387,
+   "drawCalls": 94,
+   "maxErrorMeters": 0.1025
+  },
+  {
+   "id": "lod2",
+   "bytes": 636732,
+   "triangles": 25166,
+   "drawCalls": 85,
+   "maxErrorMeters": 0.3454
+  },
+  {
+   "id": "lod3",
+   "bytes": 71496,
+   "triangles": 5519,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.4104
+  }
+ ]
+}

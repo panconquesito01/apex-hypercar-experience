@@ -1,0 +1,257 @@
+{
+ "id": "mazda-rx8",
+ "pipelineKey": "149bdb05db27781de1bb1b8b26f3eac6650a4ad970e202d3adf12ce65fc1711a",
+ "sourceFile": "2008_mazda_rx-8.glb",
+ "sourceSha256": "a20ba6ce655271dad6a3df01d71d69c5e99eb2f1807d831c7947539656b21e62",
+ "sourceBytes": 12841140,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2008-mazda-rx-8-480dea16c0fa4291b6b1133ddfa9af76",
+  "title": "2008 Mazda RX-8"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 224469,
+ "sourceDrawCalls": 55,
+ "dimensions": {
+  "length": 4.428,
+  "width": 1.815,
+  "height": 1.316,
+  "wheelbase": 2.694,
+  "trackFront": 1.521,
+  "trackRear": 1.515,
+  "boundsMin": [
+   -0.907,
+   -0.001,
+   -2.26
+  ],
+  "boundsMax": [
+   0.907,
+   1.316,
+   2.168
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7604,
+    0.3256,
+    1.347
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  },
+  "FR": {
+   "position": [
+    -0.7604,
+    0.3256,
+    1.347
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  },
+  "RL": {
+   "position": [
+    0.7574,
+    0.3244,
+    -1.347
+   ],
+   "radius": 0.3244,
+   "width": 0.2539
+  },
+  "RR": {
+   "position": [
+    -0.7574,
+    0.3244,
+    -1.347
+   ],
+   "radius": 0.3244,
+   "width": 0.2539
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.5,
+ "cockpitCamera": [
+  0.34,
+  1.046,
+  -0.396
+ ],
+ "lights": {
+  "head": [
+   [
+    0.605,
+    0.576,
+    1.832
+   ],
+   [
+    -0.605,
+    0.576,
+    1.832
+   ]
+  ],
+  "tail": [
+   [
+    0.559,
+    0.825,
+    -2.023
+   ],
+   [
+    -0.548,
+    0.821,
+    -2.028
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 1952,
+   "materials": [
+    "Caliper_Color",
+    "RX8Mazda_RX8TNR0_2008_CallipersCalliperGloss_Material1",
+    "RX8Mazda_RX8TNR0_2008_CallipersCalliperBadgeA_Material1",
+    "RX8_TNRRims_150A18NaBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 5900,
+   "materials": [
+    "RX8_TNRRims_150A18NaTireBlur_Material1"
+   ]
+  },
+  "disc": {
+   "triangles": 1980,
+   "materials": [
+    "RX8_TNRRims_150A18NaBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 26702,
+   "materials": [
+    "RX8_TNRRims_150A18NaTNR_Rim150A_Material1",
+    "RX8Mazda_RX8TNR0_2008Coloured_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 30443,
+   "materials": [
+    "RX8Mazda_RX8TNR0_2008EngineA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 1940,
+   "materials": [
+    "RX8Mazda_RX8TNR0_2008GrilleNoAlpha6A_Material1",
+    "RX8Mazda_RX8TNR0_2008GrilleNoAlpha7A_Material1",
+    "RX8Mazda_RX8TNR0_2008GrilleNoAlpha8A_Material1",
+    "RX8Mazda_RX8TNR0_2008GrilleNoAlpha9A_Material1",
+    "RX8Mazda_RX8TNR0_2008BadgeA_Material1",
+    "RX8Mazda_RX8TNR0_2008GrilleAlpha1A_Material1",
+    "RX8Mazda_RX8TNR0_2008GrilleAlpha5A_Material1",
+    "RX8Mazda_RX8TNR0_2008GrilleNoAlpha2A_Material1",
+    "RX8Mazda_RX8TNR0_2008GrilleNoAlpha3A_Material1",
+    "RX8Mazda_RX8TNR0_2008GrilleNoAlpha4A_Material1",
+    "RX8Mazda_RX8TNR0_2008ManufacturerPlateA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 39400,
+   "materials": [
+    "RX8Mazda_RX8TNR0_2008InteriorTillingColourZoneA_Material1",
+    "RX8Mazda_RX8TNR0_2008InteriorA_Material1",
+    "Int_Color_1"
+   ]
+  },
+  "trim": {
+   "triangles": 54373,
+   "materials": [
+    "Inr_Color_2",
+    "RX8Mazda_RX8TNR0_2008Base_Material1",
+    "RX8Mazda_RX8TNR0_2008Coloured_Material1",
+    "glass_surr"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8724,
+   "materials": [
+    "RX8Mazda_RX8TNR0_2008LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 9112,
+   "materials": [
+    "RX8Mazda_RX8TNR0_2008LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 38400,
+   "materials": [
+    "RX8Mazda_RX8TNR0_2008PaintTNR_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 794,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glass": {
+   "triangles": 1941,
+   "materials": [
+    "RX8Mazda_RX8TNR0_2008Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 2808,
+   "materials": [
+    "Light_Glass",
+    "orange_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3013692,
+   "triangles": 224469,
+   "drawCalls": 56,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1485128,
+   "triangles": 75072,
+   "drawCalls": 56,
+   "maxErrorMeters": 0.0301
+  },
+  {
+   "id": "lod2",
+   "bytes": 564012,
+   "triangles": 26006,
+   "drawCalls": 52,
+   "maxErrorMeters": 0.0986
+  },
+  {
+   "id": "lod3",
+   "bytes": 82652,
+   "triangles": 5771,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1747
+  }
+ ]
+}

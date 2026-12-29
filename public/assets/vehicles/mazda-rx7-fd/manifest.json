@@ -1,0 +1,255 @@
+{
+ "id": "mazda-rx7-fd",
+ "pipelineKey": "a745ba083dc5d6838a842f71015cdd81bb933e8ab68dbf0887e23fe36d750652",
+ "sourceFile": "1993_mazda_rx-7.glb",
+ "sourceSha256": "fa6c83d44810f5e8e300485638bd49ce978c40f619a7cf781046761c0c0166a6",
+ "sourceBytes": 11915932,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1993-mazda-rx-7-0921f5c673cf45cdb737ee999f6d213e",
+  "title": "1993 Mazda RX-7"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 203266,
+ "sourceDrawCalls": 49,
+ "dimensions": {
+  "length": 4.374,
+  "width": 1.922,
+  "height": 1.238,
+  "wheelbase": 2.479,
+  "trackFront": 1.458,
+  "trackRear": 1.467,
+  "boundsMin": [
+   -0.961,
+   0,
+   -2.287
+  ],
+  "boundsMax": [
+   0.96,
+   1.238,
+   2.086
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7289,
+    0.3244,
+    1.2395
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  },
+  "FR": {
+   "position": [
+    -0.7289,
+    0.3244,
+    1.2395
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  },
+  "RL": {
+   "position": [
+    0.7329,
+    0.3252,
+    -1.2395
+   ],
+   "radius": 0.3244,
+   "width": 0.2539
+  },
+  "RR": {
+   "position": [
+    -0.7339,
+    0.3252,
+    -1.2395
+   ],
+   "radius": 0.3244,
+   "width": 0.2539
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.47,
+ "cockpitCamera": [
+  0.34,
+  0.987,
+  -0.089
+ ],
+ "lights": {
+  "head": [
+   [
+    0.627,
+    0.507,
+    1.774
+   ],
+   [
+    -0.628,
+    0.507,
+    1.774
+   ]
+  ],
+  "tail": [
+   [
+    0.645,
+    0.56,
+    -2
+   ],
+   [
+    -0.64,
+    0.561,
+    -2.003
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 1952,
+   "materials": [
+    "wheelsMazda_RX7TNR0_1993_CallipersCalliperGloss_Material1",
+    "wheelsMazda_RX7TNR0_1993_CallipersCalliperBadgeA_Material1",
+    "wheels_TNRRims_92A18NbBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 6280,
+   "materials": [
+    "wheels_TNRRims_92A18NbTireBlur_Material1",
+    "wheels_TNRRims_92A18NbTNR_Rim92A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 24944,
+   "materials": [
+    "wheels_TNRRims_92A18NbTNR_Rim92A_Material1",
+    "Mazda_1Mazda_RX7TNR0_1993Coloured_Material1"
+   ]
+  },
+  "disc": {
+   "triangles": 1980,
+   "materials": [
+    "wheels_TNRRims_92A18NbBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 36655,
+   "materials": [
+    "Mazda_1Mazda_RX7TNR0_1993EngineA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 647,
+   "materials": [
+    "Mazda_1Mazda_RX7TNR0_1993Grille8A_Material1",
+    "Mazda_1Mazda_RX7TNR0_1993Grille9A_Material1",
+    "Mazda_1Mazda_RX7TNR0_1993BadgeA_Material1",
+    "Mazda_1Mazda_RX7TNR0_1993Grille7A_Material1",
+    "Mazda_1Mazda_RX7TNR0_1993ManufacturerPlateA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 48645,
+   "materials": [
+    "Mazda_1Mazda_RX7TNR0_1993InteriorA_Material1",
+    "Interior_C"
+   ]
+  },
+  "trim": {
+   "triangles": 27731,
+   "materials": [
+    "Mazda_1Mazda_RX7TNR0_1993Base_Material1",
+    "Mazda_1Mazda_RX7TNR0_1993Coloured_Material1",
+    "glass_surr"
+   ]
+  },
+  "carbon": {
+   "triangles": 7695,
+   "materials": [
+    "Mazda_1Mazda_RX7TNR0_1993Carbon2_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1548,
+   "materials": [
+    "Mazda_1Mazda_RX7TNR0_1993LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1168,
+   "materials": [
+    "Mazda_1Mazda_RX7TNR0_1993LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 40083,
+   "materials": [
+    "Mazda_1Mazda_RX7TNR0_1993PaintTNR_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 1686,
+   "materials": [
+    "Mazda_1Mazda_RX7TNR0_1993Window_Material1",
+    "ambar_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 896,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1356,
+   "materials": [
+    "light_glaass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2728084,
+   "triangles": 203266,
+   "drawCalls": 49,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1434396,
+   "triangles": 73171,
+   "drawCalls": 49,
+   "maxErrorMeters": 0.0211
+  },
+  {
+   "id": "lod2",
+   "bytes": 501772,
+   "triangles": 27251,
+   "drawCalls": 46,
+   "maxErrorMeters": 0.0553
+  },
+  {
+   "id": "lod3",
+   "bytes": 84744,
+   "triangles": 6136,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1949
+  }
+ ]
+}

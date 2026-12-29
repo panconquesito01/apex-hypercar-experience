@@ -13,7 +13,7 @@ const pairs = VEHICLES.flatMap((a, i) => VEHICLES.slice(i + 1).map((b) => [a.id,
 describe('cada auto es distinto', () => {
   it('ninguna pareja comparte manejo, motor ni descripción', () => {
     expect(Object.keys(CHARACTER).sort()).toEqual(VEHICLES.map((v) => v.id).sort());
-    for (const k of ['trait', 'engine'] as const) expect(new Set(VEHICLES.map((v) => v[k])).size).toBe(91);
+    for (const k of ['trait', 'engine'] as const) expect(new Set(VEHICLES.map((v) => v[k])).size).toBe(163);
     for (const [a, b] of pairs) {
       const p = CHARACTER[a]!.feel, q = CHARACTER[b]!.feel, keys = Object.keys(p) as (keyof typeof p)[];
       expect(keys.filter((k) => Math.abs(p[k] - q[k]) > 0.01 * Math.abs(p[k])).length, `${a} / ${b}`).toBeGreaterThanOrEqual(5);

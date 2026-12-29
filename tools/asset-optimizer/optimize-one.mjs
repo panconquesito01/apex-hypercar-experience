@@ -36,6 +36,7 @@ scene.traverse((node) => {
   let p = node.getName(), q = node.getParentNode(); while (q) { p = q.getName() + '/' + p; q = q.getParentNode(); }
   if (brand) p = p.replace(/Calliper (Front|Rear) [LR]_\d+/g, 'hueso'); // hueso que también sostiene la rueda
   for (const pr of mesh.listPrimitives()) {
+    if (C && roleOf(pr.getMaterial()?.getName() ?? '', id) === 'drop') continue; // tarimas, sombras y brillos sueltos: que no cuenten para el tamaño
     const P0 = pr.getAttribute('POSITION'), N0 = pr.getAttribute('NORMAL'), bi = pr.getMaterial()?.getBaseColorTextureInfo(), U0 = (C && bi && pr.getAttribute(`TEXCOORD_${bi.getTexCoord()}`)) || pr.getAttribute('TEXCOORD_0'), n = P0.getCount();
     const tt = C ? bi?.getExtension('KHR_texture_transform') : null, T = tt ? { o: tt.getOffset(), s: tt.getScale(), c: Math.cos(tt.getRotation()), n: Math.sin(tt.getRotation()) } : null;
     const pos = new Float32Array(n*3), nor = new Float32Array(n*3), uv = new Float32Array(n*2), v = [0,0,0], t = [0,0];
@@ -48,7 +49,7 @@ scene.traverse((node) => {
       if (U0) { U0.getElement(i, t); if (T) { const a = t[0]*T.s[0], d = t[1]*T.s[1]; t[0] = T.c*a + T.n*d + T.o[0]; t[1] = -T.n*a + T.c*d + T.o[1]; } uv.set(t, i*2); }
     }
     // Autos que en el archivo miran hacia un costado: se giran a +Z.
-    if (C?.front) for (const a of [pos, nor]) for (let i = 0; i < a.length; i += 3) { const x = a[i], z = a[i+2]; if (C.front === '+x') { a[i] = -z; a[i+2] = x; } else { a[i] = z; a[i+2] = -x; } }
+    if (C?.front) for (const a of [pos, nor]) for (let i = 0; i < a.length; i += 3) { const x = a[i], z = a[i+2]; if (C.front === '-z') { a[i] = -x; a[i+2] = -z; } else if (C.front === '+x') { a[i] = -z; a[i+2] = x; } else { a[i] = z; a[i+2] = -x; } }
     if (C?.roll) { const co = Math.cos(C.roll/57.29578), si = Math.sin(C.roll/57.29578); for (const a of [pos, nor]) for (let i = 0; i < a.length; i += 3) { const x = a[i], y = a[i+1]; a[i] = x*co - y*si; a[i+1] = x*si + y*co; } }
     const ix = pr.getIndices(); const idx = new Uint32Array(ix ? ix.getArray() : Array.from({ length: n }, (_, i) => i));
     if (det < 0) for (let i = 0; i < idx.length; i += 3) { const a = idx[i+1]; idx[i+1] = idx[i+2]; idx[i+2] = a; }

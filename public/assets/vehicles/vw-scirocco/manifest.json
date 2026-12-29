@@ -1,0 +1,230 @@
+{
+ "id": "vw-scirocco",
+ "pipelineKey": "1663a68a801b66d27ac1d6f1d5a1b961545b4eb1fa15926a79396419a04ef64a",
+ "sourceFile": "2015_volkswagen_scirocco_r.glb",
+ "sourceSha256": "d751d157109b315f86be191d4eb08d8d632feda7225d943fdde4536e81dc4214",
+ "sourceBytes": 10345424,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2015-volkswagen-scirocco-r-65a3bacfe328426baaff2843c1884bf1",
+  "title": "2015 Volkswagen Scirocco R"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 39.4644,
+ "sourceTriangles": 123583,
+ "sourceDrawCalls": 147,
+ "dimensions": {
+  "length": 4.256,
+  "width": 2.082,
+  "height": 1.385,
+  "wheelbase": 2.608,
+  "trackFront": 1.566,
+  "trackRear": 1.546,
+  "boundsMin": [
+   -1.041,
+   -0.002,
+   -2.053
+  ],
+  "boundsMax": [
+   1.041,
+   1.385,
+   2.203
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.783,
+    0.3245,
+    1.3038
+   ],
+   "radius": 0.3245,
+   "width": 0.2479
+  },
+  "FR": {
+   "position": [
+    -0.783,
+    0.3245,
+    1.3038
+   ],
+   "radius": 0.3245,
+   "width": 0.2479
+  },
+  "RL": {
+   "position": [
+    0.7731,
+    0.3244,
+    -1.3038
+   ],
+   "radius": 0.3244,
+   "width": 0.2479
+  },
+  "RR": {
+   "position": [
+    -0.7731,
+    0.3244,
+    -1.3038
+   ],
+   "radius": 0.3244,
+   "width": 0.2479
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.526,
+ "cockpitCamera": [
+  0.34,
+  1.191,
+  0.07
+ ],
+ "lights": {
+  "head": [
+   [
+    0.638,
+    0.594,
+    1.869
+   ],
+   [
+    -0.638,
+    0.594,
+    1.869
+   ]
+  ],
+  "tail": [
+   [
+    0.627,
+    0.787,
+    -1.784
+   ],
+   [
+    -0.631,
+    0.784,
+    -1.784
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "glass": {
+   "triangles": 2100,
+   "materials": [
+    "glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 872,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "trim": {
+   "triangles": 10583,
+   "materials": [
+    "coloured",
+    "base"
+   ]
+  },
+  "engine": {
+   "triangles": 15500,
+   "materials": [
+    "engine"
+   ]
+  },
+  "paint": {
+   "triangles": 22228,
+   "materials": [
+    "Paint"
+   ]
+  },
+  "detail": {
+   "triangles": 293,
+   "materials": [
+    "grille_1",
+    "badges",
+    "grille_2",
+    "plate"
+   ]
+  },
+  "lightFront": {
+   "triangles": 5428,
+   "materials": [
+    "Light"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2432,
+   "materials": [
+    "Light"
+   ]
+  },
+  "interior": {
+   "triangles": 49731,
+   "materials": [
+    "Interior"
+   ]
+  },
+  "rim": {
+   "triangles": 8706,
+   "materials": [
+    "Sphong13wheels1"
+   ]
+  },
+  "tire": {
+   "triangles": 4660,
+   "materials": [
+    "Sphong13wheels1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1050,
+   "materials": [
+    "caliper_B",
+    "calipers"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2669416,
+   "triangles": 123583,
+   "drawCalls": 27,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1529988,
+   "triangles": 68063,
+   "drawCalls": 27,
+   "maxErrorMeters": 0.0176
+  },
+  {
+   "id": "lod2",
+   "bytes": 489324,
+   "triangles": 27934,
+   "drawCalls": 25,
+   "maxErrorMeters": 0.0463
+  },
+  {
+   "id": "lod3",
+   "bytes": 83976,
+   "triangles": 6227,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1907
+  }
+ ]
+}

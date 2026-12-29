@@ -1,0 +1,289 @@
+{
+ "id": "audi-rs2",
+ "pipelineKey": "431b6316bf3bd7a3b81be5b23ca76693454d5d1d2eea5ebef2573206fcd21496",
+ "sourceFile": "1995_audi_rs2_avant.glb",
+ "sourceSha256": "245dd54a2ef4bacb589449bade94e9656fc432abb062aba147f6b30a3d43abc8",
+ "sourceBytes": 9737368,
+ "license": {
+  "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1995-audi-rs2-avant-a36e8d20554c4af1bea5170e43528aa3",
+  "title": "1995 Audi RS2 Avant"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 195502,
+ "sourceDrawCalls": 181,
+ "dimensions": {
+  "length": 4.527,
+  "width": 1.904,
+  "height": 1.641,
+  "wheelbase": 2.614,
+  "trackFront": 1.361,
+  "trackRear": 1.361,
+  "boundsMin": [
+   -0.946,
+   0,
+   -2.279
+  ],
+  "boundsMax": [
+   0.958,
+   1.641,
+   2.248
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6807,
+    0.3045,
+    1.3072
+   ],
+   "radius": 0.3045,
+   "width": 0.2867
+  },
+  "FR": {
+   "position": [
+    -0.6807,
+    0.3045,
+    1.3072
+   ],
+   "radius": 0.3045,
+   "width": 0.2867
+  },
+  "RL": {
+   "position": [
+    0.6807,
+    0.2953,
+    -1.3072
+   ],
+   "radius": 0.2953,
+   "width": 0.2867
+  },
+  "RR": {
+   "position": [
+    -0.6807,
+    0.2953,
+    -1.3072
+   ],
+   "radius": 0.2953,
+   "width": 0.2867
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.624,
+ "cockpitCamera": [
+  0.34,
+  1.089,
+  -0.499
+ ],
+ "lights": {
+  "head": [
+   [
+    0.552,
+    0.546,
+    2.074
+   ],
+   [
+    -0.552,
+    0.546,
+    2.074
+   ]
+  ],
+  "tail": [
+   [
+    0.483,
+    0.7,
+    -2.127
+   ],
+   [
+    -0.473,
+    0.701,
+    -2.127
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 20812,
+   "materials": [
+    "inner_rim",
+    "outer_rim",
+    "material",
+    "wheel_black",
+    "material_4",
+    "undercarriage"
+   ]
+  },
+  "disc": {
+   "triangles": 576,
+   "materials": [
+    "rotor"
+   ]
+  },
+  "caliper": {
+   "triangles": 14852,
+   "materials": [
+    "caliper"
+   ]
+  },
+  "tire": {
+   "triangles": 1260,
+   "materials": [
+    "Vehicle_Exterior_mm_tyre"
+   ]
+  },
+  "trim": {
+   "triangles": 61187,
+   "materials": [
+    "plastic",
+    "chrome.001",
+    "solid",
+    "metal",
+    "bump_plastic",
+    "mottled",
+    "black.001",
+    "misc",
+    "plastic2.001",
+    "black",
+    "black_glass",
+    "plastic2",
+    "chrome_2",
+    "bumper_frame",
+    "chrome",
+    "rubber_trim",
+    "weatherstrip",
+    "frame",
+    "matte_colors",
+    "undercarriage"
+   ]
+  },
+  "interior": {
+   "triangles": 15637,
+   "materials": [
+    "bump_leather",
+    "cloth",
+    "gauge_emissive",
+    "digital_gauge",
+    "leather",
+    "headliner",
+    "bump_leather2"
+   ]
+  },
+  "paint": {
+   "triangles": 56186,
+   "materials": [
+    "body.001",
+    "body",
+    "body_2"
+   ]
+  },
+  "mirror": {
+   "triangles": 654,
+   "materials": [
+    "mirrorMiddle",
+    "mirrorLeft"
+   ]
+  },
+  "detail": {
+   "triangles": 5366,
+   "materials": [
+    "badge",
+    "emblem.001",
+    "grille2_alpha.001",
+    "emblem",
+    "grille2_alpha"
+   ]
+  },
+  "glass": {
+   "triangles": 913,
+   "materials": [
+    "window.001",
+    "glass",
+    "window"
+   ]
+  },
+  "carbon": {
+   "triangles": 319,
+   "materials": [
+    "carbon_fiber.001"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4878,
+   "materials": [
+    "reflector.001",
+    "head_light",
+    "textured_reflector"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1832,
+   "materials": [
+    "reflector.001",
+    "tail_light_lod0",
+    "reflector",
+    "textured_reflector",
+    "reverse_light_lod0"
+   ]
+  },
+  "glassLight": {
+   "triangles": 8982,
+   "materials": [
+    "lights_glass",
+    "detail_glass_clear"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2048,
+   "materials": [
+    "detail_glass_red"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2207368,
+   "triangles": 195502,
+   "drawCalls": 87,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1200700,
+   "triangles": 87863,
+   "drawCalls": 87,
+   "maxErrorMeters": 0.0357
+  },
+  {
+   "id": "lod2",
+   "bytes": 497776,
+   "triangles": 27089,
+   "drawCalls": 80,
+   "maxErrorMeters": 0.1129
+  },
+  {
+   "id": "lod3",
+   "bytes": 83972,
+   "triangles": 5703,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1807
+  }
+ ]
+}

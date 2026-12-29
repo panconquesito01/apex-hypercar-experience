@@ -1,0 +1,246 @@
+{
+ "id": "honda-civic-ek9",
+ "pipelineKey": "01a7c4f55c228b01678b7f62d349c990a7f44b0efc33c928f51c905b79b4a857",
+ "sourceFile": "2000_honda_civic_type_r_ek9.glb",
+ "sourceSha256": "880dd436379c6b02915e11c9e61ab2a37e41efbc7aa850efcee0b27a298adc1b",
+ "sourceBytes": 5713520,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2000-honda-civic-type-r-ek9-4012706636b843d49ad3974af8fba593",
+  "title": "2000 Honda Civic Type R EK9"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 54622,
+ "sourceDrawCalls": 423,
+ "dimensions": {
+  "length": 4.179,
+  "width": 1.974,
+  "height": 1.331,
+  "wheelbase": 2.633,
+  "trackFront": 1.546,
+  "trackRear": 1.55,
+  "boundsMin": [
+   -0.985,
+   -0.021,
+   -2.009
+  ],
+  "boundsMax": [
+   0.988,
+   1.331,
+   2.17
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7731,
+    0.2729,
+    1.3165
+   ],
+   "radius": 0.2729,
+   "width": 0.2117
+  },
+  "FR": {
+   "position": [
+    -0.7731,
+    0.2729,
+    1.3165
+   ],
+   "radius": 0.2729,
+   "width": 0.2117
+  },
+  "RL": {
+   "position": [
+    0.7763,
+    0.2736,
+    -1.3165
+   ],
+   "radius": 0.2729,
+   "width": 0.1954
+  },
+  "RR": {
+   "position": [
+    -0.7734,
+    0.2736,
+    -1.3165
+   ],
+   "radius": 0.2729,
+   "width": 0.1954
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.506,
+ "cockpitCamera": [
+  0.34,
+  1.067,
+  -0.45
+ ],
+ "lights": {
+  "head": [
+   [
+    0.636,
+    0.564,
+    1.809
+   ],
+   [
+    -0.635,
+    0.564,
+    1.806
+   ]
+  ],
+  "tail": [
+   [
+    0.681,
+    0.755,
+    -1.778
+   ],
+   [
+    -0.679,
+    0.755,
+    -1.778
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 12212,
+   "materials": [
+    "hM_Opaque_PlasticRoughBlack_Max1",
+    "hM_Glass_WindowSurroundFront_Low1",
+    "hM_Chassis_Max1",
+    "hM_Opaque_NickelSmooth_Max1",
+    "hM_Opaque_NickelRough_Max1",
+    "hM_GlassOpaque_Mirror_Max1",
+    "Honda_Civic15VTECCrewRecycled_1994_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 712,
+   "materials": [
+    "hM_Glass_WindowFront_Low1"
+   ]
+  },
+  "detail": {
+   "triangles": 830,
+   "materials": [
+    "hM_Badge_Max1",
+    "hM_GrilleA_Max1"
+   ]
+  },
+  "engine": {
+   "triangles": 1156,
+   "materials": [
+    "hM_Engine_Max1"
+   ]
+  },
+  "paint": {
+   "triangles": 17115,
+   "materials": [
+    "hM_CarPaint_Max1"
+   ]
+  },
+  "rim": {
+   "triangles": 9630,
+   "materials": [
+    "hM_Chassis_Max1",
+    "hM_Rim_Main_Max1",
+    "hM_Rim_NoTint_Max1",
+    "hM_RimBadge_Max1",
+    "Honda_Civic15VTECCrewRecycled_1994_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 3741,
+   "materials": [
+    "hM_Interior_Max1",
+    "hM_InteriorTiledSimple_Max1",
+    "hM_InteriorTiled_Common_Max1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2332,
+   "materials": [
+    "hM_LightBucket_Max1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1842,
+   "materials": [
+    "hM_LightBucket_Max1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1374,
+   "materials": [
+    "hM_LightGlass_Orange_Low1",
+    "hM_LightGlassNormal_Clear_Low1",
+    "hM_LightGlassNormal_Orange_Low1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 672,
+   "materials": [
+    "hM_LightGlassNormal_Red_Low1"
+   ]
+  },
+  "tire": {
+   "triangles": 1960,
+   "materials": [
+    "Honda_Civic15VTECCrewRecycled_1994_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1046,
+   "materials": [
+    "Honda_Civic15VTECCrewRecycled_1994CalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1236092,
+   "triangles": 54622,
+   "drawCalls": 47,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1106484,
+   "triangles": 54622,
+   "drawCalls": 47,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 482672,
+   "triangles": 27274,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0168
+  },
+  {
+   "id": "lod3",
+   "bytes": 85664,
+   "triangles": 6090,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.0661
+  }
+ ]
+}

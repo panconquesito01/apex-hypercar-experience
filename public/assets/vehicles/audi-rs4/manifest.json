@@ -1,0 +1,267 @@
+{
+ "id": "audi-rs4",
+ "pipelineKey": "157600700b5ce2eae6bd88c56524ada60b89b5339fa79585dc240c2c644037ca",
+ "sourceFile": "2006_audi_rs4.glb",
+ "sourceSha256": "c9a22ced6c37efdcd255f583507ab04fd93e6809f26f2dd7b7dac58f4c59f957",
+ "sourceBytes": 8370360,
+ "license": {
+  "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2006-audi-rs4-336c9c8858aa4557935c663046fce36b",
+  "title": "2006 Audi RS4"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 183741,
+ "sourceDrawCalls": 133,
+ "dimensions": {
+  "length": 4.589,
+  "width": 1.949,
+  "height": 1.419,
+  "wheelbase": 2.648,
+  "trackFront": 1.521,
+  "trackRear": 1.521,
+  "boundsMin": [
+   -0.975,
+   0,
+   -2.315
+  ],
+  "boundsMax": [
+   0.975,
+   1.419,
+   2.274
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7607,
+    0.3302,
+    1.3239
+   ],
+   "radius": 0.3302,
+   "width": 0.2629
+  },
+  "FR": {
+   "position": [
+    -0.7607,
+    0.3302,
+    1.3239
+   ],
+   "radius": 0.3302,
+   "width": 0.2629
+  },
+  "RL": {
+   "position": [
+    0.7607,
+    0.3302,
+    -1.3239
+   ],
+   "radius": 0.3302,
+   "width": 0.2629
+  },
+  "RR": {
+   "position": [
+    -0.7607,
+    0.3302,
+    -1.3239
+   ],
+   "radius": 0.3302,
+   "width": 0.2629
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.539,
+ "cockpitCamera": [
+  0.34,
+  1.148,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.594,
+    0.614,
+    1.95
+   ],
+   [
+    -0.593,
+    0.614,
+    1.95
+   ]
+  ],
+  "tail": [
+   [
+    0.566,
+    0.874,
+    -2.118
+   ],
+   [
+    -0.566,
+    0.874,
+    -2.118
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 27028,
+   "materials": [
+    "matte_colors",
+    "misc",
+    "material",
+    "inner_rim",
+    "outer_rim",
+    "wheel_black"
+   ]
+  },
+  "glass": {
+   "triangles": 1484,
+   "materials": [
+    "window",
+    "glass"
+   ]
+  },
+  "paint": {
+   "triangles": 50265,
+   "materials": [
+    "body",
+    "body_2"
+   ]
+  },
+  "trim": {
+   "triangles": 74784,
+   "materials": [
+    "frame",
+    "black",
+    "chrome",
+    "matte_colors",
+    "plastic2",
+    "rubber_trim",
+    "weatherstrip",
+    "bottom",
+    "misc",
+    "bumper_frame",
+    "undercarriage",
+    "plastic",
+    "bump_plastic",
+    "metal",
+    "mottled"
+   ]
+  },
+  "mirror": {
+   "triangles": 94,
+   "materials": [
+    "mirrorLeft"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3228,
+   "materials": [
+    "detail_glass_amber",
+    "detail_glass_clear"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2482,
+   "materials": [
+    "detail_glass_red"
+   ]
+  },
+  "detail": {
+   "triangles": 748,
+   "materials": [
+    "emblem",
+    "badge",
+    "bump_stitching"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2993,
+   "materials": [
+    "head_light",
+    "reflector",
+    "textured_reflector",
+    "reflector_cp"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3305,
+   "materials": [
+    "reflector",
+    "reverse_light_lod0",
+    "tail_light_lod0",
+    "textured_reflector"
+   ]
+  },
+  "interior": {
+   "triangles": 13672,
+   "materials": [
+    "gauge_emissive",
+    "bump_leather",
+    "cloth",
+    "digital_gauge",
+    "headliner",
+    "leather",
+    "bump_leather2"
+   ]
+  },
+  "carbon": {
+   "triangles": 658,
+   "materials": [
+    "carbon_fiber"
+   ]
+  },
+  "tire": {
+   "triangles": 3000,
+   "materials": [
+    "tire"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2028552,
+   "triangles": 183741,
+   "drawCalls": 70,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1146528,
+   "triangles": 87137,
+   "drawCalls": 70,
+   "maxErrorMeters": 0.0383
+  },
+  {
+   "id": "lod2",
+   "bytes": 457568,
+   "triangles": 26516,
+   "drawCalls": 63,
+   "maxErrorMeters": 0.1111
+  },
+  {
+   "id": "lod3",
+   "bytes": 82932,
+   "triangles": 6024,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1849
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "id": "audi-tt-rs",
+ "pipelineKey": "ef815617a8932360037e5b9c6976c0a3cd00b80525cd001c665ca76f27885541",
+ "sourceFile": "2023_audi_tt_rs_iconic_edition.glb",
+ "sourceSha256": "f6ef53c9bc7f28d4caaebd7bc8ac5cf221b1f4610915cb103f7d48ffedbc6ee3",
+ "sourceBytes": 17617340,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-audi-tt-rs-iconic-edition-025d11be16154a33afd60b39e104183c",
+  "title": "2023 Audi TT RS Iconic Edition"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 325330,
+ "sourceDrawCalls": 39,
+ "dimensions": {
+  "length": 4.204,
+  "width": 1.989,
+  "height": 1.365,
+  "wheelbase": 2.502,
+  "trackFront": 1.548,
+  "trackRear": 1.534,
+  "boundsMin": [
+   -0.995,
+   -0.002,
+   -2.058
+  ],
+  "boundsMax": [
+   0.995,
+   1.365,
+   2.146
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7742,
+    0.3313,
+    1.251
+   ],
+   "radius": 0.3305,
+   "width": 0.2678
+  },
+  "FR": {
+   "position": [
+    -0.7742,
+    0.3313,
+    1.251
+   ],
+   "radius": 0.3305,
+   "width": 0.2678
+  },
+  "RL": {
+   "position": [
+    0.7672,
+    0.3299,
+    -1.251
+   ],
+   "radius": 0.3299,
+   "width": 0.2678
+  },
+  "RR": {
+   "position": [
+    -0.7672,
+    0.3299,
+    -1.2509
+   ],
+   "radius": 0.3299,
+   "width": 0.2678
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.519,
+ "cockpitCamera": [
+  0.34,
+  1.065,
+  -0.383
+ ],
+ "lights": {
+  "head": [
+   [
+    0.652,
+    0.644,
+    1.794
+   ],
+   [
+    -0.652,
+    0.644,
+    1.794
+   ]
+  ],
+  "tail": [
+   [
+    0.66,
+    0.81,
+    -1.713
+   ],
+   [
+    -0.661,
+    0.81,
+    -1.712
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 4692,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023_CallipersCalliperBa_a7ff665",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023_CallipersCalliperA__1659f80"
+   ]
+  },
+  "disc": {
+   "triangles": 432,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023_CallipersCalliperA__1659f80"
+   ]
+  },
+  "tire": {
+   "triangles": 8730,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023_Wheel1A_3D_3DWheel1_0affb07"
+   ]
+  },
+  "rim": {
+   "triangles": 24390,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023_Wheel1A_3D_3DWheel1_0affb07"
+   ]
+  },
+  "detail": {
+   "triangles": 11197,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023BadgeA_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023GrilleAlpha1A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023GrilleAlpha3A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023GrilleNoAlpha2A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023GrilleNoAlpha4A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023GrilleNoAlpha5A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023GrilleNoAlpha6A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023GrilleNoAlpha7A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023GrilleNoAlpha8A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023GrilleNoAlpha9A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023ManufacturerPlateA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 74577,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023Base_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023Coloured_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023Textured2A_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023TexturedA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 4866,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023Carbon1_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 31457,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 95439,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023InteriorTillingA_Material1",
+    "TTAudi_TTRSCoupeIERewardRecycled_2023InteriorA_Material1",
+    "Interior_Color_2",
+    "Interior_Color_1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 13656,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 10832,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 40921,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 1321,
+   "materials": [
+    "TTAudi_TTRSCoupeIERewardRecycled_2023WindowA_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1210,
+   "materials": [
+    "light_glasss"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1610,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3696444,
+   "triangles": 270711,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0037
+  },
+  {
+   "id": "lod1",
+   "bytes": 1846856,
+   "triangles": 71049,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0336
+  },
+  {
+   "id": "lod2",
+   "bytes": 609052,
+   "triangles": 25603,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0869
+  },
+  {
+   "id": "lod3",
+   "bytes": 78804,
+   "triangles": 5636,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.3041
+  }
+ ]
+}

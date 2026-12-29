@@ -1,0 +1,260 @@
+{
+ "id": "subaru-wrx-rowen",
+ "pipelineKey": "ebe2865de83470902a8d0590a88f45195686f8a49244b9c6063ceda3ffb9c993",
+ "sourceFile": "2019_rowen_subaru_wrx_sti_rr.glb",
+ "sourceSha256": "332de35dc21f2782391ab43f5795456c4a26e9761847e3f6e59b64babd6b7ab3",
+ "sourceBytes": 13645404,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2019-rowen-subaru-wrx-sti-rr-6ae6a4dda8b0426b87dbdf3e7a5fa485",
+  "title": "2019 Rowen Subaru WRX Sti RR"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 227959,
+ "sourceDrawCalls": 66,
+ "dimensions": {
+  "length": 4.683,
+  "width": 2.002,
+  "height": 1.449,
+  "wheelbase": 2.647,
+  "trackFront": 1.533,
+  "trackRear": 1.519,
+  "boundsMin": [
+   -1.001,
+   -0.001,
+   -2.327
+  ],
+  "boundsMax": [
+   1.001,
+   1.449,
+   2.356
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7664,
+    0.3244,
+    1.3235
+   ],
+   "radius": 0.3244,
+   "width": 0.2539
+  },
+  "FR": {
+   "position": [
+    -0.7664,
+    0.3244,
+    1.3235
+   ],
+   "radius": 0.3244,
+   "width": 0.2539
+  },
+  "RL": {
+   "position": [
+    0.7594,
+    0.3244,
+    -1.3235
+   ],
+   "radius": 0.3244,
+   "width": 0.2539
+  },
+  "RR": {
+   "position": [
+    -0.7594,
+    0.3244,
+    -1.3235
+   ],
+   "radius": 0.3244,
+   "width": 0.2539
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.55,
+ "cockpitCamera": [
+  0.34,
+  1.148,
+  -0.017
+ ],
+ "lights": {
+  "head": [
+   [
+    0.67,
+    0.63,
+    1.969
+   ],
+   [
+    -0.67,
+    0.63,
+    1.969
+   ]
+  ],
+  "tail": [
+   [
+    0.668,
+    0.873,
+    -2.038
+   ],
+   [
+    -0.666,
+    0.872,
+    -2.038
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "disc": {
+   "triangles": 1980,
+   "materials": [
+    "TNRRims_89A18NaBrakeDisc_ForgedDrilled_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 1564,
+   "materials": [
+    "TNRRims_89A18NaBrakeDisc_ForgedDrilled_Material",
+    "subSubaru_WRXSTITNR0_2018_CallipersCalliperGloss_Material1",
+    "subSubaru_WRXSTITNR0_2018_CallipersCalliperBadgeA_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 21968,
+   "materials": [
+    "r_badge",
+    "rim1",
+    "rim_C2",
+    "phong1"
+   ]
+  },
+  "tire": {
+   "triangles": 5900,
+   "materials": [
+    "TNRRims_89A18NaTireBlur_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 31869,
+   "materials": [
+    "subSubaru_WRXSTITNR0_2018EngineA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 1610,
+   "materials": [
+    "subSubaru_WRXSTITNR0_2018Grille8A_Material1",
+    "rowenSubaru_WRXSTITNR2_2018Grille9A_Material1",
+    "rowenSubaru_WRXSTITNR2_2018BadgeC_Material1",
+    "subSubaru_WRXSTITNR0_2018Grille1A_Material1",
+    "rowenSubaru_WRXSTITNR2_2018Grille2C_Material1",
+    "subSubaru_WRXSTITNR0_2018Hood0a_Grille1_Material1",
+    "rowenSubaru_WRXSTITNR2_2018Grille4C_Material1",
+    "rowenSubaru_WRXSTITNR2_2018ManufacturerPlateC_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 56064,
+   "materials": [
+    "subSubaru_WRXSTITNR0_2018InteriorTillingA_Material1",
+    "subSubaru_WRXSTITNR0_2018InteriorA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 29088,
+   "materials": [
+    "rowenSubaru_WRXSTITNR2_2018Base_Material1",
+    "subSubaru_WRXSTITNR0_2018Coloured_Material1",
+    "rowenSubaru_WRXSTITNR2_2018SpecularTintC_Material1",
+    "glass_surr"
+   ]
+  },
+  "carbon": {
+   "triangles": 10926,
+   "materials": [
+    "subSubaru_WRXSTITNR0_2018Carbon1M_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8760,
+   "materials": [
+    "rowenSubaru_WRXSTITNR2_2018LightC_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 4146,
+   "materials": [
+    "rowenSubaru_WRXSTITNR2_2018LightC_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 48328,
+   "materials": [
+    "subSubaru_WRXSTITNR0_2018PaintTNR_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 1340,
+   "materials": [
+    "subSubaru_WRXSTITNR0_2018Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 2406,
+   "materials": [
+    "orange_glass",
+    "glass_light"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2010,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3146816,
+   "triangles": 227959,
+   "drawCalls": 59,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1630132,
+   "triangles": 74803,
+   "drawCalls": 59,
+   "maxErrorMeters": 0.0258
+  },
+  {
+   "id": "lod2",
+   "bytes": 573712,
+   "triangles": 27323,
+   "drawCalls": 56,
+   "maxErrorMeters": 0.0929
+  },
+  {
+   "id": "lod3",
+   "bytes": 79636,
+   "triangles": 6118,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2515
+  }
+ ]
+}

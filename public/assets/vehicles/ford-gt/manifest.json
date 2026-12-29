@@ -1,0 +1,243 @@
+{
+ "id": "ford-gt",
+ "pipelineKey": "fb0372b8211d2b46c44d3e1eea48cc0f524e8e916502fdc57da8c1e620377303",
+ "sourceFile": "2017_ford_gt.glb",
+ "sourceSha256": "aa115cb16156b243efc66529d599fe99799f234040ae0ad1f60a54ce4128008a",
+ "sourceBytes": 10492048,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2017-ford-gt-7eb9c5aca1e84d428898bf88fa9ab8b7",
+  "title": "2017 Ford GT"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 148602,
+ "sourceDrawCalls": 614,
+ "dimensions": {
+  "length": 4.762,
+  "width": 2.237,
+  "height": 1.066,
+  "wheelbase": 2.709,
+  "trackFront": 1.934,
+  "trackRear": 1.661,
+  "boundsMin": [
+   -1.119,
+   -0.02,
+   -2.348
+  ],
+  "boundsMax": [
+   1.119,
+   1.066,
+   2.414
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.9668,
+    0.3254,
+    1.3545
+   ],
+   "radius": 0.3254,
+   "width": 0.0104
+  },
+  "FR": {
+   "position": [
+    -0.9668,
+    0.3254,
+    1.3545
+   ],
+   "radius": 0.3254,
+   "width": 0.0104
+  },
+  "RL": {
+   "position": [
+    0.8305,
+    0.3368,
+    -1.3545
+   ],
+   "radius": 0.3339,
+   "width": 0.3366
+  },
+  "RR": {
+   "position": [
+    -0.8305,
+    0.3368,
+    -1.3545
+   ],
+   "radius": 0.3339,
+   "width": 0.3366
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.405,
+ "cockpitCamera": [
+  0.34,
+  0.807,
+  -0.03
+ ],
+ "lights": {
+  "head": [
+   [
+    0.735,
+    0.573,
+    1.849
+   ],
+   [
+    -0.735,
+    0.573,
+    1.849
+   ]
+  ],
+  "tail": [
+   [
+    0.715,
+    0.592,
+    -2.039
+   ],
+   [
+    -0.719,
+    0.591,
+    -2.038
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 26894,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017Base_Material",
+    "Ford_GTRewardRecycled66_2017Coloured_Material",
+    "Ford_GTRewardRecycled66_2017_Wheel1A_3D_3DWheel2D_Material",
+    "Ford_GTRewardRecycled66_2017CalliperGloss_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 17517,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017EngineA_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 729,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017Grille1A_Material",
+    "Ford_GTRewardRecycled66_2017ManufacturerPlateA_Material",
+    "Ford_GTRewardRecycled66_2017BadgeA_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 17735,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017Carbon1M_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 33924,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017InteriorTillingA_Material",
+    "Ford_GTRewardRecycled66_2017InteriorA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 4124,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 10830,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 3182,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 900,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "glassLight": {
+   "triangles": 100,
+   "materials": [
+    "ORANGE_GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 21505,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017Paint_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 7614,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017_Wheel1A_3D_3DWheel2D_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 2726,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017_Wheel1A_3D_3DWheel2D_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 822,
+   "materials": [
+    "Ford_GTRewardRecycled66_2017CalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1752772,
+   "triangles": 148602,
+   "drawCalls": 29,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1081320,
+   "triangles": 72232,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.0211
+  },
+  {
+   "id": "lod2",
+   "bytes": 407468,
+   "triangles": 25425,
+   "drawCalls": 26,
+   "maxErrorMeters": 0.0728
+  },
+  {
+   "id": "lod3",
+   "bytes": 77640,
+   "triangles": 5683,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2072
+  }
+ ]
+}

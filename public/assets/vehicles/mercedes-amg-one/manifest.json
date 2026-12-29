@@ -1,0 +1,239 @@
+{
+ "id": "mercedes-amg-one",
+ "pipelineKey": "e03c6685cd86ba0abc459e88ef943f6083c4e9d4e599dea47b35d85d420734bb",
+ "sourceFile": "2023_mercedes-benz_amg_one.glb",
+ "sourceSha256": "ccb6c744cbc5911719374978d5ec6d63a22a95bf876098d67a7fe0165d698080",
+ "sourceBytes": 9229316,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-mercedes-benz-amg-one-0f75e0705a1f455585813859d901458a",
+  "title": "2023 Mercedes-Benz AMG ONE"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 127915,
+ "sourceDrawCalls": 54,
+ "dimensions": {
+  "length": 4.766,
+  "width": 2.181,
+  "height": 1.244,
+  "wheelbase": 2.72,
+  "trackFront": 1.711,
+  "trackRear": 1.714,
+  "boundsMin": [
+   -1.096,
+   0,
+   -2.376
+  ],
+  "boundsMax": [
+   1.086,
+   1.244,
+   2.39
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8554,
+    0.3463,
+    1.3601
+   ],
+   "radius": 0.3463,
+   "width": 0.2773
+  },
+  "FR": {
+   "position": [
+    -0.8554,
+    0.352,
+    1.3596
+   ],
+   "radius": 0.3463,
+   "width": 0.2779
+  },
+  "RL": {
+   "position": [
+    0.8554,
+    0.3635,
+    -1.3601
+   ],
+   "radius": 0.3463,
+   "width": 0.2773
+  },
+  "RR": {
+   "position": [
+    -0.8581,
+    0.3658,
+    -1.3606
+   ],
+   "radius": 0.3463,
+   "width": 0.2779
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.473,
+ "cockpitCamera": [
+  0.34,
+  0.886,
+  -0.003
+ ],
+ "lights": {
+  "head": [
+   [
+    0.715,
+    0.586,
+    1.867
+   ],
+   [
+    -0.725,
+    0.586,
+    1.867
+   ]
+  ],
+  "tail": [
+   [
+    0.568,
+    0.669,
+    -2.156
+   ],
+   [
+    -0.576,
+    0.669,
+    -2.157
+   ]
+  ]
+ },
+ "livery": [
+  0.4205,
+  0.4479,
+  0.4936
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 9088,
+   "materials": [
+    "amgprojone_tire",
+    "AMGMAT_Tire_Hub1"
+   ]
+  },
+  "rim": {
+   "triangles": 15004,
+   "materials": [
+    "AMGMAT_Tire_Hub1"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 9432,
+   "materials": [
+    "AMGMAT_AMG_One_Carbon_039"
+   ]
+  },
+  "caliper": {
+   "triangles": 1740,
+   "materials": [
+    "AMGMAT_Tire_Brake1"
+   ]
+  },
+  "disc": {
+   "triangles": 736,
+   "materials": [
+    "AMGMAT_Tire_Disk_012"
+   ]
+  },
+  "paint": {
+   "triangles": 21828,
+   "materials": [
+    "AMGMAT_CarPaint_Metallic_White_074",
+    "AMGMAT_AMG_One_CarPaint2_014"
+   ]
+  },
+  "carbon": {
+   "triangles": 29131,
+   "materials": [
+    "AMGMAT_AMG_One_Carbon_039"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2308,
+   "materials": [
+    "AMGMAT_Lights_018"
+   ]
+  },
+  "glass": {
+   "triangles": 1388,
+   "materials": [
+    "AMGMAT_Glass_021"
+   ]
+  },
+  "trim": {
+   "triangles": 34448,
+   "materials": [
+    "AMGMAT_Details_MAT_016",
+    "AMGMAT_Details_EXT_010",
+    "AMGMAT_Details_Chassis_0001_010",
+    "AMGMAT_Alpha_01_005",
+    "AMGMAT_Alpha_02_002",
+    "AMGMAT_Details_INT1",
+    "AMGMAT_Details_Add_02"
+   ]
+  },
+  "detail": {
+   "triangles": 232,
+   "materials": [
+    "AMGMAT_Details_Grid_01_011",
+    "AMGMAT_Details_Grid_03_003"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2580,
+   "materials": [
+    "AMGMAT_Lights_018"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1929324,
+   "triangles": 127915,
+   "drawCalls": 39,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1560560,
+   "triangles": 84018,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0132
+  },
+  {
+   "id": "lod2",
+   "bytes": 650944,
+   "triangles": 24832,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.1187
+  },
+  {
+   "id": "lod3",
+   "bytes": 83116,
+   "triangles": 5472,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1692
+  }
+ ]
+}

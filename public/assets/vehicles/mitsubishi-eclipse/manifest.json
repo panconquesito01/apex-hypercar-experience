@@ -1,0 +1,204 @@
+{
+ "id": "mitsubishi-eclipse",
+ "pipelineKey": "50208de0211a26a843fc8a3819f0def8e819c31cae522b54ce3c843f1c7d8c6e",
+ "sourceFile": "1999_mitsubishi_eclipse_gsx.glb",
+ "sourceSha256": "875afdc7aeb8afbb37c15d9954b43d21796106dbe5cc23547c073de668ebcefa",
+ "sourceBytes": 9057372,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1999-mitsubishi-eclipse-gsx-38ea726a6aae496981069cdfdb140adc",
+  "title": "1999 Mitsubishi Eclipse GSX"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 122798,
+ "sourceDrawCalls": 63,
+ "dimensions": {
+  "length": 4.376,
+  "width": 1.853,
+  "height": 1.281,
+  "wheelbase": 2.524,
+  "trackFront": 1.498,
+  "trackRear": 1.49,
+  "boundsMin": [
+   -0.926,
+   -0.002,
+   -2.174
+  ],
+  "boundsMax": [
+   0.927,
+   1.281,
+   2.201
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7491,
+    0.3201,
+    1.2619
+   ],
+   "radius": 0.3179,
+   "width": 0.2419
+  },
+  "FR": {
+   "position": [
+    -0.7491,
+    0.3201,
+    1.2619
+   ],
+   "radius": 0.3179,
+   "width": 0.2419
+  },
+  "RL": {
+   "position": [
+    0.7452,
+    0.3182,
+    -1.2619
+   ],
+   "radius": 0.3182,
+   "width": 0.2418
+  },
+  "RR": {
+   "position": [
+    -0.7451,
+    0.3182,
+    -1.2619
+   ],
+   "radius": 0.3182,
+   "width": 0.2418
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.487,
+ "cockpitCamera": [
+  0.34,
+  0.493,
+  0.043
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.534,
+    0.825,
+    -1.929
+   ],
+   [
+    -0.543,
+    0.825,
+    -1.926
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 3456,
+   "materials": [
+    "untitledMitsubishi_EclipseF1_1995_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 26470,
+   "materials": [
+    "untitledMitsubishi_EclipseF1_1995_Wheel1A_3D_3DWheel1A_Material1",
+    "GSXphong12SG1",
+    "GSXphong19SG1",
+    "phong1",
+    "GSXphong6SG1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1968,
+   "materials": [
+    "disk"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1612,
+   "materials": [
+    "GSXphong15SG1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1454,
+   "materials": [
+    "GSXphong11SG1"
+   ]
+  },
+  "trim": {
+   "triangles": 56004,
+   "materials": [
+    "GSXphong10SG1",
+    "GSXphong3SG1",
+    "GSXphong17SG1",
+    "GSXphong6SG1",
+    "GSXphong7SG1",
+    "GSXphong13SG1",
+    "GSXphong8SG1",
+    "GSXphong12SG1",
+    "GSXphong5SG1",
+    "GSXphong9SG1",
+    "GSXphong1SG1"
+   ]
+  },
+  "paint": {
+   "triangles": 29296,
+   "materials": [
+    "GSXphong2SG1"
+   ]
+  },
+  "glass": {
+   "triangles": 2538,
+   "materials": [
+    "GSXphong16SG1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2101156,
+   "triangles": 122798,
+   "drawCalls": 40,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1333780,
+   "triangles": 86375,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0093
+  },
+  {
+   "id": "lod2",
+   "bytes": 522304,
+   "triangles": 25674,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0563
+  },
+  {
+   "id": "lod3",
+   "bytes": 82080,
+   "triangles": 5721,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.1478
+  }
+ ]
+}

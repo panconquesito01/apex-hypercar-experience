@@ -1,0 +1,237 @@
+{
+ "id": "aston-one-77",
+ "pipelineKey": "0c9316981cb7a4c27c8002250240276fb0b980576bb7e5eb80fa84f078383b52",
+ "sourceFile": "2011_aston_martin_one-77.glb",
+ "sourceSha256": "4c8c1b3c53e9700ac92d73cc201a61c68fdd0d831b73856d54159ac824a0c6e6",
+ "sourceBytes": 11188368,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2011-aston-martin-one-77-f93cdfb6406f4f4dbc9f7b2dcb0f0ebd",
+  "title": "2011 Aston Martin One-77"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 182996,
+ "sourceDrawCalls": 30,
+ "dimensions": {
+  "length": 4.604,
+  "width": 2.215,
+  "height": 1.245,
+  "wheelbase": 2.792,
+  "trackFront": 1.716,
+  "trackRear": 1.642,
+  "boundsMin": [
+   -1.108,
+   0,
+   -2.289
+  ],
+  "boundsMax": [
+   1.108,
+   1.245,
+   2.315
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8582,
+    0.349,
+    1.396
+   ],
+   "radius": 0.3433,
+   "width": 0.2775
+  },
+  "FR": {
+   "position": [
+    -0.8582,
+    0.349,
+    1.396
+   ],
+   "radius": 0.3433,
+   "width": 0.2775
+  },
+  "RL": {
+   "position": [
+    0.8209,
+    0.3558,
+    -1.396
+   ],
+   "radius": 0.3558,
+   "width": 0.3548
+  },
+  "RR": {
+   "position": [
+    -0.8209,
+    0.3558,
+    -1.396
+   ],
+   "radius": 0.3558,
+   "width": 0.3548
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.473,
+ "cockpitCamera": [
+  0.34,
+  0.978,
+  -0.011
+ ],
+ "lights": {
+  "head": [
+   [
+    0.7,
+    0.659,
+    1.895
+   ],
+   [
+    -0.7,
+    0.659,
+    1.895
+   ]
+  ],
+  "tail": [
+   [
+    0.588,
+    0.701,
+    -2.073
+   ],
+   [
+    -0.602,
+    0.702,
+    -2.069
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 5522,
+   "materials": [
+    "wwAstonMartin_One77RewardRecycled_2010_Wheel2A_3D_3DWheel_a9f1ae1"
+   ]
+  },
+  "rim": {
+   "triangles": 14022,
+   "materials": [
+    "wwAstonMartin_One77RewardRecycled_2010_Wheel2A_3D_3DWheel_a9f1ae1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1260,
+   "materials": [
+    "wwAstonMartin_One77Reward_2010CalliperBadgeA_Material1",
+    "wwAstonMartin_One77Reward_2010CalliperGloss_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2055,
+   "materials": [
+    "AstonAstonMartin_One77Reward_2010Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 460,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "paint": {
+   "triangles": 19560,
+   "materials": [
+    "AstonAstonMartin_One77Reward_2010Paint_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 2026,
+   "materials": [
+    "AstonAstonMartin_One77Reward_2010ManufacturerPlateA_Material1",
+    "AstonAstonMartin_One77Reward_2010BadgeA_Material1",
+    "AstonAstonMartin_One77Reward_2010Grille1A_Material1",
+    "AstonAstonMartin_One77Reward_2010Grille2A_Material1",
+    "AstonAstonMartin_One77Reward_2010Grille3A_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1172,
+   "materials": [
+    "AstonAstonMartin_One77Reward_2010LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4372,
+   "materials": [
+    "AstonAstonMartin_One77Reward_2010LightA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 24784,
+   "materials": [
+    "AstonAstonMartin_One77Reward_2010Coloured_Material1",
+    "AstonAstonMartin_One77Reward_2010Base_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 27106,
+   "materials": [
+    "AstonAstonMartin_One77Reward_2010Carbon1_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 26755,
+   "materials": [
+    "AstonAstonMartin_One77Reward_2010EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 53902,
+   "materials": [
+    "AstonAstonMartin_One77Reward_2010InteriorA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2510952,
+   "triangles": 182996,
+   "drawCalls": 31,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1458496,
+   "triangles": 67584,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.016
+  },
+  {
+   "id": "lod2",
+   "bytes": 456412,
+   "triangles": 24927,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.0594
+  },
+  {
+   "id": "lod3",
+   "bytes": 77532,
+   "triangles": 5629,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2153
+  }
+ ]
+}

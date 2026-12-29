@@ -1,0 +1,246 @@
+{
+ "id": "lexus-is-f",
+ "pipelineKey": "710df710abba5d16c0661c2e943a64be9e049e953366be54b9ed1026d9f8e107",
+ "sourceFile": "2013_lexus_is-f.glb",
+ "sourceSha256": "126a3b35148f16531cb56894debe18ed32be000d01073068dedfa2709cd5aaf2",
+ "sourceBytes": 3655260,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2013-lexus-is-f-9da178e523944b37bf70e2594e430c6d",
+  "title": "2013 Lexus IS-F"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 38201,
+ "sourceDrawCalls": 95,
+ "dimensions": {
+  "length": 4.656,
+  "width": 2.003,
+  "height": 1.425,
+  "wheelbase": 2.732,
+  "trackFront": 1.572,
+  "trackRear": 1.572,
+  "boundsMin": [
+   -1.001,
+   0,
+   -2.401
+  ],
+  "boundsMax": [
+   1.002,
+   1.425,
+   2.256
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7861,
+    0.3258,
+    1.366
+   ],
+   "radius": 0.3258,
+   "width": 0.2322
+  },
+  "FR": {
+   "position": [
+    -0.7861,
+    0.3258,
+    1.366
+   ],
+   "radius": 0.3258,
+   "width": 0.2322
+  },
+  "RL": {
+   "position": [
+    0.7861,
+    0.3258,
+    -1.366
+   ],
+   "radius": 0.3258,
+   "width": 0.2322
+  },
+  "RR": {
+   "position": [
+    -0.7861,
+    0.3258,
+    -1.366
+   ],
+   "radius": 0.3258,
+   "width": 0.2322
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.542,
+ "cockpitCamera": [
+  0.34,
+  1.222,
+  -0.48
+ ],
+ "lights": {
+  "head": [
+   [
+    0.602,
+    0.625,
+    1.902
+   ],
+   [
+    -0.601,
+    0.625,
+    1.902
+   ]
+  ],
+  "tail": [
+   [
+    0.644,
+    0.922,
+    -2.115
+   ],
+   [
+    -0.644,
+    0.922,
+    -2.115
+   ]
+  ]
+ },
+ "livery": [
+  0.0013,
+  0.0147,
+  0.0923
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 90,
+   "materials": [
+    "Vehicle_Exterior_mm_badges"
+   ]
+  },
+  "paint": {
+   "triangles": 11426,
+   "materials": [
+    "Vehicle_Exterior_mm_ext"
+   ]
+  },
+  "lightFront": {
+   "triangles": 450,
+   "materials": [
+    "Vehicle_Exterior_mm_lights"
+   ]
+  },
+  "lightRear": {
+   "triangles": 224,
+   "materials": [
+    "Vehicle_Exterior_mm_lights"
+   ]
+  },
+  "trim": {
+   "triangles": 5008,
+   "materials": [
+    "Vehicle_Exterior_mm_misc",
+    "Vehicle_Exterior_mm_chassis",
+    "Vehicle_Exterior_mm_cab",
+    "glass_surr",
+    "White_Mat01",
+    "white_Mat03"
+   ]
+  },
+  "glassLight": {
+   "triangles": 238,
+   "materials": [
+    "Light_Emiss",
+    "Glass_light"
+   ]
+  },
+  "glass": {
+   "triangles": 184,
+   "materials": [
+    "Vehicle_Exterior_mm_windows",
+    "d_glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 140,
+   "materials": [
+    "Light_Red_glass"
+   ]
+  },
+  "rim": {
+   "triangles": 4776,
+   "materials": [
+    "Vehicle_Exterior_mm_misc",
+    "Vehicle_Exterior_mm_wheel"
+   ]
+  },
+  "disc": {
+   "triangles": 332,
+   "materials": [
+    "Vehicle_Exterior_mm_rotor"
+   ]
+  },
+  "tire": {
+   "triangles": 1640,
+   "materials": [
+    "Vehicle_Exterior_mm_tyre",
+    "Vehicle_Exterior_mm_wheel"
+   ]
+  },
+  "interior": {
+   "triangles": 13693,
+   "materials": [
+    "Vehicle_Interior_mm_int",
+    "Vehicle_Interior_mm_mat00",
+    "Vehicle_Interior_mm_mat01",
+    "Vehicle_Interior_mm_mat05",
+    "Vehicle_Interior_mm_mat02",
+    "Vehicle_Interior_mm_mat03",
+    "Vehicle_Interior_mm_mat04",
+    "Vehicle_Interior_mm_sw"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 994756,
+   "triangles": 38201,
+   "drawCalls": 43,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 909756,
+   "triangles": 38201,
+   "drawCalls": 43,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 491664,
+   "triangles": 23137,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0098
+  },
+  {
+   "id": "lod3",
+   "bytes": 99668,
+   "triangles": 6611,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.0769
+  }
+ ]
+}

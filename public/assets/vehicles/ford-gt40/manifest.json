@@ -1,0 +1,192 @@
+{
+ "id": "ford-gt40",
+ "pipelineKey": "0a367cfcddbdeced7a5b917e2553ea287e58fee0a627032e1dd17c89d04f89b5",
+ "sourceFile": "ford_gt40_mark_ii__www.vecarz.com.glb",
+ "sourceSha256": "c4357b6dd42421559a8f981ca2bcbe93317ebde10b4ab0f0e18b972918804f9c",
+ "sourceBytes": 11370572,
+ "license": {
+  "author": "vecarz (https://sketchfab.com/heynic)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/ford-gt40-mark-ii-wwwvecarzcom-16e6376958604b3d83b541ee67f4b4c9",
+  "title": "Ford GT40 Mark II | www.vecarz.com"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.2138,
+ "sourceTriangles": 191726,
+ "sourceDrawCalls": 45,
+ "dimensions": {
+  "length": 4.14,
+  "width": 1.796,
+  "height": 1.078,
+  "wheelbase": 2.328,
+  "trackFront": 1.366,
+  "trackRear": 1.366,
+  "boundsMin": [
+   -0.898,
+   0,
+   -1.884
+  ],
+  "boundsMax": [
+   0.898,
+   1.078,
+   2.256
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6832,
+    0.3185,
+    1.1638
+   ],
+   "radius": 0.3185,
+   "width": 0.2555
+  },
+  "FR": {
+   "position": [
+    -0.6832,
+    0.3185,
+    1.1638
+   ],
+   "radius": 0.3185,
+   "width": 0.2555
+  },
+  "RL": {
+   "position": [
+    0.6832,
+    0.3369,
+    -1.1638
+   ],
+   "radius": 0.3369,
+   "width": 0.3558
+  },
+  "RR": {
+   "position": [
+    -0.6832,
+    0.3369,
+    -1.1638
+   ],
+   "radius": 0.3369,
+   "width": 0.3558
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.409,
+ "cockpitCamera": [
+  0.34,
+  0.825,
+  0.1
+ ],
+ "lights": {
+  "head": [],
+  "tail": []
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 123852,
+   "materials": [
+    "Meshpart10Mtl",
+    "Meshpart11Mtl",
+    "Meshpart16Mtl",
+    "Meshpart17Mtl",
+    "Meshpart18Mtl",
+    "Meshpart21Mtl",
+    "Meshpart22Mtl",
+    "Meshpart3Mtl",
+    "Meshpart43Mtl",
+    "Meshpart4Mtl",
+    "Meshpart56Mtl",
+    "Meshpart5Mtl",
+    "Meshpart69Mtl",
+    "Ln1Mtl",
+    "Meshpart15Mtl",
+    "Meshpart1Mtl",
+    "Meshpart19Mtl",
+    "Meshpart30Mtl",
+    "Meshpart37Mtl",
+    "Meshpart2Mtl",
+    "Meshpart44Mtl",
+    "Meshpart9Mtl",
+    "Part1Mtl"
+   ]
+  },
+  "glassLight": {
+   "triangles": 2767,
+   "materials": [
+    "Meshpart12Mtl",
+    "Meshpart13Mtl",
+    "Meshpart50Mtl"
+   ]
+  },
+  "glass": {
+   "triangles": 2158,
+   "materials": [
+    "Meshpart14Mtl"
+   ]
+  },
+  "rim": {
+   "triangles": 29520,
+   "materials": [
+    "Meshpart19Mtl",
+    "Wheel1Mtl"
+   ]
+  },
+  "paint": {
+   "triangles": 30629,
+   "materials": [
+    "Paint1Mtl"
+   ]
+  },
+  "tire": {
+   "triangles": 2800,
+   "materials": [
+    "Wheel1Mtl"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3480828,
+   "triangles": 191726,
+   "drawCalls": 38,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1843704,
+   "triangles": 83553,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0275
+  },
+  {
+   "id": "lod2",
+   "bytes": 729496,
+   "triangles": 24480,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0871
+  },
+  {
+   "id": "lod3",
+   "bytes": 90888,
+   "triangles": 5593,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.1723
+  }
+ ]
+}

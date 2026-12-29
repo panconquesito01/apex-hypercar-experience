@@ -1,0 +1,247 @@
+{
+ "id": "aston-victor",
+ "pipelineKey": "d3f49d98f3d5f750b9a545851e022bca2ac64c89ba324887bd1e2e04cc2be1ea",
+ "sourceFile": "2020_aston_martin_victor.glb",
+ "sourceSha256": "ed40237968a84b074c431cd085fa4d42fa92d223d77ab4c654be91ef6548342e",
+ "sourceBytes": 15824252,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2020-aston-martin-victor-c46e1668332d4de092eef421fd234662",
+  "title": "2020 Aston Martin Victor"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 246413,
+ "sourceDrawCalls": 1593,
+ "dimensions": {
+  "length": 4.672,
+  "width": 2.263,
+  "height": 1.2,
+  "wheelbase": 2.789,
+  "trackFront": 1.703,
+  "trackRear": 1.663,
+  "boundsMin": [
+   -1.132,
+   -0.013,
+   -2.346
+  ],
+  "boundsMax": [
+   1.132,
+   1.2,
+   2.326
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8516,
+    0.3284,
+    1.3945
+   ],
+   "radius": 0.3262,
+   "width": 0.2794
+  },
+  "FR": {
+   "position": [
+    -0.8516,
+    0.3284,
+    1.3945
+   ],
+   "radius": 0.3262,
+   "width": 0.2794
+  },
+  "RL": {
+   "position": [
+    0.8315,
+    0.3395,
+    -1.3945
+   ],
+   "radius": 0.3395,
+   "width": 0.341
+  },
+  "RR": {
+   "position": [
+    -0.8315,
+    0.3395,
+    -1.3945
+   ],
+   "radius": 0.3395,
+   "width": 0.341
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.456,
+ "cockpitCamera": [
+  0.34,
+  0.932,
+  -0.026
+ ],
+ "lights": {
+  "head": [
+   [
+    0.745,
+    0.452,
+    2.046
+   ],
+   [
+    -0.745,
+    0.452,
+    2.046
+   ]
+  ],
+  "tail": [
+   [
+    0.694,
+    0.623,
+    -2.094
+   ],
+   [
+    -0.693,
+    0.624,
+    -2.094
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 4183,
+   "materials": [
+    "aAstonMartin_Victor_2020BadgeA_Material1",
+    "aAstonMartin_Victor_2020Grille1A_Material1",
+    "aAstonMartin_Victor_2020Grille2A_Material1",
+    "aAstonMartin_Victor_2020Grille3A_Material1",
+    "aAstonMartin_Victor_2020Grille4A_Material1",
+    "aAstonMartin_Victor_2020Grille8A_Material1",
+    "aAstonMartin_Victor_2020Grille7A_Material1",
+    "aAstonMartin_Victor_2020Grille9A_Material1",
+    "aAstonMartin_Victor_2020ManufacturerPlateA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 44589,
+   "materials": [
+    "aAstonMartin_Victor_2020Base_Material1",
+    "aAstonMartin_Victor_2020Coloured_Material1",
+    "emis",
+    "aAstonMartin_Victor_2020SpecularTint_Material1",
+    "aAstonMartin_Victor_2020Textured2A_Material1",
+    "aAstonMartin_Victor_2020TexturedA_Material1",
+    "aAstonMartin_Victor_2020_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 44657,
+   "materials": [
+    "aAstonMartin_Victor_2020Carbon1M_Material1",
+    "aAstonMartin_Victor_2020Carbon1DetailsA_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 14369,
+   "materials": [
+    "aAstonMartin_Victor_2020EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 56436,
+   "materials": [
+    "aAstonMartin_Victor_2020InteriorA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2414,
+   "materials": [
+    "aAstonMartin_Victor_2020LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 9888,
+   "materials": [
+    "aAstonMartin_Victor_2020LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 22887,
+   "materials": [
+    "aAstonMartin_Victor_2020Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2998,
+   "materials": [
+    "aAstonMartin_Victor_2020Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2176,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "rim": {
+   "triangles": 28616,
+   "materials": [
+    "aAstonMartin_Victor_2020_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 3468,
+   "materials": [
+    "aAstonMartin_Victor_2020_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 9732,
+   "materials": [
+    "aAstonMartin_Victor_2020_CallipersCalliperBadgeA_Material1",
+    "aAstonMartin_Victor_2020_CallipersCalliperZoneA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3229808,
+   "triangles": 246413,
+   "drawCalls": 41,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1344944,
+   "triangles": 71150,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.031
+  },
+  {
+   "id": "lod2",
+   "bytes": 525568,
+   "triangles": 24059,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.1005
+  },
+  {
+   "id": "lod3",
+   "bytes": 72208,
+   "triangles": 5207,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.214
+  }
+ ]
+}

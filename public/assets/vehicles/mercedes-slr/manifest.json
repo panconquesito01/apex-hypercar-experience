@@ -1,0 +1,263 @@
+{
+ "id": "mercedes-slr",
+ "pipelineKey": "af5c49103b7078c726b241b4f2447f69e8a183847958da6ad5646ba802adf6d4",
+ "sourceFile": "2004_mercedes-benz_slr_mclaren.glb",
+ "sourceSha256": "ae30d74ba2252cf29cc5c2eee2524028c26a23c48f7d47bd29aa1fd5d5d5a661",
+ "sourceBytes": 37859160,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2004-mercedes-benz-slr-mclaren-6dd3f12d311d4d1f8a55ce0e1596a442",
+  "title": "2004 Mercedes-Benz SLR McLaren"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 743808,
+ "sourceDrawCalls": 282,
+ "dimensions": {
+  "length": 4.645,
+  "width": 1.925,
+  "height": 1.263,
+  "wheelbase": 2.702,
+  "trackFront": 1.621,
+  "trackRear": 1.587,
+  "boundsMin": [
+   -0.963,
+   -0.003,
+   -2.325
+  ],
+  "boundsMax": [
+   0.963,
+   1.263,
+   2.32
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8106,
+    0.3298,
+    1.3509
+   ],
+   "radius": 0.3295,
+   "width": 0.2694
+  },
+  "FR": {
+   "position": [
+    -0.8106,
+    0.3298,
+    1.3509
+   ],
+   "radius": 0.3295,
+   "width": 0.2694
+  },
+  "RL": {
+   "position": [
+    0.7936,
+    0.3299,
+    -1.3509
+   ],
+   "radius": 0.3299,
+   "width": 0.3055
+  },
+  "RR": {
+   "position": [
+    -0.7936,
+    0.3299,
+    -1.3512
+   ],
+   "radius": 0.3299,
+   "width": 0.3055
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.48,
+ "cockpitCamera": [
+  0.34,
+  1.03,
+  -0.58
+ ],
+ "lights": {
+  "head": [
+   [
+    0.653,
+    0.579,
+    1.878
+   ],
+   [
+    -0.653,
+    0.579,
+    1.878
+   ]
+  ],
+  "tail": [
+   [
+    0.673,
+    0.793,
+    -2.061
+   ],
+   [
+    -0.672,
+    0.793,
+    -2.062
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 85972,
+   "materials": [
+    "Rim_Metal",
+    "mMcLaren_SLR722EditionRewardRecycled_2006_Wheel1A_3D_3DW_5c775bb1"
+   ]
+  },
+  "tire": {
+   "triangles": 5040,
+   "materials": [
+    "mMcLaren_SLR722EditionRewardRecycled_2006_Wheel1A_3D_3DW_5c775bb1"
+   ]
+  },
+  "caliper": {
+   "triangles": 25386,
+   "materials": [
+    "calipers"
+   ]
+  },
+  "disc": {
+   "triangles": 20176,
+   "materials": [
+    "calipers"
+   ]
+  },
+  "trim": {
+   "triangles": 123959,
+   "materials": [
+    "EXT_Metal",
+    "material",
+    "glass_surr",
+    "EXT_Lines",
+    "EXT_plastic",
+    "rubber",
+    "phong6"
+   ]
+  },
+  "engine": {
+   "triangles": 136255,
+   "materials": [
+    "Engine_Tr",
+    "Engine_Plastic",
+    "Engine_Metal"
+   ]
+  },
+  "paint": {
+   "triangles": 72415,
+   "materials": [
+    "CarPaint"
+   ]
+  },
+  "detail": {
+   "triangles": 9103,
+   "materials": [
+    "grille",
+    "Stitch_a",
+    "Stitch_F"
+   ]
+  },
+  "interior": {
+   "triangles": 208565,
+   "materials": [
+    "Interior_Tr",
+    "Int_Leather",
+    "Interior_2_Tr",
+    "Int_Motted",
+    "Interior_2_Map",
+    "cloth",
+    "Int_Metal",
+    "INT_Plastic",
+    "mer_slr_05_cockpit_sdigital_gauge1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 7982,
+   "materials": [
+    "Lght_G",
+    "glass"
+   ]
+  },
+  "lightFront": {
+   "triangles": 13238,
+   "materials": [
+    "Light"
+   ]
+  },
+  "lightRear": {
+   "triangles": 14848,
+   "materials": [
+    "Light"
+   ]
+  },
+  "carbon": {
+   "triangles": 19613,
+   "materials": [
+    "Carbon"
+   ]
+  },
+  "glass": {
+   "triangles": 888,
+   "materials": [
+    "Window"
+   ]
+  },
+  "mirror": {
+   "triangles": 368,
+   "materials": [
+    "mirror"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4527628,
+   "triangles": 283352,
+   "drawCalls": 50,
+   "maxErrorMeters": 0.0145
+  },
+  {
+   "id": "lod1",
+   "bytes": 1470108,
+   "triangles": 66576,
+   "drawCalls": 50,
+   "maxErrorMeters": 0.0571
+  },
+  {
+   "id": "lod2",
+   "bytes": 509336,
+   "triangles": 24904,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.1053
+  },
+  {
+   "id": "lod3",
+   "bytes": 78520,
+   "triangles": 5428,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1928
+  }
+ ]
+}

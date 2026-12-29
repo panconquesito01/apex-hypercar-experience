@@ -1,0 +1,248 @@
+{
+ "id": "lexus-lfa-nurburgring",
+ "pipelineKey": "274f007bee03d2173804902a48e910f779938530f2843c2937931f55efaa77a7",
+ "sourceFile": "2012_lexus_lfa_nurburgring_package.glb",
+ "sourceSha256": "9cf7245fef661f6e8d8be65073b7b87a82476f8685216fb80447d1777f52d641",
+ "sourceBytes": 14496772,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2012-lexus-lfa-nurburgring-package-c9d725a16ea6424fa74403b5138808b2",
+  "title": "2012 Lexus LFA Nurburgring Package"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 230940,
+ "sourceDrawCalls": 545,
+ "dimensions": {
+  "length": 4.555,
+  "width": 2.08,
+  "height": 1.22,
+  "wheelbase": 2.62,
+  "trackFront": 1.604,
+  "trackRear": 1.609,
+  "boundsMin": [
+   -1.04,
+   -0.022,
+   -2.314
+  ],
+  "boundsMax": [
+   1.04,
+   1.22,
+   2.241
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8019,
+    0.3242,
+    1.3104
+   ],
+   "radius": 0.3242,
+   "width": 0.2847
+  },
+  "FR": {
+   "position": [
+    -0.8019,
+    0.3242,
+    1.3099
+   ],
+   "radius": 0.3242,
+   "width": 0.2847
+  },
+  "RL": {
+   "position": [
+    0.8047,
+    0.3268,
+    -1.3104
+   ],
+   "radius": 0.3218,
+   "width": 0.3151
+  },
+  "RR": {
+   "position": [
+    -0.8047,
+    0.3268,
+    -1.3093
+   ],
+   "radius": 0.3218,
+   "width": 0.3151
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.464,
+ "cockpitCamera": [
+  0.34,
+  0.942,
+  -0.037
+ ],
+ "lights": {
+  "head": [
+   [
+    0.627,
+    0.583,
+    1.804
+   ],
+   [
+    -0.627,
+    0.583,
+    1.804
+   ]
+  ],
+  "tail": [
+   [
+    0.663,
+    0.783,
+    -2.025
+   ],
+   [
+    -0.665,
+    0.795,
+    -2.022
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 2641,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011BadgeB_Material",
+    "Lexus_LFANurburgringPackage_2011Grille1A_Material",
+    "Lexus_LFANurburgringPackage_2011Grille2A_Material",
+    "Lexus_LFANurburgringPackage_2011Grille3A_Material",
+    "Lexus_LFANurburgringPackage_2011Grille4A_Material",
+    "Lexus_LFANurburgringPackage_2011Grille5A_Material",
+    "Lexus_LFANurburgringPackage_2011Grille6A_Material",
+    "Lexus_LFANurburgringPackage_2011Grille7A_Material",
+    "Lexus_LFANurburgringPackage_2011ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 55661,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011Base_Material",
+    "CHROME",
+    "Lexus_LFANurburgringPackage_2011_Wheel1A_3D_3DWheel2A_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 15681,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 23637,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 53978,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011InteriorB_Material",
+    "Lexus_LFANurburgringPackage_2011SeatBelt_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 6156,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 6516,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 2198,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1062,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "glassLight": {
+   "triangles": 512,
+   "materials": [
+    "ORANGE_GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 27726,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011Paint_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 26974,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011_Wheel1A_3D_3DWheel2A_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 6946,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011_Wheel1A_3D_3DWheel2A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 1252,
+   "materials": [
+    "Lexus_LFANurburgringPackage_2011_CallipersCalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2457352,
+   "triangles": 230940,
+   "drawCalls": 34,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1056432,
+   "triangles": 71429,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0151
+  },
+  {
+   "id": "lod2",
+   "bytes": 369396,
+   "triangles": 24745,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.0319
+  },
+  {
+   "id": "lod3",
+   "bytes": 76744,
+   "triangles": 5581,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2079
+  }
+ ]
+}

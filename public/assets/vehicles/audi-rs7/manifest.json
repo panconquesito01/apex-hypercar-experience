@@ -1,0 +1,248 @@
+{
+ "id": "audi-rs7",
+ "pipelineKey": "f6679258201d22cde67477c8d5526fd468f014a009719f1cf4dd2002006099dc",
+ "sourceFile": "2020_audi_rs7_sportback.glb",
+ "sourceSha256": "00d59255982a15ac29be01e2395ebc86389127c3bf66dd2532e6891ebac14580",
+ "sourceBytes": 14022624,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2020-audi-rs7-sportback-172b9cb92b704c31b9212ab0dc649bb5",
+  "title": "2020 Audi RS7 Sportback"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 229253,
+ "sourceDrawCalls": 1239,
+ "dimensions": {
+  "length": 5.01,
+  "width": 2.122,
+  "height": 1.408,
+  "wheelbase": 2.931,
+  "trackFront": 1.645,
+  "trackRear": 1.643,
+  "boundsMin": [
+   -1.061,
+   -0.02,
+   -2.584
+  ],
+  "boundsMax": [
+   1.061,
+   1.408,
+   2.426
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8225,
+    0.3455,
+    1.4653
+   ],
+   "radius": 0.3425,
+   "width": 0.3084
+  },
+  "FR": {
+   "position": [
+    -0.8225,
+    0.3455,
+    1.4653
+   ],
+   "radius": 0.3425,
+   "width": 0.3084
+  },
+  "RL": {
+   "position": [
+    0.8215,
+    0.3422,
+    -1.4653
+   ],
+   "radius": 0.3422,
+   "width": 0.3083
+  },
+  "RR": {
+   "position": [
+    -0.8215,
+    0.3422,
+    -1.4653
+   ],
+   "radius": 0.3422,
+   "width": 0.3083
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.535,
+ "cockpitCamera": [
+  0.34,
+  1.118,
+  -0.051
+ ],
+ "lights": {
+  "head": [
+   [
+    0.71,
+    0.667,
+    2.065
+   ],
+   [
+    -0.71,
+    0.667,
+    2.066
+   ]
+  ],
+  "tail": [
+   [
+    0.536,
+    0.816,
+    -2.384
+   ],
+   [
+    -0.539,
+    0.817,
+    -2.381
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 50220,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020Coloured_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Base_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Textured2B_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020TexturedB_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020_Wheel1A_3D_3DWheel_f125eff1"
+   ]
+  },
+  "detail": {
+   "triangles": 2658,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020Grille3A_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Grille7A_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020ManufacturerPlateA_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Grille4A_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Grille8A_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Grille1A_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Grille5A_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Grille9A_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020BadgeB_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Grille2A_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020Grille6A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 53030,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020InteriorA_Material1",
+    "AAudi_RS7SportbackRewardRecycled_2020InteriorTillingB_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2758,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1496,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "engine": {
+   "triangles": 30135,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020EngineA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 34830,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020Paint_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 1131,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020Carbon1M_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 16838,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 9133,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020LightA_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 21006,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020_Wheel1A_3D_3DWheel_f125eff1",
+    "phong2"
+   ]
+  },
+  "tire": {
+   "triangles": 5612,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020_Wheel1A_3D_3DWheel_f125eff1"
+   ]
+  },
+  "caliper": {
+   "triangles": 406,
+   "materials": [
+    "AAudi_RS7SportbackRewardRecycled_2020_CallipersCalliperB_6d5f227",
+    "AAudi_RS7SportbackRewardRecycled_2020_CallipersCalliperG_ec74c9c1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2894124,
+   "triangles": 229253,
+   "drawCalls": 43,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1279576,
+   "triangles": 72580,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0356
+  },
+  {
+   "id": "lod2",
+   "bytes": 506372,
+   "triangles": 25752,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0848
+  },
+  {
+   "id": "lod3",
+   "bytes": 84332,
+   "triangles": 5784,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2186
+  }
+ ]
+}

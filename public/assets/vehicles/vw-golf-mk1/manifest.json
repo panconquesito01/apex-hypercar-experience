@@ -1,0 +1,249 @@
+{
+ "id": "vw-golf-mk1",
+ "pipelineKey": "d1d79c3c1edb327647f096a99741f0189b93f581e11f841c01863f2e80028dfa",
+ "sourceFile": "1976_volkswagen_golf_gti_mk1.glb",
+ "sourceSha256": "56c66d47066b65c71f338580aae2e8db3e34cf1410cfcf6b36103218b63b7f3a",
+ "sourceBytes": 3838096,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1976-volkswagen-golf-gti-mk1-1fc46cb37bd748e3bb9355fcedaf3817",
+  "title": "1976 Volkswagen Golf GTI Mk1"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 48825,
+ "sourceDrawCalls": 131,
+ "dimensions": {
+  "length": 3.705,
+  "width": 1.635,
+  "height": 1.332,
+  "wheelbase": 2.368,
+  "trackFront": 1.349,
+  "trackRear": 1.299,
+  "boundsMin": [
+   -0.817,
+   0,
+   -1.798
+  ],
+  "boundsMax": [
+   0.817,
+   1.332,
+   1.907
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6744,
+    0.2771,
+    1.1841
+   ],
+   "radius": 0.2771,
+   "width": 0.1967
+  },
+  "FR": {
+   "position": [
+    -0.6744,
+    0.2771,
+    1.1841
+   ],
+   "radius": 0.2771,
+   "width": 0.1967
+  },
+  "RL": {
+   "position": [
+    0.6494,
+    0.2771,
+    -1.1841
+   ],
+   "radius": 0.2771,
+   "width": 0.1838
+  },
+  "RR": {
+   "position": [
+    -0.6494,
+    0.2771,
+    -1.1841
+   ],
+   "radius": 0.2771,
+   "width": 0.1838
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.506,
+ "cockpitCamera": [
+  0.34,
+  1.076,
+  -0.38
+ ],
+ "lights": {
+  "head": [
+   [
+    0.567,
+    0.547,
+    1.812
+   ],
+   [
+    -0.567,
+    0.548,
+    1.812
+   ]
+  ],
+  "tail": [
+   [
+    0.51,
+    0.635,
+    -1.727
+   ],
+   [
+    -0.51,
+    0.635,
+    -1.727
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "glass": {
+   "triangles": 904,
+   "materials": [
+    "vM_Glass_WindowFront_Low1"
+   ]
+  },
+  "paint": {
+   "triangles": 10693,
+   "materials": [
+    "vM_CarPaint_Max1"
+   ]
+  },
+  "trim": {
+   "triangles": 16486,
+   "materials": [
+    "vM_Opaque_PlasticRoughBlack_Max1",
+    "vM_Opaque_PlasticSmoothBlack_Max1",
+    "vM_Chassis_Max1",
+    "vM_Opaque_ChromeSmooth_Max1",
+    "vM_Opaque_NickelSmooth_Max1",
+    "vM_Opaque_NickelRough_Max1",
+    "vM_Opaque_AluminumSmooth_Max1",
+    "vM_GlassOpaque_Mirror_Max1"
+   ]
+  },
+  "detail": {
+   "triangles": 86,
+   "materials": [
+    "vM_Badge_Max1"
+   ]
+  },
+  "rim": {
+   "triangles": 9294,
+   "materials": [
+    "vM_Chassis_Max1",
+    "vM_Rim_Main_Max1",
+    "vM_Rim_Secondary_Max1",
+    "vM_Opaque_PlasticSmoothBlack_Max1"
+   ]
+  },
+  "engine": {
+   "triangles": 1722,
+   "materials": [
+    "vM_Engine_Max1"
+   ]
+  },
+  "interior": {
+   "triangles": 4177,
+   "materials": [
+    "vM_Interior_Max1"
+   ]
+  },
+  "carbon": {
+   "triangles": 376,
+   "materials": [
+    "vM_CarPaint_Trim_CarbonA_Max1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 844,
+   "materials": [
+    "vM_LightBucket_Max_002"
+   ]
+  },
+  "glassLight": {
+   "triangles": 699,
+   "materials": [
+    "vM_LightGlassNormal_OuterOrange_Low1",
+    "vM_LightGlassNormal_Clear_Low1",
+    "vM_LightGlassNormal_OuterRed_Low1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 480,
+   "materials": [
+    "vM_LightBucket_Max_002"
+   ]
+  },
+  "tire": {
+   "triangles": 1440,
+   "materials": [
+    "tire"
+   ]
+  },
+  "disc": {
+   "triangles": 1024,
+   "materials": [
+    "disk"
+   ]
+  },
+  "caliper": {
+   "triangles": 600,
+   "materials": [
+    "breaks"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 926004,
+   "triangles": 48825,
+   "drawCalls": 47,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 791268,
+   "triangles": 48825,
+   "drawCalls": 47,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 393420,
+   "triangles": 25782,
+   "drawCalls": 45,
+   "maxErrorMeters": 0.0226
+  },
+  {
+   "id": "lod3",
+   "bytes": 79616,
+   "triangles": 5764,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1753
+  }
+ ]
+}
