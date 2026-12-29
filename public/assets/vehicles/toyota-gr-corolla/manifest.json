@@ -1,0 +1,245 @@
+{
+ "id": "toyota-gr-corolla",
+ "pipelineKey": "190918a0a8672ee34323fb4d76d9e59121313c28feb50f3d4bf0a26375aace4f",
+ "sourceFile": "2023_toyota_gr_corolla.glb",
+ "sourceSha256": "a394f4070b6b82ca949c7af3ebe5e9166305432312cffdcf3690474876f81b8b",
+ "sourceBytes": 60672900,
+ "license": {
+  "author": "tonielpro520 (https://sketchfab.com/tonielpro520)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-toyota-gr-corolla-4571be42b9e64986901b360329625269",
+  "title": "2023 Toyota GR Corolla"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.0247,
+ "sourceTriangles": 574415,
+ "sourceDrawCalls": 122,
+ "dimensions": {
+  "length": 4.41,
+  "width": 2.068,
+  "height": 1.501,
+  "wheelbase": 2.669,
+  "trackFront": 1.555,
+  "trackRear": 1.555,
+  "boundsMin": [
+   -1.034,
+   0,
+   -2.149
+  ],
+  "boundsMax": [
+   1.034,
+   1.501,
+   2.261
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7777,
+    0.3403,
+    1.3345
+   ],
+   "radius": 0.3403,
+   "width": 0.2326
+  },
+  "FR": {
+   "position": [
+    -0.7777,
+    0.3403,
+    1.3345
+   ],
+   "radius": 0.3403,
+   "width": 0.2326
+  },
+  "RL": {
+   "position": [
+    0.7777,
+    0.3403,
+    -1.3345
+   ],
+   "radius": 0.3403,
+   "width": 0.2326
+  },
+  "RR": {
+   "position": [
+    -0.7777,
+    0.3403,
+    -1.3345
+   ],
+   "radius": 0.3403,
+   "width": 0.2326
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.57,
+ "cockpitCamera": [
+  0.34,
+  1.218,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.62,
+    0.592,
+    1.961
+   ],
+   [
+    -0.62,
+    0.592,
+    1.961
+   ]
+  ],
+  "tail": [
+   [
+    0.649,
+    0.903,
+    -1.814
+   ],
+   [
+    -0.649,
+    0.903,
+    -1.814
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 178494,
+   "materials": [
+    "Carro_Plastico",
+    "Carro_Botoes1",
+    "Carro_Metal_Vermelho_2",
+    "Carro_Roda_2",
+    "Carro_Cromado",
+    "Carro_Metal_Preto",
+    "Carro_Metal_Vermelho_4",
+    "Carro_Metal_Vermelho_6"
+   ]
+  },
+  "interior": {
+   "triangles": 34984,
+   "materials": [
+    "Carro_Painel",
+    "Carro_Interno"
+   ]
+  },
+  "rim": {
+   "triangles": 186316,
+   "materials": [
+    "Carro_Cromado",
+    "Carro_Metal_Preto",
+    "Carro_Metal_Vermelho_4"
+   ]
+  },
+  "mirror": {
+   "triangles": 684,
+   "materials": [
+    "Carro_Espelhos"
+   ]
+  },
+  "caliper": {
+   "triangles": 400,
+   "materials": [
+    "Carro_Freio1"
+   ]
+  },
+  "disc": {
+   "triangles": 2368,
+   "materials": [
+    "Carro_Freio_Disco"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2924,
+   "materials": [
+    "Carro_Metal_Farol1",
+    "Carro_Metal_Farol_1",
+    "Carro_Refletor_Farol1",
+    "Carro_Refletor_Farol_2"
+   ]
+  },
+  "paint": {
+   "triangles": 144739,
+   "materials": [
+    "Carro_Pintura1"
+   ]
+  },
+  "tire": {
+   "triangles": 10416,
+   "materials": [
+    "Carro_Pneu"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2680,
+   "materials": [
+    "Carro_Refletor_Lanterna1",
+    "Carro_Refletor_Lanterna_2"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1632,
+   "materials": [
+    "Carro_Vidro_Laranja2"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2066,
+   "materials": [
+    "Carro_Vidro_Vermelho2"
+   ]
+  },
+  "glass": {
+   "triangles": 6712,
+   "materials": [
+    "Carro_Vidros2"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4624760,
+   "triangles": 369490,
+   "drawCalls": 45,
+   "maxErrorMeters": 0.0057
+  },
+  {
+   "id": "lod1",
+   "bytes": 1288496,
+   "triangles": 88182,
+   "drawCalls": 45,
+   "maxErrorMeters": 0.0475
+  },
+  {
+   "id": "lod2",
+   "bytes": 433704,
+   "triangles": 26874,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0653
+  },
+  {
+   "id": "lod3",
+   "bytes": 82528,
+   "triangles": 5907,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2711
+  }
+ ]
+}

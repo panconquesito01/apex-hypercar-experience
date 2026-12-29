@@ -19,6 +19,7 @@ export interface VehicleManifest {
   cockpitCamera: [number, number, number];
   lights: { head: [number, number, number][]; tail: [number, number, number][] };
   components: Record<string, number>;
+  /** Color base (lineal) de una carrocería con librea dibujada en la textura. */ livery?: [number, number, number];
   lods: { id: LodId; /** Huella del archivo: cambia cuando cambia el modelo. */ hash: string; bytes: number; triangles: number; drawCalls: number; maxErrorMeters: number }[];
 }
 

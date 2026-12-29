@@ -1,6 +1,7 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- 62 autos nuevos: 91 en total, de diez marcas. Llegan McLaren, Nissan, Pagani, Porsche y Toyota, y crecen BMW, Bugatti, Ferrari y Lamborghini. Cada uno con ficha, precio, manejo, voz de motor, escapes y colores propios; diez conservan la librea o los dos tonos al pintarlos.
 - Preparación de drift para cualquier auto (Garaje › Ajustes): entra sin freno de mano, enlaza de lado a lado y aguanta más ángulo, a cambio de agarre y punta. También vale en línea.
 - Freno de mano más decidido: la cola se cruza en la mitad del tiempo y en recta el CCX para desde 110 km/h en 51 m (antes 73).
 - Un derrape que se pasa de ángulo se recoge solo en vez de terminar en trompo.

@@ -1,0 +1,242 @@
+{
+ "id": "ferrari-f80",
+ "pipelineKey": "2e18ed73df0fc11a9158383ed00a81c74f62572fff10c2d58ffb7ffc35da79b5",
+ "sourceFile": "ferrari_f80.glb",
+ "sourceSha256": "0d5b774969a35b8c3eba2b8a4559ef1e179f2917b03e9c66ce20402d08666f71",
+ "sourceBytes": 10417744,
+ "license": {
+  "author": "kjxws (https://sketchfab.com/KJXWS)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/ferrari-f80-35addb4868e341f6a90e9ebe4f4aaab1",
+  "title": "Ferrari f80"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.2015,
+ "sourceTriangles": 217809,
+ "sourceDrawCalls": 801,
+ "dimensions": {
+  "length": 4.84,
+  "width": 2.269,
+  "height": 1.055,
+  "wheelbase": 2.647,
+  "trackFront": 1.639,
+  "trackRear": 1.636,
+  "boundsMin": [
+   -1.13,
+   -0.034,
+   -2.303
+  ],
+  "boundsMax": [
+   1.139,
+   1.055,
+   2.537
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8194,
+    0.3038,
+    1.3239
+   ],
+   "radius": 0.3038,
+   "width": 0.327
+  },
+  "FR": {
+   "position": [
+    -0.8194,
+    0.3031,
+    1.3259
+   ],
+   "radius": 0.2971,
+   "width": 0.3203
+  },
+  "RL": {
+   "position": [
+    0.8182,
+    0.3247,
+    -1.3239
+   ],
+   "radius": 0.3227,
+   "width": 0.3474
+  },
+  "RR": {
+   "position": [
+    -0.8177,
+    0.3291,
+    -1.32
+   ],
+   "radius": 0.322,
+   "width": 0.3462
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.401,
+ "cockpitCamera": [
+  0.34,
+  0.836,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.709,
+    0.425,
+    2.124
+   ],
+   [
+    -0.691,
+    0.425,
+    2.128
+   ]
+  ],
+  "tail": [
+   [
+    0.456,
+    0.69,
+    -1.983
+   ],
+   [
+    -0.459,
+    0.692,
+    -1.984
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 37563,
+   "materials": [
+    "chrome",
+    "auto_8",
+    "auto_9",
+    "auto_11",
+    "auto_13",
+    "auto_16",
+    "Ferrari_LaFerrariAperta70thAnniversary_2017_Wheel1A_3D_3DWheel1A_Material",
+    "RIMM"
+   ]
+  },
+  "trim": {
+   "triangles": 154934,
+   "materials": [
+    "chrome",
+    "RIMM",
+    "Material.001",
+    "Material.002",
+    "MISC_SKIN",
+    "Materiale.002",
+    "Materiale.003",
+    "SVGMat.004",
+    "Materiale.006",
+    "auto_16",
+    "SVGMat.001",
+    "SVGMat.003",
+    "SVGMat.005",
+    "Ferrari_LaFerrariAperta70thAnniversary_2017_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2423,
+   "materials": [
+    "BRAKELIGHTGLASS_BRAKELIGHT_GLASS_LEFT.001",
+    "BRAKELIGHTGLASS_BRAKELIGHT_GLASS_LEFT"
+   ]
+  },
+  "carbon": {
+   "triangles": 104,
+   "materials": [
+    "carbon"
+   ]
+  },
+  "lightRear": {
+   "triangles": 36,
+   "materials": [
+    "light_red"
+   ]
+  },
+  "lightFront": {
+   "triangles": 52,
+   "materials": [
+    "light_white"
+   ]
+  },
+  "paint": {
+   "triangles": 8254,
+   "materials": [
+    "paint"
+   ]
+  },
+  "interior": {
+   "triangles": 11018,
+   "materials": [
+    "INTERIOR_INTERIOR",
+    "INTER_SKIN1"
+   ]
+  },
+  "glass": {
+   "triangles": 384,
+   "materials": [
+    "glass"
+   ]
+  },
+  "caliper": {
+   "triangles": 961,
+   "materials": [
+    "CLAIP",
+    "Ferrari_LaFerrariAperta70thAnniversary_2017CalliperGloss_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 2080,
+   "materials": [
+    "Ferrari_LaFerrariAperta70thAnniversary_2017_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1666132,
+   "triangles": 217809,
+   "drawCalls": 64,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 836344,
+   "triangles": 78188,
+   "drawCalls": 64,
+   "maxErrorMeters": 0.0455
+  },
+  {
+   "id": "lod2",
+   "bytes": 341456,
+   "triangles": 24010,
+   "drawCalls": 62,
+   "maxErrorMeters": 0.0939
+  },
+  {
+   "id": "lod3",
+   "bytes": 87108,
+   "triangles": 5768,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2095
+  }
+ ]
+}

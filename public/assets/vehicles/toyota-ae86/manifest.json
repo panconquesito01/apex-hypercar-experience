@@ -1,0 +1,248 @@
+{
+ "id": "toyota-ae86",
+ "pipelineKey": "6ab56492b5c29a1cbf8c9d32aa4e424647cb417d6c03e80c73cab13e22086303",
+ "sourceFile": "1985_toyota_sprinter_trueno_ae86.glb",
+ "sourceSha256": "5b4d25e4688e048a86c105c864925857c712209a4d3a46a2a4fececbc17168c0",
+ "sourceBytes": 21399116,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1985-toyota-sprinter-trueno-ae86-1840242586ba4c72a153f983ee100542",
+  "title": "1985 Toyota Sprinter Trueno AE86"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 409620,
+ "sourceDrawCalls": 104,
+ "dimensions": {
+  "length": 4.19,
+  "width": 1.929,
+  "height": 1.34,
+  "wheelbase": 2.41,
+  "trackFront": 1.369,
+  "trackRear": 1.377,
+  "boundsMin": [
+   -0.965,
+   0,
+   -2.175
+  ],
+  "boundsMax": [
+   0.964,
+   1.34,
+   2.015
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6845,
+    0.3031,
+    1.2049
+   ],
+   "radius": 0.3031,
+   "width": 0.2036
+  },
+  "FR": {
+   "position": [
+    -0.6845,
+    0.3033,
+    1.2054
+   ],
+   "radius": 0.3031,
+   "width": 0.2036
+  },
+  "RL": {
+   "position": [
+    0.6879,
+    0.3035,
+    -1.2049
+   ],
+   "radius": 0.3031,
+   "width": 0.2036
+  },
+  "RR": {
+   "position": [
+    -0.6887,
+    0.3033,
+    -1.2046
+   ],
+   "radius": 0.3031,
+   "width": 0.2036
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.509,
+ "cockpitCamera": [
+  0.34,
+  1.097,
+  -0.45
+ ],
+ "lights": {
+  "head": [
+   [
+    0.588,
+    0.612,
+    1.846
+   ],
+   [
+    -0.589,
+    0.612,
+    1.846
+   ]
+  ],
+  "tail": [
+   [
+    0.523,
+    0.716,
+    -2.057
+   ],
+   [
+    -0.525,
+    0.716,
+    -2.057
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 125859,
+   "materials": [
+    "AE86MI_Cabin1",
+    "AE86MI_Cabin_Leather_B1",
+    "AE86MI_Cabin_A1",
+    "AE86MI_Cabin_Leather_C1",
+    "AE86MI_Cabin_Leather_A1",
+    "AE86MI_Cabin_Leather_D1",
+    "AE86MI_Cabin_Cloth_A1",
+    "AE86MI_Dashboard1",
+    "AE86MI_Cabin_Suede_A1"
+   ]
+  },
+  "paint": {
+   "triangles": 56427,
+   "materials": [
+    "AE86MI_1163010001_002"
+   ]
+  },
+  "trim": {
+   "triangles": 36980,
+   "materials": [
+    "AE86MI_Rough_plastic1"
+   ]
+  },
+  "detail": {
+   "triangles": 8254,
+   "materials": [
+    "AE86MI_Decals_Paint1",
+    "AE86MI_Grid_A1"
+   ]
+  },
+  "glass": {
+   "triangles": 2564,
+   "materials": [
+    "AE86MI_Glass1"
+   ]
+  },
+  "engine": {
+   "triangles": 122930,
+   "materials": [
+    "AE86MI_Exhaust1",
+    "AE86MI_Engine1",
+    "AE86MI_Engine_A1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 6118,
+   "materials": [
+    "AE86MI_Glass_Light1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 974,
+   "materials": [
+    "AE86MI_Light1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1378,
+   "materials": [
+    "AE86MI_Light1"
+   ]
+  },
+  "mirror": {
+   "triangles": 200,
+   "materials": [
+    "AE86MI_Mirror1"
+   ]
+  },
+  "caliper": {
+   "triangles": 7980,
+   "materials": [
+    "AE86MI_Change_Brake1"
+   ]
+  },
+  "tire": {
+   "triangles": 8280,
+   "materials": [
+    "AE86MI_Thick_Tire1"
+   ]
+  },
+  "disc": {
+   "triangles": 2400,
+   "materials": [
+    "AE86MI_Change_Brake1"
+   ]
+  },
+  "rim": {
+   "triangles": 29276,
+   "materials": [
+    "AE86MI_ChangeA_Rim1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3025360,
+   "triangles": 254577,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0033
+  },
+  {
+   "id": "lod1",
+   "bytes": 1385712,
+   "triangles": 65349,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0266
+  },
+  {
+   "id": "lod2",
+   "bytes": 372900,
+   "triangles": 27372,
+   "drawCalls": 25,
+   "maxErrorMeters": 0.0154
+  },
+  {
+   "id": "lod3",
+   "bytes": 76060,
+   "triangles": 5948,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1027
+  }
+ ]
+}

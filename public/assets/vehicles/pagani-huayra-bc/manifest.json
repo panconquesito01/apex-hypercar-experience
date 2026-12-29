@@ -1,0 +1,239 @@
+{
+ "id": "pagani-huayra-bc",
+ "pipelineKey": "aa2d155cdc49dc0c2ad899c28ff520c10778139c2eb919237e0e3cf9e7e28102",
+ "sourceFile": "2016_pagani_huayra_bc.glb",
+ "sourceSha256": "f1c6b2ae9fec44b185b295f35f55505c13dcdfc4cc16f305594c4f17c3ae865a",
+ "sourceBytes": 18159536,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2016-pagani-huayra-bc-013a102992cb4dda9035e018b7a6addb",
+  "title": "2016 Pagani Huayra BC"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 201502,
+ "sourceDrawCalls": 832,
+ "dimensions": {
+  "length": 4.794,
+  "width": 2.311,
+  "height": 1.128,
+  "wheelbase": 2.84,
+  "trackFront": 1.701,
+  "trackRear": 1.696,
+  "boundsMin": [
+   -1.155,
+   -0.022,
+   -2.24
+  ],
+  "boundsMax": [
+   1.155,
+   1.128,
+   2.554
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8505,
+    0.3105,
+    1.42
+   ],
+   "radius": 0.3105,
+   "width": 0.2678
+  },
+  "FR": {
+   "position": [
+    -0.8505,
+    0.3105,
+    1.42
+   ],
+   "radius": 0.3105,
+   "width": 0.2678
+  },
+  "RL": {
+   "position": [
+    0.848,
+    0.3344,
+    -1.42
+   ],
+   "radius": 0.3333,
+   "width": 0.3811
+  },
+  "RR": {
+   "position": [
+    -0.848,
+    0.3344,
+    -1.42
+   ],
+   "radius": 0.3333,
+   "width": 0.3811
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.428,
+ "cockpitCamera": [
+  0.34,
+  0.934,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.665,
+    0.349,
+    2.164
+   ],
+   [
+    -0.666,
+    0.348,
+    2.165
+   ]
+  ],
+  "tail": [
+   [
+    0.658,
+    0.678,
+    -2.013
+   ],
+   [
+    -0.636,
+    0.679,
+    -2.018
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 2161,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016BadgeA_Material",
+    "Pagani_HuayraBCRewardRecycled_2016Grille1A_Material",
+    "Pagani_HuayraBCRewardRecycled_2016ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 13554,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016Base_Material",
+    "Pagani_HuayraBCRewardRecycled_2016Coloured_Material",
+    "phong1",
+    "Pagani_HuayraBCRewardRecycled_2016_Wheel1A_3D_3DWheel1B_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 60481,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 40048,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016EngineA_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 22160,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016EngineA_Material",
+    "Pagani_HuayraBCRewardRecycled_2016_Wheel1A_3D_3DWheel1B_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 41824,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016InteriorA_Material",
+    "Pagani_HuayraBCRewardRecycled_2016InteriorTillingB_Material",
+    "Pagani_HuayraBCRewardRecycled_2016SeatBelt_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2156,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016LightA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 138,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 2330,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 600,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 7190,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016Paint_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 7608,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016_Wheel1A_3D_3DWheel1B_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 1252,
+   "materials": [
+    "Pagani_HuayraBCRewardRecycled_2016CalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2744904,
+   "triangles": 201502,
+   "drawCalls": 33,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1244580,
+   "triangles": 64895,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0193
+  },
+  {
+   "id": "lod2",
+   "bytes": 476300,
+   "triangles": 22960,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.0489
+  },
+  {
+   "id": "lod3",
+   "bytes": 83688,
+   "triangles": 5202,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2081
+  }
+ ]
+}

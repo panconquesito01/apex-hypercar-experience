@@ -1,0 +1,247 @@
+{
+ "id": "lamborghini-centenario",
+ "pipelineKey": "554d2c0173bc3da754bcb7399b87b7af8f6f25c437d663fec22de7a9a2c1e07c",
+ "sourceFile": "lamborghini_centenario_lp-770_interior_sdc.glb",
+ "sourceSha256": "0c76c02161483d7694db87f8f10d846f01a4b33454bd85f12b2c4d1f8048a4a1",
+ "sourceBytes": 19997868,
+ "license": {
+  "author": "SDC PERFORMANCE™️ (https://sketchfab.com/3Duae)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/lamborghini-centenario-lp-770-interior-sdc-d679af35b5694301a185c7454a700c73",
+  "title": "Lamborghini Centenario LP-770 Interior SDC"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 325733,
+ "sourceDrawCalls": 81,
+ "dimensions": {
+  "length": 4.98,
+  "width": 2.271,
+  "height": 1.163,
+  "wheelbase": 2.692,
+  "trackFront": 1.716,
+  "trackRear": 1.695,
+  "boundsMin": [
+   -1.132,
+   0.004,
+   -2.378
+  ],
+  "boundsMax": [
+   1.139,
+   1.163,
+   2.602
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8579,
+    0.3717,
+    1.3529
+   ],
+   "radius": 0.3438,
+   "width": 0.3412
+  },
+  "FR": {
+   "position": [
+    -0.8579,
+    0.3657,
+    1.3257
+   ],
+   "radius": 0.3423,
+   "width": 0.3484
+  },
+  "RL": {
+   "position": [
+    0.8516,
+    0.3867,
+    -1.3529
+   ],
+   "radius": 0.3823,
+   "width": 0.3794
+  },
+  "RR": {
+   "position": [
+    -0.8439,
+    0.3807,
+    -1.353
+   ],
+   "radius": 0.3807,
+   "width": 0.3855
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.442,
+ "cockpitCamera": [
+  0.34,
+  0.905,
+  0.043
+ ],
+ "lights": {
+  "head": [
+   [
+    0.752,
+    0.539,
+    2.068
+   ],
+   [
+    -0.745,
+    0.539,
+    2.068
+   ]
+  ],
+  "tail": [
+   [
+    0.749,
+    0.71,
+    -2.055
+   ],
+   [
+    -0.742,
+    0.71,
+    -2.055
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 17568,
+   "materials": [
+    "material",
+    "plastique",
+    "Material.002",
+    "Material.003"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 20876,
+   "materials": [
+    "CRBN_JANTE"
+   ]
+  },
+  "tire": {
+   "triangles": 180288,
+   "materials": [
+    "pneu.005",
+    "TIRE32"
+   ]
+  },
+  "trim": {
+   "triangles": 68704,
+   "materials": [
+    "Material.003",
+    "Material.016",
+    "Vents",
+    "Material.013",
+    "plastique",
+    "PLAS",
+    "material_27",
+    "material_24",
+    "Material.012",
+    "material_19",
+    "material",
+    "Metal_C",
+    "Material",
+    "Material.001",
+    "CENTENARIO"
+   ]
+  },
+  "interior": {
+   "triangles": 7581,
+   "materials": [
+    "Display",
+    "CUIR"
+   ]
+  },
+  "detail": {
+   "triangles": 1267,
+   "materials": [
+    "LOGO",
+    "Steering_Wheel_Logo"
+   ]
+  },
+  "paint": {
+   "triangles": 24905,
+   "materials": [
+    "Carbon_R"
+   ]
+  },
+  "glass": {
+   "triangles": 902,
+   "materials": [
+    "material_31",
+    "Glass",
+    "GLS_AR"
+   ]
+  },
+  "carbon": {
+   "triangles": 2030,
+   "materials": [
+    "Carbon_M"
+   ]
+  },
+  "lightRear": {
+   "triangles": 198,
+   "materials": [
+    "LIGT_RED"
+   ]
+  },
+  "lightFront": {
+   "triangles": 506,
+   "materials": [
+    "LIGT_BLC"
+   ]
+  },
+  "mirror": {
+   "triangles": 908,
+   "materials": [
+    "MIROR"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4167408,
+   "triangles": 317415,
+   "drawCalls": 55,
+   "maxErrorMeters": 0.0021
+  },
+  {
+   "id": "lod1",
+   "bytes": 1410792,
+   "triangles": 78418,
+   "drawCalls": 55,
+   "maxErrorMeters": 0.046
+  },
+  {
+   "id": "lod2",
+   "bytes": 470264,
+   "triangles": 23689,
+   "drawCalls": 53,
+   "maxErrorMeters": 0.1543
+  },
+  {
+   "id": "lod3",
+   "bytes": 81976,
+   "triangles": 5269,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.3775
+  }
+ ]
+}

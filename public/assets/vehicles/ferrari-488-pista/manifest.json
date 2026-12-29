@@ -1,0 +1,265 @@
+{
+ "id": "ferrari-488-pista",
+ "pipelineKey": "0728d50328a4d7303b48c80946573dac4ac751ae347590e66454aad4b7a1affe",
+ "sourceFile": "2019_ferrari_488_pista.glb",
+ "sourceSha256": "f41756d809dcb0b5351ee4514b555f15ff3fa85fdcd8f172186350531828a0d2",
+ "sourceBytes": 16257200,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2019-ferrari-488-pista-1d1344847d8540e9a6a7f21184ab7769",
+  "title": "2019 Ferrari 488 Pista"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 63.7278,
+ "sourceTriangles": 175551,
+ "sourceDrawCalls": 115,
+ "dimensions": {
+  "length": 4.605,
+  "width": 2.256,
+  "height": 1.184,
+  "wheelbase": 2.651,
+  "trackFront": 1.676,
+  "trackRear": 1.631,
+  "boundsMin": [
+   -1.128,
+   -0.001,
+   -2.125
+  ],
+  "boundsMax": [
+   1.127,
+   1.184,
+   2.48
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8378,
+    0.3406,
+    1.3255
+   ],
+   "radius": 0.3397,
+   "width": 0.257
+  },
+  "FR": {
+   "position": [
+    -0.8378,
+    0.3406,
+    1.3255
+   ],
+   "radius": 0.3397,
+   "width": 0.257
+  },
+  "RL": {
+   "position": [
+    0.8157,
+    0.3458,
+    -1.3255
+   ],
+   "radius": 0.3458,
+   "width": 0.3267
+  },
+  "RR": {
+   "position": [
+    -0.8157,
+    0.3458,
+    -1.3255
+   ],
+   "radius": 0.3458,
+   "width": 0.3267
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.45,
+ "cockpitCamera": [
+  0.34,
+  0.933,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.721,
+    0.608,
+    1.968
+   ],
+   [
+    -0.721,
+    0.608,
+    1.968
+   ]
+  ],
+  "tail": [
+   [
+    0.633,
+    0.71,
+    -1.907
+   ],
+   [
+    -0.635,
+    0.701,
+    -1.907
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "carbon": {
+   "triangles": 37352,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_Carbon2M1",
+    "Ferrari_488Pista_2019_Modified__CSB_Carbon3"
+   ]
+  },
+  "trim": {
+   "triangles": 62273,
+   "materials": [
+    "M_0136_Charcoal",
+    "M_0133_Gray",
+    "M_0137_Black",
+    "M_0135_DarkGray",
+    "M_0021_DarkRed",
+    "COL_INT",
+    "Ferrari_488Pista_2019_Modified__CSB_color1",
+    "Ferrari_488Pista_2019_Modified__CSB_Wheel1A",
+    "Ferrari_488Pista_2019_Modified__CSB_Paint5",
+    "M_0130_Gainsboro",
+    "M_0020_Red",
+    "M_0056_Yellow",
+    "Ferrari_488Pista_2019_Modified__CSB_Wheel2A",
+    "Ferrari_488Pista_2019_Modified__CSB_Paint3"
+   ]
+  },
+  "tire": {
+   "triangles": 1928,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_Wheel1A"
+   ]
+  },
+  "caliper": {
+   "triangles": 572,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_PaintCaliper"
+   ]
+  },
+  "interior": {
+   "triangles": 6472,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_interior",
+    "Ferrari_488Pista_2019_Modified__CSB_interior_o",
+    "Ferrari_488Pista_2019_Modified__CSB_InteriorTilling1"
+   ]
+  },
+  "rim": {
+   "triangles": 24918,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_Wheel1A",
+    "Ferrari_488Pista_2019_Modified__CSB_Wheel2A",
+    "Rims1",
+    "M_0136_Charcoal"
+   ]
+  },
+  "detail": {
+   "triangles": 5278,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_Grille6A",
+    "Ferrari_488Pista_2019_Modified__CSB_BadgeA",
+    "Ferrari_488Pista_2019_Modified__CSB_Grille3A",
+    "Ferrari_488Pista_2019_Modified__CSB_Grille4A",
+    "Ferrari_488Pista_2019_Modified__CSB_Grille7A",
+    "Ferrari_488Pista_2019_Modified__CSB_Grille5A",
+    "Ferrari_488Pista_2019_Modified__CSB_Grille1A",
+    "Ferrari_488Pista_2019_Modified__CSB_Grille2A"
+   ]
+  },
+  "glassRed": {
+   "triangles": 836,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_GlassRedMtl"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1736,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_Lights"
+   ]
+  },
+  "paint": {
+   "triangles": 24364,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_Paint1"
+   ]
+  },
+  "glass": {
+   "triangles": 914,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_GlassMtl"
+   ]
+  },
+  "glassLight": {
+   "triangles": 522,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_GlassDarkMtl",
+    "Ferrari_488Pista_2019_Modified__CSB_GlassAmberMtl"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4618,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_Lights"
+   ]
+  },
+  "engine": {
+   "triangles": 3768,
+   "materials": [
+    "Ferrari_488Pista_2019_Modified__CSB_engine",
+    "Ferrari_488Pista_2019_Modified__CSB_engine_o"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2624260,
+   "triangles": 175551,
+   "drawCalls": 56,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1452936,
+   "triangles": 80708,
+   "drawCalls": 56,
+   "maxErrorMeters": 0.024
+  },
+  {
+   "id": "lod2",
+   "bytes": 559804,
+   "triangles": 23914,
+   "drawCalls": 51,
+   "maxErrorMeters": 0.1437
+  },
+  {
+   "id": "lod3",
+   "bytes": 78300,
+   "triangles": 5432,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.195
+  }
+ ]
+}

@@ -100,11 +100,11 @@
   {
    "id": "T-07",
    "name": "Autos de otras marcas",
-   "description": "20 autos de BMW, Bugatti, Ferrari y Lamborghini",
+   "description": "82 autos más de BMW, Bugatti, Ferrari, Lamborghini, McLaren, Nissan, Pagani, Porsche y Toyota (83 con el M3 GTR)",
    "priority": "P1",
    "state": "PASS",
    "dependencies": [],
-   "updated": "2026-12-28T14:31:43.000Z",
+   "updated": "2026-12-29T03:45:00.000Z",
    "agent": "02-vehicle-asset-engineer",
    "files": "src/vehicles/config/specs.ts",
    "acceptance": "Convertidos, conducidos por la IA y capturados en el garaje",

@@ -1,0 +1,248 @@
+{
+ "id": "ferrari-458-speciale",
+ "pipelineKey": "61114442854fa7ada5e3d10470495c9a96fadd9752310dc2748dd2be7e6a6f5e",
+ "sourceFile": "2014_ferrari_458_speciale.glb",
+ "sourceSha256": "f52d0aafe3b6e7950dae4e3c725d0f1697f6284f98e86dbc7d43f5ea936da1b6",
+ "sourceBytes": 8182404,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2014-ferrari-458-speciale-dd0b0a79ec7e4a44906cd54a43d0b364",
+  "title": "2014 Ferrari 458 Speciale"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 128495,
+ "sourceDrawCalls": 36,
+ "dimensions": {
+  "length": 4.57,
+  "width": 2.264,
+  "height": 1.198,
+  "wheelbase": 2.66,
+  "trackFront": 1.668,
+  "trackRear": 1.611,
+  "boundsMin": [
+   -1.132,
+   0,
+   -2.114
+  ],
+  "boundsMax": [
+   1.132,
+   1.198,
+   2.456
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8338,
+    0.3432,
+    1.33
+   ],
+   "radius": 0.3353,
+   "width": 0.2476
+  },
+  "FR": {
+   "position": [
+    -0.8338,
+    0.3432,
+    1.33
+   ],
+   "radius": 0.3353,
+   "width": 0.2476
+  },
+  "RL": {
+   "position": [
+    0.8053,
+    0.3607,
+    -1.33
+   ],
+   "radius": 0.3607,
+   "width": 0.3194
+  },
+  "RR": {
+   "position": [
+    -0.8053,
+    0.3607,
+    -1.33
+   ],
+   "radius": 0.3607,
+   "width": 0.3194
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.455,
+ "cockpitCamera": [
+  0.34,
+  0.945,
+  -0.057
+ ],
+ "lights": {
+  "head": [
+   [
+    0.72,
+    0.64,
+    1.905
+   ],
+   [
+    -0.72,
+    0.64,
+    1.905
+   ]
+  ],
+  "tail": [
+   [
+    0.717,
+    0.743,
+    -1.875
+   ],
+   [
+    -0.724,
+    0.741,
+    -1.874
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 3420,
+   "materials": [
+    "Ferrari_458Speciale_2014_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 11384,
+   "materials": [
+    "Ferrari_458Speciale_2014_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 992,
+   "materials": [
+    "Ferrari_458Speciale_2014CalliperBadgeA_Material1",
+    "Ferrari_458Speciale_2014CalliperGloss_Material1",
+    "Caliper_Color"
+   ]
+  },
+  "detail": {
+   "triangles": 1735,
+   "materials": [
+    "Ferrari_458Speciale_2014BadgeA_Material1",
+    "Ferrari_458Speciale_2014Grille4A_Material1",
+    "Ferrari_458Speciale_2014Grille1A_Material1",
+    "Ferrari_458Speciale_2014Grille2A_Material1",
+    "Ferrari_458Speciale_2014Grille3A_Material1",
+    "Ferrari_458Speciale_2014ManufacturerPlateA_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 5587,
+   "materials": [
+    "Ferrari_458Speciale_2014EngineA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 728,
+   "materials": [
+    "Ferrari_458Speciale_2014Window_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 29760,
+   "materials": [
+    "Ferrari_458Speciale_2014Paint_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 32699,
+   "materials": [
+    "Ferrari_458Speciale_2014Base_Material1",
+    "Ferrari_458Speciale_2014Coloured_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 22874,
+   "materials": [
+    "Ferrari_458Speciale_2014InteriorA_Material1",
+    "Ferrari_458Speciale_2014InteriorTillingA_Material1",
+    "Ferrari_458Speciale_2014InteriorTillingColourZoneA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 12297,
+   "materials": [
+    "Ferrari_458Speciale_2014Carbon2_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1186,
+   "materials": [
+    "Red_glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1201,
+   "materials": [
+    "Light_Glass",
+    "orange_glass"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1678,
+   "materials": [
+    "Ferrari_458Speciale_2014LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2954,
+   "materials": [
+    "Ferrari_458Speciale_2014LightA_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2104160,
+   "triangles": 128495,
+   "drawCalls": 40,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1596568,
+   "triangles": 80572,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.021
+  },
+  {
+   "id": "lod2",
+   "bytes": 527396,
+   "triangles": 26610,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0993
+  },
+  {
+   "id": "lod3",
+   "bytes": 86180,
+   "triangles": 5958,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2113
+  }
+ ]
+}

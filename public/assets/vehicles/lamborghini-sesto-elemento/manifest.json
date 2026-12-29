@@ -1,0 +1,241 @@
+{
+ "id": "lamborghini-sesto-elemento",
+ "pipelineKey": "eba6ba503493993953c50aeba4b9ef5811725bc704e181479a0c6c88ddf7db11",
+ "sourceFile": "2012_lamborghini_sesto_elemento.glb",
+ "sourceSha256": "cee4770e204d43582d9190d078ac21cbff33f96d0d6128b86b7a73cdff9e389a",
+ "sourceBytes": 10752844,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2012-lamborghini-sesto-elemento-3afda9b41a6747ad848b783306df9d20",
+  "title": "2012 Lamborghini Sesto Elemento"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 172243,
+ "sourceDrawCalls": 40,
+ "dimensions": {
+  "length": 4.334,
+  "width": 1.982,
+  "height": 1.162,
+  "wheelbase": 2.555,
+  "trackFront": 1.641,
+  "trackRear": 1.617,
+  "boundsMin": [
+   -0.991,
+   -0.001,
+   -1.974
+  ],
+  "boundsMax": [
+   0.991,
+   1.162,
+   2.36
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8204,
+    0.3237,
+    1.2775
+   ],
+   "radius": 0.3237,
+   "width": 0.2472
+  },
+  "FR": {
+   "position": [
+    -0.8204,
+    0.3237,
+    1.2775
+   ],
+   "radius": 0.3237,
+   "width": 0.2472
+  },
+  "RL": {
+   "position": [
+    0.8084,
+    0.3317,
+    -1.2775
+   ],
+   "radius": 0.3291,
+   "width": 0.3006
+  },
+  "RR": {
+   "position": [
+    -0.8084,
+    0.3317,
+    -1.2775
+   ],
+   "radius": 0.3291,
+   "width": 0.3006
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.442,
+ "cockpitCamera": [
+  0.34,
+  0.918,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.73,
+    0.54,
+    1.892
+   ],
+   [
+    -0.73,
+    0.54,
+    1.892
+   ]
+  ],
+  "tail": [
+   [
+    0.613,
+    0.752,
+    -1.777
+   ],
+   [
+    -0.612,
+    0.752,
+    -1.777
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 26428,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012Paint_Material1",
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012_Wheel1A_3D_3_5c34c07",
+    "ST3phong1"
+   ]
+  },
+  "tire": {
+   "triangles": 2800,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012_Wheel1A_3D_3_5c34c07"
+   ]
+  },
+  "caliper": {
+   "triangles": 604,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012CalliperBadge_6514201",
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012CalliperGloss_67da40c1"
+   ]
+  },
+  "detail": {
+   "triangles": 3208,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012Grille1A_Material1",
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012Grille2A_Material1",
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012BadgeA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 23528,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012InteriorA_Material1",
+    "ST3interior_C",
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012InteriorTilli_d0f393b1"
+   ]
+  },
+  "glass": {
+   "triangles": 827,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012Window_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 26435,
+   "materials": [
+    "ST3phong1",
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012Coloured_Material1",
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012Base_Material1",
+    "Color"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3594,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3910,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012LightA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 22701,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012Carbon1M_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 37503,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012EngineA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 20489,
+   "materials": [
+    "ST3Lamborghini_SestoElementoCrewRecycled_2012Paint_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 216,
+   "materials": [
+    "ST3red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2336412,
+   "triangles": 172243,
+   "drawCalls": 41,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1396932,
+   "triangles": 70795,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.0215
+  },
+  {
+   "id": "lod2",
+   "bytes": 499032,
+   "triangles": 24600,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.098
+  },
+  {
+   "id": "lod3",
+   "bytes": 74336,
+   "triangles": 5596,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1925
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "id": "bmw-m4-gts",
+ "pipelineKey": "fdc1325c8f7039caaf9a0e8fa4f4806785e9edf59fce354c6ef6293809dce2f0",
+ "sourceFile": "2016_bmw_m4_gts.glb",
+ "sourceSha256": "dc237764c9b9d204485d84bef431fec4f7d22ac4c39e00547f5e2cba41ade7a7",
+ "sourceBytes": 7272480,
+ "license": {
+  "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2016-bmw-m4-gts-8d8a6c753daa4cfd98fdf84f374c9c76",
+  "title": "2016 BMW M4 GTS"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 144569,
+ "sourceDrawCalls": 82,
+ "dimensions": {
+  "length": 4.689,
+  "width": 2.032,
+  "height": 1.407,
+  "wheelbase": 2.814,
+  "trackFront": 1.534,
+  "trackRear": 1.548,
+  "boundsMin": [
+   -1.016,
+   0,
+   -2.451
+  ],
+  "boundsMax": [
+   1.016,
+   1.407,
+   2.237
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7671,
+    0.3341,
+    1.407
+   ],
+   "radius": 0.3341,
+   "width": 0.2753
+  },
+  "FR": {
+   "position": [
+    -0.7671,
+    0.3341,
+    1.407
+   ],
+   "radius": 0.3341,
+   "width": 0.2753
+  },
+  "RL": {
+   "position": [
+    0.7741,
+    0.3399,
+    -1.407
+   ],
+   "radius": 0.3399,
+   "width": 0.2934
+  },
+  "RR": {
+   "position": [
+    -0.7741,
+    0.3399,
+    -1.407
+   ],
+   "radius": 0.3399,
+   "width": 0.2934
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.535,
+ "cockpitCamera": [
+  0.34,
+  1.121,
+  -0.112
+ ],
+ "lights": {
+  "head": [
+   [
+    0.65,
+    0.635,
+    1.906
+   ],
+   [
+    -0.65,
+    0.635,
+    1.906
+   ]
+  ],
+  "tail": [
+   [
+    0.619,
+    0.831,
+    -2.213
+   ],
+   [
+    -0.619,
+    0.831,
+    -2.212
+   ]
+  ]
+ },
+ "livery": [
+  0.021,
+  0.021,
+  0.022
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "carbon": {
+   "triangles": 7958,
+   "materials": [
+    "Global_Texture_Carbon2_Diffuse",
+    "Global_Texture_Carbon1_Diffuse"
+   ]
+  },
+  "detail": {
+   "triangles": 2406,
+   "materials": [
+    "BMW_M4GTS_2016_Grille3A_DiffuseAOSO",
+    "BMW_M4GTS_2016_Grille2A_DiffuseAOSO",
+    "BMW_M4GTS_2016_ManufacturerPlateA_Diffuse",
+    "BMW_M4GTS_2016_BadgeB_DiffuseAOSO",
+    "BMW_M4GTS_2016_Grille1A_DiffuseAOSO",
+    "BMW_M4GTS_2016_Grille4A_DiffuseAOSO"
+   ]
+  },
+  "glass": {
+   "triangles": 2662,
+   "materials": [
+    "Window1",
+    "Window2"
+   ]
+  },
+  "trim": {
+   "triangles": 23669,
+   "materials": [
+    "Global_Texture_Coloured_Diffuse"
+   ]
+  },
+  "paint": {
+   "triangles": 21833,
+   "materials": [
+    "OEM_BMW_M4GTS_1_Diffuse"
+   ]
+  },
+  "engine": {
+   "triangles": 12831,
+   "materials": [
+    "BMW_M4GTS_2016_EngineA_DiffuseAOSO"
+   ]
+  },
+  "interior": {
+   "triangles": 32240,
+   "materials": [
+    "BMW_M4GTS_2016_InteriorB_DiffuseAOSO"
+   ]
+  },
+  "lightRear": {
+   "triangles": 10036,
+   "materials": [
+    "BMW_M4GTS_2016_LightB_Diffuse"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3902,
+   "materials": [
+    "BMW_M4GTS_2016_LightB_Diffuse"
+   ]
+  },
+  "rim": {
+   "triangles": 22124,
+   "materials": [
+    "BMW_M4GTS_2016_Wheel5A_DiffuseAOSO",
+    "Global_Texture_Coloured_Diffuse"
+   ]
+  },
+  "tire": {
+   "triangles": 4900,
+   "materials": [
+    "BMW_M4GTS_2016_Wheel5A_DiffuseAOSO"
+   ]
+  },
+  "caliper": {
+   "triangles": 8,
+   "materials": [
+    "BMW_M4GTS_2016_CalliperBadgeA_Diffuse"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2230796,
+   "triangles": 144569,
+   "drawCalls": 32,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1388104,
+   "triangles": 73740,
+   "drawCalls": 32,
+   "maxErrorMeters": 0.0142
+  },
+  {
+   "id": "lod2",
+   "bytes": 534356,
+   "triangles": 25452,
+   "drawCalls": 30,
+   "maxErrorMeters": 0.0241
+  },
+  {
+   "id": "lod3",
+   "bytes": 94784,
+   "triangles": 5710,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2102
+  }
+ ]
+}

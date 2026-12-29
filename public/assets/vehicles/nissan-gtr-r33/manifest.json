@@ -1,0 +1,231 @@
+{
+ "id": "nissan-gtr-r33",
+ "pipelineKey": "00957b6569938afa1938aef3a25312a8a5ceef3843a786beee997640fd3193c2",
+ "sourceFile": "1997_nissan_skyline_gt-r_v-spec_r33.glb",
+ "sourceSha256": "23e2e2f57560d507a3e929de7a21848116e4861089a6ddb4fb7ee3098eb8e025",
+ "sourceBytes": 4979272,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1997-nissan-skyline-gt-r-v-spec-r33-ecabd8dec591401495b5ec511e0f82e0",
+  "title": "1997 Nissan Skyline GT-R V-Spec (R33)"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 75585,
+ "sourceDrawCalls": 94,
+ "dimensions": {
+  "length": 4.672,
+  "width": 1.932,
+  "height": 1.37,
+  "wheelbase": 2.722,
+  "trackFront": 1.452,
+  "trackRear": 1.452,
+  "boundsMin": [
+   -0.966,
+   0,
+   -2.311
+  ],
+  "boundsMax": [
+   0.966,
+   1.37,
+   2.361
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.726,
+    0.3374,
+    1.3609
+   ],
+   "radius": 0.3374,
+   "width": 0.2608
+  },
+  "FR": {
+   "position": [
+    -0.726,
+    0.3374,
+    1.3609
+   ],
+   "radius": 0.3374,
+   "width": 0.2608
+  },
+  "RL": {
+   "position": [
+    0.726,
+    0.3374,
+    -1.3609
+   ],
+   "radius": 0.3374,
+   "width": 0.2608
+  },
+  "RR": {
+   "position": [
+    -0.726,
+    0.3374,
+    -1.3614
+   ],
+   "radius": 0.3374,
+   "width": 0.2608
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.521,
+ "cockpitCamera": [
+  0.34,
+  1.12,
+  0.073
+ ],
+ "lights": {
+  "head": [
+   [
+    0.571,
+    0.621,
+    2.094
+   ],
+   [
+    -0.571,
+    0.62,
+    2.094
+   ]
+  ],
+  "tail": [
+   [
+    0.514,
+    0.847,
+    -2.17
+   ],
+   [
+    -0.51,
+    0.849,
+    -2.17
+   ]
+  ]
+ },
+ "livery": [
+  0.2216,
+  0.2225,
+  0.2225
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 447,
+   "materials": [
+    "r33Vehicle_Exterior_mm_badges1"
+   ]
+  },
+  "paint": {
+   "triangles": 20101,
+   "materials": [
+    "r33Vehicle_Exterior_mm_ext1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1340,
+   "materials": [
+    "r33Vehicle_Exterior_mm_lights1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1184,
+   "materials": [
+    "r33Vehicle_Exterior_mm_lights1",
+    "light_Br"
+   ]
+  },
+  "trim": {
+   "triangles": 21820,
+   "materials": [
+    "r33Vehicle_Exterior_mm_misc1",
+    "r33Vehicle_Exterior_mm_chassis1",
+    "wind_surr",
+    "r33Vehicle_Exterior_mm_cab1",
+    "mat01",
+    "mat05",
+    "phong11",
+    "mat02",
+    "mat04",
+    "mat06",
+    "phong10",
+    "material"
+   ]
+  },
+  "glass": {
+   "triangles": 1221,
+   "materials": [
+    "r33Vehicle_Exterior_mm_windows1"
+   ]
+  },
+  "rim": {
+   "triangles": 11160,
+   "materials": [
+    "r33Vehicle_Exterior_mm_misc1",
+    "r33Vehicle_Exterior_mm_wheel1"
+   ]
+  },
+  "disc": {
+   "triangles": 208,
+   "materials": [
+    "r33Vehicle_Exterior_mm_rotor1"
+   ]
+  },
+  "tire": {
+   "triangles": 2016,
+   "materials": [
+    "r33Vehicle_Exterior_mm_tyre1"
+   ]
+  },
+  "interior": {
+   "triangles": 16088,
+   "materials": [
+    "int1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1278644,
+   "triangles": 75585,
+   "drawCalls": 35,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1206052,
+   "triangles": 68718,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0049
+  },
+  {
+   "id": "lod2",
+   "bytes": 575768,
+   "triangles": 27042,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0223
+  },
+  {
+   "id": "lod3",
+   "bytes": 88472,
+   "triangles": 6162,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.149
+  }
+ ]
+}

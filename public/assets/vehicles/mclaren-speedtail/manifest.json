@@ -1,0 +1,243 @@
+{
+ "id": "mclaren-speedtail",
+ "pipelineKey": "4e8961f57d2a4f922a10894be7ef84cf9216f2a8bf0c1936dd08b33b78552ecf",
+ "sourceFile": "2020_mclaren_speedtail.glb",
+ "sourceSha256": "7327df6e7b6d4812de305aaa241b8a194f8f7e22a27862c09293979c82f5af5e",
+ "sourceBytes": 14808576,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2020-mclaren-speedtail-f2364571602342e798b98f8fee14e2ed",
+  "title": "2020 McLaren Speedtail"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 193695,
+ "sourceDrawCalls": 1052,
+ "dimensions": {
+  "length": 4.97,
+  "width": 1.911,
+  "height": 1.141,
+  "wheelbase": 2.642,
+  "trackFront": 1.861,
+  "trackRear": 1.859,
+  "boundsMin": [
+   -0.955,
+   -0.019,
+   -2.604
+  ],
+  "boundsMax": [
+   0.955,
+   1.141,
+   2.365
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.9304,
+    0.3201,
+    1.321
+   ],
+   "radius": 0.3201,
+   "width": 0.0241
+  },
+  "FR": {
+   "position": [
+    -0.9304,
+    0.3201,
+    1.321
+   ],
+   "radius": 0.3201,
+   "width": 0.0241
+  },
+  "RL": {
+   "position": [
+    0.9295,
+    0.3463,
+    -1.321
+   ],
+   "radius": 0.3396,
+   "width": 0.0249
+  },
+  "RR": {
+   "position": [
+    -0.9295,
+    0.3463,
+    -1.321
+   ],
+   "radius": 0.3396,
+   "width": 0.0249
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.434,
+ "cockpitCamera": [
+  0.34,
+  0.951,
+  -0.201
+ ],
+ "lights": {
+  "head": [
+   [
+    0.721,
+    0.495,
+    1.919
+   ],
+   [
+    -0.721,
+    0.495,
+    1.919
+   ]
+  ],
+  "tail": [
+   [
+    0.488,
+    0.605,
+    -2.295
+   ],
+   [
+    -0.479,
+    0.609,
+    -2.283
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 26337,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019Paint_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 4880,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 410,
+   "materials": [
+    "red_Glass"
+   ]
+  },
+  "trim": {
+   "triangles": 50320,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019Base_Material",
+    "McLaren_SpeedtailOrange_2019TexturedA_Material",
+    "METAL",
+    "McLaren_SpeedtailOrange_2019_Wheel1A_3D_3DWheel1A_Material",
+    "McLaren_SpeedtailOrange_2019_CallipersWheel_Coloured_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 53344,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019SeatBelt_Material",
+    "McLaren_SpeedtailOrange_2019InteriorA_Material",
+    "McLaren_SpeedtailOrange_2019InteriorTillingB_Material",
+    "McLaren_SpeedtailOrange_2019InteriorTillingColourZoneA_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 11203,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019ManufacturerPlateA_Material",
+    "McLaren_SpeedtailOrange_2019BadgeA_Material",
+    "McLaren_SpeedtailOrange_2019Grille7A_Material",
+    "McLaren_SpeedtailOrange_2019Grille6A_Material",
+    "McLaren_SpeedtailOrange_2019Grille5A_Material",
+    "McLaren_SpeedtailOrange_2019Grille4A_Material",
+    "McLaren_SpeedtailOrange_2019Grille3A_Material",
+    "McLaren_SpeedtailOrange_2019Grille2A_Material",
+    "McLaren_SpeedtailOrange_2019Grille1A_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1280,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 5028,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019LightA_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 30251,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019Carbon1_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 3812,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019_Wheel1A_3D_3DWheel1A_Material",
+    "METAL",
+    "McLaren_SpeedtailOrange_2019Base_Material",
+    "McLaren_SpeedtailOrange_2019_CallipersWheel_Coloured_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 2724,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 4106,
+   "materials": [
+    "McLaren_SpeedtailOrange_2019Carbon1_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2239284,
+   "triangles": 193695,
+   "drawCalls": 40,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1076300,
+   "triangles": 73825,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.014
+  },
+  {
+   "id": "lod2",
+   "bytes": 439276,
+   "triangles": 24802,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0307
+  },
+  {
+   "id": "lod3",
+   "bytes": 76920,
+   "triangles": 5670,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2
+  }
+ ]
+}

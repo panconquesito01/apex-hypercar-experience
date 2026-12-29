@@ -1,0 +1,247 @@
+{
+ "id": "pagani-huayra-r",
+ "pipelineKey": "dae09f2cf196e12dbe41ab8df2c2a702f6e83a413c89e83efb6dadb977fddd09",
+ "sourceFile": "pagani_huayra_r_special_thanks_for_300_followers.glb",
+ "sourceSha256": "2cfcf691df9727cec60580b58acd5dfdc131629b4bc248e8c98a71a1b5efeba3",
+ "sourceBytes": 14593492,
+ "license": {
+  "author": "kevin (ケビン) (https://sketchfab.com/sohyalebret)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/pagani-huayra-r-special-thanks-for-300-followers-760fd19891d34f4aa93bed041f696eb4",
+  "title": "Pagani Huayra R Special Thanks For 300 Followers"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 257540,
+ "sourceDrawCalls": 84,
+ "dimensions": {
+  "length": 4.911,
+  "width": 2.334,
+  "height": 1.229,
+  "wheelbase": 2.785,
+  "trackFront": 1.739,
+  "trackRear": 1.695,
+  "boundsMin": [
+   -1.167,
+   -0.008,
+   -2.474
+  ],
+  "boundsMax": [
+   1.167,
+   1.229,
+   2.437
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8693,
+    0.3542,
+    1.3925
+   ],
+   "radius": 0.3456,
+   "width": 0.269
+  },
+  "FR": {
+   "position": [
+    -0.8693,
+    0.3542,
+    1.3925
+   ],
+   "radius": 0.3456,
+   "width": 0.269
+  },
+  "RL": {
+   "position": [
+    0.8475,
+    0.3545,
+    -1.3925
+   ],
+   "radius": 0.3545,
+   "width": 0.3505
+  },
+  "RR": {
+   "position": [
+    -0.8475,
+    0.3545,
+    -1.3925
+   ],
+   "radius": 0.3545,
+   "width": 0.3505
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.467,
+ "cockpitCamera": [
+  0.34,
+  null,
+  null
+ ],
+ "lights": {
+  "head": [
+   [
+    0.727,
+    0.622,
+    1.891
+   ],
+   [
+    -0.727,
+    0.622,
+    1.891
+   ]
+  ],
+  "tail": [
+   [
+    0.769,
+    0.546,
+    -2.161
+   ],
+   [
+    -0.76,
+    0.543,
+    -2.165
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "glassLight": {
+   "triangles": 3818,
+   "materials": [
+    "GlassClear",
+    "CSR2_Badge"
+   ]
+  },
+  "trim": {
+   "triangles": 107124,
+   "materials": [
+    "ex_ao2",
+    "CSR2_Coloured_ao",
+    "CSR2_OEM_Pagani_HuayraR_1",
+    "CSR2_Textured",
+    "material",
+    "material_19"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2230,
+   "materials": [
+    "CSR2_Light"
+   ]
+  },
+  "interior": {
+   "triangles": 32561,
+   "materials": [
+    "CSR2_InteriorA",
+    "int_alpha",
+    "CSR2_Interior"
+   ]
+  },
+  "detail": {
+   "triangles": 1620,
+   "materials": [
+    "CSR2_Grille2",
+    "CSR2_Grille1",
+    "CSR2_Grille3"
+   ]
+  },
+  "paint": {
+   "triangles": 60329,
+   "materials": [
+    "body1",
+    "body2"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1008,
+   "materials": [
+    "CSR2_Light"
+   ]
+  },
+  "glassRed": {
+   "triangles": 96,
+   "materials": [
+    "red_rear_glass"
+   ]
+  },
+  "rim": {
+   "triangles": 30660,
+   "materials": [
+    "rim_chrome_ao",
+    "rim_black_ao",
+    "CSR2_Wheel1A_Rotor",
+    "CSR2_Coloured_ao"
+   ]
+  },
+  "tire": {
+   "triangles": 5800,
+   "materials": [
+    "CSR2_Wheel1A_Tire"
+   ]
+  },
+  "disc": {
+   "triangles": 648,
+   "materials": [
+    "Brake_Disk2"
+   ]
+  },
+  "caliper": {
+   "triangles": 11584,
+   "materials": [
+    "CSR2_Calliper_Color",
+    "caliper",
+    "CSR2_CalliperZone"
+   ]
+  },
+  "mirror": {
+   "triangles": 62,
+   "materials": [
+    "mirrors"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2546500,
+   "triangles": 257540,
+   "drawCalls": 52,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1101140,
+   "triangles": 84209,
+   "drawCalls": 52,
+   "maxErrorMeters": 0.012
+  },
+  {
+   "id": "lod2",
+   "bytes": 406780,
+   "triangles": 26552,
+   "drawCalls": 49,
+   "maxErrorMeters": 0.0375
+  },
+  {
+   "id": "lod3",
+   "bytes": 76524,
+   "triangles": 5647,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.4679
+  }
+ ]
+}

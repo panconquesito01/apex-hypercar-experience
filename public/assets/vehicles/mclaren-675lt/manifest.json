@@ -1,0 +1,216 @@
+{
+ "id": "mclaren-675lt",
+ "pipelineKey": "19199bbd1b0fe85625a1139694450059dbae536d78c6606ecb7d7d8132238368",
+ "sourceFile": "mclaren_675lt.glb",
+ "sourceSha256": "7c3c1410879aceba83049a9601906c1ad7960c7eceaf9a8c59e0a8d95ff28402",
+ "sourceBytes": 15593696,
+ "license": {
+  "author": "tdh082 (https://sketchfab.com/tdh082)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/mclaren-675lt-f6e0921650fb4ebbb21554251479cf26",
+  "title": "Mclaren_675lt"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 353900,
+ "sourceDrawCalls": 95,
+ "dimensions": {
+  "length": 4.407,
+  "width": 2.108,
+  "height": 1.179,
+  "wheelbase": 2.58,
+  "trackFront": 1.49,
+  "trackRear": 1.496,
+  "boundsMin": [
+   -1.054,
+   0,
+   -2.07
+  ],
+  "boundsMax": [
+   1.054,
+   1.179,
+   2.336
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.745,
+    0.3114,
+    1.2902
+   ],
+   "radius": 0.3114,
+   "width": 0.3476
+  },
+  "FR": {
+   "position": [
+    -0.745,
+    0.3114,
+    1.2902
+   ],
+   "radius": 0.3114,
+   "width": 0.3476
+  },
+  "RL": {
+   "position": [
+    0.7482,
+    0.3257,
+    -1.2902
+   ],
+   "radius": 0.324,
+   "width": 0.3489
+  },
+  "RR": {
+   "position": [
+    -0.7482,
+    0.3257,
+    -1.2902
+   ],
+   "radius": 0.324,
+   "width": 0.3489
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.448,
+ "cockpitCamera": [
+  0.34,
+  0.948,
+  0.098
+ ],
+ "lights": {
+  "head": [
+   [
+    0.137,
+    0.518,
+    2.1
+   ],
+   [
+    -0.148,
+    0.517,
+    2.094
+   ]
+  ],
+  "tail": [
+   [
+    0.192,
+    0.717,
+    -1.856
+   ],
+   [
+    -0.161,
+    0.71,
+    -1.887
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 16689,
+   "materials": [
+    "Material_61_002"
+   ]
+  },
+  "trim": {
+   "triangles": 69437,
+   "materials": [
+    "Material_57_002",
+    "Material_62_006",
+    "Material_58_002",
+    "Material_58_013",
+    "Material_61_003",
+    "Material_58_008",
+    "Material_62_003",
+    "Material_60_002",
+    "Material_60_003",
+    "Material_60_004",
+    "Material_64_002",
+    "Material_62_002",
+    "Material_62_009",
+    "Material_62_011",
+    "Material_62_013",
+    "Material_63_007",
+    "Material_64_006"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2296,
+   "materials": [
+    "Material_58_009"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2180,
+   "materials": [
+    "Material_58_009"
+   ]
+  },
+  "tire": {
+   "triangles": 201694,
+   "materials": [
+    "Material_60_002"
+   ]
+  },
+  "glass": {
+   "triangles": 3808,
+   "materials": [
+    "Material_63_006",
+    "Material_63_005"
+   ]
+  },
+  "rim": {
+   "triangles": 57796,
+   "materials": [
+    "Material_62_006",
+    "Material_64_002",
+    "Material_62_003",
+    "Material_64_006",
+    "Material_62_002"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2945428,
+   "triangles": 316986,
+   "drawCalls": 46,
+   "maxErrorMeters": 0.0039
+  },
+  {
+   "id": "lod1",
+   "bytes": 924008,
+   "triangles": 86527,
+   "drawCalls": 46,
+   "maxErrorMeters": 0.0535
+  },
+  {
+   "id": "lod2",
+   "bytes": 303988,
+   "triangles": 26891,
+   "drawCalls": 46,
+   "maxErrorMeters": 0.1486
+  },
+  {
+   "id": "lod3",
+   "bytes": 53628,
+   "triangles": 5161,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.3366
+  }
+ ]
+}

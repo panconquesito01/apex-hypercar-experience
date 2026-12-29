@@ -1,0 +1,259 @@
+{
+ "id": "nissan-300zx",
+ "pipelineKey": "7055bf1a210926a4822c2771d54a80b3d190cba49198fe3f2cf697344a4bff69",
+ "sourceFile": "nissan_300zx_twin_turbo_2seater_z32.glb",
+ "sourceSha256": "a2b3bb840f6cdbf669e93e0291bb53a9600203047fb1fa2e06407e3d09b079d7",
+ "sourceBytes": 19105436,
+ "license": {
+  "author": "GT Cars: Hyperspeed (https://sketchfab.com/Car2022)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/nissan-300zx-twin-turbo-2seater-z32-034c5cffb20a41b18581664cc9064b4b",
+  "title": "Nissan 300ZX Twin Turbo 2Seater (Z32)"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.2497,
+ "sourceTriangles": 71209,
+ "sourceDrawCalls": 67,
+ "dimensions": {
+  "length": 4.31,
+  "width": 2.023,
+  "height": 1.214,
+  "wheelbase": 2.44,
+  "trackFront": 1.577,
+  "trackRear": 1.577,
+  "boundsMin": [
+   -1.011,
+   0,
+   -2.147
+  ],
+  "boundsMax": [
+   1.011,
+   1.214,
+   2.163
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7883,
+    0.3044,
+    1.2199
+   ],
+   "radius": 0.3044,
+   "width": 0.2282
+  },
+  "FR": {
+   "position": [
+    -0.7883,
+    0.3044,
+    1.2199
+   ],
+   "radius": 0.3044,
+   "width": 0.2282
+  },
+  "RL": {
+   "position": [
+    0.7883,
+    0.3044,
+    -1.2199
+   ],
+   "radius": 0.3044,
+   "width": 0.2282
+  },
+  "RR": {
+   "position": [
+    -0.7883,
+    0.3044,
+    -1.2199
+   ],
+   "radius": 0.3044,
+   "width": 0.2282
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.461,
+ "cockpitCamera": [
+  0.34,
+  0.972,
+  0.1
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.436,
+    0.893,
+    -1.942
+   ],
+   [
+    -0.533,
+    0.893,
+    -1.937
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 15582,
+   "materials": [
+    "Cover1Mtl",
+    "Doorcard1Mtl",
+    "Doorcard2Mtl",
+    "Handbrake1Mtl",
+    "Meshpart7Mtl",
+    "Meshpart8Mtl",
+    "Meshpart9Mtl",
+    "Mount1Mtl",
+    "Shiftknob1Mtl",
+    "Trim2Mtl",
+    "Undercarriage1Mtl",
+    "Undertrunk1Mtl",
+    "W1Mtl",
+    "W2Mtl",
+    "FanShroud1Mtl",
+    "Hot11Mtl",
+    "Hot12Mtl",
+    "Hot13Mtl",
+    "L1Mtl",
+    "L5Mtl",
+    "Ln11Mtl",
+    "Ln1Mtl",
+    "Meshpart1Mtl",
+    "Meshpart2Mtl",
+    "Misc1Mtl",
+    "Trim3Mtl"
+   ]
+  },
+  "interior": {
+   "triangles": 7290,
+   "materials": [
+    "DriverSeat1Mtl",
+    "IntakeManifold1Mtl",
+    "Intercooler1Mtl",
+    "Interior1Mtl",
+    "PassengerSeat1Mtl",
+    "SteeringWheel1Mtl"
+   ]
+  },
+  "engine": {
+   "triangles": 9253,
+   "materials": [
+    "EngineBlock1Mtl",
+    "EngineCover1Mtl",
+    "FrontEngineBlockFace1Mtl",
+    "MishimotoRadiator1Mtl",
+    "RadiatorPiping1Mtl",
+    "Piping1Mtl",
+    "TwinExitExhaust1Mtl"
+   ]
+  },
+  "glass": {
+   "triangles": 100,
+   "materials": [
+    "Glass1Mtl",
+    "FrontWindshield1Mtl"
+   ]
+  },
+  "detail": {
+   "triangles": 112,
+   "materials": [
+    "NissanBadge1Mtl",
+    "WarningLabel1Mtl"
+   ]
+  },
+  "lightRear": {
+   "triangles": 18,
+   "materials": [
+    "TaillightTrim1Mtl"
+   ]
+  },
+  "glassLight": {
+   "triangles": 308,
+   "materials": [
+    "Tex1Mtl",
+    "Tex2Mtl",
+    "Tex3Mtl",
+    "Tex4Mtl",
+    "Tex5Mtl",
+    "Tex6Mtl",
+    "Tex7Mtl",
+    "Ln5Mtl"
+   ]
+  },
+  "caliper": {
+   "triangles": 1160,
+   "materials": [
+    "BrakeCaliper1Mtl"
+   ]
+  },
+  "disc": {
+   "triangles": 560,
+   "materials": [
+    "BrakeDisc1Mtl"
+   ]
+  },
+  "paint": {
+   "triangles": 6518,
+   "materials": [
+    "Paint1Mtl"
+   ]
+  },
+  "tire": {
+   "triangles": 22400,
+   "materials": [
+    "Textured1Mtl"
+   ]
+  },
+  "rim": {
+   "triangles": 7908,
+   "materials": [
+    "Wheel1Mtl"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2263204,
+   "triangles": 71209,
+   "drawCalls": 69,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1760888,
+   "triangles": 71209,
+   "drawCalls": 69,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 702636,
+   "triangles": 23944,
+   "drawCalls": 56,
+   "maxErrorMeters": 0.066
+  },
+  {
+   "id": "lod3",
+   "bytes": 86644,
+   "triangles": 5289,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.1497
+  }
+ ]
+}

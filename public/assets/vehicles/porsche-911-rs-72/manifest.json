@@ -1,0 +1,215 @@
+{
+ "id": "porsche-911-rs-72",
+ "pipelineKey": "193470a9f7a0223bc5f41a98c431e5031e0c61e3388455e0c0c59387dbe3bcfc",
+ "sourceFile": "1972_porsche_911_carrera_rs.glb",
+ "sourceSha256": "712d190126cde1e37fce030692588d4e05b3d2a168b00d41ed0ccab6a35a3c06",
+ "sourceBytes": 2039160,
+ "license": {
+  "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1972-porsche-911-carrera-rs-7b8685a3bfc746c3ab64753346a36332",
+  "title": "1972 Porsche 911 Carrera RS"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 26416,
+ "sourceDrawCalls": 66,
+ "dimensions": {
+  "length": 4.057,
+  "width": 1.689,
+  "height": 1.248,
+  "wheelbase": 2.213,
+  "trackFront": 1.369,
+  "trackRear": 1.369,
+  "boundsMin": [
+   -0.816,
+   0,
+   -2.087
+  ],
+  "boundsMax": [
+   0.873,
+   1.248,
+   1.97
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6844,
+    0.2916,
+    1.1065
+   ],
+   "radius": 0.2916,
+   "width": 0.1878
+  },
+  "FR": {
+   "position": [
+    -0.6844,
+    0.2916,
+    1.1065
+   ],
+   "radius": 0.2916,
+   "width": 0.1878
+  },
+  "RL": {
+   "position": [
+    0.6844,
+    0.2916,
+    -1.1065
+   ],
+   "radius": 0.2916,
+   "width": 0.1878
+  },
+  "RR": {
+   "position": [
+    -0.6844,
+    0.2916,
+    -1.1065
+   ],
+   "radius": 0.2916,
+   "width": 0.1878
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.474,
+ "cockpitCamera": [
+  0.34,
+  1.003,
+  -0.361
+ ],
+ "lights": {
+  "head": [
+   [
+    0.599,
+    0.61,
+    1.702
+   ],
+   [
+    -0.599,
+    0.61,
+    1.702
+   ]
+  ],
+  "tail": [
+   [
+    0.502,
+    0.723,
+    -1.501
+   ],
+   [
+    -0.486,
+    0.729,
+    -1.499
+   ]
+  ]
+ },
+ "livery": [
+  0.7001,
+  0.3582,
+  0.0079
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "disc": {
+   "triangles": 280,
+   "materials": [
+    "Vehicle_Exterior_mm_rotor"
+   ]
+  },
+  "rim": {
+   "triangles": 5984,
+   "materials": [
+    "Vehicle_Exterior_mm_misc",
+    "Vehicle_Exterior_mm_wheel"
+   ]
+  },
+  "tire": {
+   "triangles": 1380,
+   "materials": [
+    "Vehicle_Exterior_mm_tyre"
+   ]
+  },
+  "glass": {
+   "triangles": 222,
+   "materials": [
+    "Vehicle_Exterior_mm_windows"
+   ]
+  },
+  "trim": {
+   "triangles": 7439,
+   "materials": [
+    "Vehicle_Exterior_mm_misc",
+    "Vehicle_Exterior_mm_chassis",
+    "Vehicle_Exterior_mm_cab"
+   ]
+  },
+  "lightFront": {
+   "triangles": 862,
+   "materials": [
+    "Vehicle_Exterior_mm_lights"
+   ]
+  },
+  "lightRear": {
+   "triangles": 754,
+   "materials": [
+    "Vehicle_Exterior_mm_lights"
+   ]
+  },
+  "paint": {
+   "triangles": 9355,
+   "materials": [
+    "Vehicle_Exterior_mm_ext"
+   ]
+  },
+  "detail": {
+   "triangles": 140,
+   "materials": [
+    "Vehicle_Exterior_mm_badges"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 655580,
+   "triangles": 26416,
+   "drawCalls": 24,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 613284,
+   "triangles": 26416,
+   "drawCalls": 24,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 491376,
+   "triangles": 23546,
+   "drawCalls": 24,
+   "maxErrorMeters": 0.0125
+  },
+  {
+   "id": "lod3",
+   "bytes": 98420,
+   "triangles": 6231,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.0521
+  }
+ ]
+}

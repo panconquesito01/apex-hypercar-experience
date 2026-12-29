@@ -1,0 +1,240 @@
+{
+ "id": "nissan-240z",
+ "pipelineKey": "49dae5a5567817002551cd5bd06f164c411bb1de83b998bd9958314ee5db52da",
+ "sourceFile": "1971_datsun_240z.glb",
+ "sourceSha256": "1aaf2b38eb1e11304c6a8dfcf90e6d5f1627da52a704d0c919c2409b17944380",
+ "sourceBytes": 15233592,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1971-datsun-240z-8bec65df05a842778d82befff836984d",
+  "title": "1971 Datsun 240Z"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 281560,
+ "sourceDrawCalls": 90,
+ "dimensions": {
+  "length": 4.176,
+  "width": 1.673,
+  "height": 1.259,
+  "wheelbase": 2.314,
+  "trackFront": 1.377,
+  "trackRear": 1.38,
+  "boundsMin": [
+   -0.836,
+   0,
+   -2.114
+  ],
+  "boundsMax": [
+   0.837,
+   1.259,
+   2.063
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6886,
+    0.318,
+    1.1569
+   ],
+   "radius": 0.3178,
+   "width": 0.2
+  },
+  "FR": {
+   "position": [
+    -0.6886,
+    0.3178,
+    1.1566
+   ],
+   "radius": 0.3178,
+   "width": 0.2
+  },
+  "RL": {
+   "position": [
+    0.6899,
+    0.3178,
+    -1.1569
+   ],
+   "radius": 0.3178,
+   "width": 0.2
+  },
+  "RR": {
+   "position": [
+    -0.6896,
+    0.3178,
+    -1.1574
+   ],
+   "radius": 0.3178,
+   "width": 0.2
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.479,
+ "cockpitCamera": [
+  0.34,
+  1.017,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.679,
+    0.542,
+    1.651
+   ],
+   [
+    -0.68,
+    0.543,
+    1.65
+   ]
+  ],
+  "tail": [
+   [
+    0.517,
+    0.626,
+    -2.005
+   ],
+   [
+    -0.516,
+    0.627,
+    -2.005
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 70137,
+   "materials": [
+    "zMI_Cabin_Wood_A1",
+    "zMI_Cabin1",
+    "zMI_Cabin_Leather_D1",
+    "zMI_Cabin_Leather_C1",
+    "zMI_Dashboard1",
+    "zMI_Cabin_A1",
+    "zMI_Cabin_Suede_A1"
+   ]
+  },
+  "engine": {
+   "triangles": 108437,
+   "materials": [
+    "zMI_Exhaust1",
+    "zMI_Engine1"
+   ]
+  },
+  "detail": {
+   "triangles": 48,
+   "materials": [
+    "zMI_Logo1",
+    "zMI_Grid_B1"
+   ]
+  },
+  "paint": {
+   "triangles": 37658,
+   "materials": [
+    "zMI_1179040001_020"
+   ]
+  },
+  "glass": {
+   "triangles": 3757,
+   "materials": [
+    "zMI_Glass1"
+   ]
+  },
+  "mirror": {
+   "triangles": 296,
+   "materials": [
+    "zMI_Mirror_002"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1892,
+   "materials": [
+    "zMI_Light1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1232,
+   "materials": [
+    "zMI_Light1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 6115,
+   "materials": [
+    "zMI_Glass_Light1"
+   ]
+  },
+  "caliper": {
+   "triangles": 8204,
+   "materials": [
+    "zMI_Brake1"
+   ]
+  },
+  "disc": {
+   "triangles": 2688,
+   "materials": [
+    "zMI_Brake1"
+   ]
+  },
+  "rim": {
+   "triangles": 32816,
+   "materials": [
+    "rimCol",
+    "zMI_Rim1"
+   ]
+  },
+  "tire": {
+   "triangles": 8280,
+   "materials": [
+    "zMI_Tyre1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2928964,
+   "triangles": 281560,
+   "drawCalls": 37,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1127492,
+   "triangles": 63268,
+   "drawCalls": 37,
+   "maxErrorMeters": 0.0353
+  },
+  {
+   "id": "lod2",
+   "bytes": 370084,
+   "triangles": 27625,
+   "drawCalls": 28,
+   "maxErrorMeters": 0.0105
+  },
+  {
+   "id": "lod3",
+   "bytes": 73696,
+   "triangles": 5863,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.0832
+  }
+ ]
+}

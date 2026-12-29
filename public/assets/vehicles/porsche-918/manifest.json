@@ -1,0 +1,251 @@
+{
+ "id": "porsche-918",
+ "pipelineKey": "7b3266f4bfb9b21addc66c1d09b6f3e05b96510cff94f3b65ea93a50b5f38a1a",
+ "sourceFile": "porsche_918_spyder_2015__www.vecarz.com.glb",
+ "sourceSha256": "bdeb410ca5ff6533f22ea651289ea403027b9bdfc37d9389de37dae620480fb4",
+ "sourceBytes": 13840864,
+ "license": {
+  "author": "vecarz (https://sketchfab.com/heynic)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/porsche-918-spyder-2015-wwwvecarzcom-9fb9a088d0704a06ba69a8a6de100f10",
+  "title": "Porsche 918 Spyder 2015 | www.vecarz.com"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 259639,
+ "sourceDrawCalls": 341,
+ "dimensions": {
+  "length": 4.645,
+  "width": 2.056,
+  "height": 1.18,
+  "wheelbase": 2.732,
+  "trackFront": 1.664,
+  "trackRear": 1.586,
+  "boundsMin": [
+   -1.028,
+   0,
+   -2.233
+  ],
+  "boundsMax": [
+   1.028,
+   1.18,
+   2.412
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8322,
+    0.3489,
+    1.3661
+   ],
+   "radius": 0.3485,
+   "width": 0.2701
+  },
+  "FR": {
+   "position": [
+    -0.8322,
+    0.3489,
+    1.3661
+   ],
+   "radius": 0.3485,
+   "width": 0.2701
+  },
+  "RL": {
+   "position": [
+    0.794,
+    0.3669,
+    -1.3661
+   ],
+   "radius": 0.3669,
+   "width": 0.3596
+  },
+  "RR": {
+   "position": [
+    -0.7924,
+    0.3669,
+    -1.3661
+   ],
+   "radius": 0.3668,
+   "width": 0.3596
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.448,
+ "cockpitCamera": [
+  0.34,
+  0.938,
+  0.1
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.638,
+    0.727,
+    -1.921
+   ],
+   [
+    -0.638,
+    0.727,
+    -1.921
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 32721,
+   "materials": [
+    "Body_Paint_-_GT_Silver_Metalic"
+   ]
+  },
+  "interior": {
+   "triangles": 48249,
+   "materials": [
+    "Belt",
+    "Interior_Detail",
+    "Interior_Detail_-_Palstic",
+    "Fabric",
+    "Leather",
+    "Touch_Screen_Glass",
+    "Leather_-_Dark",
+    "Interior_Detail_-_Matte",
+    "Interior_Detail_-_No_Transparent",
+    "Steering_wheel_Trim"
+   ]
+  },
+  "trim": {
+   "triangles": 91866,
+   "materials": [
+    "Detail",
+    "Metal_-_Chrome",
+    "Metal_-_Black",
+    "Plastic_-_Matte_Black",
+    "Structure",
+    "Plastic_-_Glossy_Green",
+    "Emissive-Green",
+    "material",
+    "Stich",
+    "Stich_-_All",
+    "material_0"
+   ]
+  },
+  "carbon": {
+   "triangles": 36971,
+   "materials": [
+    "Carbon_Fiber_-_Interior",
+    "Carbon_Fiber_Yellow",
+    "Carbon_Fiber"
+   ]
+  },
+  "glass": {
+   "triangles": 3030,
+   "materials": [
+    "Window_Glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1776,
+   "materials": [
+    "Glass_Bumped_2",
+    "Glass_Bumped"
+   ]
+  },
+  "detail": {
+   "triangles": 2306,
+   "materials": [
+    "Grid"
+   ]
+  },
+  "mirror": {
+   "triangles": 104,
+   "materials": [
+    "Mirror"
+   ]
+  },
+  "rim": {
+   "triangles": 31716,
+   "materials": [
+    "Structure",
+    "Detail",
+    "Rim_Screw",
+    "material_42"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1188,
+   "materials": [
+    "Window_Glass_Red"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1464,
+   "materials": [
+    "Tail_Light_Base"
+   ]
+  },
+  "tire": {
+   "triangles": 4896,
+   "materials": [
+    "Tyre__Dirt_Version"
+   ]
+  },
+  "caliper": {
+   "triangles": 2488,
+   "materials": [
+    "Caliper"
+   ]
+  },
+  "disc": {
+   "triangles": 864,
+   "materials": [
+    "Disc"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3306800,
+   "triangles": 259639,
+   "drawCalls": 58,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1382588,
+   "triangles": 77196,
+   "drawCalls": 58,
+   "maxErrorMeters": 0.0286
+  },
+  {
+   "id": "lod2",
+   "bytes": 515824,
+   "triangles": 24699,
+   "drawCalls": 48,
+   "maxErrorMeters": 0.0889
+  },
+  {
+   "id": "lod3",
+   "bytes": 79768,
+   "triangles": 5442,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.2681
+  }
+ ]
+}

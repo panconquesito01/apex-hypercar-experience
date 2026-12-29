@@ -1,0 +1,250 @@
+{
+ "id": "ferrari-sf90",
+ "pipelineKey": "f57764c63f02bfa213363ca12a89590133680324ae8da829105ce9cdd9714aca",
+ "sourceFile": "2020_ferrari_sf90_stradale.glb",
+ "sourceSha256": "a7669915564bcc913113eda483839aa476fb7ba4050fc0cb5e24665021059e42",
+ "sourceBytes": 13410628,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2020-ferrari-sf90-stradale-b98147fea0da42d29a2e41a4aba0fc20",
+  "title": "2020 Ferrari SF90 Stradale"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 237896,
+ "sourceDrawCalls": 49,
+ "dimensions": {
+  "length": 4.633,
+  "width": 2.184,
+  "height": 1.198,
+  "wheelbase": 2.606,
+  "trackFront": 1.674,
+  "trackRear": 1.609,
+  "boundsMin": [
+   -1.092,
+   0,
+   -2.139
+  ],
+  "boundsMax": [
+   1.092,
+   1.198,
+   2.494
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8372,
+    0.3465,
+    1.303
+   ],
+   "radius": 0.3433,
+   "width": 0.2744
+  },
+  "FR": {
+   "position": [
+    -0.8372,
+    0.3465,
+    1.303
+   ],
+   "radius": 0.3433,
+   "width": 0.2744
+  },
+  "RL": {
+   "position": [
+    0.8047,
+    0.3474,
+    -1.303
+   ],
+   "radius": 0.3474,
+   "width": 0.3374
+  },
+  "RR": {
+   "position": [
+    -0.8047,
+    0.3474,
+    -1.303
+   ],
+   "radius": 0.3474,
+   "width": 0.3374
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.455,
+ "cockpitCamera": [
+  0.34,
+  0.913,
+  -0.167
+ ],
+ "lights": {
+  "head": [
+   [
+    0.724,
+    0.557,
+    1.951
+   ],
+   [
+    -0.724,
+    0.557,
+    1.951
+   ]
+  ],
+  "tail": [
+   [
+    0.623,
+    0.766,
+    -1.932
+   ],
+   [
+    -0.619,
+    0.766,
+    -1.933
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 34150,
+   "materials": [
+    "bodyPaintSG1"
+   ]
+  },
+  "trim": {
+   "triangles": 47655,
+   "materials": [
+    "bodyPaintSG3",
+    "ferFerrari_SF90Stradale_2020Coloured_Material1",
+    "ferFerrari_SF90Stradale_2020Base_Material1",
+    "fer1Ferrari_SF90Stradale_2020_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 57515,
+   "materials": [
+    "ferFerrari_SF90Stradale_2020InteriorA_Material1",
+    "int_Color",
+    "ferFerrari_SF90Stradale_2020InteriorTillingA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8378,
+   "materials": [
+    "ferFerrari_SF90Stradale_2020LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 4012,
+   "materials": [
+    "ferFerrari_SF90Stradale_2020LightA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 7001,
+   "materials": [
+    "ferFerrari_SF90Stradale_2020Grille2A_Material1",
+    "ferFerrari_SF90Stradale_2020Grille5A_Material1",
+    "ferFerrari_SF90Stradale_2020Grille1A_Material1",
+    "ferFerrari_SF90Stradale_2020Grille4A_Material1",
+    "ferFerrari_SF90Stradale_2020BadgeA_Material1",
+    "ferFerrari_SF90Stradale_2020ManufacturerPlateA_Material1",
+    "ferFerrari_SF90Stradale_2020Grille3A_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 15280,
+   "materials": [
+    "ferFerrari_SF90Stradale_2020Carbon2M_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 1369,
+   "materials": [
+    "ferFerrari_SF90Stradale_2020Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 3688,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "engine": {
+   "triangles": 31688,
+   "materials": [
+    "ferFerrari_SF90Stradale_2020EngineA_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1218,
+   "materials": [
+    "light_glass"
+   ]
+  },
+  "tire": {
+   "triangles": 3874,
+   "materials": [
+    "fer1Ferrari_SF90Stradale_2020_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 13314,
+   "materials": [
+    "fer1Ferrari_SF90Stradale_2020_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 8754,
+   "materials": [
+    "fer1Ferrari_SF90Stradale_2020_CallipersCalliperBadgeA_Material1",
+    "caliper_color",
+    "fer1Ferrari_SF90Stradale_2020_CallipersCalliperA_Zone_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3094612,
+   "triangles": 237896,
+   "drawCalls": 40,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1350204,
+   "triangles": 71242,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0185
+  },
+  {
+   "id": "lod2",
+   "bytes": 478828,
+   "triangles": 25411,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0573
+  },
+  {
+   "id": "lod3",
+   "bytes": 74928,
+   "triangles": 5494,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.2059
+  }
+ ]
+}

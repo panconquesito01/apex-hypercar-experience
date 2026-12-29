@@ -1,0 +1,218 @@
+{
+ "id": "lamborghini-huracan-sto",
+ "pipelineKey": "85caf29a5458918b9616edb0eedb17bce2f1de5c1bede1876a7b31f31bea06c0",
+ "sourceFile": "2021_lamborghini_huracan_sto.glb",
+ "sourceSha256": "f02952c76ae4a6f5c5491e05e65b3f7db0a1936062cdb30be975600a52ac8d7c",
+ "sourceBytes": 24139444,
+ "license": {
+  "author": "DisneyCars (https://sketchfab.com/supercarmodels)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2021-lamborghini-huracan-sto-711ebe61062646508dc6cf4deeff0c97",
+  "title": "2021 Lamborghini Huracán STO"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 246279,
+ "sourceDrawCalls": 40,
+ "dimensions": {
+  "length": 4.525,
+  "width": 2.222,
+  "height": 1.206,
+  "wheelbase": 2.607,
+  "trackFront": 1.619,
+  "trackRear": 1.584,
+  "boundsMin": [
+   -1.107,
+   -0.008,
+   -2.131
+  ],
+  "boundsMax": [
+   1.115,
+   1.206,
+   2.394
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8097,
+    0.3401,
+    1.3034
+   ],
+   "radius": 0.3392,
+   "width": 0.2933
+  },
+  "FR": {
+   "position": [
+    -0.8097,
+    0.3401,
+    1.3034
+   ],
+   "radius": 0.3392,
+   "width": 0.2933
+  },
+  "RL": {
+   "position": [
+    0.7924,
+    0.353,
+    -1.3034
+   ],
+   "radius": 0.353,
+   "width": 0.3413
+  },
+  "RR": {
+   "position": [
+    -0.7918,
+    0.353,
+    -1.3034
+   ],
+   "radius": 0.353,
+   "width": 0.3413
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.458,
+ "cockpitCamera": [
+  0.34,
+  0.897,
+  0.072
+ ],
+ "lights": {
+  "head": [
+   [
+    0.648,
+    0.552,
+    1.938
+   ],
+   [
+    -0.64,
+    0.552,
+    1.938
+   ]
+  ],
+  "tail": [
+   [
+    0.647,
+    0.767,
+    -1.833
+   ],
+   [
+    -0.641,
+    0.767,
+    -1.832
+   ]
+  ]
+ },
+ "livery": [
+  0.0104,
+  0.4537,
+  0.9999
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "lightFront": {
+   "triangles": 4074,
+   "materials": [
+    "mat_fanali"
+   ]
+  },
+  "glass": {
+   "triangles": 2572,
+   "materials": [
+    "mat_vetro_car"
+   ]
+  },
+  "interior": {
+   "triangles": 80926,
+   "materials": [
+    "mat_black_interior",
+    "mat_alcantara"
+   ]
+  },
+  "carbon": {
+   "triangles": 32886,
+   "materials": [
+    "mat_carbonio"
+   ]
+  },
+  "paint": {
+   "triangles": 30085,
+   "materials": [
+    "mat_carrozzeria"
+   ]
+  },
+  "trim": {
+   "triangles": 49630,
+   "materials": [
+    "mat_cuciture_bottoni_no_bake",
+    "mat_plastica_nera",
+    "mat_dettagli_interni",
+    "mat_plastica_lucida_e_azzurro",
+    "mat_cooling_sistem"
+   ]
+  },
+  "rim": {
+   "triangles": 38652,
+   "materials": [
+    "mat_cooling_sistem",
+    "mat_wheels"
+   ]
+  },
+  "tire": {
+   "triangles": 6216,
+   "materials": [
+    "mat_wheels"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1238,
+   "materials": [
+    "mat_fanali"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4984508,
+   "triangles": 246279,
+   "drawCalls": 24,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1736212,
+   "triangles": 71566,
+   "drawCalls": 24,
+   "maxErrorMeters": 0.0204
+  },
+  {
+   "id": "lod2",
+   "bytes": 589876,
+   "triangles": 24734,
+   "drawCalls": 22,
+   "maxErrorMeters": 0.0475
+  },
+  {
+   "id": "lod3",
+   "bytes": 79180,
+   "triangles": 5821,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2149
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "id": "bmw-m5-e60",
+ "pipelineKey": "128eece2d726ce80be90b046e00f691f487c9ba35aaf70fd43159db6f71b4f8c",
+ "sourceFile": "2009_bmw_m5_e60.glb",
+ "sourceSha256": "1b9e930f84c357659463c0733427121da584212443c0d72be29e2f44529252c2",
+ "sourceBytes": 8745940,
+ "license": {
+  "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2009-bmw-m5-e60-cf06f6e9cdd74b1687e313c12ef8b529",
+  "title": "2009 BMW M5 E60"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 185704,
+ "sourceDrawCalls": 179,
+ "dimensions": {
+  "length": 4.845,
+  "width": 2.065,
+  "height": 1.468,
+  "wheelbase": 2.9,
+  "trackFront": 1.563,
+  "trackRear": 1.563,
+  "boundsMin": [
+   -1.032,
+   0,
+   -2.546
+  ],
+  "boundsMax": [
+   1.032,
+   1.468,
+   2.299
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7817,
+    0.3433,
+    1.4499
+   ],
+   "radius": 0.3433,
+   "width": 0.2586
+  },
+  "FR": {
+   "position": [
+    -0.7817,
+    0.3433,
+    1.4499
+   ],
+   "radius": 0.3433,
+   "width": 0.2586
+  },
+  "RL": {
+   "position": [
+    0.7817,
+    0.3433,
+    -1.4499
+   ],
+   "radius": 0.3433,
+   "width": 0.2586
+  },
+  "RR": {
+   "position": [
+    -0.7817,
+    0.3433,
+    -1.4499
+   ],
+   "radius": 0.3433,
+   "width": 0.2586
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.558,
+ "cockpitCamera": [
+  0.34,
+  1.18,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.688,
+    0.645,
+    1.971
+   ],
+   [
+    -0.688,
+    0.645,
+    1.971
+   ]
+  ],
+  "tail": [
+   [
+    0.64,
+    0.848,
+    -2.309
+   ],
+   [
+    -0.64,
+    0.848,
+    -2.309
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 4376,
+   "materials": [
+    "caliper"
+   ]
+  },
+  "trim": {
+   "triangles": 65866,
+   "materials": [
+    "solid",
+    "chrome",
+    "frame",
+    "black",
+    "matte_colors",
+    "plastic2",
+    "weatherstrip",
+    "bottom",
+    "bumper_frame",
+    "chrome_2",
+    "undercarriage",
+    "plastic",
+    "metal",
+    "mottled",
+    "bump_plastic"
+   ]
+  },
+  "glass": {
+   "triangles": 2585,
+   "materials": [
+    "window",
+    "glass"
+   ]
+  },
+  "paint": {
+   "triangles": 55600,
+   "materials": [
+    "body"
+   ]
+  },
+  "detail": {
+   "triangles": 1356,
+   "materials": [
+    "emblem",
+    "badge",
+    "bump_stitching"
+   ]
+  },
+  "mirror": {
+   "triangles": 120,
+   "materials": [
+    "mirrorRight"
+   ]
+  },
+  "glassLight": {
+   "triangles": 4204,
+   "materials": [
+    "detail_glass_clear",
+    "detail_glass_amber"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2728,
+   "materials": [
+    "textured_reflector",
+    "head_light",
+    "reflector"
+   ]
+  },
+  "glassRed": {
+   "triangles": 836,
+   "materials": [
+    "detail_glass_red"
+   ]
+  },
+  "lightRear": {
+   "triangles": 6394,
+   "materials": [
+    "tail_light_lod0",
+    "reverse_light_lod0",
+    "textured_reflector"
+   ]
+  },
+  "rim": {
+   "triangles": 21568,
+   "materials": [
+    "material",
+    "material_46",
+    "outer_rim",
+    "inner_rim",
+    "wheel_black"
+   ]
+  },
+  "disc": {
+   "triangles": 1784,
+   "materials": [
+    "rotor"
+   ]
+  },
+  "interior": {
+   "triangles": 15587,
+   "materials": [
+    "gauge_emissive",
+    "bump_leather",
+    "cloth",
+    "digital_gauge",
+    "headliner",
+    "leather"
+   ]
+  },
+  "tire": {
+   "triangles": 2700,
+   "materials": [
+    "tire"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2217528,
+   "triangles": 185704,
+   "drawCalls": 69,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1278444,
+   "triangles": 88277,
+   "drawCalls": 69,
+   "maxErrorMeters": 0.0359
+  },
+  {
+   "id": "lod2",
+   "bytes": 518252,
+   "triangles": 27387,
+   "drawCalls": 63,
+   "maxErrorMeters": 0.174
+  },
+  {
+   "id": "lod3",
+   "bytes": 84776,
+   "triangles": 6034,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2196
+  }
+ ]
+}

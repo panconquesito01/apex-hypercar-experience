@@ -1,0 +1,266 @@
+{
+ "id": "lamborghini-sian",
+ "pipelineKey": "1e4dc3e56c48c37b5e544a73f6091f77e09765b7b5d0abf11a160c0ed942364a",
+ "sourceFile": "2020_lamborghini_sian_fkp_37_texture_reupload.glb",
+ "sourceSha256": "cdf5c4090f194014532ee2f2a43991ec3338403c12efc8051bd29672e3c346f7",
+ "sourceBytes": 21259004,
+ "license": {
+  "author": "Hari Prasath R (https://sketchfab.com/Haris3D)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2020-lamborghini-sian-fkp-37-texture-reupload-f59fafa2f66841988cd35a089c3067ca",
+  "title": "2020 Lamborghini Sián FKP 37 [Texture Reupload]"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 233659,
+ "sourceDrawCalls": 136,
+ "dimensions": {
+  "length": 4.442,
+  "width": 2.03,
+  "height": 1.012,
+  "wheelbase": 2.402,
+  "trackFront": 1.589,
+  "trackRear": 1.539,
+  "boundsMin": [
+   -1.015,
+   0,
+   -2.134
+  ],
+  "boundsMax": [
+   1.015,
+   1.012,
+   2.308
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7944,
+    0.3007,
+    1.2011
+   ],
+   "radius": 0.2975,
+   "width": 0.2336
+  },
+  "FR": {
+   "position": [
+    -0.7944,
+    0.3007,
+    1.2011
+   ],
+   "radius": 0.2975,
+   "width": 0.2336
+  },
+  "RL": {
+   "position": [
+    0.7696,
+    0.3165,
+    -1.2011
+   ],
+   "radius": 0.3165,
+   "width": 0.3362
+  },
+  "RR": {
+   "position": [
+    -0.7696,
+    0.3165,
+    -1.2011
+   ],
+   "radius": 0.3165,
+   "width": 0.3362
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.385,
+ "cockpitCamera": [
+  0.34,
+  0.765,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.682,
+    0.422,
+    1.861
+   ],
+   [
+    -0.682,
+    0.422,
+    1.861
+   ]
+  ],
+  "tail": [
+   [
+    0.528,
+    0.647,
+    -1.907
+   ],
+   [
+    -0.532,
+    0.647,
+    -1.904
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "carbon": {
+   "triangles": 50447,
+   "materials": [
+    "Carbon_Fiber"
+   ]
+  },
+  "paint": {
+   "triangles": 28928,
+   "materials": [
+    "Body_Color"
+   ]
+  },
+  "glass": {
+   "triangles": 2246,
+   "materials": [
+    "Glass"
+   ]
+  },
+  "trim": {
+   "triangles": 35291,
+   "materials": [
+    "Right_Indicator",
+    "Left_Indicator",
+    "Black",
+    "material",
+    "Chrome",
+    "Misc",
+    "Grey",
+    "Buttons"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2140,
+   "materials": [
+    "Red_Glasses"
+   ]
+  },
+  "engine": {
+   "triangles": 14322,
+   "materials": [
+    "Engine"
+   ]
+  },
+  "detail": {
+   "triangles": 1669,
+   "materials": [
+    "Badges",
+    "Grille_3",
+    "Grille_4",
+    "Grille_1",
+    "Grille_2",
+    "Grille_5"
+   ]
+  },
+  "interior": {
+   "triangles": 53110,
+   "materials": [
+    "Interior",
+    "Interior_But_rough_and_with_alpha_texture",
+    "Interior_Color",
+    "Digital_Dials"
+   ]
+  },
+  "glassLight": {
+   "triangles": 494,
+   "materials": [
+    "Dark_Glasses",
+    "Reverse_Lights_Glass_0.5_Alpha"
+   ]
+  },
+  "lightRear": {
+   "triangles": 4336,
+   "materials": [
+    "Brake_Lights",
+    "Left_Taillights",
+    "Reverse_Lights",
+    "Right_Taillights",
+    "License_Plate_Lights"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1372,
+   "materials": [
+    "Day_Lights",
+    "Headlights"
+   ]
+  },
+  "mirror": {
+   "triangles": 244,
+   "materials": [
+    "Mirror"
+   ]
+  },
+  "rim": {
+   "triangles": 31876,
+   "materials": [
+    "Wheels",
+    "Black",
+    "material"
+   ]
+  },
+  "tire": {
+   "triangles": 7176,
+   "materials": [
+    "Wheels"
+   ]
+  },
+  "caliper": {
+   "triangles": 8,
+   "materials": [
+    "Caliper_Badge"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4056540,
+   "triangles": 233659,
+   "drawCalls": 53,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1650224,
+   "triangles": 73216,
+   "drawCalls": 53,
+   "maxErrorMeters": 0.0194
+  },
+  {
+   "id": "lod2",
+   "bytes": 620708,
+   "triangles": 24839,
+   "drawCalls": 48,
+   "maxErrorMeters": 0.0286
+  },
+  {
+   "id": "lod3",
+   "bytes": 89480,
+   "triangles": 5670,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1979
+  }
+ ]
+}

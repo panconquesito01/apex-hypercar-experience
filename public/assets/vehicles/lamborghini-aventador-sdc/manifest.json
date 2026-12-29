@@ -1,0 +1,225 @@
+{
+ "id": "lamborghini-aventador-sdc",
+ "pipelineKey": "1c02edc5b48dd51e3b124d4fa5a22cdb4cb9b5bc1eaba5b9b74a8651fea0a036",
+ "sourceFile": "lamborghini_aventador_svj_sdc__free.glb",
+ "sourceSha256": "4c56b1baafe861dcbb7438571d685ddb96709d3cc909f58b83bc58887e96fd16",
+ "sourceBytes": 18659824,
+ "license": {
+  "author": "SDC PERFORMANCE™️ (https://sketchfab.com/Lambo_SC04)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/lamborghini-aventador-svj-sdc-free-784e4656aca649cca55d6b18740a19b2",
+  "title": "Lamborghini Aventador SVJ SDC ( FREE )"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 508180,
+ "sourceDrawCalls": 62,
+ "dimensions": {
+  "length": 4.854,
+  "width": 2.234,
+  "height": 1.124,
+  "wheelbase": 2.671,
+  "trackFront": 1.666,
+  "trackRear": 1.673,
+  "boundsMin": [
+   -1.113,
+   0,
+   -2.307
+  ],
+  "boundsMax": [
+   1.121,
+   1.124,
+   2.547
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8332,
+    0.3253,
+    1.3308
+   ],
+   "radius": 0.3232,
+   "width": 0.3152
+  },
+  "FR": {
+   "position": [
+    -0.8332,
+    0.3253,
+    1.3505
+   ],
+   "radius": 0.3232,
+   "width": 0.3152
+  },
+  "RL": {
+   "position": [
+    0.8405,
+    0.3576,
+    -1.3308
+   ],
+   "radius": 0.3576,
+   "width": 0.354
+  },
+  "RR": {
+   "position": [
+    -0.8322,
+    0.3576,
+    -1.3308
+   ],
+   "radius": 0.3576,
+   "width": 0.354
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.427,
+ "cockpitCamera": [
+  0.34,
+  0.87,
+  -0.25
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.671,
+    0.783,
+    -2.031
+   ],
+   [
+    -0.663,
+    0.783,
+    -2.031
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 44023,
+   "materials": [
+    "CARROSSERIE"
+   ]
+  },
+  "carbon": {
+   "triangles": 172007,
+   "materials": [
+    "CARBONE"
+   ]
+  },
+  "trim": {
+   "triangles": 81550,
+   "materials": [
+    "WheelMetalBlack",
+    "Chrome",
+    "Material.005",
+    "Undercarriage",
+    "material_0",
+    "Material.001",
+    "Material.002",
+    "Material.003",
+    "GLS_MR"
+   ]
+  },
+  "engine": {
+   "triangles": 1714,
+   "materials": [
+    "MetalExhaustTextured"
+   ]
+  },
+  "glassLight": {
+   "triangles": 36468,
+   "materials": [
+    "GlassLights",
+    "HdLightsLens",
+    "GlassOrangeLights",
+    "GlassWhite"
+   ]
+  },
+  "interior": {
+   "triangles": 3084,
+   "materials": [
+    "intPlasticDkPlain",
+    "intAlcantara"
+   ]
+  },
+  "detail": {
+   "triangles": 7202,
+   "materials": [
+    "MetalGoldenLogo"
+   ]
+  },
+  "glass": {
+   "triangles": 4322,
+   "materials": [
+    "GLASS"
+   ]
+  },
+  "rim": {
+   "triangles": 105454,
+   "materials": [
+    "WheelMetalBlack",
+    "Material.006",
+    "Material.005",
+    "Material.004",
+    "MetalRedEngine",
+    "material_0"
+   ]
+  },
+  "tire": {
+   "triangles": 6528,
+   "materials": [
+    "WheelTireBump"
+   ]
+  },
+  "glassRed": {
+   "triangles": 45828,
+   "materials": [
+    "GlassRedLights"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2739868,
+   "triangles": 335268,
+   "drawCalls": 42,
+   "maxErrorMeters": 0.0123
+  },
+  {
+   "id": "lod1",
+   "bytes": 800164,
+   "triangles": 79972,
+   "drawCalls": 42,
+   "maxErrorMeters": 0.0474
+  },
+  {
+   "id": "lod2",
+   "bytes": 294108,
+   "triangles": 23869,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.1589
+  },
+  {
+   "id": "lod3",
+   "bytes": 61644,
+   "triangles": 5676,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.8424
+  }
+ ]
+}

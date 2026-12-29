@@ -1,5 +1,5 @@
 {
- "date": "2026-12-28T20:16:04.159Z",
+ "date": "2026-12-29T03:39:55.609Z",
  "rows": [
   {
    "id": "agera-rs",
@@ -14,7 +14,15 @@
    "errors": []
   },
   {
+   "id": "bmw-m3-csl-e46",
+   "errors": []
+  },
+  {
    "id": "bmw-m3-e30",
+   "errors": []
+  },
+  {
+   "id": "bmw-m3-e92",
    "errors": []
   },
   {
@@ -22,11 +30,31 @@
    "errors": []
   },
   {
+   "id": "bmw-m3-gtr-race",
+   "errors": []
+  },
+  {
    "id": "bmw-m4-csl",
    "errors": []
   },
   {
+   "id": "bmw-m4-gts",
+   "errors": []
+  },
+  {
    "id": "bmw-m5-cs",
+   "errors": []
+  },
+  {
+   "id": "bmw-m5-e60",
+   "errors": []
+  },
+  {
+   "id": "bugatti-atlantic",
+   "errors": []
+  },
+  {
+   "id": "bugatti-bolide",
    "errors": []
   },
   {
@@ -50,11 +78,31 @@
    "errors": []
   },
   {
+   "id": "bugatti-veyron",
+   "errors": []
+  },
+  {
+   "id": "bugatti-voiture-noire",
+   "errors": []
+  },
+  {
    "id": "cc850",
    "errors": []
   },
   {
    "id": "ccx",
+   "errors": []
+  },
+  {
+   "id": "ferrari-250-gto",
+   "errors": []
+  },
+  {
+   "id": "ferrari-458-speciale",
+   "errors": []
+  },
+  {
+   "id": "ferrari-488-pista",
    "errors": []
   },
   {
@@ -74,7 +122,19 @@
    "errors": []
   },
   {
+   "id": "ferrari-f80",
+   "errors": []
+  },
+  {
    "id": "ferrari-laferrari",
+   "errors": []
+  },
+  {
+   "id": "ferrari-sf90",
+   "errors": []
+  },
+  {
+   "id": "ferrari-testarossa",
    "errors": []
   },
   {
@@ -90,11 +150,31 @@
    "errors": []
   },
   {
+   "id": "lamborghini-aventador-sdc",
+   "errors": []
+  },
+  {
    "id": "lamborghini-aventador-svj",
    "errors": []
   },
   {
+   "id": "lamborghini-centenario",
+   "errors": []
+  },
+  {
    "id": "lamborghini-countach",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-diablo-gt",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-gallardo",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-huracan-sto",
    "errors": []
   },
   {
@@ -106,7 +186,91 @@
    "errors": []
   },
   {
+   "id": "lamborghini-revuelto",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-sesto-elemento",
+   "errors": []
+  },
+  {
+   "id": "lamborghini-sian",
+   "errors": []
+  },
+  {
    "id": "lamborghini-veneno",
+   "errors": []
+  },
+  {
+   "id": "mclaren-675lt",
+   "errors": []
+  },
+  {
+   "id": "mclaren-720s",
+   "errors": []
+  },
+  {
+   "id": "mclaren-765lt",
+   "errors": []
+  },
+  {
+   "id": "mclaren-f1",
+   "errors": []
+  },
+  {
+   "id": "mclaren-p1",
+   "errors": []
+  },
+  {
+   "id": "mclaren-senna",
+   "errors": []
+  },
+  {
+   "id": "mclaren-solus-gt",
+   "errors": []
+  },
+  {
+   "id": "mclaren-speedtail",
+   "errors": []
+  },
+  {
+   "id": "mclaren-w1",
+   "errors": []
+  },
+  {
+   "id": "nissan-240z",
+   "errors": []
+  },
+  {
+   "id": "nissan-300zx",
+   "errors": []
+  },
+  {
+   "id": "nissan-350z",
+   "errors": []
+  },
+  {
+   "id": "nissan-370z",
+   "errors": []
+  },
+  {
+   "id": "nissan-gtr-nismo",
+   "errors": []
+  },
+  {
+   "id": "nissan-gtr-r32",
+   "errors": []
+  },
+  {
+   "id": "nissan-gtr-r33",
+   "errors": []
+  },
+  {
+   "id": "nissan-gtr-r34",
+   "errors": []
+  },
+  {
+   "id": "nissan-silvia-s15",
    "errors": []
   },
   {
@@ -114,7 +278,91 @@
    "errors": []
   },
   {
+   "id": "pagani-huayra-bc",
+   "errors": []
+  },
+  {
+   "id": "pagani-huayra-r",
+   "errors": []
+  },
+  {
+   "id": "pagani-utopia",
+   "errors": []
+  },
+  {
+   "id": "pagani-zonda-c12",
+   "errors": []
+  },
+  {
+   "id": "pagani-zonda-cinque",
+   "errors": []
+  },
+  {
+   "id": "pagani-zonda-r",
+   "errors": []
+  },
+  {
+   "id": "pagani-zonda-revolucion",
+   "errors": []
+  },
+  {
+   "id": "porsche-911-gt1",
+   "errors": []
+  },
+  {
+   "id": "porsche-911-gt2-rs",
+   "errors": []
+  },
+  {
+   "id": "porsche-911-gt3-rs",
+   "errors": []
+  },
+  {
+   "id": "porsche-911-rs-72",
+   "errors": []
+  },
+  {
+   "id": "porsche-918",
+   "errors": []
+  },
+  {
+   "id": "porsche-959",
+   "errors": []
+  },
+  {
+   "id": "porsche-carrera-gt",
+   "errors": []
+  },
+  {
    "id": "regera",
+   "errors": []
+  },
+  {
+   "id": "toyota-ae86",
+   "errors": []
+  },
+  {
+   "id": "toyota-celica-gt4",
+   "errors": []
+  },
+  {
+   "id": "toyota-gr-corolla",
+   "errors": []
+  },
+  {
+   "id": "toyota-gr-supra",
+   "errors": []
+  },
+  {
+   "id": "toyota-gr-yaris",
+   "errors": []
+  },
+  {
+   "id": "toyota-mr2",
+   "errors": []
+  },
+  {
+   "id": "toyota-supra-mk4",
    "errors": []
   }
  ]

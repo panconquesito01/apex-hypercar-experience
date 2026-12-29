@@ -1,0 +1,284 @@
+{
+ "id": "porsche-911-gt3-rs",
+ "pipelineKey": "1317db99379ee780f0fa787dfe5e14f85757741088e9792e9dac9a29d715c414",
+ "sourceFile": "porsche_gt3_rs.glb",
+ "sourceSha256": "e1cf7d3e04aaaf27cfec6363de5f6427b87c997993f9de0f54ec5549b68b8f96",
+ "sourceBytes": 19270544,
+ "license": {
+  "author": "Black Snow (https://sketchfab.com/BlackSnow02)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d",
+  "title": "Porsche GT3 RS"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 368784,
+ "sourceDrawCalls": 291,
+ "dimensions": {
+  "length": 4.572,
+  "width": 2.029,
+  "height": 1.404,
+  "wheelbase": 2.455,
+  "trackFront": 1.539,
+  "trackRear": 1.539,
+  "boundsMin": [
+   -1.015,
+   0,
+   -2.3
+  ],
+  "boundsMax": [
+   1.014,
+   1.404,
+   2.272
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7697,
+    0.3878,
+    1.2277
+   ],
+   "radius": 0.3878,
+   "width": 0.3303
+  },
+  "FR": {
+   "position": [
+    -0.7697,
+    0.3878,
+    1.2277
+   ],
+   "radius": 0.3878,
+   "width": 0.3303
+  },
+  "RL": {
+   "position": [
+    0.7697,
+    0.3878,
+    -1.2277
+   ],
+   "radius": 0.3878,
+   "width": 0.3303
+  },
+  "RR": {
+   "position": [
+    -0.7697,
+    0.3878,
+    -1.2277
+   ],
+   "radius": 0.3878,
+   "width": 0.3303
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.533,
+ "cockpitCamera": [
+  0.34,
+  1.112,
+  -0.011
+ ],
+ "lights": {
+  "head": [
+   [
+    0.691,
+    0.737,
+    1.717
+   ],
+   [
+    -0.692,
+    0.737,
+    1.716
+   ]
+  ],
+  "tail": [
+   [
+    0.253,
+    0.743,
+    -2.087
+   ],
+   [
+    -0.259,
+    0.739,
+    -2.08
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 134122,
+   "materials": [
+    "TwiXeR_992_plastic_mgl_060606FF.001",
+    "TwiXeR_992.001",
+    "TwiXeR_992_red.001",
+    "TwiXeR_992_headlight_1.001_1",
+    "amdb11_misc_chrome.002",
+    "TwiXeR_992_headlight_1.001_2",
+    "TwiXeR_992_chrome.003",
+    "TwiXeR_992_plastic.004",
+    "TwiXeR_992_ID04_plastic_textured_001shifterassy_a.003",
+    "TwiXeR_992_ID09_rubbertrim_FFFFFFFF.002"
+   ]
+  },
+  "paint": {
+   "triangles": 32780,
+   "materials": [
+    "TwiXeR_992_carPaint.003",
+    "TwiXeR_992_carPaint.008"
+   ]
+  },
+  "lightRear": {
+   "triangles": 6869,
+   "materials": [
+    "TwiXeR_992_headlight_1.001",
+    "TwiXeR_992_taillight_running.001",
+    "TwiXeR_992_brakelight_1.002"
+   ]
+  },
+  "carbon": {
+   "triangles": 2248,
+   "materials": [
+    "TwiXeR_992_carbon_roof.001"
+   ]
+  },
+  "engine": {
+   "triangles": 12174,
+   "materials": [
+    "TwiXeR_992_metal_radiator.002",
+    "TwiXeR_992_exhausttip_antichrome.001",
+    "TwiXeR_992_engine.001"
+   ]
+  },
+  "glass": {
+   "triangles": 11238,
+   "materials": [
+    "TwiXeR_992_glass.002",
+    "TwiXeR_992_glass.004"
+   ]
+  },
+  "detail": {
+   "triangles": 6327,
+   "materials": [
+    "TwiXeR_992_symbols.004",
+    "TwiXeR_992_symbols.004_0",
+    "TwiXeR_992_symbols_1.003",
+    "TwiXeR_992_symbols.004_2",
+    "TwiXeR_992_ID03_stitch_001vents_a.003",
+    "TwiXeR_992_ID06_stitch_001",
+    "TwiXeR_992_ID03_stitch_001_111111FF.005",
+    "TwiXeR_992_symbols_6",
+    "TwiXeR_992_ID03_stitch_001_111111FF.006",
+    "TwiXeR_992_ID03_stitch_001vents_a.004",
+    "TwiXeR_992_symbols_3.001"
+   ]
+  },
+  "lightFront": {
+   "triangles": 15677,
+   "materials": [
+    "TwiXeR_992_headlight_1.001",
+    "TwiXeR_992_led_lights.001",
+    "TwiXeR_992_headlight_high.001"
+   ]
+  },
+  "interior": {
+   "triangles": 35311,
+   "materials": [
+    "TwiXeR_992_carpet.001",
+    "TwiXeR_992_Interior_D",
+    "TwiXeR_992_ID08_fabric_002.001",
+    "TwiXeR_992_gauges_chrome.001",
+    "TwiXeR_992_ID05_leather_coarse_mglshifterassy_a_2.002",
+    "TwiXeR_992_ID05_leather_coarse_mgl_171717FF.002",
+    "TwiXeR_992_int_chrome.007",
+    "TwiXeR_992_carpet.002",
+    "TwiXeR_992_glass_int.001",
+    "TwiXeR_992_gauges_9000.001",
+    "TwiXeR_992_ID08_fabric_002centerconsolestructure_a.003",
+    "TwiXeR_992_seat_leather.004",
+    "TwiXeR_992_gps_screen.003",
+    "TwiXeR_992_gauges_9000.001_0",
+    "TwiXeR_992_seat_leather_2.001",
+    "TwiXeR_992_ID08_fabric_002_B60000FF.001"
+   ]
+  },
+  "rim": {
+   "triangles": 39800,
+   "materials": [
+    "TwiXeR_992_ID04_plastic_textured_001shifterassy_a.003",
+    "TwiXeR_992_wheels_chrome_1",
+    "TwiXeR_992.001",
+    "amdb11_misc_chrome.002",
+    "TwiXeR_992_metal_radiator.002"
+   ]
+  },
+  "tire": {
+   "triangles": 56584,
+   "materials": [
+    "TwiXeR_992_wheels_chrome_1",
+    "Scene_-_Root.002"
+   ]
+  },
+  "glassLight": {
+   "triangles": 646,
+   "materials": [
+    "TwiXeR_992_antichrome.002"
+   ]
+  },
+  "caliper": {
+   "triangles": 13888,
+   "materials": [
+    "amdb11_caliper.002"
+   ]
+  },
+  "disc": {
+   "triangles": 1120,
+   "materials": [
+    "amdb11_brake.002"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4140244,
+   "triangles": 308281,
+   "drawCalls": 88,
+   "maxErrorMeters": 0.0112
+  },
+  {
+   "id": "lod1",
+   "bytes": 1444788,
+   "triangles": 78721,
+   "drawCalls": 88,
+   "maxErrorMeters": 0.0825
+  },
+  {
+   "id": "lod2",
+   "bytes": 509144,
+   "triangles": 24632,
+   "drawCalls": 68,
+   "maxErrorMeters": 0.1017
+  },
+  {
+   "id": "lod3",
+   "bytes": 80804,
+   "triangles": 5125,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2026
+  }
+ ]
+}

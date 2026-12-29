@@ -1,0 +1,242 @@
+{
+ "id": "nissan-gtr-r32",
+ "pipelineKey": "ee1db53cc680d2f238a41095c066e36d2df7ca0e78dc7128abef0d1c4336d174",
+ "sourceFile": "1989_nissan_skyline_gt-r_r32.glb",
+ "sourceSha256": "8bf3b727c9e6c79ecfce693348454a3d07c76c834c395ccdaa1f57fa2a1a325c",
+ "sourceBytes": 19034344,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1989-nissan-skyline-gt-r-r32-ba48a6529b8e47eeb43a6e19c227abfd",
+  "title": "1989 Nissan Skyline GT-R (R32)"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 345058,
+ "sourceDrawCalls": 94,
+ "dimensions": {
+  "length": 4.545,
+  "width": 1.906,
+  "height": 1.326,
+  "wheelbase": 2.612,
+  "trackFront": 1.472,
+  "trackRear": 1.473,
+  "boundsMin": [
+   -0.955,
+   0,
+   -2.281
+  ],
+  "boundsMax": [
+   0.952,
+   1.326,
+   2.264
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7362,
+    0.3207,
+    1.3058
+   ],
+   "radius": 0.3205,
+   "width": 0.2307
+  },
+  "FR": {
+   "position": [
+    -0.7362,
+    0.3205,
+    1.3059
+   ],
+   "radius": 0.3205,
+   "width": 0.23
+  },
+  "RL": {
+   "position": [
+    0.735,
+    0.3205,
+    -1.3058
+   ],
+   "radius": 0.3205,
+   "width": 0.2294
+  },
+  "RR": {
+   "position": [
+    -0.7379,
+    0.3205,
+    -1.3061
+   ],
+   "radius": 0.3205,
+   "width": 0.2283
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.504,
+ "cockpitCamera": [
+  0.34,
+  1.102,
+  -0.325
+ ],
+ "lights": {
+  "head": [
+   [
+    0.58,
+    0.617,
+    2.018
+   ],
+   [
+    -0.584,
+    0.617,
+    2.018
+   ]
+  ],
+  "tail": [
+   [
+    0.457,
+    0.68,
+    -2.181
+   ],
+   [
+    -0.461,
+    0.68,
+    -2.181
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "engine": {
+   "triangles": 88805,
+   "materials": [
+    "R32MI_Exhaust1",
+    "R32MI_Engine1",
+    "R32MI_Engine_B1",
+    "R32MI_Engine_A1"
+   ]
+  },
+  "paint": {
+   "triangles": 75013,
+   "materials": [
+    "R32MI_1221010001_004"
+   ]
+  },
+  "interior": {
+   "triangles": 92189,
+   "materials": [
+    "R32MI_Cabin1",
+    "R32MI_Cabin_Leather_A1",
+    "R32MI_Cabin_Suede_A1",
+    "R32MI_Cabin_A1",
+    "R32MI_Cabin_Carpet_A1",
+    "R32MI_Dashboard1",
+    "R32MI_Engine_Carpet_A1"
+   ]
+  },
+  "detail": {
+   "triangles": 415,
+   "materials": [
+    "R32MI_Cabin_Grid_A_002",
+    "R32MI_Logo_002",
+    "R32MI_Grid_A1"
+   ]
+  },
+  "glass": {
+   "triangles": 5808,
+   "materials": [
+    "R32MI_Glass_004"
+   ]
+  },
+  "mirror": {
+   "triangles": 326,
+   "materials": [
+    "R32MI_Mirror_004"
+   ]
+  },
+  "glassLight": {
+   "triangles": 13858,
+   "materials": [
+    "Glass_Light_004"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1792,
+   "materials": [
+    "R32MI_Light_002"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3858,
+   "materials": [
+    "R32MI_Light_002"
+   ]
+  },
+  "tire": {
+   "triangles": 6240,
+   "materials": [
+    "R32MI_Tyre_02"
+   ]
+  },
+  "disc": {
+   "triangles": 2688,
+   "materials": [
+    "R32MI_Change_Brake1"
+   ]
+  },
+  "rim": {
+   "triangles": 36608,
+   "materials": [
+    "R32MI_ChangeA_Rim1"
+   ]
+  },
+  "caliper": {
+   "triangles": 17458,
+   "materials": [
+    "R32MI_Change_Brake1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2985404,
+   "triangles": 258271,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0043
+  },
+  {
+   "id": "lod1",
+   "bytes": 1408500,
+   "triangles": 70783,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0462
+  },
+  {
+   "id": "lod2",
+   "bytes": 415792,
+   "triangles": 28908,
+   "drawCalls": 25,
+   "maxErrorMeters": 0.0206
+  },
+  {
+   "id": "lod3",
+   "bytes": 74204,
+   "triangles": 6053,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1364
+  }
+ ]
+}

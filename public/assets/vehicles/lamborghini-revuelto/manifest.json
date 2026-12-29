@@ -1,0 +1,264 @@
+{
+ "id": "lamborghini-revuelto",
+ "pipelineKey": "d666f7fcf62f4b591431126b5e30ff16b7d25ea875515a7569ef949649bcf9ee",
+ "sourceFile": "lamborghini_revuelto.glb",
+ "sourceSha256": "985ddab9118b5cc164cdb074da85c86b19397d779093d811b8ab7dc428af2c3a",
+ "sourceBytes": 40739336,
+ "license": {
+  "author": "Anatolian Studios (https://sketchfab.com/AnatolianStudios)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/lamborghini-revuelto-099b60042519463ead19ce054d479724",
+  "title": "Lamborghini Revuelto"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 547696,
+ "sourceDrawCalls": 560,
+ "dimensions": {
+  "length": 4.948,
+  "width": 2.271,
+  "height": 1.13,
+  "wheelbase": 2.781,
+  "trackFront": 1.703,
+  "trackRear": 1.703,
+  "boundsMin": [
+   -1.135,
+   -0.001,
+   -2.371
+  ],
+  "boundsMax": [
+   1.137,
+   1.13,
+   2.576
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8516,
+    0.3419,
+    1.3907
+   ],
+   "radius": 0.3419,
+   "width": 0.2652
+  },
+  "FR": {
+   "position": [
+    -0.8516,
+    0.3419,
+    1.3907
+   ],
+   "radius": 0.3419,
+   "width": 0.2652
+  },
+  "RL": {
+   "position": [
+    0.8516,
+    0.3419,
+    -1.3907
+   ],
+   "radius": 0.3419,
+   "width": 0.2652
+  },
+  "RR": {
+   "position": [
+    -0.8516,
+    0.3419,
+    -1.3907
+   ],
+   "radius": 0.3419,
+   "width": 0.2652
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.429,
+ "cockpitCamera": [
+  0.34,
+  0.854,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.792,
+    0.436,
+    2.12
+   ],
+   [
+    -0.79,
+    0.436,
+    2.12
+   ]
+  ],
+  "tail": [
+   [
+    0.744,
+    0.709,
+    -2.014
+   ],
+   [
+    -0.742,
+    0.709,
+    -2.014
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 3840,
+   "materials": [
+    "Wheel.001"
+   ]
+  },
+  "rim": {
+   "triangles": 31668,
+   "materials": [
+    "Wheel.001",
+    "M_Steel",
+    "M_PaintedMetal",
+    "M_WheelRim",
+    "M_PlasticBlack",
+    "M_Screw",
+    "M_Badge.001",
+    "M_Label.001",
+    "M_Label"
+   ]
+  },
+  "disc": {
+   "triangles": 2048,
+   "materials": [
+    "M_BrakeRotor"
+   ]
+  },
+  "caliper": {
+   "triangles": 23920,
+   "materials": [
+    "M_Caliper"
+   ]
+  },
+  "carbon": {
+   "triangles": 52568,
+   "materials": [
+    "M_CarbonFiber"
+   ]
+  },
+  "trim": {
+   "triangles": 360323,
+   "materials": [
+    "M_DetailMetallic",
+    "M_Screw",
+    "M_PaintedMetal",
+    "M_PlasticBlack",
+    "M_Undercarriage",
+    "M_BlackHole",
+    "M_Steel",
+    "M_Chrome",
+    "M_Aluminum",
+    "M_CarPaint",
+    "M_Label_0",
+    "M_HeatTreated",
+    "Emission_Red",
+    "Material"
+   ]
+  },
+  "detail": {
+   "triangles": 3149,
+   "materials": [
+    "M_Grille",
+    "M_PlateBase",
+    "M_Badge",
+    "M_Stitch"
+   ]
+  },
+  "paint": {
+   "triangles": 35368,
+   "materials": [
+    "car_paint_v3_03"
+   ]
+  },
+  "mirror": {
+   "triangles": 404,
+   "materials": [
+    "M_Mirror"
+   ]
+  },
+  "glassLight": {
+   "triangles": 6476,
+   "materials": [
+    "M_GlassClear",
+    "M_GlassDark"
+   ]
+  },
+  "glass": {
+   "triangles": 950,
+   "materials": [
+    "M_GlassSide"
+   ]
+  },
+  "interior": {
+   "triangles": 24238,
+   "materials": [
+    "M_Alcantara",
+    "M_Screen",
+    "M_Seatbelt_Plastic"
+   ]
+  },
+  "lightFront": {
+   "triangles": 136,
+   "materials": [
+    "HeadLights"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2608,
+   "materials": [
+    "M_GlassRed"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3508520,
+   "triangles": 329602,
+   "drawCalls": 73,
+   "maxErrorMeters": 0.0086
+  },
+  {
+   "id": "lod1",
+   "bytes": 1285940,
+   "triangles": 78392,
+   "drawCalls": 73,
+   "maxErrorMeters": 0.0682
+  },
+  {
+   "id": "lod2",
+   "bytes": 488412,
+   "triangles": 23936,
+   "drawCalls": 65,
+   "maxErrorMeters": 0.2605
+  },
+  {
+   "id": "lod3",
+   "bytes": 75996,
+   "triangles": 5245,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2121
+  }
+ ]
+}

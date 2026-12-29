@@ -1,0 +1,222 @@
+{
+ "id": "bugatti-atlantic",
+ "pipelineKey": "a4c55d242fcb11cd6fd420be1ed3ae14fba008efd519bfda01a8706502a0fb98",
+ "sourceFile": "1936_bugatti_type_57sc_atlantic.glb",
+ "sourceSha256": "c431c31b8584028b4c47f3dc41120ee43b7bcd27f020416ed9af4659e33ee549",
+ "sourceBytes": 22021356,
+ "license": {
+  "author": "Res1n (https://sketchfab.com/Res1n)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1936-bugatti-type-57sc-atlantic-4d40726e8183405188b333189e235f3d",
+  "title": "1936 Bugatti Type 57SC Atlantic"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 861050,
+ "sourceDrawCalls": 58,
+ "dimensions": {
+  "length": 4.549,
+  "width": 1.737,
+  "height": 1.399,
+  "wheelbase": 2.976,
+  "trackFront": 1.428,
+  "trackRear": 1.428,
+  "boundsMin": [
+   -0.869,
+   0,
+   -2.601
+  ],
+  "boundsMax": [
+   0.868,
+   1.399,
+   1.948
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7141,
+    0.3443,
+    1.4881
+   ],
+   "radius": 0.3443,
+   "width": 0.1866
+  },
+  "FR": {
+   "position": [
+    -0.7141,
+    0.3443,
+    1.4881
+   ],
+   "radius": 0.3443,
+   "width": 0.1866
+  },
+  "RL": {
+   "position": [
+    0.7141,
+    0.3443,
+    -1.4881
+   ],
+   "radius": 0.3443,
+   "width": 0.1866
+  },
+  "RR": {
+   "position": [
+    -0.7141,
+    0.3443,
+    -1.4881
+   ],
+   "radius": 0.3443,
+   "width": 0.1866
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.531,
+ "cockpitCamera": [
+  0.34,
+  1.052,
+  -0.76
+ ],
+ "lights": {
+  "head": [
+   [
+    0.419,
+    0.695,
+    1.889
+   ],
+   [
+    -0.424,
+    0.695,
+    1.889
+   ]
+  ],
+  "tail": [
+   [
+    0.297,
+    0.256,
+    -2.557
+   ],
+   [
+    -0.302,
+    0.256,
+    -2.557
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 47712,
+   "materials": [
+    "wood_002",
+    "int_s_002",
+    "int_red_002",
+    "Interior_Gray_mtl__0_002"
+   ]
+  },
+  "trim": {
+   "triangles": 321446,
+   "materials": [
+    "Tire_mtl__0_002",
+    "Chrome_mtl__0_002",
+    "Silver_mtl__0_002",
+    "Paint_Black_mtl__0_002",
+    "dash_002"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4256,
+   "materials": [
+    "lamp_002"
+   ]
+  },
+  "glass": {
+   "triangles": 17424,
+   "materials": [
+    "Window_Glass_mtl__0_002"
+   ]
+  },
+  "paint": {
+   "triangles": 258500,
+   "materials": [
+    "Carpaint_Simple_Blue_mtl__0_002"
+   ]
+  },
+  "rim": {
+   "triangles": 32768,
+   "materials": [
+    "Carpaint_Simple_Blue_mtl__0_002",
+    "Chrome_mtl__0_002",
+    "Silver_mtl__0_002"
+   ]
+  },
+  "detail": {
+   "triangles": 284,
+   "materials": [
+    "logo_002"
+   ]
+  },
+  "tire": {
+   "triangles": 177790,
+   "materials": [
+    "Tire_mtl__0_002"
+   ]
+  },
+  "glassLight": {
+   "triangles": 166,
+   "materials": [
+    "wire_086086086_002"
+   ]
+  },
+  "glassRed": {
+   "triangles": 704,
+   "materials": [
+    "r_glass_002"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3268336,
+   "triangles": 381604,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.0264
+  },
+  {
+   "id": "lod1",
+   "bytes": 1161104,
+   "triangles": 93851,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.1038
+  },
+  {
+   "id": "lod2",
+   "bytes": 348092,
+   "triangles": 26592,
+   "drawCalls": 27,
+   "maxErrorMeters": 0.3525
+  },
+  {
+   "id": "lod3",
+   "bytes": 86820,
+   "triangles": 6268,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1505
+  }
+ ]
+}

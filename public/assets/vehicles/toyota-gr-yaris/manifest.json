@@ -1,0 +1,256 @@
+{
+ "id": "toyota-gr-yaris",
+ "pipelineKey": "cf7bb8a7951cd24aea39289e9a05a526473e4d59d4bd97285054da8ab3ff99a5",
+ "sourceFile": "2021_toyota_gr_yaris.glb",
+ "sourceSha256": "0a6c26d060f14d12335bb71630d9400a782463cfcd6ecb50ec97c75848142fdb",
+ "sourceBytes": 20342652,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2021-toyota-gr-yaris-98e6611ad034451982b6a9908c63fc47",
+  "title": "2021 Toyota GR Yaris"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 420892,
+ "sourceDrawCalls": 39,
+ "dimensions": {
+  "length": 3.992,
+  "width": 1.996,
+  "height": 1.439,
+  "wheelbase": 2.558,
+  "trackFront": 1.525,
+  "trackRear": 1.561,
+  "boundsMin": [
+   -0.998,
+   -0.002,
+   -1.883
+  ],
+  "boundsMax": [
+   0.998,
+   1.439,
+   2.109
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7625,
+    0.3186,
+    1.279
+   ],
+   "radius": 0.3186,
+   "width": 0.2373
+  },
+  "FR": {
+   "position": [
+    -0.7625,
+    0.3186,
+    1.279
+   ],
+   "radius": 0.3186,
+   "width": 0.2373
+  },
+  "RL": {
+   "position": [
+    0.7805,
+    0.3207,
+    -1.279
+   ],
+   "radius": 0.3186,
+   "width": 0.2373
+  },
+  "RR": {
+   "position": [
+    -0.7805,
+    0.3207,
+    -1.279
+   ],
+   "radius": 0.3186,
+   "width": 0.2373
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.547,
+ "cockpitCamera": [
+  0.34,
+  1.196,
+  -0.233
+ ],
+ "lights": {
+  "head": [
+   [
+    0.631,
+    0.66,
+    1.744
+   ],
+   [
+    -0.631,
+    0.66,
+    1.744
+   ]
+  ],
+  "tail": [
+   [
+    0.574,
+    0.908,
+    -1.638
+   ],
+   [
+    -0.571,
+    0.908,
+    -1.638
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 4728,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021_CallipersCalliperBadg_f34e61b1",
+    "YarisToyota_GRYarisRewardRecycled_2021_CallipersCalliperA_Zo_0622656"
+   ]
+  },
+  "disc": {
+   "triangles": 1236,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021_CallipersCalliperA_Zo_0622656"
+   ]
+  },
+  "tire": {
+   "triangles": 4992,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 33416,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021_Wheel1A_3D_3DWheel2A_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 6621,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021BadgeA_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021GrilleAlpha6A_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021GrilleNoAlpha1A_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021GrilleNoAlpha2A_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021GrilleNoAlpha3A_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021GrilleNoAlpha5A_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021GrilleNoAlpha7A_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021ManufacturerPlateA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 110002,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021Base_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021Coloured_Material1",
+    "color_int",
+    "YarisToyota_GRYarisRewardRecycled_2021Textured2A_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021Textured3A_Material1",
+    "YarisToyota_GRYarisRewardRecycled_2021TexturedA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 2174,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021Carbon1_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 52939,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021EngineA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 116822,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021InteriorA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 6766,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3574,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 66092,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 3940,
+   "materials": [
+    "YarisToyota_GRYarisRewardRecycled_2021Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 6056,
+   "materials": [
+    "glass_light"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1534,
+   "materials": [
+    "red_glass3"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3203844,
+   "triangles": 284325,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0041
+  },
+  {
+   "id": "lod1",
+   "bytes": 1396832,
+   "triangles": 72613,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0448
+  },
+  {
+   "id": "lod2",
+   "bytes": 503044,
+   "triangles": 26654,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.0685
+  },
+  {
+   "id": "lod3",
+   "bytes": 77576,
+   "triangles": 6109,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1982
+  }
+ ]
+}

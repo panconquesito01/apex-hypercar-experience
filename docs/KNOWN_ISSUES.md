@@ -28,3 +28,6 @@
 | P3 | Por red local (http) el navegador no permite mando ni el motor de audio principal: se usa teclado y un sonido más simple | Límite del navegador |
 | P3 | Helicóptero, embestidores, cámara lenta y estructuras existen solo en un jugador | Límite del diseño |
 | P2 | Dificultad de los requisitos de rivales, refuerzos y tiempos de peaje ajustada con la IA, sin jugadores reales | NOT TESTED |
+| P2 | Al empezar a conducir hay un tirón de 0,2–0,5 s (más con el equipo ocupado) si se entra antes de que termine la preparación del menú. Ya existía | Pendiente |
+| P3 | Los autos ocupan 420 MB en total; cada uno se descarga solo al verlo (hasta unos 5 MB) | Aceptado |
+| P3 | Manejo, precio y voz de los 62 autos nuevos ajustados por criterio propio, sin una persona jugando | NOT TESTED |

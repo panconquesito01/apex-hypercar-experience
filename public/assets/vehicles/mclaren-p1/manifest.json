@@ -1,0 +1,264 @@
+{
+ "id": "mclaren-p1",
+ "pipelineKey": "215a5f48581a4996784e2f09d26df0274b34c222219312010e556841cd0181ab",
+ "sourceFile": "free_-_mclaren_p1_mso.glb",
+ "sourceSha256": "e3dd4dbd2c2f77acb1450d681fd4dd0fed254248a6cc531eaff106b6dc3456c8",
+ "sourceBytes": 70471356,
+ "license": {
+  "author": "bohmerang (https://sketchfab.com/bohmerang)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/free-mclaren-p1-mso-c7687064e08c4be9a0af88e98bcf0a8e",
+  "title": "FREE - McLaren P1 MSO"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 877268,
+ "sourceDrawCalls": 73,
+ "dimensions": {
+  "length": 4.589,
+  "width": 2.145,
+  "height": 1.162,
+  "wheelbase": 2.67,
+  "trackFront": 1.552,
+  "trackRear": 1.551,
+  "boundsMin": [
+   -1.072,
+   0,
+   -2.163
+  ],
+  "boundsMax": [
+   1.072,
+   1.162,
+   2.426
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7758,
+    0.3236,
+    1.3348
+   ],
+   "radius": 0.3236,
+   "width": 0.3487
+  },
+  "FR": {
+   "position": [
+    -0.7758,
+    0.3236,
+    1.3348
+   ],
+   "radius": 0.3236,
+   "width": 0.3487
+  },
+  "RL": {
+   "position": [
+    0.7757,
+    0.3236,
+    -1.3348
+   ],
+   "radius": 0.3236,
+   "width": 0.3487
+  },
+  "RR": {
+   "position": [
+    -0.7757,
+    0.3236,
+    -1.3348
+   ],
+   "radius": 0.3236,
+   "width": 0.3487
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.442,
+ "cockpitCamera": [
+  0.34,
+  0.934,
+  0.088
+ ],
+ "lights": {
+  "head": [
+   [
+    0.774,
+    0.557,
+    1.851
+   ],
+   [
+    -0.774,
+    0.557,
+    1.851
+   ]
+  ],
+  "tail": [
+   [
+    0.639,
+    0.438,
+    -1.916
+   ],
+   [
+    -0.629,
+    0.436,
+    -1.918
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "disc": {
+   "triangles": 864,
+   "materials": [
+    "BrakeDisk"
+   ]
+  },
+  "caliper": {
+   "triangles": 672,
+   "materials": [
+    "Brakes"
+   ]
+  },
+  "rim": {
+   "triangles": 35984,
+   "materials": [
+    "Blue",
+    "Engine4",
+    "Black",
+    "Glossy",
+    "Rims",
+    "Details"
+   ]
+  },
+  "carbon": {
+   "triangles": 67959,
+   "materials": [
+    "Carbon2",
+    "Carbon1"
+   ]
+  },
+  "detail": {
+   "triangles": 11529,
+   "materials": [
+    "Decals",
+    "Grid1",
+    "Grid",
+    "Grille",
+    "Plate",
+    "GridSoundSytem",
+    "Stitchwork"
+   ]
+  },
+  "trim": {
+   "triangles": 320472,
+   "materials": [
+    "Details",
+    "Blue",
+    "Black",
+    "Plastics",
+    "Mechanicals",
+    "Pipes",
+    "Glossy",
+    "tires"
+   ]
+  },
+  "engine": {
+   "triangles": 56677,
+   "materials": [
+    "Engine1",
+    "Engine4",
+    "Engine3",
+    "Engine2",
+    "Exhaust"
+   ]
+  },
+  "glass": {
+   "triangles": 2838,
+   "materials": [
+    "Glass"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1088,
+   "materials": [
+    "Headlights",
+    "HeadlightsEmissive"
+   ]
+  },
+  "interior": {
+   "triangles": 15137,
+   "materials": [
+    "Interior",
+    "SafetyBelt"
+   ]
+  },
+  "paint": {
+   "triangles": 19571,
+   "materials": [
+    "WhitePaintjob"
+   ]
+  },
+  "mirror": {
+   "triangles": 10608,
+   "materials": [
+    "Mirror"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2496,
+   "materials": [
+    "TaillightsEmissive",
+    "TaillightsReflective"
+   ]
+  },
+  "tire": {
+   "triangles": 331373,
+   "materials": [
+    "tires",
+    "tires2"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4220304,
+   "triangles": 327812,
+   "drawCalls": 62,
+   "maxErrorMeters": 0.0264
+  },
+  {
+   "id": "lod1",
+   "bytes": 1544132,
+   "triangles": 81920,
+   "drawCalls": 62,
+   "maxErrorMeters": 0.1059
+  },
+  {
+   "id": "lod2",
+   "bytes": 571928,
+   "triangles": 24803,
+   "drawCalls": 54,
+   "maxErrorMeters": 0.3227
+  },
+  {
+   "id": "lod3",
+   "bytes": 81336,
+   "triangles": 5399,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.6511
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "id": "pagani-zonda-c12",
+ "pipelineKey": "865d602da7a44f5eb9562b5268330cd22a2cbc5eae00bcd5bd9f354f5189ec09",
+ "sourceFile": "1999_pagani_zonda_c12.glb",
+ "sourceSha256": "cc62fac95015820170a030bd11a90bb0913c02255083985970f1681ed8c4bcde",
+ "sourceBytes": 21687344,
+ "license": {
+  "author": "Dave Love SketchFab (https://sketchfab.com/Tyler_Dave)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1999-pagani-zonda-c12-f43e61098c4646d9941be59729ac6fa8",
+  "title": "1999 Pagani Zonda C12"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 325879,
+ "sourceDrawCalls": 71,
+ "dimensions": {
+  "length": 4.34,
+  "width": 1.96,
+  "height": 1.168,
+  "wheelbase": 2.73,
+  "trackFront": 1.591,
+  "trackRear": 1.598,
+  "boundsMin": [
+   -0.98,
+   0,
+   -2.055
+  ],
+  "boundsMax": [
+   0.98,
+   1.168,
+   2.286
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7953,
+    0.3392,
+    1.3651
+   ],
+   "radius": 0.3305,
+   "width": 0.2502
+  },
+  "FR": {
+   "position": [
+    -0.7953,
+    0.3392,
+    1.3651
+   ],
+   "radius": 0.3305,
+   "width": 0.2502
+  },
+  "RL": {
+   "position": [
+    0.7989,
+    0.3489,
+    -1.3651
+   ],
+   "radius": 0.3489,
+   "width": 0.3457
+  },
+  "RR": {
+   "position": [
+    -0.7989,
+    0.3489,
+    -1.3647
+   ],
+   "radius": 0.3489,
+   "width": 0.3456
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.444,
+ "cockpitCamera": [
+  0.34,
+  0.976,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.622,
+    0.403,
+    1.994
+   ],
+   [
+    -0.625,
+    0.409,
+    1.988
+   ]
+  ],
+  "tail": [
+   [
+    0.613,
+    0.56,
+    -1.984
+   ],
+   [
+    -0.611,
+    0.559,
+    -1.984
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 85543,
+   "materials": [
+    "glass_gauges.001",
+    "seatbelt.001",
+    "int_chrome.007",
+    "int_plastic_red.007",
+    "int_metal.005",
+    "int_carpet.007",
+    "int_leather.005",
+    "steer_alc_pf.003",
+    "int_plastic.007",
+    "int_icons_dash.005",
+    "int_alcnt.005",
+    "int_alcnt_pf.005",
+    "steer_blue.003",
+    "steer_leather.005",
+    "steer_brushed.003",
+    "gauge_em.003"
+   ]
+  },
+  "mirror": {
+   "triangles": 112,
+   "materials": [
+    "mirrors.005"
+   ]
+  },
+  "trim": {
+   "triangles": 49603,
+   "materials": [
+    "frame.007",
+    "pag_int.001",
+    "modena.005",
+    "blackglass.005",
+    "sidemarker.005",
+    "underside.007",
+    "ext_plastic.009",
+    "ext_metal.005",
+    "ext_chrome.007"
+   ]
+  },
+  "detail": {
+   "triangles": 12859,
+   "materials": [
+    "stitching.001",
+    "int_plastic_sp_grille.001",
+    "steer_stitch.001",
+    "grille1.005",
+    "badge_front.005"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2090,
+   "materials": [
+    "reflector.007",
+    "chrome_lights.005"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2125,
+   "materials": [
+    "reflector.007",
+    "chrome_lights.005"
+   ]
+  },
+  "carbon": {
+   "triangles": 26989,
+   "materials": [
+    "int_carbon.005",
+    "ext_carbon.007",
+    "ext_carbonb.007",
+    "ext_carbon_red_l.005",
+    "ext_carbon_red_r.005"
+   ]
+  },
+  "rim": {
+   "triangles": 74382,
+   "materials": [
+    "rim_lugs.007",
+    "rim.009",
+    "rim_black.005",
+    "rim_inner.007",
+    "rim_blue.005",
+    "underside.007"
+   ]
+  },
+  "tire": {
+   "triangles": 3600,
+   "materials": [
+    "EXT_Gomme.007"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3128,
+   "materials": [
+    "glass_reverse.005",
+    "glass_turn_nm.005",
+    "glass_hl.005",
+    "glass_text.005",
+    "glass_rf.005"
+   ]
+  },
+  "glass": {
+   "triangles": 1488,
+   "materials": [
+    "windows.005"
+   ]
+  },
+  "glassRed": {
+   "triangles": 4424,
+   "materials": [
+    "glass_r_nm.005",
+    "glass_red.005"
+   ]
+  },
+  "paint": {
+   "triangles": 42498,
+   "materials": [
+    "body.009"
+   ]
+  },
+  "caliper": {
+   "triangles": 12558,
+   "materials": [
+    "caliper_logo.003",
+    "calipers.003",
+    "calipers_metal.003"
+   ]
+  },
+  "disc": {
+   "triangles": 4480,
+   "materials": [
+    "brakedisc.003"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3982148,
+   "triangles": 287145,
+   "drawCalls": 92,
+   "maxErrorMeters": 0.0056
+  },
+  {
+   "id": "lod1",
+   "bytes": 1888568,
+   "triangles": 78164,
+   "drawCalls": 92,
+   "maxErrorMeters": 0.0674
+  },
+  {
+   "id": "lod2",
+   "bytes": 649472,
+   "triangles": 26214,
+   "drawCalls": 76,
+   "maxErrorMeters": 0.1457
+  },
+  {
+   "id": "lod3",
+   "bytes": 85872,
+   "triangles": 5305,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2167
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "id": "toyota-celica-gt4",
+ "pipelineKey": "578131625edc45a5d17d3d9c6d0bf9e26d1339898fb4e11aaddc1ef04484c122",
+ "sourceFile": "toyota_celica_st205_gt4.glb",
+ "sourceSha256": "a1d8ddcf7fa94030171830e707f16962530ff1432787eadb25da980c12d14848",
+ "sourceBytes": 8762760,
+ "license": {
+  "author": "Rtag63 (https://sketchfab.com/Rtag63)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/toyota-celica-st205-gt4-af4fec1626f047339857d98b4f0f7273",
+  "title": "Toyota Celica ST205 GT4"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 186179,
+ "sourceDrawCalls": 143,
+ "dimensions": {
+  "length": 4.415,
+  "width": 1.855,
+  "height": 1.276,
+  "wheelbase": 2.56,
+  "trackFront": 1.486,
+  "trackRear": 1.442,
+  "boundsMin": [
+   -0.927,
+   0,
+   -2.157
+  ],
+  "boundsMax": [
+   0.927,
+   1.276,
+   2.258
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.743,
+    0.3206,
+    1.28
+   ],
+   "radius": 0.3066,
+   "width": 0.281
+  },
+  "FR": {
+   "position": [
+    -0.743,
+    0.3206,
+    1.28
+   ],
+   "radius": 0.3066,
+   "width": 0.281
+  },
+  "RL": {
+   "position": [
+    0.721,
+    0.3066,
+    -1.28
+   ],
+   "radius": 0.3066,
+   "width": 0.2917
+  },
+  "RR": {
+   "position": [
+    -0.721,
+    0.3066,
+    -1.28
+   ],
+   "radius": 0.3066,
+   "width": 0.2917
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.485,
+ "cockpitCamera": [
+  0.34,
+  1.011,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.578,
+    0.476,
+    2.004
+   ],
+   [
+    -0.578,
+    0.477,
+    2.004
+   ]
+  ],
+  "tail": [
+   [
+    0.555,
+    0.719,
+    -1.957
+   ],
+   [
+    -0.557,
+    0.718,
+    -1.957
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 18072,
+   "materials": [
+    "supra_drift_rims"
+   ]
+  },
+  "tire": {
+   "triangles": 7520,
+   "materials": [
+    "supra_tyre"
+   ]
+  },
+  "caliper": {
+   "triangles": 6274,
+   "materials": [
+    "caliper"
+   ]
+  },
+  "disc": {
+   "triangles": 1152,
+   "materials": [
+    "supra_disc"
+   ]
+  },
+  "trim": {
+   "triangles": 65332,
+   "materials": [
+    "black",
+    "Material_25",
+    "matte_colors",
+    "Material_26",
+    "undercarriage",
+    "Material_29"
+   ]
+  },
+  "paint": {
+   "triangles": 55017,
+   "materials": [
+    "body",
+    "body_2"
+   ]
+  },
+  "detail": {
+   "triangles": 6525,
+   "materials": [
+    "bump_stitching",
+    "emblem_chrome"
+   ]
+  },
+  "interior": {
+   "triangles": 3941,
+   "materials": [
+    "cloth",
+    "leather",
+    "interior_reflector",
+    "gauge_needle"
+   ]
+  },
+  "glass": {
+   "triangles": 2792,
+   "materials": [
+    "glass",
+    "window"
+   ]
+  },
+  "mirror": {
+   "triangles": 118,
+   "materials": [
+    "mirrorMiddle",
+    "mirrorLeft",
+    "mirrorRight"
+   ]
+  },
+  "glassLight": {
+   "triangles": 12630,
+   "materials": [
+    "detail_glass_amber",
+    "detail_glass_clear",
+    "lights_glass"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2698,
+   "materials": [
+    "reflector",
+    "textured_reflector",
+    "head_light"
+   ]
+  },
+  "engine": {
+   "triangles": 624,
+   "materials": [
+    "exhaust_pipe"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1130,
+   "materials": [
+    "detail_glass_red"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2354,
+   "materials": [
+    "reverse_light_lod0",
+    "tail_light_lod0",
+    "textured_reflector"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1475332,
+   "triangles": 186179,
+   "drawCalls": 46,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 812260,
+   "triangles": 89790,
+   "drawCalls": 46,
+   "maxErrorMeters": 0.0508
+  },
+  {
+   "id": "lod2",
+   "bytes": 306532,
+   "triangles": 26652,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.1726
+  },
+  {
+   "id": "lod3",
+   "bytes": 73720,
+   "triangles": 5885,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1651
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "id": "nissan-350z",
+ "pipelineKey": "52d76f3b3435de68658646a844d399a59c220e087854938ae7bff9933abe5f11",
+ "sourceFile": "2006_nissan_350z.glb",
+ "sourceSha256": "29b07aa83f8b8102024f5da438179e687499922e4c8ddff7f4d687009abad219",
+ "sourceBytes": 2563096,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2006-nissan-350z-adec36540a4b42faa2a2f8c09ac73652",
+  "title": "2006 Nissan 350Z"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 43101,
+ "sourceDrawCalls": 91,
+ "dimensions": {
+  "length": 4.314,
+  "width": 1.931,
+  "height": 1.333,
+  "wheelbase": 2.66,
+  "trackFront": 1.505,
+  "trackRear": 1.511,
+  "boundsMin": [
+   -0.965,
+   0,
+   -2.185
+  ],
+  "boundsMax": [
+   0.966,
+   1.333,
+   2.129
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7524,
+    0.3385,
+    1.3302
+   ],
+   "radius": 0.3385,
+   "width": 0.2318
+  },
+  "FR": {
+   "position": [
+    -0.7524,
+    0.3385,
+    1.3302
+   ],
+   "radius": 0.3384,
+   "width": 0.2317
+  },
+  "RL": {
+   "position": [
+    0.7555,
+    0.3385,
+    -1.3302
+   ],
+   "radius": 0.3384,
+   "width": 0.2317
+  },
+  "RR": {
+   "position": [
+    -0.7554,
+    0.3385,
+    -1.3302
+   ],
+   "radius": 0.3384,
+   "width": 0.2317
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.507,
+ "cockpitCamera": [
+  0.34,
+  1.069,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.646,
+    0.68,
+    1.728
+   ],
+   [
+    -0.646,
+    0.68,
+    1.728
+   ]
+  ],
+  "tail": [
+   [
+    0.62,
+    0.835,
+    -1.886
+   ],
+   [
+    -0.62,
+    0.834,
+    -1.887
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 4822,
+   "materials": [
+    "zVehicle_Exterior_mm_misc1",
+    "zVehicle_Exterior_mm_wheel1",
+    "zVehicle_Exterior_mm_chassis1"
+   ]
+  },
+  "disc": {
+   "triangles": 308,
+   "materials": [
+    "zVehicle_Exterior_mm_rotor1"
+   ]
+  },
+  "tire": {
+   "triangles": 1344,
+   "materials": [
+    "zVehicle_Exterior_mm_tyre1"
+   ]
+  },
+  "paint": {
+   "triangles": 10002,
+   "materials": [
+    "zVehicle_Exterior_mm_ext1"
+   ]
+  },
+  "trim": {
+   "triangles": 11429,
+   "materials": [
+    "zVehicle_Exterior_mm_misc1",
+    "zVehicle_Exterior_mm_chassis1",
+    "zVehicle_Exterior_mm_cab1",
+    "BLACK_GLASS",
+    "MAT_01",
+    "MAT_03",
+    "MAT_05",
+    "MIRROS",
+    "material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3704,
+   "materials": [
+    "zVehicle_Exterior_mm_lights1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 108,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1578,
+   "materials": [
+    "zVehicle_Exterior_mm_lights1"
+   ]
+  },
+  "glass": {
+   "triangles": 386,
+   "materials": [
+    "zVehicle_Exterior_mm_windows1"
+   ]
+  },
+  "detail": {
+   "triangles": 377,
+   "materials": [
+    "zVehicle_Exterior_mm_badges1"
+   ]
+  },
+  "interior": {
+   "triangles": 9043,
+   "materials": [
+    "INTERIOR"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 731868,
+   "triangles": 43101,
+   "drawCalls": 34,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 690596,
+   "triangles": 43101,
+   "drawCalls": 34,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 414440,
+   "triangles": 25420,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0274
+  },
+  {
+   "id": "lod3",
+   "bytes": 83888,
+   "triangles": 5913,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.0934
+  }
+ ]
+}

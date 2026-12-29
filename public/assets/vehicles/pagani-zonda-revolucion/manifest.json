@@ -1,0 +1,243 @@
+{
+ "id": "pagani-zonda-revolucion",
+ "pipelineKey": "c908249a67bd73b090fbbab3a49f37b064d599c66ffce014d45c5402f202ee8c",
+ "sourceFile": "2013_pagani_zonda_revolucion.glb",
+ "sourceSha256": "be95c540e3d2fdea12d3d343d3a3495f5d2bbfd2a4f31bb1e91ab8e63c34eeba",
+ "sourceBytes": 12455056,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2013-pagani-zonda-revolucion-1ca0266a0a8748a5a6e0cf5170988f15",
+  "title": "2013 Pagani Zonda Revolucion"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 223197,
+ "sourceDrawCalls": 36,
+ "dimensions": {
+  "length": 4.9,
+  "width": 2.075,
+  "height": 1.176,
+  "wheelbase": 2.777,
+  "trackFront": 1.68,
+  "trackRear": 1.653,
+  "boundsMin": [
+   -1.038,
+   0,
+   -2.367
+  ],
+  "boundsMax": [
+   1.038,
+   1.176,
+   2.533
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8401,
+    0.3321,
+    1.3885
+   ],
+   "radius": 0.3299,
+   "width": 0.277
+  },
+  "FR": {
+   "position": [
+    -0.8401,
+    0.3321,
+    1.3885
+   ],
+   "radius": 0.3299,
+   "width": 0.277
+  },
+  "RL": {
+   "position": [
+    0.8266,
+    0.3532,
+    -1.3885
+   ],
+   "radius": 0.3532,
+   "width": 0.3668
+  },
+  "RR": {
+   "position": [
+    -0.8266,
+    0.3532,
+    -1.3885
+   ],
+   "radius": 0.3532,
+   "width": 0.3668
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.447,
+ "cockpitCamera": [
+  0.34,
+  0.818,
+  -0.335
+ ],
+ "lights": {
+  "head": [
+   [
+    0.895,
+    0.765,
+    1.499
+   ],
+   [
+    -0.895,
+    0.765,
+    1.499
+   ]
+  ],
+  "tail": [
+   [
+    0.748,
+    0.621,
+    -2.15
+   ],
+   [
+    -0.753,
+    0.623,
+    -2.15
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 17434,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013_Wheel1A_3D_3DWheel1A_Material1",
+    "Zondaphong4",
+    "ZondaPagani_ZondaRevolucion_2013Coloured_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 2648,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 57836,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013_Wheel1A_3D_3DWheel1A_Material1",
+    "ZondaPagani_ZondaRevolucion_2013Base_Material1",
+    "Zondaphong4",
+    "ZondaPagani_ZondaRevolucion_2013Coloured_Material1",
+    "ZondaPagani_ZondaRevolucion_2013TexturedA_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 604,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013CalliperBadgeA_Material1",
+    "ZondaPagani_ZondaRevolucion_2013CalliperGloss_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 16695,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013Carbon1M_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 8404,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013BadgeA_Material1",
+    "ZondaPagani_ZondaRevolucion_2013Grille1A_Material1",
+    "ZondaPagani_ZondaRevolucion_2013Grille3A_Material1",
+    "ZondaPagani_ZondaRevolucion_2013Grille2A_Material1",
+    "ZondaPagani_ZondaRevolucion_2013Grille4A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 55719,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013InteriorA_Material1",
+    "Zondared_Interior"
+   ]
+  },
+  "glass": {
+   "triangles": 896,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013Window_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3994,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1080,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 52741,
+   "materials": [
+    "ZondaPagani_ZondaRevolucion_2013Paint_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 4216,
+   "materials": [
+    "ZondaG_Light"
+   ]
+  },
+  "glassRed": {
+   "triangles": 930,
+   "materials": [
+    "Zondared_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2699972,
+   "triangles": 223197,
+   "drawCalls": 40,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1377868,
+   "triangles": 80002,
+   "drawCalls": 40,
+   "maxErrorMeters": 0.0183
+  },
+  {
+   "id": "lod2",
+   "bytes": 487380,
+   "triangles": 26900,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.1172
+  },
+  {
+   "id": "lod3",
+   "bytes": 81772,
+   "triangles": 6144,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2258
+  }
+ ]
+}

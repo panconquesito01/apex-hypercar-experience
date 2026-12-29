@@ -1,0 +1,206 @@
+{
+ "id": "toyota-mr2",
+ "pipelineKey": "dd98bb8fb102d5a1a5542a795cd05fc84b85d88e59b438e3be01d5e328978d39",
+ "sourceFile": "toyota_mr2_sw20_rev_2_1993.glb",
+ "sourceSha256": "f767ca8ba3aca2512963d6f2ed5f2246e324afff4275c5d1529f50a6164c3cb4",
+ "sourceBytes": 75432064,
+ "license": {
+  "author": "Nominous (https://sketchfab.com/nominous)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/toyota-mr2-sw20-rev-2-1993-2f371671ca984abea31e0f851e62918b",
+  "title": "Toyota MR2 SW20 Rev 2 (1993)"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 2308834,
+ "sourceDrawCalls": 256,
+ "dimensions": {
+  "length": 4.234,
+  "width": 1.976,
+  "height": 1.223,
+  "wheelbase": 2.468,
+  "trackFront": 1.504,
+  "trackRear": 1.496,
+  "boundsMin": [
+   -0.988,
+   0,
+   -2.125
+  ],
+  "boundsMax": [
+   0.988,
+   1.223,
+   2.109
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7522,
+    0.3185,
+    1.2338
+   ],
+   "radius": 0.3185,
+   "width": 0.211
+  },
+  "FR": {
+   "position": [
+    -0.7522,
+    0.3185,
+    1.2338
+   ],
+   "radius": 0.3185,
+   "width": 0.211
+  },
+  "RL": {
+   "position": [
+    0.7482,
+    0.3185,
+    -1.2338
+   ],
+   "radius": 0.3185,
+   "width": 0.2438
+  },
+  "RR": {
+   "position": [
+    -0.7482,
+    0.3185,
+    -1.2338
+   ],
+   "radius": 0.3185,
+   "width": 0.2438
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.465,
+ "cockpitCamera": [
+  0.34,
+  0.981,
+  0.042
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.484,
+    0.67,
+    -2.032
+   ],
+   [
+    -0.483,
+    0.671,
+    -2.032
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 710336,
+   "materials": [
+    "Metal",
+    "PlasticDarkGray",
+    "WindshieldFrit",
+    "PlasticDarkBlue",
+    "PlasticRed",
+    "PlasticGray",
+    "GlassBlack",
+    "PaintWhite"
+   ]
+  },
+  "paint": {
+   "triangles": 478840,
+   "materials": [
+    "CarPaintMatteRed"
+   ]
+  },
+  "tire": {
+   "triangles": 654244,
+   "materials": [
+    "TiresRear"
+   ]
+  },
+  "rim": {
+   "triangles": 147392,
+   "materials": [
+    "PlasticRed",
+    "PlasticDarkGray",
+    "Metal",
+    "MetalBlack"
+   ]
+  },
+  "glassRed": {
+   "triangles": 52626,
+   "materials": [
+    "GlassRed"
+   ]
+  },
+  "glass": {
+   "triangles": 222140,
+   "materials": [
+    "Glass"
+   ]
+  },
+  "interior": {
+   "triangles": 2952,
+   "materials": [
+    "FabricDarkBlue"
+   ]
+  },
+  "glassLight": {
+   "triangles": 40048,
+   "materials": [
+    "GlassOrange"
+   ]
+  },
+  "mirror": {
+   "triangles": 256,
+   "materials": [
+    "GlassMirror"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3508832,
+   "triangles": 374824,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0118
+  },
+  {
+   "id": "lod1",
+   "bytes": 970344,
+   "triangles": 91312,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0473
+  },
+  {
+   "id": "lod2",
+   "bytes": 325168,
+   "triangles": 26960,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.1497
+  },
+  {
+   "id": "lod3",
+   "bytes": 75972,
+   "triangles": 5839,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.1714
+  }
+ ]
+}

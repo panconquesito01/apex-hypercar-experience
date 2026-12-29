@@ -1,0 +1,236 @@
+{
+ "id": "porsche-911-gt2-rs",
+ "pipelineKey": "1a88e62f31f38562ab3e47ff1fa9ff82606e71a537aa844b2827d15203cc5532",
+ "sourceFile": "2018_porsche_911_gt2_rs_weissach_package.glb",
+ "sourceSha256": "ec25c42bea37d621d254ae1530a23cd79ecf820d42bd43634bc7bddd79a5216c",
+ "sourceBytes": 9911576,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2018-porsche-911-gt2-rs-weissach-package-3d84bed1c5794403a80580eebc2a4c72",
+  "title": "2018 Porsche 911 GT2 RS Weissach Package"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 225114,
+ "sourceDrawCalls": 85,
+ "dimensions": {
+  "length": 4.549,
+  "width": 1.978,
+  "height": 1.314,
+  "wheelbase": 2.438,
+  "trackFront": 1.514,
+  "trackRear": 1.514,
+  "boundsMin": [
+   -0.966,
+   0,
+   -2.273
+  ],
+  "boundsMax": [
+   1.012,
+   1.314,
+   2.276
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7568,
+    0.3468,
+    1.2193
+   ],
+   "radius": 0.3468,
+   "width": 0.277
+  },
+  "FR": {
+   "position": [
+    -0.7568,
+    0.3482,
+    1.2194
+   ],
+   "radius": 0.3468,
+   "width": 0.2769
+  },
+  "RL": {
+   "position": [
+    0.8029,
+    0.3661,
+    -1.2193
+   ],
+   "radius": 0.3639,
+   "width": 0.3373
+  },
+  "RR": {
+   "position": [
+    -0.7107,
+    0.3664,
+    -1.2186
+   ],
+   "radius": 0.364,
+   "width": 0.3373
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.499,
+ "cockpitCamera": [
+  0.34,
+  1.04,
+  -0.003
+ ],
+ "lights": {
+  "head": [
+   [
+    0.717,
+    0.668,
+    1.705
+   ],
+   [
+    -0.671,
+    0.668,
+    1.705
+   ]
+  ],
+  "tail": [
+   [
+    0.646,
+    0.751,
+    -1.973
+   ],
+   [
+    -0.601,
+    0.75,
+    -1.973
+   ]
+  ]
+ },
+ "livery": [
+  0.3838,
+  0.3838,
+  0.3838
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 7408,
+   "materials": [
+    "wheel"
+   ]
+  },
+  "rim": {
+   "triangles": 53248,
+   "materials": [
+    "wheel"
+   ]
+  },
+  "caliper": {
+   "triangles": 1968,
+   "materials": [
+    "calipers"
+   ]
+  },
+  "trim": {
+   "triangles": 67404,
+   "materials": [
+    "standardSurface1",
+    "coloured",
+    "manufact",
+    "chassis"
+   ]
+  },
+  "carbon": {
+   "triangles": 13144,
+   "materials": [
+    "carbon"
+   ]
+  },
+  "paint": {
+   "triangles": 25313,
+   "materials": [
+    "phong4"
+   ]
+  },
+  "interior": {
+   "triangles": 42775,
+   "materials": [
+    "interior"
+   ]
+  },
+  "glass": {
+   "triangles": 2520,
+   "materials": [
+    "glass"
+   ]
+  },
+  "detail": {
+   "triangles": 1066,
+   "materials": [
+    "grille_3",
+    "grille_1",
+    "grille_4",
+    "grille_2"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2790,
+   "materials": [
+    "lights"
+   ]
+  },
+  "lightFront": {
+   "triangles": 6032,
+   "materials": [
+    "lights"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1446,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2423540,
+   "triangles": 225114,
+   "drawCalls": 27,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1111392,
+   "triangles": 75172,
+   "drawCalls": 27,
+   "maxErrorMeters": 0.0187
+  },
+  {
+   "id": "lod2",
+   "bytes": 427368,
+   "triangles": 24273,
+   "drawCalls": 26,
+   "maxErrorMeters": 0.1041
+  },
+  {
+   "id": "lod3",
+   "bytes": 68588,
+   "triangles": 5365,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2299
+  }
+ ]
+}

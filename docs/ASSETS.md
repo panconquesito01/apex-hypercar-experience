@@ -5,3 +5,5 @@ Los GLB originales solo se leen. `assets:scan` audita (`reports/assets/*.json`),
 Todo lo demás (ciudad, tráfico, policía, vegetación, audio, letreros) es procedural y propio.
 
 Patrullas: `node tools/asset-optimizer/police.mjs <patrulla.glb> <camioneta.glb>` genera `public/assets/police` (una malla por auto, atlas WebP y tres niveles de detalle). Los originales no están en el repositorio.
+
+Colección (62 autos): `tools/asset-optimizer/coleccion.mjs` asigna id, pintura, funciones de material y libreas de cada archivo. `caras.mjs` orienta las caras: mira el auto desde 22 direcciones con búfer de profundidad y conserva el lado visible de cada pieza; si las normales del original no corresponden a sus caras (unos 14 autos) las recalcula. Sin ese paso la pintura parecía cromo o faltaban paneles.

@@ -1,0 +1,248 @@
+{
+ "id": "pagani-utopia",
+ "pipelineKey": "b7dfd2c51af3e3ec64f41f41e79616677428faf4e964222d7dd5b80e8b1dd600",
+ "sourceFile": "2023_pagani_utopia.glb",
+ "sourceSha256": "b6dde0711c5244921e5bfa4b36632081710fb56306779bd11da1c664b71541aa",
+ "sourceBytes": 24697332,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-pagani-utopia-75e0102fbaf1424bb53f5357ee49bc73",
+  "title": "2023 Pagani Utopia"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 333484,
+ "sourceDrawCalls": 1578,
+ "dimensions": {
+  "length": 4.636,
+  "width": 2.336,
+  "height": 1.141,
+  "wheelbase": 2.799,
+  "trackFront": 1.715,
+  "trackRear": 1.711,
+  "boundsMin": [
+   -1.168,
+   -0.023,
+   -2.193
+  ],
+  "boundsMax": [
+   1.168,
+   1.141,
+   2.443
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8576,
+    0.339,
+    1.3994
+   ],
+   "radius": 0.3383,
+   "width": 0.2772
+  },
+  "FR": {
+   "position": [
+    -0.8576,
+    0.339,
+    1.3994
+   ],
+   "radius": 0.3383,
+   "width": 0.2772
+  },
+  "RL": {
+   "position": [
+    0.8557,
+    0.3558,
+    -1.3994
+   ],
+   "radius": 0.3558,
+   "width": 0.3422
+  },
+  "RR": {
+   "position": [
+    -0.8557,
+    0.3558,
+    -1.3996
+   ],
+   "radius": 0.3558,
+   "width": 0.3422
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.434,
+ "cockpitCamera": [
+  0.34,
+  0.95,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.714,
+    0.555,
+    1.991
+   ],
+   [
+    -0.714,
+    0.561,
+    1.99
+   ]
+  ],
+  "tail": [
+   [
+    0.789,
+    0.626,
+    -2.036
+   ],
+   [
+    -0.788,
+    0.626,
+    -2.037
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 4956,
+   "materials": [
+    "Pagani_C10_2023BadgeA_Material",
+    "Pagani_C10_2023Grille1A_Material",
+    "Pagani_C10_2023Grille2A_Material",
+    "Pagani_C10_2023Grille3A_Material",
+    "Pagani_C10_2023Grille4A_Material",
+    "Pagani_C10_2023Grille5A_Material",
+    "Pagani_C10_2023ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 30101,
+   "materials": [
+    "Pagani_C10_2023Coloured_Material",
+    "Pagani_C10_2023SpecularTintA_Material",
+    "Pagani_C10_2023_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 24946,
+   "materials": [
+    "Pagani_C10_2023Carbon1_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 44599,
+   "materials": [
+    "Pagani_C10_2023EngineA_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 30134,
+   "materials": [
+    "Pagani_C10_2023EngineA_Material",
+    "Pagani_C10_2023_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 54530,
+   "materials": [
+    "Pagani_C10_2023InteriorTillingColourZoneA_Material",
+    "Pagani_C10_2023InteriorA_Material",
+    "Pagani_C10_2023SeatBelt_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 16274,
+   "materials": [
+    "Pagani_C10_2023LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 16828,
+   "materials": [
+    "Pagani_C10_2023LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 3090,
+   "materials": [
+    "Pagani_C10_2023Window_Material"
+   ]
+  },
+  "glassLight": {
+   "triangles": 2172,
+   "materials": [
+    "phong1"
+   ]
+  },
+  "tire": {
+   "triangles": 7184,
+   "materials": [
+    "Pagani_C10_2023_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 14528,
+   "materials": [
+    "Pagani_C10_2023Carbon1_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 15976,
+   "materials": [
+    "Pagani_C10_2023_CallipersCalliperA_Zone_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 68166,
+   "materials": [
+    "Pagani_C10_2023PaintA_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3470888,
+   "triangles": 284651,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0043
+  },
+  {
+   "id": "lod1",
+   "bytes": 1322044,
+   "triangles": 77024,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0295
+  },
+  {
+   "id": "lod2",
+   "bytes": 503116,
+   "triangles": 26605,
+   "drawCalls": 35,
+   "maxErrorMeters": 0.0806
+  },
+  {
+   "id": "lod3",
+   "bytes": 84548,
+   "triangles": 5611,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2235
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "id": "ferrari-250-gto",
+ "pipelineKey": "fe766d158cb1b2ffb865f425e06352fc9139389676b4c549c9d8e484e23d3dfc",
+ "sourceFile": "1962_ferrari_250_gto.glb",
+ "sourceSha256": "dad2e2807eb0b69f31f1b6b2b56b74750313e556ddf33e62a1c10d2b756820ce",
+ "sourceBytes": 19084996,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1962-ferrari-250-gto-0d2a7ee6ace246c0b545280ca5cc4031",
+  "title": "1962 Ferrari 250 GTO"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 337041,
+ "sourceDrawCalls": 76,
+ "dimensions": {
+  "length": 4.321,
+  "width": 1.606,
+  "height": 1.192,
+  "wheelbase": 2.388,
+  "trackFront": 1.346,
+  "trackRear": 1.337,
+  "boundsMin": [
+   -0.803,
+   0,
+   -2.235
+  ],
+  "boundsMax": [
+   0.804,
+   1.192,
+   2.086
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.6731,
+    0.3297,
+    1.194
+   ],
+   "radius": 0.3187,
+   "width": 0.2272
+  },
+  "FR": {
+   "position": [
+    -0.6731,
+    0.3299,
+    1.1942
+   ],
+   "radius": 0.319,
+   "width": 0.225
+  },
+  "RL": {
+   "position": [
+    0.6685,
+    0.3299,
+    -1.194
+   ],
+   "radius": 0.3296,
+   "width": 0.2433
+  },
+  "RR": {
+   "position": [
+    -0.6688,
+    0.3299,
+    -1.1938
+   ],
+   "radius": 0.3299,
+   "width": 0.2419
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.453,
+ "cockpitCamera": [
+  0.34,
+  0.954,
+  -0.641
+ ],
+ "lights": {
+  "head": [
+   [
+    0.575,
+    0.453,
+    1.768
+   ],
+   [
+    -0.574,
+    0.453,
+    1.768
+   ]
+  ],
+  "tail": [
+   [
+    0.443,
+    0.534,
+    -2.091
+   ],
+   [
+    -0.442,
+    0.534,
+    -2.091
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 79734,
+   "materials": [
+    "INT_METAL_2",
+    "wood",
+    "INT_Metal",
+    "INT_Leather"
+   ]
+  },
+  "engine": {
+   "triangles": 77535,
+   "materials": [
+    "Exhaust",
+    "ENgine_METAL_SH"
+   ]
+  },
+  "paint": {
+   "triangles": 30084,
+   "materials": [
+    "CarPaint"
+   ]
+  },
+  "glass": {
+   "triangles": 3188,
+   "materials": [
+    "WINDOW"
+   ]
+  },
+  "trim": {
+   "triangles": 26538,
+   "materials": [
+    "rubber",
+    "GTOdummy_material_1_006",
+    "ENG_Mteal_R",
+    "GTOdummy_material_2_008",
+    "cintuorn",
+    "DASH",
+    "ENG_Lib"
+   ]
+  },
+  "glassLight": {
+   "triangles": 7628,
+   "materials": [
+    "Light_Glass",
+    "amber_glass"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1484,
+   "materials": [
+    "Light"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2070,
+   "materials": [
+    "Light"
+   ]
+  },
+  "detail": {
+   "triangles": 2598,
+   "materials": [
+    "Logos",
+    "Logo_A"
+   ]
+  },
+  "glassRed": {
+   "triangles": 440,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "caliper": {
+   "triangles": 10502,
+   "materials": [
+    "BREAKS"
+   ]
+  },
+  "disc": {
+   "triangles": 3056,
+   "materials": [
+    "BREAKS"
+   ]
+  },
+  "rim": {
+   "triangles": 83904,
+   "materials": [
+    "material"
+   ]
+  },
+  "tire": {
+   "triangles": 8280,
+   "materials": [
+    "tyre"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3008868,
+   "triangles": 261755,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0024
+  },
+  {
+   "id": "lod1",
+   "bytes": 1239372,
+   "triangles": 65680,
+   "drawCalls": 38,
+   "maxErrorMeters": 0.0178
+  },
+  {
+   "id": "lod2",
+   "bytes": 502560,
+   "triangles": 24425,
+   "drawCalls": 32,
+   "maxErrorMeters": 0.023
+  },
+  {
+   "id": "lod3",
+   "bytes": 70264,
+   "triangles": 4940,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1194
+  }
+ ]
+}

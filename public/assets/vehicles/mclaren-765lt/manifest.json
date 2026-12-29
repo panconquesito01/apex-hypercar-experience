@@ -1,0 +1,269 @@
+{
+ "id": "mclaren-765lt",
+ "pipelineKey": "a1a8ed9794dd9189de5dd3dd218ff3ed322e8ce97a1d07ce3573f9f861eccf79",
+ "sourceFile": "mclaren_765lt__www.vecarz.com.glb",
+ "sourceSha256": "92f7ddaa42e3604ff2f3f9e2076762198689ee039fee78092aabfe1ecfc7e7a1",
+ "sourceBytes": 35383364,
+ "license": {
+  "author": "vecarz (https://sketchfab.com/heynic)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/mclaren-765lt-wwwvecarzcom-2c9a88b5c2c845509cc18b2cfe631954",
+  "title": "Mclaren 765LT | www.vecarz.com"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.8066,
+ "sourceTriangles": 236054,
+ "sourceDrawCalls": 356,
+ "dimensions": {
+  "length": 4.6,
+  "width": 2.157,
+  "height": 1.199,
+  "wheelbase": 2.675,
+  "trackFront": 1.672,
+  "trackRear": 1.624,
+  "boundsMin": [
+   -1.078,
+   -0.002,
+   -2.155
+  ],
+  "boundsMax": [
+   1.078,
+   1.199,
+   2.445
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8361,
+    0.3276,
+    1.3375
+   ],
+   "radius": 0.3276,
+   "width": 0.2586
+  },
+  "FR": {
+   "position": [
+    -0.8361,
+    0.3276,
+    1.3375
+   ],
+   "radius": 0.3276,
+   "width": 0.2586
+  },
+  "RL": {
+   "position": [
+    0.8122,
+    0.3506,
+    -1.3375
+   ],
+   "radius": 0.3457,
+   "width": 0.3127
+  },
+  "RR": {
+   "position": [
+    -0.8122,
+    0.3506,
+    -1.3375
+   ],
+   "radius": 0.3457,
+   "width": 0.3127
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.456,
+ "cockpitCamera": [
+  0.34,
+  1.001,
+  -0.14
+ ],
+ "lights": {
+  "head": [
+   [
+    0.741,
+    0.557,
+    1.898
+   ],
+   [
+    -0.742,
+    0.557,
+    1.898
+   ]
+  ],
+  "tail": [
+   [
+    0.627,
+    0.763,
+    -1.874
+   ],
+   [
+    -0.626,
+    0.763,
+    -1.875
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 146795,
+   "materials": [
+    "ext_black_7",
+    "ext_black",
+    "ext_black_4",
+    "ext_black_5",
+    "ext_black_13",
+    "ext_black_10",
+    "ext_black_15",
+    "ext_black_0",
+    "ext_black_19",
+    "ext_black_16",
+    "ext_black_21",
+    "ext_black_22",
+    "ext_black_3",
+    "ext_black_8",
+    "ext_black_12",
+    "ext_black_2",
+    "ext_black_9",
+    "ext_black_1",
+    "ext_black_27",
+    "ext_black_31",
+    "ext_black_29",
+    "ext_black_28",
+    "paiqi",
+    "ext_black_45",
+    "ext_black_37",
+    "ext_black_41",
+    "ext_black_46",
+    "ext_black_38",
+    "black_luosi",
+    "material",
+    "ext_black_34"
+   ]
+  },
+  "glass": {
+   "triangles": 4938,
+   "materials": [
+    "ext_black_23",
+    "ext_black_44",
+    "ext_black_43"
+   ]
+  },
+  "disc": {
+   "triangles": 420,
+   "materials": [
+    "ext_black_32"
+   ]
+  },
+  "paint": {
+   "triangles": 22860,
+   "materials": [
+    "ext_black_39"
+   ]
+  },
+  "mirror": {
+   "triangles": 70,
+   "materials": [
+    "mirror"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1092,
+   "materials": [
+    "glass_head_light",
+    "glass_head_light_2"
+   ]
+  },
+  "lightFront": {
+   "triangles": 7176,
+   "materials": [
+    "head_light_shell",
+    "head_light_big_group",
+    "head_light_small_group"
+   ]
+  },
+  "glassRed": {
+   "triangles": 960,
+   "materials": [
+    "glass_rear_light_01",
+    "glass_rear_light_002"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1956,
+   "materials": [
+    "rear_light_black_shell"
+   ]
+  },
+  "detail": {
+   "triangles": 38,
+   "materials": [
+    "logo"
+   ]
+  },
+  "caliper": {
+   "triangles": 13196,
+   "materials": [
+    "ext_black_36"
+   ]
+  },
+  "rim": {
+   "triangles": 32633,
+   "materials": [
+    "ext_black_5",
+    "ext_black_34",
+    "paiqi"
+   ]
+  },
+  "tire": {
+   "triangles": 3920,
+   "materials": [
+    "ext_black_33"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2925076,
+   "triangles": 236054,
+   "drawCalls": 69,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1286204,
+   "triangles": 80214,
+   "drawCalls": 69,
+   "maxErrorMeters": 0.0275
+  },
+  {
+   "id": "lod2",
+   "bytes": 518416,
+   "triangles": 23710,
+   "drawCalls": 69,
+   "maxErrorMeters": 0.2009
+  },
+  {
+   "id": "lod3",
+   "bytes": 74192,
+   "triangles": 5054,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2189
+  }
+ ]
+}

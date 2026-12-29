@@ -1,0 +1,234 @@
+{
+ "id": "nissan-370z",
+ "pipelineKey": "78f36be7f44e408d1e8f2b8dc3de72861d0d7e7325fd6bd8aca75cf0d81939a6",
+ "sourceFile": "2020_nissan_370z_sport_touring.glb",
+ "sourceSha256": "ea98dc74ee3122993f6430535493632174312da6619519a227e217625cade658",
+ "sourceBytes": 16564968,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2020-nissan-370z-sport-touring-16a10e686dcd4fe3942f904a1879c0e3",
+  "title": "2020 Nissan 370Z Sport Touring"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 305305,
+ "sourceDrawCalls": 95,
+ "dimensions": {
+  "length": 4.269,
+  "width": 2.026,
+  "height": 1.34,
+  "wheelbase": 2.568,
+  "trackFront": 1.558,
+  "trackRear": 1.56,
+  "boundsMin": [
+   -1.013,
+   0,
+   -2.112
+  ],
+  "boundsMax": [
+   1.013,
+   1.34,
+   2.157
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7788,
+    0.3413,
+    1.2844
+   ],
+   "radius": 0.341,
+   "width": 0.2958
+  },
+  "FR": {
+   "position": [
+    -0.7788,
+    0.3409,
+    1.2841
+   ],
+   "radius": 0.3409,
+   "width": 0.2961
+  },
+  "RL": {
+   "position": [
+    0.7801,
+    0.3409,
+    -1.2844
+   ],
+   "radius": 0.3387,
+   "width": 0.2976
+  },
+  "RR": {
+   "position": [
+    -0.7796,
+    0.3409,
+    -1.2839
+   ],
+   "radius": 0.3389,
+   "width": 0.2976
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.509,
+ "cockpitCamera": [
+  0.34,
+  1.093,
+  -0.38
+ ],
+ "lights": {
+  "head": [
+   [
+    0.661,
+    0.735,
+    1.708
+   ],
+   [
+    -0.661,
+    0.736,
+    1.708
+   ]
+  ],
+  "tail": [
+   [
+    0.565,
+    0.831,
+    -1.834
+   ],
+   [
+    -0.568,
+    0.833,
+    -1.833
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 83595,
+   "materials": [
+    "20MI_Cabin_Leather_B1",
+    "20MI_Cabin_Leather_A1",
+    "20MI_Cabin_Leather_C1",
+    "20MI_Cabin1",
+    "20MI_Cabin_A1",
+    "20MI_Cabin_Carpet_A1",
+    "20MI_Cabin_Belt1",
+    "20MI_Dashboard1"
+   ]
+  },
+  "engine": {
+   "triangles": 84837,
+   "materials": [
+    "20MI_Exhaust1",
+    "20MI_Engine1",
+    "20MI_Engine_A1"
+   ]
+  },
+  "paint": {
+   "triangles": 53830,
+   "materials": [
+    "20MI_1014010001_002"
+   ]
+  },
+  "glass": {
+   "triangles": 4362,
+   "materials": [
+    "20MI_Glass1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 10002,
+   "materials": [
+    "20MI_Light1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3556,
+   "materials": [
+    "20MI_Glass_Light1"
+   ]
+  },
+  "mirror": {
+   "triangles": 78,
+   "materials": [
+    "20MI_Mirror_002"
+   ]
+  },
+  "lightFront": {
+   "triangles": 10477,
+   "materials": [
+    "20MI_Light1"
+   ]
+  },
+  "tire": {
+   "triangles": 2800,
+   "materials": [
+    "20MI_Tyre1"
+   ]
+  },
+  "disc": {
+   "triangles": 2552,
+   "materials": [
+    "20MI_BrakeDisc1"
+   ]
+  },
+  "rim": {
+   "triangles": 40904,
+   "materials": [
+    "20MI_Rim_B1"
+   ]
+  },
+  "caliper": {
+   "triangles": 8312,
+   "materials": [
+    "20MI_BrakeDisc1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3323068,
+   "triangles": 305305,
+   "drawCalls": 33,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1241256,
+   "triangles": 68605,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0334
+  },
+  {
+   "id": "lod2",
+   "bytes": 392320,
+   "triangles": 28140,
+   "drawCalls": 22,
+   "maxErrorMeters": 0.0325
+  },
+  {
+   "id": "lod3",
+   "bytes": 77576,
+   "triangles": 6094,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2007
+  }
+ ]
+}

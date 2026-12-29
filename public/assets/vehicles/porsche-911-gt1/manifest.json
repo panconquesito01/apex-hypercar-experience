@@ -1,0 +1,245 @@
+{
+ "id": "porsche-911-gt1",
+ "pipelineKey": "4c1ebb79557f52192f27ee6efe87496eed99d267da067bf5b780aa0992475203",
+ "sourceFile": "1998_porsche_911_gt1_straenversion.glb",
+ "sourceSha256": "cff040cdbda0c267a6f3da81b431df33b7159069d5edd7a10fc5f84c81808726",
+ "sourceBytes": 20588436,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1998-porsche-911-gt1-straenversion-de18411fee0d455fab2168930642cb01",
+  "title": "1998 Porsche 911 GT1 Straßenversion"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 238343,
+ "sourceDrawCalls": 1193,
+ "dimensions": {
+  "length": 4.774,
+  "width": 1.938,
+  "height": 1.133,
+  "wheelbase": 2.531,
+  "trackFront": 1.607,
+  "trackRear": 1.56,
+  "boundsMin": [
+   -0.969,
+   -0.028,
+   -2.357
+  ],
+  "boundsMax": [
+   0.969,
+   1.133,
+   2.417
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8037,
+    0.3068,
+    1.2654
+   ],
+   "radius": 0.3068,
+   "width": 0.3073
+  },
+  "FR": {
+   "position": [
+    -0.8037,
+    0.3068,
+    1.2655
+   ],
+   "radius": 0.3068,
+   "width": 0.3073
+  },
+  "RL": {
+   "position": [
+    0.7802,
+    0.3101,
+    -1.2654
+   ],
+   "radius": 0.3101,
+   "width": 0.3543
+  },
+  "RR": {
+   "position": [
+    -0.7802,
+    0.3101,
+    -1.2657
+   ],
+   "radius": 0.3101,
+   "width": 0.3543
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.43,
+ "cockpitCamera": [
+  0.34,
+  0.837,
+  0.011
+ ],
+ "lights": {
+  "head": [
+   [
+    0.643,
+    0.507,
+    1.95
+   ],
+   [
+    -0.643,
+    0.507,
+    1.95
+   ]
+  ],
+  "tail": [
+   [
+    0.614,
+    0.507,
+    -2.137
+   ],
+   [
+    -0.614,
+    0.507,
+    -2.136
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 8543,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996BadgeA_Material",
+    "Porsche_911GT1StraBenversion_1996GrilleAlpha1A_Material",
+    "Porsche_911GT1StraBenversion_1996GrilleAlpha4A_Material",
+    "Porsche_911GT1StraBenversion_1996GrilleAlpha5A_Material",
+    "Porsche_911GT1StraBenversion_1996GrilleNoAlpha2A_Material",
+    "Porsche_911GT1StraBenversion_1996GrilleNoAlpha3A_Material",
+    "Porsche_911GT1StraBenversion_1996GrilleNoAlpha6A_Material",
+    "Porsche_911GT1StraBenversion_1996GrilleNoAlpha7A_Material",
+    "Porsche_911GT1StraBenversion_1996GrilleNoAlpha8A_Material",
+    "Porsche_911GT1StraBenversion_1996GrilleNoAlpha9A_Material",
+    "Porsche_911GT1StraBenversion_1996ManufacturerPlateA_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 36672,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996Base_Material",
+    "Porsche_911GT1StraBenversion_1996Coloured_Material",
+    "Porsche_911GT1StraBenversion_1996SpecularTintA_Material",
+    "Porsche_911GT1StraBenversion_1996TexturedA_Material",
+    "phong1",
+    "Porsche_911GT1StraBenversion_1996_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "carbon": {
+   "triangles": 16275,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996Carbon1M_Material",
+    "Porsche_911GT1StraBenversion_1996Carbon1_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 26824,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996Coloured_Material",
+    "Porsche_911GT1StraBenversion_1996EngineA_Material",
+    "Porsche_911GT1StraBenversion_1996_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "engine": {
+   "triangles": 51962,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996EngineA_Material"
+   ]
+  },
+  "interior": {
+   "triangles": 43524,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996InteriorTillingA_Material",
+    "Porsche_911GT1StraBenversion_1996InteriorA_Material",
+    "Porsche_911GT1StraBenversion_1996SeatBelt_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1234,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996LightA_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 5026,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 3352,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996Window_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 36005,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996Paint_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 5052,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 3874,
+   "materials": [
+    "Porsche_911GT1StraBenversion_1996_CallipersCalliperA_Zone_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3077616,
+   "triangles": 238343,
+   "drawCalls": 43,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1345556,
+   "triangles": 71544,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0415
+  },
+  {
+   "id": "lod2",
+   "bytes": 513804,
+   "triangles": 25774,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.1449
+  },
+  {
+   "id": "lod3",
+   "bytes": 85936,
+   "triangles": 5872,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1978
+  }
+ ]
+}

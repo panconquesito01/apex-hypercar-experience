@@ -1,0 +1,278 @@
+{
+ "id": "bugatti-veyron",
+ "pipelineKey": "2a6e3a1820da7c61ee07b452a7b71e3ffe76e42f966bdc1b7733139f4846b62c",
+ "sourceFile": "2009_bugatti_veyron_16.4.glb",
+ "sourceSha256": "08dcf15340028fc9006a8f2047f932fd789e762f8f17977e584f471e7b765c9f",
+ "sourceBytes": 32893204,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2009-bugatti-veyron-164-33da16dacdb34d8088324a24645a1802",
+  "title": "2009 Bugatti Veyron 16.4"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 790172,
+ "sourceDrawCalls": 249,
+ "dimensions": {
+  "length": 4.465,
+  "width": 2.01,
+  "height": 1.237,
+  "wheelbase": 2.704,
+  "trackFront": 1.727,
+  "trackRear": 1.615,
+  "boundsMin": [
+   -1.005,
+   -0.002,
+   -2.185
+  ],
+  "boundsMax": [
+   1.005,
+   1.237,
+   2.28
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8633,
+    0.3425,
+    1.3521
+   ],
+   "radius": 0.3425,
+   "width": 0.2683
+  },
+  "FR": {
+   "position": [
+    -0.8633,
+    0.3425,
+    1.3521
+   ],
+   "radius": 0.3425,
+   "width": 0.2683
+  },
+  "RL": {
+   "position": [
+    0.8075,
+    0.3833,
+    -1.3521
+   ],
+   "radius": 0.3555,
+   "width": 0.3898
+  },
+  "RR": {
+   "position": [
+    -0.8075,
+    0.3833,
+    -1.3521
+   ],
+   "radius": 0.3555,
+   "width": 0.3898
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.47,
+ "cockpitCamera": [
+  0.34,
+  0.967,
+  0.052
+ ],
+ "lights": {
+  "head": [
+   [
+    0.619,
+    0.546,
+    1.978
+   ],
+   [
+    -0.619,
+    0.546,
+    1.978
+   ]
+  ],
+  "tail": [
+   [
+    0.447,
+    0.774,
+    -2.02
+   ],
+   [
+    -0.45,
+    0.775,
+    -2.02
+   ]
+  ]
+ },
+ "livery": [
+  0,
+  0,
+  0
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "carbon": {
+   "triangles": 26932,
+   "materials": [
+    "carbon_fiber"
+   ]
+  },
+  "trim": {
+   "triangles": 329668,
+   "materials": [
+    "MOTOSO_NEGRO",
+    "smooth_metal_cp",
+    "PLASTIC_COLOR_2",
+    "MOTOSO",
+    "embossed_plastic_cp",
+    "chrome",
+    "COSTURA",
+    "PLASTIC_INTEIROR",
+    "black_glass",
+    "METALEGNINE",
+    "metal",
+    "black"
+   ]
+  },
+  "lightFront": {
+   "triangles": 31255,
+   "materials": [
+    "reflector_cp",
+    "lights_chrome"
+   ]
+  },
+  "interior": {
+   "triangles": 79330,
+   "materials": [
+    "CUERO",
+    "digital_gauge",
+    "METAL_INTERIOR"
+   ]
+  },
+  "detail": {
+   "triangles": 17266,
+   "materials": [
+    "badge_cp",
+    "grille3",
+    "grille1",
+    "badge"
+   ]
+  },
+  "mirror": {
+   "triangles": 156,
+   "materials": [
+    "MIRROR"
+   ]
+  },
+  "glass": {
+   "triangles": 7697,
+   "materials": [
+    "GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 97569,
+   "materials": [
+    "body"
+   ]
+  },
+  "engine": {
+   "triangles": 20489,
+   "materials": [
+    "PLASTIC_ENGINE"
+   ]
+  },
+  "lightRear": {
+   "triangles": 9484,
+   "materials": [
+    "lights_chrome"
+   ]
+  },
+  "glassRed": {
+   "triangles": 3478,
+   "materials": [
+    "detail_glass_red"
+   ]
+  },
+  "glassLight": {
+   "triangles": 9766,
+   "materials": [
+    "lights_glass",
+    "lights_amber",
+    "detail_glass_amber"
+   ]
+  },
+  "caliper": {
+   "triangles": 37282,
+   "materials": [
+    "brake_smooth_metal",
+    "brake_chrome"
+   ]
+  },
+  "disc": {
+   "triangles": 12628,
+   "materials": [
+    "brake_smooth_metal"
+   ]
+  },
+  "tire": {
+   "triangles": 7786,
+   "materials": [
+    "Bugatti_VeyronSuperSport_2012_Wheel1A_3D_3DWheel1A_Material",
+    "wheel_black"
+   ]
+  },
+  "rim": {
+   "triangles": 99386,
+   "materials": [
+    "Bugatti_VeyronSuperSport_2012_Wheel1A_3D_3DWheel1A_Material",
+    "outer_rim",
+    "inner_rim",
+    "rim_bump_metal"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4426392,
+   "triangles": 336540,
+   "drawCalls": 67,
+   "maxErrorMeters": 0.0069
+  },
+  {
+   "id": "lod1",
+   "bytes": 1421708,
+   "triangles": 80170,
+   "drawCalls": 67,
+   "maxErrorMeters": 0.0895
+  },
+  {
+   "id": "lod2",
+   "bytes": 567820,
+   "triangles": 25032,
+   "drawCalls": 63,
+   "maxErrorMeters": 0.2383
+  },
+  {
+   "id": "lod3",
+   "bytes": 73924,
+   "triangles": 5354,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2562
+  }
+ ]
+}

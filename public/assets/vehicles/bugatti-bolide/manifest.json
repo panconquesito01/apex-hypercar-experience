@@ -1,0 +1,246 @@
+{
+ "id": "bugatti-bolide",
+ "pipelineKey": "c36655eaa9d73bdd7cc899b46dccc49e63b68e0dae9ab5a512bc6f913411b2cc",
+ "sourceFile": "bugatti_bolide_2024.glb",
+ "sourceSha256": "0f11254329dac88b932f3250ac8b9a291d59a140a8f7275910e1bb7c7dd20ffd",
+ "sourceBytes": 10797984,
+ "license": {
+  "author": "SavinoWorks (https://sketchfab.com/SavinoWorks)",
+  "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+  "source": "https://sketchfab.com/3d-models/bugatti-bolide-2024-b5d4d4ea676540ebbf9fdcd5d63e7e1d",
+  "title": "Bugatti Bolide 2024"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 0.1019,
+ "sourceTriangles": 224576,
+ "sourceDrawCalls": 30,
+ "dimensions": {
+  "length": 4.756,
+  "width": 2.13,
+  "height": 1.092,
+  "wheelbase": 2.797,
+  "trackFront": 1.645,
+  "trackRear": 1.65,
+  "boundsMin": [
+   -1.065,
+   -0.001,
+   -2.366
+  ],
+  "boundsMax": [
+   1.065,
+   1.092,
+   2.39
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8227,
+    0.346,
+    1.3983
+   ],
+   "radius": 0.3458,
+   "width": 0.3556
+  },
+  "FR": {
+   "position": [
+    -0.8227,
+    0.3458,
+    1.3983
+   ],
+   "radius": 0.3458,
+   "width": 0.3555
+  },
+  "RL": {
+   "position": [
+    0.8252,
+    0.3577,
+    -1.3983
+   ],
+   "radius": 0.3572,
+   "width": 0.417
+  },
+  "RR": {
+   "position": [
+    -0.8252,
+    0.3575,
+    -1.3983
+   ],
+   "radius": 0.3572,
+   "width": 0.4168
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.415,
+ "cockpitCamera": [
+  0.34,
+  0.769,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.86,
+    0.633,
+    1.738
+   ],
+   [
+    -0.86,
+    0.633,
+    1.738
+   ]
+  ],
+  "tail": [
+   [
+    0.257,
+    0.476,
+    -2.023
+   ],
+   [
+    -0.253,
+    0.474,
+    -2.024
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 58148,
+   "materials": [
+    "CSR2_Base",
+    "CSR2_OEM_Bugatti_X16_1",
+    "wire_177088027",
+    "CSR2_Coloured",
+    "CSR2_Wheel1A_Tire"
+   ]
+  },
+  "paint": {
+   "triangles": 13267,
+   "materials": [
+    "CSR2_CarPaint"
+   ]
+  },
+  "detail": {
+   "triangles": 1850,
+   "materials": [
+    "CSR2_Grille1",
+    "CSR2_Grille2",
+    "CSR2_Badge"
+   ]
+  },
+  "interior": {
+   "triangles": 38351,
+   "materials": [
+    "CSR2_InteriorA",
+    "CSR2_InteriorA_Zone2",
+    "CSR2_Interior_Zone2",
+    "CSR2_Interior"
+   ]
+  },
+  "lightRear": {
+   "triangles": 978,
+   "materials": [
+    "CSR2_Light"
+   ]
+  },
+  "lightFront": {
+   "triangles": 354,
+   "materials": [
+    "CSR2_Light"
+   ]
+  },
+  "glassLight": {
+   "triangles": 750,
+   "materials": [
+    "GlassClear"
+   ]
+  },
+  "caliper": {
+   "triangles": 992,
+   "materials": [
+    "CSR2_CalliperBadge",
+    "CSR2_Calliper_Color",
+    "CSR2_Calliper_Textured"
+   ]
+  },
+  "carbon": {
+   "triangles": 65760,
+   "materials": [
+    "CSR2_Carbon1",
+    "CSR2_Carbon1M"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 1608,
+   "materials": [
+    "CSR2_Carbon1"
+   ]
+  },
+  "rim": {
+   "triangles": 38972,
+   "materials": [
+    "CSR2_Coloured",
+    "CSR2_Wheel1A_Rim",
+    "CSR2_Wheel1A_Rotor"
+   ]
+  },
+  "tire": {
+   "triangles": 2342,
+   "materials": [
+    "CSR2_Wheel1A_Rim",
+    "CSR2_Wheel1A_Tire"
+   ]
+  },
+  "glass": {
+   "triangles": 1204,
+   "materials": [
+    "Window"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3672896,
+   "triangles": 224576,
+   "drawCalls": 51,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1620788,
+   "triangles": 74038,
+   "drawCalls": 51,
+   "maxErrorMeters": 0.0117
+  },
+  {
+   "id": "lod2",
+   "bytes": 608360,
+   "triangles": 23530,
+   "drawCalls": 47,
+   "maxErrorMeters": 0.0506
+  },
+  {
+   "id": "lod3",
+   "bytes": 84984,
+   "triangles": 5233,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.222
+  }
+ ]
+}

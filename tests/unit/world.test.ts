@@ -33,5 +33,7 @@ describe('nada flota', () => {
   });
 });
 describe('escapes', () => {
-  it('cada auto tiene su salida de escape en la parte trasera', () => { for (const m of manifests()) { const E = EXHAUSTS[m.id]; expect(E, m.id).toBeDefined(); for (const [x, y, z, r] of E!) { expect(Math.abs(x)).toBeLessThan(m.dimensions.width / 2); expect(y).toBeGreaterThan(0.1); expect(y).toBeLessThan(m.dimensions.height); expect(z).toBeLessThan(-m.dimensions.length * 0.3); expect(r).toBeGreaterThan(0.02); } } });
+  // Salidas que de verdad no están atrás: laterales delante de la rueda, sobre el motor y por la tapa trasera.
+  const AHEAD: Record<string, number> = { 'bmw-m3-gtr-race': 0.15, 'porsche-918': 0.2, 'lamborghini-sesto-elemento': 0.25 };
+  it('cada auto tiene su salida de escape en la parte trasera', () => { for (const m of manifests()) { const E = EXHAUSTS[m.id]; expect(E, m.id).toBeDefined(); for (const [x, y, z, r] of E!) { expect(Math.abs(x)).toBeLessThan(m.dimensions.width / 2); expect(y).toBeGreaterThan(0.1); expect(y).toBeLessThan(m.dimensions.height); expect(z, m.id).toBeLessThan(-m.dimensions.length * (AHEAD[m.id] ?? 0.3)); expect(r).toBeGreaterThan(0.02); } } });
 });

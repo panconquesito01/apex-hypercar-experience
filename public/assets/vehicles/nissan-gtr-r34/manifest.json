@@ -1,0 +1,257 @@
+{
+ "id": "nissan-gtr-r34",
+ "pipelineKey": "47daa92e8b586766099e86ded2ae5ec401080866420920930f1c9f896121610a",
+ "sourceFile": "2002_nissan_skyline_r34_gt-r.glb",
+ "sourceSha256": "b66feec85513bd07bd29d8f28b4027c1f977dbcdd0a669d8f1fe43e3a644de14",
+ "sourceBytes": 12616796,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2002-nissan-skyline-r34-gt-r-bb7b67852aee412eacc9c97270886a50",
+  "title": "2002 Nissan Skyline R34 GT-R"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 227038,
+ "sourceDrawCalls": 495,
+ "dimensions": {
+  "length": 4.598,
+  "width": 1.94,
+  "height": 1.307,
+  "wheelbase": 2.67,
+  "trackFront": 1.484,
+  "trackRear": 1.499,
+  "boundsMin": [
+   -0.97,
+   -0.017,
+   -2.303
+  ],
+  "boundsMax": [
+   0.97,
+   1.307,
+   2.295
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7422,
+    0.312,
+    1.335
+   ],
+   "radius": 0.312,
+   "width": 0.2656
+  },
+  "FR": {
+   "position": [
+    -0.7422,
+    0.312,
+    1.335
+   ],
+   "radius": 0.312,
+   "width": 0.2656
+  },
+  "RL": {
+   "position": [
+    0.7493,
+    0.313,
+    -1.335
+   ],
+   "radius": 0.312,
+   "width": 0.2753
+  },
+  "RR": {
+   "position": [
+    -0.7493,
+    0.313,
+    -1.335
+   ],
+   "radius": 0.312,
+   "width": 0.2753
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.496,
+ "cockpitCamera": [
+  0.34,
+  1.051,
+  -0.003
+ ],
+ "lights": {
+  "head": [
+   [
+    0.604,
+    0.598,
+    2.018
+   ],
+   [
+    -0.604,
+    0.598,
+    2.018
+   ]
+  ],
+  "tail": [
+   [
+    0.568,
+    0.796,
+    -2.173
+   ],
+   [
+    -0.56,
+    0.79,
+    -2.175
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "engine": {
+   "triangles": 39023,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002EngineA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 769,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002Grille6A_Material1",
+    "r1Nissan_SkylineGTRR34TNR0_2002Grille7A_Material1",
+    "r1Nissan_SkylineGTRR34TNR0_2002Grille8A_Material1",
+    "r1Nissan_SkylineGTRR34TNR0_2002Grille9A_Material1",
+    "r1Nissan_SkylineGTRR34TNR0_2002BadgeA_Material1",
+    "r1Nissan_SkylineGTRR34TNR0_2002Grille1A_Material1",
+    "r1Nissan_SkylineGTRR34TNR0_2002Grille2A_Material1",
+    "r1Nissan_SkylineGTRR34TNR0_2002ManufacturerPlateA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 47234,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002InteriorA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 51104,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002Base_Material1",
+    "r1Nissan_SkylineGTRR34TNR0_2002Coloured_Material1",
+    "glass_surr",
+    "r1Nissan_SkylineGTRR34TNR0_2002TexturedA_Material1",
+    "w_TNRRims_87A18NaTireBlur_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3366,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 6895,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 48093,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002PaintTNR_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 3344,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 3286,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 528,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "carbon": {
+   "triangles": 284,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002Carbon1_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 16468,
+   "materials": [
+    "phong3",
+    "w_TNRRims_87A18NaTNR_Rim87A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1884,
+   "materials": [
+    "r1Nissan_SkylineGTRR34TNR0_2002_CallipersCalliperGloss_Material1",
+    "r1Nissan_SkylineGTRR34TNR0_2002_CallipersCalliperBadgeA_Material1",
+    "w_TNRRims_87A18NaBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "disc": {
+   "triangles": 1660,
+   "materials": [
+    "w_TNRRims_87A18NaBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 3100,
+   "materials": [
+    "w_TNRRims_87A18NaTireBlur_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2892088,
+   "triangles": 227038,
+   "drawCalls": 50,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1252548,
+   "triangles": 75001,
+   "drawCalls": 50,
+   "maxErrorMeters": 0.0281
+  },
+  {
+   "id": "lod2",
+   "bytes": 483804,
+   "triangles": 27393,
+   "drawCalls": 48,
+   "maxErrorMeters": 0.0782
+  },
+  {
+   "id": "lod3",
+   "bytes": 83348,
+   "triangles": 6139,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1823
+  }
+ ]
+}

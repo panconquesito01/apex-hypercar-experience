@@ -1,0 +1,248 @@
+{
+ "id": "nissan-gtr-nismo",
+ "pipelineKey": "2b627c438ea754a67d15c1919f0db5d2d6b62f44b47e987265488453f6647134",
+ "sourceFile": "2024_nissan_gt-r_nismo.glb",
+ "sourceSha256": "7e701b482477fb9529f2e7cbad4f40ec0c73e90b5cec55cc7b9455dc2e9b4dd0",
+ "sourceBytes": 15814476,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2024-nissan-gt-r-nismo-20a14338df064c06a3606bab6894adbc",
+  "title": "2024 Nissan GT-R Nismo"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 261003,
+ "sourceDrawCalls": 1203,
+ "dimensions": {
+  "length": 4.674,
+  "width": 1.988,
+  "height": 1.375,
+  "wheelbase": 2.758,
+  "trackFront": 1.575,
+  "trackRear": 1.598,
+  "boundsMin": [
+   -0.994,
+   -0.014,
+   -2.368
+  ],
+  "boundsMax": [
+   0.994,
+   1.375,
+   2.306
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7874,
+    0.3439,
+    1.379
+   ],
+   "radius": 0.3431,
+   "width": 0.2672
+  },
+  "FR": {
+   "position": [
+    -0.7874,
+    0.3439,
+    1.379
+   ],
+   "radius": 0.3431,
+   "width": 0.2672
+  },
+  "RL": {
+   "position": [
+    0.7992,
+    0.3432,
+    -1.379
+   ],
+   "radius": 0.3432,
+   "width": 0.3073
+  },
+  "RR": {
+   "position": [
+    -0.7992,
+    0.3432,
+    -1.379
+   ],
+   "radius": 0.3432,
+   "width": 0.3073
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.523,
+ "cockpitCamera": [
+  0.34,
+  1.111,
+  -0.034
+ ],
+ "lights": {
+  "head": [
+   [
+    0.695,
+    0.701,
+    1.869
+   ],
+   [
+    -0.695,
+    0.701,
+    1.869
+   ]
+  ],
+  "tail": [
+   [
+    0.519,
+    0.813,
+    -2.139
+   ],
+   [
+    -0.524,
+    0.815,
+    -2.137
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 13740,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024_CallipersCalliperBad_c3be806",
+    "untitledNissan_GTRNISMORewardRecycled_2024_CallipersCalliperA_Z_fab71ef1"
+   ]
+  },
+  "rim": {
+   "triangles": 28164,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024_Wheel1A_3D_3DWheel1A_e3066fb1"
+   ]
+  },
+  "tire": {
+   "triangles": 6248,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024_Wheel1A_3D_3DWheel1A_e3066fb1"
+   ]
+  },
+  "trim": {
+   "triangles": 33138,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024_Wheel1A_3D_3DWheel1A_e3066fb1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Coloured_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024TexturedA_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Base_Material1",
+    "Red_Carpaint",
+    "untitledNissan_GTRNISMORewardRecycled_2024SpecularTintA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 7163,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024BadgeA_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Grille3A_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Grille7A_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Grille8A_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Grille4A_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Grille1A_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Grille5A_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Grille9A_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024ManufacturerPlateA_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Grille2A_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024Grille6A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 62044,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024InteriorA_Material1",
+    "untitledNissan_GTRNISMORewardRecycled_2024InteriorTillingA_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 31357,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024EngineA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 31996,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024Carbon1_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4826,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 9380,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024LightA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 3559,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024Window_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 27817,
+   "materials": [
+    "untitledNissan_GTRNISMORewardRecycled_2024Paint_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1571,
+   "materials": [
+    "red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3191548,
+   "triangles": 261003,
+   "drawCalls": 42,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1299656,
+   "triangles": 69806,
+   "drawCalls": 42,
+   "maxErrorMeters": 0.0206
+  },
+  {
+   "id": "lod2",
+   "bytes": 522956,
+   "triangles": 24567,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0734
+  },
+  {
+   "id": "lod3",
+   "bytes": 74432,
+   "triangles": 5224,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2016
+  }
+ ]
+}

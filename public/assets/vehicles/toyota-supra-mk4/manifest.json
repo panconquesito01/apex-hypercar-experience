@@ -1,0 +1,254 @@
+{
+ "id": "toyota-supra-mk4",
+ "pipelineKey": "5a0014967c71afccfef5b26dc2e5813b26dca8033114d534ad1b3750ac94a7b0",
+ "sourceFile": "1994_toyota_supra_sz-r_mk_iv.glb",
+ "sourceSha256": "9b67dba97bffcc2df1d30fff4bca8a38316f7e9df0ea30f0d153cdeea0711539",
+ "sourceBytes": 11462076,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1994-toyota-supra-sz-r-mk-iv-6d7c991bd14542de85ea31b6233b859d",
+  "title": "1994 Toyota Supra SZ-R MK IV"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 203621,
+ "sourceDrawCalls": 44,
+ "dimensions": {
+  "length": 4.514,
+  "width": 1.889,
+  "height": 1.273,
+  "wheelbase": 2.539,
+  "trackFront": 1.517,
+  "trackRear": 1.527,
+  "boundsMin": [
+   -0.945,
+   0,
+   -2.284
+  ],
+  "boundsMax": [
+   0.945,
+   1.273,
+   2.229
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7584,
+    0.3264,
+    1.2694
+   ],
+   "radius": 0.3244,
+   "width": 0.2539
+  },
+  "FR": {
+   "position": [
+    -0.7584,
+    0.3256,
+    1.2694
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  },
+  "RL": {
+   "position": [
+    0.7634,
+    0.3244,
+    -1.2694
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  },
+  "RR": {
+   "position": [
+    -0.7634,
+    0.3244,
+    -1.2695
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.484,
+ "cockpitCamera": [
+  0.34,
+  1.018,
+  -0.015
+ ],
+ "lights": {
+  "head": [
+   [
+    0.522,
+    0.602,
+    1.944
+   ],
+   [
+    -0.522,
+    0.602,
+    1.944
+   ]
+  ],
+  "tail": [
+   [
+    0.444,
+    0.792,
+    -2.076
+   ],
+   [
+    -0.442,
+    0.794,
+    -2.076
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 1952,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994_CallipersCalliperGloss_Material1",
+    "SupraToyota_SupraMK4TNR0_1994_CallipersCalliperBadgeA_Material1",
+    "Supra_TNRRims_85A18NaBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 5900,
+   "materials": [
+    "Supra_TNRRims_85A18NaTireBlur_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 18844,
+   "materials": [
+    "Supra_TNRRims_85A18NaTNR_Rim85A_Material1",
+    "SupraToyota_SupraMK4TNR0_1994Coloured_Material1"
+   ]
+  },
+  "disc": {
+   "triangles": 1980,
+   "materials": [
+    "Supra_TNRRims_85A18NaBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 34574,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994EngineA_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 749,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994Grille6A_Material1",
+    "SupraToyota_SupraMK4TNR0_1994Grille8A_Material1",
+    "SupraToyota_SupraMK4TNR0_1994Grille9A_Material1",
+    "SupraToyota_SupraMK4TNR0_1994BadgeA_Material1",
+    "SupraToyota_SupraMK4TNR0_1994Grille7A_Material1",
+    "SupraToyota_SupraMK4TNR0_1994ManufacturerPlateA_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 45520,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994InteriorA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 41081,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994Base_Material1",
+    "SupraToyota_SupraMK4TNR0_1994Coloured_Material1",
+    "SupraToyota_SupraMK4TNR0_1994TexturedA_Material1",
+    "GLASS_SURR"
+   ]
+  },
+  "carbon": {
+   "triangles": 3211,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994Carbon1M_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 4420,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994LightA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 6860,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 32094,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994PaintTNR_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 4798,
+   "materials": [
+    "SupraToyota_SupraMK4TNR0_1994WindowInside_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 480,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1158,
+   "materials": [
+    "ORANGE_GLASS"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2738764,
+   "triangles": 203621,
+   "drawCalls": 47,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1379264,
+   "triangles": 71720,
+   "drawCalls": 47,
+   "maxErrorMeters": 0.0203
+  },
+  {
+   "id": "lod2",
+   "bytes": 497948,
+   "triangles": 26263,
+   "drawCalls": 45,
+   "maxErrorMeters": 0.0747
+  },
+  {
+   "id": "lod3",
+   "bytes": 80640,
+   "triangles": 5814,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1931
+  }
+ ]
+}

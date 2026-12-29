@@ -1,0 +1,221 @@
+{
+ "id": "bugatti-voiture-noire",
+ "pipelineKey": "43ffb5e7f73449eff2b33335b9aebc02a3b758a0dc181b6867111161b0189924",
+ "sourceFile": "2019_bugatti_la_voiture_noire.glb",
+ "sourceSha256": "d77d08191aec14cfcbb394061f35260af4ae8b8f1d15d698d1d82b23797e7d66",
+ "sourceBytes": 16247324,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2019-bugatti-la-voiture-noire-5a4f0bad5ecb4fccafa2ea36f9bfaeea",
+  "title": "2019 Bugatti La Voiture Noire"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 220385,
+ "sourceDrawCalls": 858,
+ "dimensions": {
+  "length": 4.554,
+  "width": 2.022,
+  "height": 1.116,
+  "wheelbase": 2.692,
+  "trackFront": 1.648,
+  "trackRear": 1.554,
+  "boundsMin": [
+   -1.011,
+   -0.024,
+   -2.279
+  ],
+  "boundsMax": [
+   1.011,
+   1.116,
+   2.275
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8238,
+    0.3191,
+    1.3462
+   ],
+   "radius": 0.317,
+   "width": 0.2743
+  },
+  "FR": {
+   "position": [
+    -0.8238,
+    0.3191,
+    1.3462
+   ],
+   "radius": 0.317,
+   "width": 0.2743
+  },
+  "RL": {
+   "position": [
+    0.7769,
+    0.3372,
+    -1.3462
+   ],
+   "radius": 0.3372,
+   "width": 0.3713
+  },
+  "RR": {
+   "position": [
+    -0.7769,
+    0.3372,
+    -1.3462
+   ],
+   "radius": 0.3372,
+   "width": 0.3712
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.424,
+ "cockpitCamera": [
+  0.34,
+  0.841,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.797,
+    0.666,
+    1.656
+   ],
+   [
+    -0.796,
+    0.664,
+    1.66
+   ]
+  ],
+  "tail": [
+   [
+    0.447,
+    0.749,
+    -2.1
+   ],
+   [
+    -0.471,
+    0.754,
+    -2.094
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "detail": {
+   "triangles": 4056,
+   "materials": [
+    "Bugatti_LaVoitureNoire_2019BadgeA_Material",
+    "Bugatti_LaVoitureNoire_2019Grille1A_Material",
+    "Bugatti_LaVoitureNoire_2019Grille2A_Material",
+    "Bugatti_LaVoitureNoire_2019Grille3A_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 106342,
+   "materials": [
+    "Bugatti_LaVoitureNoire_2019Base_Material",
+    "Bugatti_LaVoitureNoire_2019TexturedA_Material",
+    "Bugatti_LaVoitureNoire_2019Textured2A_Material",
+    "Bugatti_LaVoitureNoire_2019_Wheel1A_3D_3DWheel1A_Material"
+   ]
+  },
+  "lightFront": {
+   "triangles": 7388,
+   "materials": [
+    "Bugatti_LaVoitureNoire_2019LightA_Material"
+   ]
+  },
+  "lightRear": {
+   "triangles": 12031,
+   "materials": [
+    "Bugatti_LaVoitureNoire_2019LightA_Material"
+   ]
+  },
+  "glass": {
+   "triangles": 2084,
+   "materials": [
+    "Bugatti_LaVoitureNoire_2019Window_Material"
+   ]
+  },
+  "glassRed": {
+   "triangles": 602,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "paint": {
+   "triangles": 38678,
+   "materials": [
+    "Bugatti_LaVoitureNoire_2019Paint_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 42700,
+   "materials": [
+    "Bugatti_LaVoitureNoire_2019_Wheel1A_3D_3DWheel1A_Material",
+    "Bugatti_LaVoitureNoire_2019_Wheel1A_3DWheel1A_Textured_Material"
+   ]
+  },
+  "tire": {
+   "triangles": 5520,
+   "materials": [
+    "Bugatti_LaVoitureNoire_2019_Wheel1A_3D_3DWheel1A_Material",
+    "Bugatti_LaVoitureNoire_2019_Wheel1A_3DWheel1A_Textured_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 984,
+   "materials": [
+    "Bugatti_LaVoitureNoire_2019CalliperGloss_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2814232,
+   "triangles": 220385,
+   "drawCalls": 33,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1306320,
+   "triangles": 84445,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0115
+  },
+  {
+   "id": "lod2",
+   "bytes": 469728,
+   "triangles": 24402,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0554
+  },
+  {
+   "id": "lod3",
+   "bytes": 88132,
+   "triangles": 5621,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2011
+  }
+ ]
+}

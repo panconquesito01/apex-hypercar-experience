@@ -1,0 +1,275 @@
+{
+ "id": "bmw-m3-e92",
+ "pipelineKey": "6d43cb0d8bcb02e8386acae052770a35ab553fe86ef900e95ef7af620d7685c3",
+ "sourceFile": "bmw_m3_e92_stance.glb",
+ "sourceSha256": "e40ddae08f2bbcd94c5b6ddaae2f36d25e4170e02fe85894f70d86ece2a336af",
+ "sourceBytes": 17264384,
+ "license": {
+  "author": "Black Snow (https://sketchfab.com/BlackSnow02)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/bmw-m3-e92-stance-c35a14d811b042d792a6da69381f7f80",
+  "title": "BMW M3 e92 [stance]"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 208998,
+ "sourceDrawCalls": 267,
+ "dimensions": {
+  "length": 4.618,
+  "width": 2.008,
+  "height": 1.339,
+  "wheelbase": 2.761,
+  "trackFront": 1.489,
+  "trackRear": 1.517,
+  "boundsMin": [
+   -1.003,
+   0.001,
+   -2.43
+  ],
+  "boundsMax": [
+   1.005,
+   1.339,
+   2.189
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7443,
+    0.3338,
+    1.3806
+   ],
+   "radius": 0.3338,
+   "width": 0.2843
+  },
+  "FR": {
+   "position": [
+    -0.7443,
+    0.3338,
+    1.3806
+   ],
+   "radius": 0.3338,
+   "width": 0.2843
+  },
+  "RL": {
+   "position": [
+    0.7586,
+    0.3338,
+    -1.3806
+   ],
+   "radius": 0.3338,
+   "width": 0.2843
+  },
+  "RR": {
+   "position": [
+    -0.7586,
+    0.3338,
+    -1.3806
+   ],
+   "radius": 0.3338,
+   "width": 0.2843
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.509,
+ "cockpitCamera": [
+  0.34,
+  1.055,
+  -0.083
+ ],
+ "lights": {
+  "head": [
+   [
+    0.622,
+    0.559,
+    1.858
+   ],
+   [
+    -0.621,
+    0.559,
+    1.858
+   ]
+  ],
+  "tail": [
+   [
+    0.626,
+    0.742,
+    -2.204
+   ],
+   [
+    -0.626,
+    0.742,
+    -2.204
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 44379,
+   "materials": [
+    "e92_display",
+    "e92_glass_int",
+    "e92_plastic_interior",
+    "e92_leather",
+    "e92_leather_paintable",
+    "e92_carpet",
+    "e92_screen",
+    "e92_plastic_interior_paintable",
+    "e92_gauges",
+    "e92_chrome_interior",
+    "e92_needles"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1330,
+   "materials": [
+    "e92_lights",
+    "e92_highbeam",
+    "e92_runninglight",
+    "e92_signal_R",
+    "e92_lights_lod0"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1198,
+   "materials": [
+    "e92_signalglass"
+   ]
+  },
+  "engine": {
+   "triangles": 14241,
+   "materials": [
+    "etk_engine_i6"
+   ]
+  },
+  "trim": {
+   "triangles": 30246,
+   "materials": [
+    "e92_frame.005",
+    "e92_misc",
+    "e92_plastic_exterior",
+    "e92_chmsl",
+    "e92_trim",
+    "e92_mesh",
+    "e92_chrome_exterior.001"
+   ]
+  },
+  "paint": {
+   "triangles": 16833,
+   "materials": [
+    "e92_paint"
+   ]
+  },
+  "glass": {
+   "triangles": 1682,
+   "materials": [
+    "e92_glass"
+   ]
+  },
+  "detail": {
+   "triangles": 3111,
+   "materials": [
+    "m3_emblem",
+    "grille",
+    "e92_symbols_c",
+    "e92_stitching_double",
+    "e92_symbols",
+    "e92_symbols_b",
+    "e92_symbols_shifter_M3",
+    "grille.004"
+   ]
+  },
+  "mirror": {
+   "triangles": 74,
+   "materials": [
+    "mirror"
+   ]
+  },
+  "carbon": {
+   "triangles": 2468,
+   "materials": [
+    "e92_cf_glossy",
+    "e92_cf",
+    "e92_cf_b.001"
+   ]
+  },
+  "lightRear": {
+   "triangles": 688,
+   "materials": [
+    "e92_signal_R_alt"
+   ]
+  },
+  "rim": {
+   "triangles": 27992,
+   "materials": [
+    "e92_wheel_05a",
+    "e92_misc",
+    "amdb11_misc_chrome.002",
+    "e92_plastic_exterior"
+   ]
+  },
+  "tire": {
+   "triangles": 49748,
+   "materials": [
+    "Scene_-_Root.002"
+   ]
+  },
+  "disc": {
+   "triangles": 1120,
+   "materials": [
+    "amdb11_brake.002"
+   ]
+  },
+  "caliper": {
+   "triangles": 13888,
+   "materials": [
+    "amdb11_caliper.002"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3191344,
+   "triangles": 208998,
+   "drawCalls": 66,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1450580,
+   "triangles": 71035,
+   "drawCalls": 66,
+   "maxErrorMeters": 0.0494
+  },
+  {
+   "id": "lod2",
+   "bytes": 510840,
+   "triangles": 23701,
+   "drawCalls": 53,
+   "maxErrorMeters": 0.1192
+  },
+  {
+   "id": "lod3",
+   "bytes": 79740,
+   "triangles": 4909,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1433
+  }
+ ]
+}

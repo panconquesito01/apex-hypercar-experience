@@ -1,0 +1,180 @@
+{
+ "id": "porsche-959",
+ "pipelineKey": "96ab08be8fd9be1aa81396d5ade686a3d3593b48ae5d9c730c6397b9f62daafa",
+ "sourceFile": "1987_porsche_959.glb",
+ "sourceSha256": "a1933a451209e7c8579e1d3ac07db28400b0aee442601a87d27ca342f94782b9",
+ "sourceBytes": 21468552,
+ "license": {
+  "author": "valvetin (https://sketchfab.com/valvetin)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1987-porsche-959-678ed0b096bd4b99839888eef6075666",
+  "title": "1987 Porsche 959"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 313915,
+ "sourceDrawCalls": 53,
+ "dimensions": {
+  "length": 4.279,
+  "width": 1.914,
+  "height": 1.247,
+  "wheelbase": 2.297,
+  "trackFront": 1.513,
+  "trackRear": 1.557,
+  "boundsMin": [
+   -0.955,
+   0,
+   -2.19
+  ],
+  "boundsMax": [
+   0.959,
+   1.247,
+   2.089
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7565,
+    0.3122,
+    1.1484
+   ],
+   "radius": 0.3122,
+   "width": 0.2939
+  },
+  "FR": {
+   "position": [
+    -0.7565,
+    0.3122,
+    1.1484
+   ],
+   "radius": 0.312,
+   "width": 0.2939
+  },
+  "RL": {
+   "position": [
+    0.7925,
+    0.3199,
+    -1.1484
+   ],
+   "radius": 0.319,
+   "width": 0.3284
+  },
+  "RR": {
+   "position": [
+    -0.7645,
+    0.3199,
+    -1.1484
+   ],
+   "radius": 0.3192,
+   "width": 0.3343
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.474,
+ "cockpitCamera": [
+  0.34,
+  1.012,
+  -0.012
+ ],
+ "lights": {
+  "head": [],
+  "tail": []
+ },
+ "livery": [
+  0.5417,
+  0.0055,
+  0.0055
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "tire": {
+   "triangles": 12288,
+   "materials": [
+    "Tires"
+   ]
+  },
+  "rim": {
+   "triangles": 125176,
+   "materials": [
+    "Tires",
+    "Engine"
+   ]
+  },
+  "paint": {
+   "triangles": 50964,
+   "materials": [
+    "Base"
+   ]
+  },
+  "detail": {
+   "triangles": 113,
+   "materials": [
+    "DashBoard_Decals"
+   ]
+  },
+  "glass": {
+   "triangles": 1046,
+   "materials": [
+    "Glass"
+   ]
+  },
+  "interior": {
+   "triangles": 36802,
+   "materials": [
+    "Interior_Decals",
+    "Interior"
+   ]
+  },
+  "engine": {
+   "triangles": 87526,
+   "materials": [
+    "Engine"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4831744,
+   "triangles": 313915,
+   "drawCalls": 18,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1594564,
+   "triangles": 71523,
+   "drawCalls": 18,
+   "maxErrorMeters": 0.0119
+  },
+  {
+   "id": "lod2",
+   "bytes": 575672,
+   "triangles": 26117,
+   "drawCalls": 15,
+   "maxErrorMeters": 0.0168
+  },
+  {
+   "id": "lod3",
+   "bytes": 95440,
+   "triangles": 5908,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.1148
+  }
+ ]
+}

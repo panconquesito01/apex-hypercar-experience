@@ -1,0 +1,261 @@
+{
+ "id": "mclaren-senna",
+ "pipelineKey": "fc4282cb17ad9cc4437dc748d0112605cad1f430cb0d33f97e4de941079e183a",
+ "sourceFile": "mclaren_senna_free.glb",
+ "sourceSha256": "ffd124e440fad20faa83b633d27225c8138f9ae6b58cb1ee9846549eb6e1333d",
+ "sourceBytes": 26986904,
+ "license": {
+  "author": "Black Snow (https://sketchfab.com/BlackSnow02)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/mclaren-senna-free-ea3e43a6eb004853a87fe9c58422eb96",
+  "title": "McLaren Senna Free"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 407593,
+ "sourceDrawCalls": 276,
+ "dimensions": {
+  "length": 4.637,
+  "width": 2.171,
+  "height": 1.192,
+  "wheelbase": 2.536,
+  "trackFront": 1.686,
+  "trackRear": 1.686,
+  "boundsMin": [
+   -1.083,
+   0,
+   -2.186
+  ],
+  "boundsMax": [
+   1.087,
+   1.192,
+   2.45
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8432,
+    0.3458,
+    1.2678
+   ],
+   "radius": 0.3458,
+   "width": 0.2466
+  },
+  "FR": {
+   "position": [
+    -0.8432,
+    0.3458,
+    1.2678
+   ],
+   "radius": 0.3458,
+   "width": 0.2466
+  },
+  "RL": {
+   "position": [
+    0.8432,
+    0.3458,
+    -1.2678
+   ],
+   "radius": 0.3458,
+   "width": 0.2466
+  },
+  "RR": {
+   "position": [
+    -0.8432,
+    0.3458,
+    -1.2678
+   ],
+   "radius": 0.3458,
+   "width": 0.2466
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.453,
+ "cockpitCamera": [
+  0.34,
+  0.951,
+  0.1
+ ],
+ "lights": {
+  "head": [
+   [
+    0.731,
+    0.521,
+    1.879
+   ],
+   [
+    -0.744,
+    0.528,
+    1.909
+   ]
+  ],
+  "tail": [
+   [
+    0.484,
+    0.604,
+    -1.877
+   ],
+   [
+    -0.482,
+    0.603,
+    -1.879
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 29579,
+   "materials": [
+    "sennapaintmain",
+    "sennapaint"
+   ]
+  },
+  "detail": {
+   "triangles": 5131,
+   "materials": [
+    "a_grille",
+    "intbadges",
+    "stitching",
+    "skidplate",
+    "steeringbadge"
+   ]
+  },
+  "trim": {
+   "triangles": 148507,
+   "materials": [
+    "senna_raceparts",
+    "senna_chrome",
+    "mainint",
+    "dot3",
+    "scintilla_main",
+    "euansenna_main",
+    "a_red",
+    "cuciture",
+    "material_31"
+   ]
+  },
+  "lightFront": {
+   "triangles": 1324,
+   "materials": [
+    "euansenna_headlight",
+    "signal_L"
+   ]
+  },
+  "glass": {
+   "triangles": 12737,
+   "materials": [
+    "senna_glass",
+    "senna_glass.001"
+   ]
+  },
+  "carbon": {
+   "triangles": 77758,
+   "materials": [
+    "a_carbon"
+   ]
+  },
+  "interior": {
+   "triangles": 11193,
+   "materials": [
+    "alcantara",
+    "euansenna_display",
+    "a_intscreen2",
+    "a_carpetnew"
+   ]
+  },
+  "engine": {
+   "triangles": 13920,
+   "materials": [
+    "scintilla_engine"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1110,
+   "materials": [
+    "euansenna_headlight"
+   ]
+  },
+  "rim": {
+   "triangles": 38390,
+   "materials": [
+    "intbadges",
+    "senna_chrome",
+    "senna_raceparts",
+    "sennapaintmain",
+    "euansenna_main",
+    "scintilla_main",
+    "a_grille"
+   ]
+  },
+  "mirror": {
+   "triangles": 272,
+   "materials": [
+    "mirror.004"
+   ]
+  },
+  "tire": {
+   "triangles": 52664,
+   "materials": [
+    "Scene_-_Root.002"
+   ]
+  },
+  "disc": {
+   "triangles": 1120,
+   "materials": [
+    "amdb11_brake.002"
+   ]
+  },
+  "caliper": {
+   "triangles": 13888,
+   "materials": [
+    "amdb11_caliper.002"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3444232,
+   "triangles": 318793,
+   "drawCalls": 68,
+   "maxErrorMeters": 0.0097
+  },
+  {
+   "id": "lod1",
+   "bytes": 1044224,
+   "triangles": 78797,
+   "drawCalls": 68,
+   "maxErrorMeters": 0.0465
+  },
+  {
+   "id": "lod2",
+   "bytes": 384560,
+   "triangles": 23944,
+   "drawCalls": 63,
+   "maxErrorMeters": 0.098
+  },
+  {
+   "id": "lod3",
+   "bytes": 74200,
+   "triangles": 5021,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.229
+  }
+ ]
+}

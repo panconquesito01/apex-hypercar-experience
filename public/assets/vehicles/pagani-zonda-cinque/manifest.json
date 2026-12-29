@@ -1,0 +1,231 @@
+{
+ "id": "pagani-zonda-cinque",
+ "pipelineKey": "392c840ced519b3a282ebfec2fa677a2eae99ac007ab63d40b37f1b40c18c588",
+ "sourceFile": "2009_pagani_zonda_cinque.glb",
+ "sourceSha256": "79d264acaf004bd2172215a57398766cee295ed1f3b3c25957976a3e32cd0bb8",
+ "sourceBytes": 11832316,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2009-pagani-zonda-cinque-4f1b029b380f48c097dc294b8a98fe96",
+  "title": "2009 Pagani Zonda Cinque"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 1,
+ "sourceTriangles": 129048,
+ "sourceDrawCalls": 683,
+ "dimensions": {
+  "length": 4.446,
+  "width": 2.12,
+  "height": 1.141,
+  "wheelbase": 2.723,
+  "trackFront": 1.657,
+  "trackRear": 1.679,
+  "boundsMin": [
+   -1.06,
+   -0.021,
+   -2.15
+  ],
+  "boundsMax": [
+   1.06,
+   1.141,
+   2.296
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8287,
+    0.3047,
+    1.3615
+   ],
+   "radius": 0.301,
+   "width": 0.2618
+  },
+  "FR": {
+   "position": [
+    -0.8287,
+    0.3047,
+    1.3615
+   ],
+   "radius": 0.301,
+   "width": 0.2618
+  },
+  "RL": {
+   "position": [
+    0.8396,
+    0.3224,
+    -1.3615
+   ],
+   "radius": 0.3224,
+   "width": 0.3505
+  },
+  "RR": {
+   "position": [
+    -0.8396,
+    0.3224,
+    -1.3615
+   ],
+   "radius": 0.3224,
+   "width": 0.3505
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.434,
+ "cockpitCamera": [
+  0.34,
+  0.857,
+  0.025
+ ],
+ "lights": {
+  "head": [
+   [
+    0.618,
+    0.481,
+    1.907
+   ],
+   [
+    -0.618,
+    0.481,
+    1.907
+   ]
+  ],
+  "tail": [
+   [
+    0.682,
+    0.536,
+    -1.975
+   ],
+   [
+    -0.671,
+    0.535,
+    -1.974
+   ]
+  ]
+ },
+ "livery": [
+  1,
+  1,
+  1
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 34046,
+   "materials": [
+    "Pagani_ZondaCinqueRoadsterRewardRecycled_2010_Wheel1A_3D_3DWheel1B_Material",
+    "phong1"
+   ]
+  },
+  "tire": {
+   "triangles": 4570,
+   "materials": [
+    "Pagani_ZondaCinqueRoadsterRewardRecycled_2010_Wheel1A_3D_3DWheel1B_Material"
+   ]
+  },
+  "trim": {
+   "triangles": 39116,
+   "materials": [
+    "Pagani_ZondaCinqueRoadsterRewardRecycled_2010_Wheel1A_3D_3DWheel1B_Material",
+    "MAT_Details_EXT",
+    "MAT_Details_MAT",
+    "MAT_Details_Chassis",
+    "MAT_Alpha_01",
+    "MAT_Alpha_02",
+    "MAT_Details_INT"
+   ]
+  },
+  "caliper": {
+   "triangles": 1252,
+   "materials": [
+    "Pagani_ZondaCinqueRoadsterRewardRecycled_2010_CallipersCalliperGloss_Material"
+   ]
+  },
+  "paint": {
+   "triangles": 7338,
+   "materials": [
+    "MAT_Zonda_Cinque_Coupe_Metallic_Orange"
+   ]
+  },
+  "carbon": {
+   "triangles": 32656,
+   "materials": [
+    "MAT_Zonda_Cinque_Coupe_Carbon.003"
+   ]
+  },
+  "detail": {
+   "triangles": 416,
+   "materials": [
+    "MAT_Details_Grid_01"
+   ]
+  },
+  "lightRear": {
+   "triangles": 1396,
+   "materials": [
+    "MAT_Lights"
+   ]
+  },
+  "glass": {
+   "triangles": 1928,
+   "materials": [
+    "MAT_Glass.002"
+   ]
+  },
+  "engine": {
+   "triangles": 3726,
+   "materials": [
+    "MAT_Details_Engine"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2604,
+   "materials": [
+    "MAT_Lights"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1685848,
+   "triangles": 129048,
+   "drawCalls": 30,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1206236,
+   "triangles": 77084,
+   "drawCalls": 30,
+   "maxErrorMeters": 0.0192
+  },
+  {
+   "id": "lod2",
+   "bytes": 465964,
+   "triangles": 22971,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.0512
+  },
+  {
+   "id": "lod3",
+   "bytes": 85828,
+   "triangles": 5266,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2043
+  }
+ ]
+}

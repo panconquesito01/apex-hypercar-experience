@@ -1,0 +1,249 @@
+{
+ "id": "lamborghini-gallardo",
+ "pipelineKey": "601329d23cb11a3a9a86a141ce217aecbb7ed56a2fc8b3bfd421481e3bd716a9",
+ "sourceFile": "2011_lamborghini_gallardo_lp570-4_superleggera.glb",
+ "sourceSha256": "acb1e3c6f32d0f71650289a1ae276c66f7d160e7a57c35b8151f7613c4971938",
+ "sourceBytes": 18887560,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2011-lamborghini-gallardo-lp570-4-superleggera-d87095db289f405bb43aa086bb4321d0",
+  "title": "2011 Lamborghini Gallardo LP570-4 Superleggera"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 344783,
+ "sourceDrawCalls": 112,
+ "dimensions": {
+  "length": 4.399,
+  "width": 2.177,
+  "height": 1.187,
+  "wheelbase": 2.553,
+  "trackFront": 1.604,
+  "trackRear": 1.579,
+  "boundsMin": [
+   -1.089,
+   0,
+   -2.058
+  ],
+  "boundsMax": [
+   1.089,
+   1.187,
+   2.34
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8018,
+    0.3388,
+    1.2769
+   ],
+   "radius": 0.3377,
+   "width": 0.235
+  },
+  "FR": {
+   "position": [
+    -0.8018,
+    0.339,
+    1.2765
+   ],
+   "radius": 0.3377,
+   "width": 0.235
+  },
+  "RL": {
+   "position": [
+    0.7893,
+    0.344,
+    -1.2769
+   ],
+   "radius": 0.344,
+   "width": 0.295
+  },
+  "RR": {
+   "position": [
+    -0.7899,
+    0.344,
+    -1.2765
+   ],
+   "radius": 0.344,
+   "width": 0.295
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.451,
+ "cockpitCamera": [
+  0.34,
+  0.961,
+  0.079
+ ],
+ "lights": {
+  "head": [
+   [
+    0.696,
+    0.593,
+    1.907
+   ],
+   [
+    -0.696,
+    0.593,
+    1.907
+   ]
+  ],
+  "tail": [
+   [
+    0.564,
+    0.78,
+    -1.866
+   ],
+   [
+    -0.56,
+    0.779,
+    -1.867
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "interior": {
+   "triangles": 72382,
+   "materials": [
+    "SLMI_Cabin_A1",
+    "SLMI_Cabin1",
+    "SLMI_Cabin_Belt_A1",
+    "SLMI_Cabin_Suede_A1",
+    "SLMI_Cabin_Suede_B1",
+    "SLMI_Dashboard1",
+    "SLMI_Engine_Suede_A1",
+    "SLMI_Cabin_Plastic_A1"
+   ]
+  },
+  "carbon": {
+   "triangles": 35508,
+   "materials": [
+    "SLMI_Carbon_A1"
+   ]
+  },
+  "paint": {
+   "triangles": 31439,
+   "materials": [
+    "SLMI_1288050001_002"
+   ]
+  },
+  "engine": {
+   "triangles": 99922,
+   "materials": [
+    "SLMI_Exhaust1",
+    "SLMI_Engine1",
+    "SLMI_Engine_A1"
+   ]
+  },
+  "detail": {
+   "triangles": 2297,
+   "materials": [
+    "SLMI_Logo1",
+    "SLMI_Grid_A1"
+   ]
+  },
+  "glass": {
+   "triangles": 4785,
+   "materials": [
+    "SLMI_Glass1"
+   ]
+  },
+  "mirror": {
+   "triangles": 324,
+   "materials": [
+    "SLMI_Mirror_002"
+   ]
+  },
+  "glassLight": {
+   "triangles": 872,
+   "materials": [
+    "SLMI_Glass_Light1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2138,
+   "materials": [
+    "SLMI_Light1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3624,
+   "materials": [
+    "SLMI_Light1"
+   ]
+  },
+  "caliper": {
+   "triangles": 21020,
+   "materials": [
+    "SLMI_ChangeA_Brake1"
+   ]
+  },
+  "disc": {
+   "triangles": 4800,
+   "materials": [
+    "SLMI_ChangeA_Brake1"
+   ]
+  },
+  "rim": {
+   "triangles": 58472,
+   "materials": [
+    "SLrimcolor",
+    "SLMI_Rim1",
+    "SLphong1"
+   ]
+  },
+  "tire": {
+   "triangles": 7200,
+   "materials": [
+    "SLMI_Tyre_02"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3135328,
+   "triangles": 258259,
+   "drawCalls": 44,
+   "maxErrorMeters": 0.0064
+  },
+  {
+   "id": "lod1",
+   "bytes": 1241816,
+   "triangles": 65144,
+   "drawCalls": 44,
+   "maxErrorMeters": 0.0361
+  },
+  {
+   "id": "lod2",
+   "bytes": 431020,
+   "triangles": 24723,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.0286
+  },
+  {
+   "id": "lod3",
+   "bytes": 70936,
+   "triangles": 5014,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1305
+  }
+ ]
+}

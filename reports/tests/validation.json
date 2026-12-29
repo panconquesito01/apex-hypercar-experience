@@ -1,53 +1,53 @@
 {
- "date": "2026-12-28T19:20:27.069Z",
+ "date": "2026-12-29T02:59:49.302Z",
  "results": [
   {
    "name": "tipos",
    "state": "PASS",
-   "seconds": 43.6,
+   "seconds": 87.6,
    "tail": ""
   },
   {
    "name": "lint",
    "state": "PASS",
-   "seconds": 38.6,
+   "seconds": 77.1,
    "tail": ""
   },
   {
    "name": "unitarias e integración",
-   "state": "PASS",
-   "seconds": 59.8,
-   "tail": "RUN  v5.1.2 C:/GENERAL/PERSONAL/APEX — HYPERCAR EXPERIENCE\n\n\n Test Files  13 passed (13)\n      Tests  399 passed (399)\n   Start at  14:11:38\n   Duration  54.51s (tests 89%, import 9%, transform 1%)"
+   "state": "FAIL",
+   "seconds": 116.8,
+   "tail": "TestTimeoutError: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n ❯ tests/unit/progression.test.ts:21:3\n\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed | 13 passed (14)\n      Tests  1 failed | 1019 passed (1020)\n   Start at  21:38:58\n   Duration  108.94s (tests 91%, import 8%, transform 1%)"
   },
   {
    "name": "recursos",
-   "state": "PASS",
-   "seconds": 6.2,
-   "tail": "PASS ferrari-f50 \nPASS ferrari-laferrari \nPASS gemera \nPASS jesko-absolut \nPASS jesko-attack \nPASS lamborghini-aventador-svj \nPASS lamborghini-countach \nPASS lamborghini-miura \nPASS lamborghini-murcielago \nPASS lamborghini-veneno \nPASS one-1 \nPASS regera"
+   "state": "FAIL",
+   "seconds": 68.6,
+   "tail": "FAIL porsche-911-rs-72 lod1 sin reducción\nPASS porsche-918 \nPASS porsche-959 \nPASS porsche-carrera-gt \nPASS regera \nPASS toyota-ae86 \nPASS toyota-celica-gt4 \nPASS toyota-gr-corolla \nPASS toyota-gr-supra \nPASS toyota-gr-yaris \nPASS toyota-mr2 \nPASS toyota-supra-mk4"
   },
   {
    "name": "compilación",
    "state": "PASS",
-   "seconds": 9.7,
-   "tail": "dist/assets/Lab-6I4tjWRr.js                                                      4.58 kB │ gzip:     2.28 kB\ndist/assets/react-D4j8zQAA.js                                                  217.54 kB │ gzip:    68.03 kB\ndist/assets/three-Bzdcj6w-.js                                                  654.61 kB │ gzip:   163.57 kB\ndist/assets/index-D1EAh660.js                                                  669.94 kB │ gzip:   247.40 kB\ndist/assets/rapier-MvAxsVN8.js                                               4,332.58 kB │ gzip: 1,668.93 kB\n\n\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 3500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n\u001b[32m✓ built in 4.33s\u001b[39m"
+   "seconds": 17.7,
+   "tail": "dist/assets/Lab-Bm2IwIim.js                                                      4.58 kB │ gzip:     2.28 kB\ndist/assets/react-D4j8zQAA.js                                                  217.54 kB │ gzip:    68.03 kB\ndist/assets/three-Bzdcj6w-.js                                                  654.61 kB │ gzip:   163.57 kB\ndist/assets/index-CjhE7ZAD.js                                                  783.79 kB │ gzip:   286.19 kB\ndist/assets/rapier-MvAxsVN8.js                                               4,332.58 kB │ gzip: 1,668.93 kB\n\n\u001b[33m[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 3500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m\n\u001b[32m✓ built in 9.34s\u001b[39m"
   },
   {
    "name": "e2e",
-   "state": "PASS",
-   "seconds": 249.8,
-   "tail": "  ✓  23 tests\\e2e\\handling.spec.ts:2:1 › con el teclado: girar, derrapar, enderezar y frenar (7.8s)\n  ✓  24 tests\\e2e\\handling.spec.ts:10:1 › con el teclado: el freno gana al gas, sin importar la tracción, y la carrocería acusa el peso (5.7s)\n  ✓  25 tests\\e2e\\online.spec.ts:8:1 › dos jugadores: sala, carrera completa, resultados y paseo libre (1.2m)\n  ✓  26 tests\\e2e\\online.spec.ts:33:1 › desde otro equipo de la red (http sin origen seguro) el juego carga y se conecta (14.3s)\n{\n  out: [ 0.023330967147112282, 0.03568284147139961, 0.028266637376182416 ],\n  state: 'running',\n  worklet: true\n}\n  ✓  27 tests\\e2e\\setup.spec.ts:2:1 › ajustes: se mueven, llegan al auto, sobreviven a recargar y el motor de cada auto suena (10.7s)\n\n  27 passed (4.1m)"
+   "state": "FAIL",
+   "seconds": 613.4,
+   "tail": "\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    test-results\\e2e-pursuit-arrancones-cam-42477-cambio-y-motor-que-se-funde\\test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: test-results\\e2e-pursuit-arrancones-cam-42477-cambio-y-motor-que-se-funde\\error-context.md\n\n  3 failed\n    tests\\e2e\\garage.spec.ts:3:1 › garaje: la lista se desplaza con la rueda y el M3 GTR conserva su librea al pintarlo \n    tests\\e2e\\handling.spec.ts:2:1 › con el teclado: girar, derrapar, enderezar y frenar ───────────\n    tests\\e2e\\pursuit.spec.ts:25:1 › arrancones: cambio manual forzado, luz de cambio y motor que se funde \n  32 passed (10.1m)"
   },
   {
    "name": "visual",
    "state": "PASS",
-   "seconds": 156.8,
-   "tail": "Running 4 tests using 1 worker\n\n  ✓  1 tests\\visual\\capture.spec.ts:13:1 › menú, garaje y los Koenigsegg por dentro y por fuera (1.0m)\n  ✓  2 tests\\visual\\capture.spec.ts:18:1 › los veintiún autos de otras marcas (55.5s)\n  ✓  3 tests\\visual\\capture.spec.ts:22:1 › mundo: hora, clima y lugares (24.4s)\n  ✓  4 tests\\visual\\capture.spec.ts:28:1 › carrera y persecución (11.1s)\n\n  4 passed (2.6m)"
+   "seconds": 451.2,
+   "tail": "  ✓   5 tests\\visual\\capture.spec.ts:18:185 › autos Lamborghini (47.0s)\n  ✓   6 tests\\visual\\capture.spec.ts:18:185 › autos McLaren (34.2s)\n  ✓   7 tests\\visual\\capture.spec.ts:18:185 › autos Nissan (38.0s)\n  ✓   8 tests\\visual\\capture.spec.ts:18:185 › autos Pagani (25.9s)\n  ✓   9 tests\\visual\\capture.spec.ts:18:185 › autos Porsche (27.0s)\n  ✓  10 tests\\visual\\capture.spec.ts:18:185 › autos Toyota (27.6s)\n  ✓  11 tests\\visual\\capture.spec.ts:22:1 › mundo: hora, clima y lugares (29.6s)\n  ✓  12 tests\\visual\\capture.spec.ts:28:1 › carrera y persecución (14.1s)\n\n  Slow test file: tests\\visual\\capture.spec.ts (7.3m)\n  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel\n  12 passed (7.5m)"
   },
   {
    "name": "rendimiento",
    "state": "PASS",
-   "seconds": 67.8,
-   "tail": "}\n  ✓  1 tests\\performance\\budget.spec.ts:4:1 › presupuesto a 1080p en calidad media (32.5s)\n[\n  { step: 'entrada', max: 52, programs: 1 },\n  { step: 'ocaso', max: 27, programs: 0 },\n  { step: 'alba', max: 64, programs: 1 },\n  { step: 'tormenta', max: 41, programs: 0 },\n  { step: 'persecución', max: 26, programs: 0 }\n]\n  ✓  2 tests\\performance\\budget.spec.ts:9:1 › ningún cambio del mundo congela la imagen (30.1s)\n\n  2 passed (1.1m)"
+   "seconds": 76.8,
+   "tail": "}\n  ✓  1 tests\\performance\\budget.spec.ts:4:1 › presupuesto a 1080p en calidad media (36.4s)\n[\n  { step: 'entrada', max: 65, programs: 1 },\n  { step: 'ocaso', max: 27, programs: 0 },\n  { step: 'alba', max: 90, programs: 1 },\n  { step: 'tormenta', max: 34, programs: 1 },\n  { step: 'persecución', max: 118, programs: 0 }\n]\n  ✓  2 tests\\performance\\budget.spec.ts:9:1 › ningún cambio del mundo congela la imagen (31.0s)\n\n  2 passed (1.2m)"
   }
  ]
 }

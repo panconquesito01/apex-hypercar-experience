@@ -1,0 +1,237 @@
+{
+ "id": "mclaren-720s",
+ "pipelineKey": "c77c54fe64e436e16c1cf3747796dd45e10cc68d3cecffca35be51951f1e98a2",
+ "sourceFile": "2017_mclaren_720s.glb",
+ "sourceSha256": "1372c699e46ee92ffd9522669fac78574182f96779f41395753591ce3dc1d595",
+ "sourceBytes": 9276404,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2017-mclaren-720s-738727995dd7489086975659fe852637",
+  "title": "2017 McLaren 720S"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 222144,
+ "sourceDrawCalls": 48,
+ "dimensions": {
+  "length": 4.541,
+  "width": 2.153,
+  "height": 1.23,
+  "wheelbase": 2.669,
+  "trackFront": 1.604,
+  "trackRear": 1.58,
+  "boundsMin": [
+   -1.076,
+   0,
+   -2.145
+  ],
+  "boundsMax": [
+   1.077,
+   1.23,
+   2.396
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8021,
+    0.3455,
+    1.3344
+   ],
+   "radius": 0.3455,
+   "width": 0.3105
+  },
+  "FR": {
+   "position": [
+    -0.8021,
+    0.3455,
+    1.3344
+   ],
+   "radius": 0.3455,
+   "width": 0.3105
+  },
+  "RL": {
+   "position": [
+    0.7901,
+    0.3613,
+    -1.3344
+   ],
+   "radius": 0.3596,
+   "width": 0.3232
+  },
+  "RR": {
+   "position": [
+    -0.7901,
+    0.3613,
+    -1.3344
+   ],
+   "radius": 0.3596,
+   "width": 0.3232
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.467,
+ "cockpitCamera": [
+  0.34,
+  1.03,
+  0.079
+ ],
+ "lights": {
+  "head": [
+   [
+    0.743,
+    0.585,
+    1.889
+   ],
+   [
+    -0.743,
+    0.585,
+    1.889
+   ]
+  ],
+  "tail": [
+   [
+    0.614,
+    0.793,
+    -1.859
+   ],
+   [
+    -0.617,
+    0.793,
+    -1.86
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 2236,
+   "materials": [
+    "SCalliperGloss_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 1770,
+   "materials": [
+    "SNumberPlate_Material1",
+    "SManufacturerPlate_Material1",
+    "SGrille3_Material1",
+    "SGrille1_Material1",
+    "SGrille6_Material1",
+    "SGrille4_Material1",
+    "SGrille2_Material1",
+    "SBadge_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 61440,
+   "materials": [
+    "S_3DWheel1A_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 13360,
+   "materials": [
+    "S_3DWheel1A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 46882,
+   "materials": [
+    "SSeatBelt_Material1",
+    "SInteriorTilling_Material1",
+    "SInterior_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 23173,
+   "materials": [
+    "SPaint_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 32908,
+   "materials": [
+    "SColoured_Material1",
+    "SBase_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 16212,
+   "materials": [
+    "SCarbon1M_Material1",
+    "SCarbon1_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2238,
+   "materials": [
+    "SWindow_Material1",
+    "SGlass_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2256,
+   "materials": [
+    "SLight_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 7236,
+   "materials": [
+    "SLight_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 12433,
+   "materials": [
+    "SEngine_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 3073936,
+   "triangles": 222144,
+   "drawCalls": 33,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1159132,
+   "triangles": 74021,
+   "drawCalls": 33,
+   "maxErrorMeters": 0.022
+  },
+  {
+   "id": "lod2",
+   "bytes": 381284,
+   "triangles": 24059,
+   "drawCalls": 29,
+   "maxErrorMeters": 0.0515
+  },
+  {
+   "id": "lod3",
+   "bytes": 77612,
+   "triangles": 5408,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2208
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "id": "nissan-silvia-s15",
+ "pipelineKey": "245dcec07cabd261682fd5c9b869359e11f6e2d916020ce6330ab4e2d739a8e5",
+ "sourceFile": "1999_nissan_silvia_s15_spec-s_aero.glb",
+ "sourceSha256": "bb53dd1a540a5abf5899df060cc13339c95714841885abf03af2413cdec51933",
+ "sourceBytes": 9394056,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1999-nissan-silvia-s15-spec-s-aero-b520fe10c0374d168ab349dc6528e5af",
+  "title": "1999 Nissan Silvia S15 Spec-S Aero"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 164014,
+ "sourceDrawCalls": 123,
+ "dimensions": {
+  "length": 4.445,
+  "width": 1.946,
+  "height": 1.285,
+  "wheelbase": 2.527,
+  "trackFront": 1.451,
+  "trackRear": 1.469,
+  "boundsMin": [
+   -0.972,
+   0,
+   -2.244
+  ],
+  "boundsMax": [
+   0.974,
+   1.285,
+   2.201
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7254,
+    0.3244,
+    1.2635
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  },
+  "FR": {
+   "position": [
+    -0.7254,
+    0.3244,
+    1.2635
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  },
+  "RL": {
+   "position": [
+    0.7344,
+    0.3253,
+    -1.2635
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  },
+  "RR": {
+   "position": [
+    -0.7344,
+    0.3253,
+    -1.2635
+   ],
+   "radius": 0.3244,
+   "width": 0.2635
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.488,
+ "cockpitCamera": [
+  0.34,
+  1.021,
+  -0.001
+ ],
+ "lights": {
+  "head": [
+   [
+    0.574,
+    0.608,
+    1.95
+   ],
+   [
+    -0.574,
+    0.609,
+    1.95
+   ]
+  ],
+  "tail": [
+   [
+    0.517,
+    0.83,
+    -2.102
+   ],
+   [
+    -0.533,
+    0.823,
+    -2.099
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "glassLight": {
+   "triangles": 828,
+   "materials": [
+    "NGlassAmber1"
+   ]
+  },
+  "glass": {
+   "triangles": 2017,
+   "materials": [
+    "NGlassMtl1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 472,
+   "materials": [
+    "NGlassRed1"
+   ]
+  },
+  "trim": {
+   "triangles": 19914,
+   "materials": [
+    "NColoured1",
+    "NBase1"
+   ]
+  },
+  "caliper": {
+   "triangles": 2944,
+   "materials": [
+    "NCaliperGloss1",
+    "NCaliperGlossPaint1",
+    "NCaliperBadgeA1",
+    "NBrakeDiscForgedDrilled1A1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 762,
+   "materials": [
+    "NLightA1"
+   ]
+  },
+  "interior": {
+   "triangles": 31650,
+   "materials": [
+    "NInteriorTillingColourZoneA1",
+    "NInteriorA1"
+   ]
+  },
+  "rim": {
+   "triangles": 23632,
+   "materials": [
+    "NRim1A1",
+    "NBase1"
+   ]
+  },
+  "tire": {
+   "triangles": 5900,
+   "materials": [
+    "NTire1A1"
+   ]
+  },
+  "disc": {
+   "triangles": 1980,
+   "materials": [
+    "NBrakeDiscForgedDrilled1A1"
+   ]
+  },
+  "detail": {
+   "triangles": 2567,
+   "materials": [
+    "NGrille5A1",
+    "NGrille1A1",
+    "NGrille8A1",
+    "NGrille4A1",
+    "NHood0ABadge1",
+    "NGrille6A1",
+    "NManufacturerPlateA1",
+    "NGrille7A1",
+    "NGrille9A1",
+    "NWing0ABadge1",
+    "NBadgeA1"
+   ]
+  },
+  "paint": {
+   "triangles": 39013,
+   "materials": [
+    "NPaint1"
+   ]
+  },
+  "engine": {
+   "triangles": 27566,
+   "materials": [
+    "NEngineA1"
+   ]
+  },
+  "carbon": {
+   "triangles": 967,
+   "materials": [
+    "NCarbon2"
+   ]
+  },
+  "lightFront": {
+   "triangles": 3802,
+   "materials": [
+    "NLightA1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2254120,
+   "triangles": 164014,
+   "drawCalls": 53,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1465420,
+   "triangles": 77023,
+   "drawCalls": 53,
+   "maxErrorMeters": 0.0258
+  },
+  {
+   "id": "lod2",
+   "bytes": 562548,
+   "triangles": 27882,
+   "drawCalls": 50,
+   "maxErrorMeters": 0.0527
+  },
+  {
+   "id": "lod3",
+   "bytes": 82712,
+   "triangles": 6122,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.3535
+  }
+ ]
+}

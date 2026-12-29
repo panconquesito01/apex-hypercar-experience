@@ -1,0 +1,244 @@
+{
+ "id": "porsche-carrera-gt",
+ "pipelineKey": "0b4042e90aa2cce936180a58573bfe7bfb0539f075b17865c6cb5b090da6f2d6",
+ "sourceFile": "2004_porsche_carrera_gt.glb",
+ "sourceSha256": "6d2ea87a45a379a6ce24d5b8e38068e9886401fd5a6482dfe53b0603caee7323",
+ "sourceBytes": 17939300,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2004-porsche-carrera-gt-a43be10ac0174dc0a35984c2d41d4058",
+  "title": "2004 Porsche Carrera GT"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 225217,
+ "sourceDrawCalls": 1331,
+ "dimensions": {
+  "length": 4.654,
+  "width": 2.019,
+  "height": 1.148,
+  "wheelbase": 2.732,
+  "trackFront": 1.606,
+  "trackRear": 1.554,
+  "boundsMin": [
+   -1.01,
+   -0.027,
+   -2.263
+  ],
+  "boundsMax": [
+   1.01,
+   1.148,
+   2.392
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8028,
+    0.309,
+    1.366
+   ],
+   "radius": 0.3076,
+   "width": 0.2888
+  },
+  "FR": {
+   "position": [
+    -0.8028,
+    0.3078,
+    1.366
+   ],
+   "radius": 0.3071,
+   "width": 0.2888
+  },
+  "RL": {
+   "position": [
+    0.7769,
+    0.3267,
+    -1.366
+   ],
+   "radius": 0.3267,
+   "width": 0.3598
+  },
+  "RR": {
+   "position": [
+    -0.7768,
+    0.3264,
+    -1.366
+   ],
+   "radius": 0.3264,
+   "width": 0.3599
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.436,
+ "cockpitCamera": [
+  0.34,
+  0.916,
+  0.029
+ ],
+ "lights": {
+  "head": [
+   [
+    0.672,
+    0.595,
+    1.883
+   ],
+   [
+    -0.672,
+    0.595,
+    1.883
+   ]
+  ],
+  "tail": [
+   [
+    0.576,
+    0.581,
+    -2.062
+   ],
+   [
+    -0.582,
+    0.578,
+    -2.062
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 21416,
+   "materials": [
+    "C1_Brand",
+    "C1_Base",
+    "Default_Material",
+    "C1_Mat_In_Ex_1",
+    "C1_Gilla_Int",
+    "C1_Bealt",
+    "Porsche_CarreraGTLPClassic_2003_Wheel1A_3DWheel1A_Details_Material"
+   ]
+  },
+  "detail": {
+   "triangles": 3045,
+   "materials": [
+    "C1_Grilla_F",
+    "C1_Grilla_Foor",
+    "C1_Grilla1",
+    "C1_Grilla_Front_1",
+    "C1_Warning",
+    "C1_Grilla_2",
+    "C1_Grilla_N"
+   ]
+  },
+  "glass": {
+   "triangles": 2401,
+   "materials": [
+    "C1_Vidrios_Tr"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3136,
+   "materials": [
+    "C1_Light"
+   ]
+  },
+  "lightFront": {
+   "triangles": 9288,
+   "materials": [
+    "C1_Light"
+   ]
+  },
+  "carbon": {
+   "triangles": 12790,
+   "materials": [
+    "C1_Carbon"
+   ]
+  },
+  "paint": {
+   "triangles": 32046,
+   "materials": [
+    "C1_Paint"
+   ]
+  },
+  "glassRed": {
+   "triangles": 801,
+   "materials": [
+    "C1_Vidiro_Rojo"
+   ]
+  },
+  "engine": {
+   "triangles": 45976,
+   "materials": [
+    "C1_Engine",
+    "C1_Engine_2"
+   ]
+  },
+  "interior": {
+   "triangles": 64938,
+   "materials": [
+    "C1_Interior"
+   ]
+  },
+  "tire": {
+   "triangles": 3714,
+   "materials": [
+    "Porsche_CarreraGTLPClassic_2003_Wheel1A_3DWheel1A_Details_Material"
+   ]
+  },
+  "rim": {
+   "triangles": 18666,
+   "materials": [
+    "Porsche_CarreraGTLPClassic_2003_Wheel1A_3DWheel1A_Details_Material"
+   ]
+  },
+  "caliper": {
+   "triangles": 7000,
+   "materials": [
+    "Porsche_CarreraGTLPClassic_2003_CallipersCalliperA_Details_Material"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2743996,
+   "triangles": 225217,
+   "drawCalls": 34,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1137928,
+   "triangles": 67574,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0249
+  },
+  {
+   "id": "lod2",
+   "bytes": 404720,
+   "triangles": 26305,
+   "drawCalls": 31,
+   "maxErrorMeters": 0.061
+  },
+  {
+   "id": "lod3",
+   "bytes": 76872,
+   "triangles": 5564,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2049
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "id": "bmw-m3-csl-e46",
+ "pipelineKey": "5b263ac18ca59399b4e817c536ab83e7a69a7242fa12e468abab5c9547e730d8",
+ "sourceFile": "2003_bmw_m3_csl_e46.glb",
+ "sourceSha256": "0e187750ac70ec16d6a16512b8c389f1ee9b1a8cd901113c07a8d1c32b64e92a",
+ "sourceBytes": 5512644,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2003-bmw-m3-csl-e46-9a44382562e243a78badb5c080714508",
+  "title": "2003 BMW M3 CSL (E46)"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 52740,
+ "sourceDrawCalls": 163,
+ "dimensions": {
+  "length": 4.493,
+  "width": 1.899,
+  "height": 1.372,
+  "wheelbase": 2.731,
+  "trackFront": 1.496,
+  "trackRear": 1.496,
+  "boundsMin": [
+   -0.95,
+   0,
+   -2.348
+  ],
+  "boundsMax": [
+   0.949,
+   1.372,
+   2.145
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7479,
+    0.325,
+    1.3654
+   ],
+   "radius": 0.325,
+   "width": 0.2538
+  },
+  "FR": {
+   "position": [
+    -0.7479,
+    0.325,
+    1.3654
+   ],
+   "radius": 0.325,
+   "width": 0.2538
+  },
+  "RL": {
+   "position": [
+    0.7477,
+    0.325,
+    -1.3654
+   ],
+   "radius": 0.325,
+   "width": 0.2538
+  },
+  "RR": {
+   "position": [
+    -0.7479,
+    0.325,
+    -1.3654
+   ],
+   "radius": 0.325,
+   "width": 0.2538
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.521,
+ "cockpitCamera": [
+  0.34,
+  1.104,
+  -0.608
+ ],
+ "lights": {
+  "head": [
+   [
+    0.555,
+    0.595,
+    1.876
+   ],
+   [
+    -0.556,
+    0.595,
+    1.876
+   ]
+  ],
+  "tail": [
+   [
+    0.605,
+    0.786,
+    -2.175
+   ],
+   [
+    -0.605,
+    0.786,
+    -2.175
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "trim": {
+   "triangles": 11294,
+   "materials": [
+    "bM_Opaque_PlasticRoughBlack_Max1",
+    "bM_GlassOpaque_Mirror_Max1",
+    "bM_Chassis_High1",
+    "bM_Glass_WindowSurroundFront_Low1",
+    "bbpl",
+    "vorsteinerM_Opaque_AluminumDarkRough_Max1",
+    "bM_Chassis_High2",
+    "bM_Opaque_NickelSmooth_Max1"
+   ]
+  },
+  "glass": {
+   "triangles": 828,
+   "materials": [
+    "bM_Glass_WindowFront_Low1"
+   ]
+  },
+  "interior": {
+   "triangles": 3436,
+   "materials": [
+    "bM_Interior_Max1"
+   ]
+  },
+  "paint": {
+   "triangles": 13769,
+   "materials": [
+    "bM_CarPaint_Max1",
+    "bM_CarPaintNormal_Max1"
+   ]
+  },
+  "carbon": {
+   "triangles": 1176,
+   "materials": [
+    "vorsteinerM_CarPaint_Trim_CarbonA_Max1"
+   ]
+  },
+  "engine": {
+   "triangles": 1425,
+   "materials": [
+    "bM_Engine_Max1"
+   ]
+  },
+  "rim": {
+   "triangles": 12578,
+   "materials": [
+    "bM_Chassis_High1",
+    "BMWM3B_002_1",
+    "bM_Opaque_PlasticRoughBlack_Max1",
+    "bM_Badge_Max1"
+   ]
+  },
+  "detail": {
+   "triangles": 133,
+   "materials": [
+    "bM_Badge_Max1",
+    "bM_GrilleB_Max1",
+    "bM_GrilleA_Max1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 968,
+   "materials": [
+    "bM_Light_Max1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 2823,
+   "materials": [
+    "bM_Light_Max1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 1042,
+   "materials": [
+    "bM_LightGlassNormal_Orange_Low1",
+    "bM_LightGlassNormal_OuterClear_Low1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 212,
+   "materials": [
+    "bM_LightGlass_Red_Low1"
+   ]
+  },
+  "tire": {
+   "triangles": 1440,
+   "materials": [
+    "tire1"
+   ]
+  },
+  "disc": {
+   "triangles": 1024,
+   "materials": [
+    "disk1"
+   ]
+  },
+  "caliper": {
+   "triangles": 592,
+   "materials": [
+    "Calipers1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1385120,
+   "triangles": 52740,
+   "drawCalls": 47,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1071900,
+   "triangles": 52740,
+   "drawCalls": 47,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod2",
+   "bytes": 500096,
+   "triangles": 26409,
+   "drawCalls": 45,
+   "maxErrorMeters": 0.0391
+  },
+  {
+   "id": "lod3",
+   "bytes": 90312,
+   "triangles": 5885,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.2012
+  }
+ ]
+}

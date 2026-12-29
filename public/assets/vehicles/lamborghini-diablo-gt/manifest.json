@@ -1,0 +1,245 @@
+{
+ "id": "lamborghini-diablo-gt",
+ "pipelineKey": "9efff72f08906347828a82151c7e564267cc3b9f7992e3cef74be249ebc751f9",
+ "sourceFile": "2000_lamborghini_diablo_gt.glb",
+ "sourceSha256": "409f2a6a2bbb4b4feb6f7a91b95fb816f5b97e917f8d8fdececaad8d7a4b882b",
+ "sourceBytes": 12083640,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2000-lamborghini-diablo-gt-adf40447a32c49e9a382a56bc5c89797",
+  "title": "2000 Lamborghini Diablo GT"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 234031,
+ "sourceDrawCalls": 39,
+ "dimensions": {
+  "length": 4.476,
+  "width": 2.135,
+  "height": 1.116,
+  "wheelbase": 2.664,
+  "trackFront": 1.621,
+  "trackRear": 1.673,
+  "boundsMin": [
+   -1.067,
+   -0.002,
+   -2.143
+  ],
+  "boundsMax": [
+   1.067,
+   1.116,
+   2.333
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8106,
+    0.3135,
+    1.332
+   ],
+   "radius": 0.3135,
+   "width": 0.2577
+  },
+  "FR": {
+   "position": [
+    -0.8106,
+    0.3135,
+    1.332
+   ],
+   "radius": 0.3135,
+   "width": 0.2577
+  },
+  "RL": {
+   "position": [
+    0.8367,
+    0.3297,
+    -1.332
+   ],
+   "radius": 0.3291,
+   "width": 0.351
+  },
+  "RR": {
+   "position": [
+    -0.8367,
+    0.3297,
+    -1.3321
+   ],
+   "radius": 0.3291,
+   "width": 0.351
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.424,
+ "cockpitCamera": [
+  0.34,
+  0.826,
+  -0.088
+ ],
+ "lights": {
+  "head": [
+   [
+    0.599,
+    0.456,
+    1.898
+   ],
+   [
+    -0.598,
+    0.456,
+    1.898
+   ]
+  ],
+  "tail": [
+   [
+    0.634,
+    0.745,
+    -2.045
+   ],
+   [
+    -0.602,
+    0.747,
+    -2.036
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 3968,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000_CallipersCalliperBadgeA_Material1",
+    "GTLamborghini_DiabloGT_2000_CallipersCalliperA_Zone_Material1",
+    "Caliper_Color"
+   ]
+  },
+  "tire": {
+   "triangles": 5328,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 31012,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 2275,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000BadgeA_Material1",
+    "GTLamborghini_DiabloGT_2000GrilleAlpha1A_Material1",
+    "GTLamborghini_DiabloGT_2000GrilleAlpha4A_Material1",
+    "GTLamborghini_DiabloGT_2000GrilleAlpha6A_Material1",
+    "GTLamborghini_DiabloGT_2000GrilleNoAlpha2A_Material1",
+    "GTLamborghini_DiabloGT_2000GrilleNoAlpha3A_Material1",
+    "GTLamborghini_DiabloGT_2000GrilleNoAlpha5A_Material1",
+    "GTLamborghini_DiabloGT_2000GrilleNoAlpha7A_Material1",
+    "GTLamborghini_DiabloGT_2000GrilleNoAlpha8A_Material1",
+    "GTLamborghini_DiabloGT_2000ManufacturerPlateA_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 35456,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000Base_Material1",
+    "GTLamborghini_DiabloGT_2000Coloured_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 19606,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000Carbon1_Material1",
+    "GTLamborghini_DiabloGT_2000Carbon2_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 80472,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000InteriorA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 4980,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 3384,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 39618,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 1770,
+   "materials": [
+    "GTLamborghini_DiabloGT_2000Window_Material1"
+   ]
+  },
+  "glassLight": {
+   "triangles": 3882,
+   "materials": [
+    "Light_glass",
+    "Orange_Glass"
+   ]
+  },
+  "glassRed": {
+   "triangles": 2280,
+   "materials": [
+    "Red_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2542160,
+   "triangles": 234031,
+   "drawCalls": 42,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1181472,
+   "triangles": 73681,
+   "drawCalls": 42,
+   "maxErrorMeters": 0.0094
+  },
+  {
+   "id": "lod2",
+   "bytes": 458956,
+   "triangles": 25958,
+   "drawCalls": 41,
+   "maxErrorMeters": 0.0441
+  },
+  {
+   "id": "lod3",
+   "bytes": 75624,
+   "triangles": 5669,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1964
+  }
+ ]
+}

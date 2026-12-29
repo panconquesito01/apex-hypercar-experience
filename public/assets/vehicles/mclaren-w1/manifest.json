@@ -1,0 +1,247 @@
+{
+ "id": "mclaren-w1",
+ "pipelineKey": "2cc898f0fd791aa900edc5916d67fe090eb8fa3c44731c3ac7495597846a5155",
+ "sourceFile": "2025_mclaren_w1.glb",
+ "sourceSha256": "2044787746a1d0e5daddba9269948cad4951fa2982e24d0d62ff472e67407e40",
+ "sourceBytes": 20652660,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2025-mclaren-w1-519ee6f9089b4d548cd4384ef159f62e",
+  "title": "2025 McLaren W1"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 435044,
+ "sourceDrawCalls": 41,
+ "dimensions": {
+  "length": 4.634,
+  "width": 2.231,
+  "height": 1.173,
+  "wheelbase": 2.679,
+  "trackFront": 1.672,
+  "trackRear": 1.61,
+  "boundsMin": [
+   -1.115,
+   0,
+   -2.152
+  ],
+  "boundsMax": [
+   1.115,
+   1.173,
+   2.482
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.8361,
+    0.3362,
+    1.3395
+   ],
+   "radius": 0.3339,
+   "width": 0.2778
+  },
+  "FR": {
+   "position": [
+    -0.8361,
+    0.3362,
+    1.3395
+   ],
+   "radius": 0.3339,
+   "width": 0.2778
+  },
+  "RL": {
+   "position": [
+    0.805,
+    0.3543,
+    -1.3395
+   ],
+   "radius": 0.3543,
+   "width": 0.3573
+  },
+  "RR": {
+   "position": [
+    -0.805,
+    0.3543,
+    -1.3396
+   ],
+   "radius": 0.3543,
+   "width": 0.3573
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.446,
+ "cockpitCamera": [
+  0.34,
+  0.968,
+  0.073
+ ],
+ "lights": {
+  "head": [
+   [
+    0.739,
+    0.556,
+    1.865
+   ],
+   [
+    -0.739,
+    0.557,
+    1.864
+   ]
+  ],
+  "tail": [
+   [
+    0.776,
+    0.634,
+    -1.765
+   ],
+   [
+    -0.776,
+    0.634,
+    -1.765
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "caliper": {
+   "triangles": 3586,
+   "materials": [
+    "W1McLaren_W1_2025_CallipersCalliperBadgeA_Material1",
+    "W1McLaren_W1_2025_CallipersCalliperA_Zone_Material1",
+    "calipe_color"
+   ]
+  },
+  "tire": {
+   "triangles": 3220,
+   "materials": [
+    "W1McLaren_W1_2025_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 19052,
+   "materials": [
+    "W1McLaren_W1_2025_Wheel1A_3D_3DWheel1A_Material1",
+    "W1McLaren_W1_2025Coloured_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 106228,
+   "materials": [
+    "W1McLaren_W1_2025_Wheel1A_3D_3DWheel1A_Material1",
+    "W1McLaren_W1_2025Base_Material1",
+    "W1McLaren_W1_2025Coloured_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 27741,
+   "materials": [
+    "W1McLaren_W1_2025BadgeA_Material1",
+    "W1McLaren_W1_2025GrilleAlpha1A_Material1",
+    "W1McLaren_W1_2025GrilleAlpha3A_Material1",
+    "W1McLaren_W1_2025GrilleAlphaTest6A_Material1",
+    "W1McLaren_W1_2025GrilleNoAlpha2A_Material1",
+    "W1McLaren_W1_2025GrilleNoAlpha4A_Material1",
+    "W1McLaren_W1_2025GrilleNoAlpha5A_Material1",
+    "W1McLaren_W1_2025GrilleNoAlpha7A_Material1",
+    "W1McLaren_W1_2025GrilleNoAlpha8A_Material1",
+    "W1McLaren_W1_2025GrilleNoAlpha9A_Material1",
+    "W1McLaren_W1_2025ManufacturerPlateA_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 105718,
+   "materials": [
+    "W1McLaren_W1_2025Carbon1M_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 104480,
+   "materials": [
+    "W1McLaren_W1_2025InteriorA_Material1",
+    "amiss_mpsMcLaren_W1_2025InteriorA_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 6846,
+   "materials": [
+    "W1McLaren_W1_2025LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2551,
+   "materials": [
+    "W1McLaren_W1_2025LightA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 47997,
+   "materials": [
+    "W1McLaren_W1_2025Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2899,
+   "materials": [
+    "W1McLaren_W1_2025Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 1728,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 2998,
+   "materials": [
+    "light_glass"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 4320040,
+   "triangles": 302605,
+   "drawCalls": 45,
+   "maxErrorMeters": 0.0029
+  },
+  {
+   "id": "lod1",
+   "bytes": 1470016,
+   "triangles": 75616,
+   "drawCalls": 45,
+   "maxErrorMeters": 0.0282
+  },
+  {
+   "id": "lod2",
+   "bytes": 555416,
+   "triangles": 24897,
+   "drawCalls": 43,
+   "maxErrorMeters": 0.0985
+  },
+  {
+   "id": "lod3",
+   "bytes": 64168,
+   "triangles": 5619,
+   "drawCalls": 11,
+   "maxErrorMeters": 0.4071
+  }
+ ]
+}

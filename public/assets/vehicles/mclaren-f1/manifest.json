@@ -1,0 +1,226 @@
+{
+ "id": "mclaren-f1",
+ "pipelineKey": "0ab180a34579a40999111ae73c7a945e5c3c6ea7f891c0319fe16168cbe7a851",
+ "sourceFile": "1993_mclaren_f1.glb",
+ "sourceSha256": "9675ef335f54eefa8dcc1046e0ccc3b536e83dbc0055d7c6f445bd59121409ed",
+ "sourceBytes": 6836524,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/1993-mclaren-f1-e65078da5526496e958e0556917961a9",
+  "title": "1993 McLaren F1"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 118767,
+ "sourceDrawCalls": 634,
+ "dimensions": {
+  "length": 4.287,
+  "width": 1.999,
+  "height": 1.151,
+  "wheelbase": 2.715,
+  "trackFront": 1.585,
+  "trackRear": 1.552,
+  "boundsMin": [
+   -1,
+   0,
+   -1.949
+  ],
+  "boundsMax": [
+   0.999,
+   1.151,
+   2.338
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7925,
+    0.3165,
+    1.3539
+   ],
+   "radius": 0.3164,
+   "width": 0.2284
+  },
+  "FR": {
+   "position": [
+    -0.7925,
+    0.3165,
+    1.3673
+   ],
+   "radius": 0.3164,
+   "width": 0.2284
+  },
+  "RL": {
+   "position": [
+    0.7811,
+    0.3495,
+    -1.3539
+   ],
+   "radius": 0.3495,
+   "width": 0.2949
+  },
+  "RR": {
+   "position": [
+    -0.7707,
+    0.3495,
+    -1.3539
+   ],
+   "radius": 0.3495,
+   "width": 0.2949
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.437,
+ "cockpitCamera": [
+  0.34,
+  0.922,
+  0.1
+ ],
+ "lights": {
+  "head": [],
+  "tail": [
+   [
+    0.516,
+    0.715,
+    -1.877
+   ],
+   [
+    -0.517,
+    0.715,
+    -1.877
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "paint": {
+   "triangles": 26817,
+   "materials": [
+    "fullSM_RearKit_0000.001SG1"
+   ]
+  },
+  "glass": {
+   "triangles": 1986,
+   "materials": [
+    "fullSM_RearKit_0000.001SG3"
+   ]
+  },
+  "engine": {
+   "triangles": 15642,
+   "materials": [
+    "fullSM_Engine_0000.001SG5",
+    "fullSM_Engine_0000.001SG3",
+    "fullSM_Engine_0000.001SG7"
+   ]
+  },
+  "trim": {
+   "triangles": 9121,
+   "materials": [
+    "fullphong1SG1",
+    "fullDET_EXT_3",
+    "fullSM_FrontKit_0000.001SG7",
+    "fullCHASSIS_4",
+    "fullSM_FrontKit_0000.001SG9",
+    "fullSM_RearKit_0000.001SG7",
+    "fullSM_RearKit_0000.001SG9"
+   ]
+  },
+  "carbon": {
+   "triangles": 6428,
+   "materials": [
+    "fullCARBON_6"
+   ]
+  },
+  "interior": {
+   "triangles": 18693,
+   "materials": [
+    "fullSM_Interior_0000.001SG9",
+    "fullSM_Interior_0000.001SG3",
+    "fullSM_Interior_0000.001SG5",
+    "fullSM_Interior_0000.001SG7"
+   ]
+  },
+  "glassRed": {
+   "triangles": 256,
+   "materials": [
+    "RED_GLASS"
+   ]
+  },
+  "glassLight": {
+   "triangles": 256,
+   "materials": [
+    "ORANGE_GLASS"
+   ]
+  },
+  "disc": {
+   "triangles": 3904,
+   "materials": [
+    "BREAKS"
+   ]
+  },
+  "caliper": {
+   "triangles": 13016,
+   "materials": [
+    "BREAKS"
+   ]
+  },
+  "rim": {
+   "triangles": 17848,
+   "materials": [
+    "phong2",
+    "BREMBO"
+   ]
+  },
+  "tire": {
+   "triangles": 4800,
+   "materials": [
+    "phong1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 1768276,
+   "triangles": 118767,
+   "drawCalls": 39,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1292920,
+   "triangles": 76203,
+   "drawCalls": 39,
+   "maxErrorMeters": 0.0182
+  },
+  {
+   "id": "lod2",
+   "bytes": 461220,
+   "triangles": 26906,
+   "drawCalls": 32,
+   "maxErrorMeters": 0.0517
+  },
+  {
+   "id": "lod3",
+   "bytes": 77344,
+   "triangles": 5331,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.0816
+  }
+ ]
+}

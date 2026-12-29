@@ -14,32 +14,38 @@ const FINISH: Record<VehicleBuild['finish'], { metalness: number; roughness: num
   matte: { metalness: 0.15, roughness: 0.62, coat: 0, flake: 0 },
 };
 
-/** Autos cuya textura de carrocería trae una librea que se conserva al pintar. */
-const LIVERY = new Set(['bmw-m3-gtr']);
+/** Autos cuya textura de carrocería trae una librea que se conserva al pintar: 1 separa por brillo; 2, por parecido con el color base del manifiesto. */
+const liveryOf = (m: VehicleManifest): 0 | 1 | 2 => (m.id === 'bmw-m3-gtr' ? 1 : m.livery ? 2 : 0);
 
 const pixel = (r: number, g: number, b: number): THREE.DataTexture => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); t.needsUpdate = true; return t; };
 const WHITE = pixel(255, 255, 255), FLAT = pixel(128, 128, 255);
 /**
  * Lleva cualquier material de los GLB a una forma común: mismas texturas presentes (neutras si faltan) y mismo tipo.
- * Así los 29 autos comparten un puñado de shaders; antes cada auto nuevo compilaba los suyos y congelaba el juego unos 3 s.
+ * Así todos los autos comparten un puñado de shaders; antes cada auto nuevo compilaba los suyos y congelaba el juego unos 3 s.
  */
-function canon(o: Mat, role: string, livery: boolean): Mat {
+function canon(o: Mat, role: string, livery: number): Mat {
   const m = new THREE.MeshPhysicalMaterial(); THREE.MeshStandardMaterial.prototype.copy.call(m, o); m.defines = { STANDARD: '', PHYSICAL: '' };
   if (o instanceof THREE.MeshPhysicalMaterial) { m.specularIntensity = o.specularIntensity; m.specularColor.copy(o.specularColor); m.clearcoat = o.clearcoat; m.clearcoatRoughness = o.clearcoatRoughness; }
-  if (role === 'paint' && !livery) { m.map = m.normalMap = m.roughnessMap = m.metalnessMap = null; return m; }
+  if (role === 'paint' && !livery) { m.map = m.normalMap = m.roughnessMap = m.metalnessMap = null; }
+  // Una cara o dos es otro shader: pintura y recortes usan siempre dos. La sombra conserva el lado que tenía.
+  if (role === 'paint' || o.alphaTest > 0) { m.shadowSide = o.side === THREE.DoubleSide ? THREE.DoubleSide : THREE.BackSide; m.side = THREE.DoubleSide; }
+  if (role === 'paint' && !livery) return m;
   m.map ??= WHITE; m.normalMap ??= FLAT; m.roughnessMap ??= WHITE; m.metalnessMap ??= WHITE; return m;
 }
 
 /** Escamas metálicas + oscurecimiento bicapa por ángulo sobre el PBR estándar. */
 function paintShader(m: Mat): void {
-  const u = { uFlake: { value: 0 } }, livery = !!m.userData.livery && !!m.map;
+  const u = { uFlake: { value: 0 }, uBase: { value: new THREE.Vector3(...((m.userData.base as number[] | undefined) ?? [1, 1, 1])) } }, livery = m.map ? (m.userData.livery as number) : 0;
   m.userData.uniforms = u;
   m.customProgramCacheKey = () => `apex-paint-${livery}`;
   m.onBeforeCompile = (s) => {
-    s.uniforms.uFlake = u.uFlake;
+    s.uniforms.uFlake = u.uFlake; if (livery === 2) s.uniforms.uBase = u.uBase;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFlakeP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFlakeP = position;');
     // Librea: el dibujo oscuro de la textura se conserva; lo claro toma el color elegido.
-    if (livery) s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec3 lv = texture2D(map, vMapUv).rgb; diffuseColor.rgb = mix(lv * 1.5, diffuseColor.rgb, smoothstep(.05, .2, lv.r));');
+    if (livery === 1) s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec3 lv = texture2D(map, vMapUv).rgb; diffuseColor.rgb = mix(lv * 1.5, diffuseColor.rgb, smoothstep(.05, .2, lv.r));');
+    // Lo que se parece al color base toma el elegido, con su sombreado; franjas, números y molduras quedan como venían.
+    if (livery === 2) s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uBase;').replace('#include <map_fragment>', `vec3 lv = texture2D(map, vMapUv).rgb; float lvK = 1. - smoothstep(.16, .3, distance(sqrt(lv), sqrt(uBase)));
+diffuseColor.rgb = mix(lv, diffuseColor.rgb * clamp((dot(lv, vec3(.3333)) + .04) / (dot(uBase, vec3(.3333)) + .04), .5, 1.25), lvK);`);
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
 varying vec3 vFlakeP; uniform float uFlake;
@@ -65,7 +71,7 @@ diffuseColor.a = clamp(max(diffuseColor.a, specLum * 1.4), 0., 1.);
 
 /** Luz de farola calculada en CPU + marca alfa que excluye al vehículo del desenfoque de movimiento. */
 function carLight(m: Mat, lamp: { value: THREE.Vector4 }, opaque: boolean): void {
-  const prev = m.onBeforeCompile, key = m.userData.role === 'paint' ? (m.userData.livery && m.map ? 'librea' : 'paint') : 'body';
+  const prev = m.onBeforeCompile, key = m.userData.role === 'paint' ? (m.userData.livery && m.map ? `librea${m.userData.livery}` : 'paint') : 'body';
   m.customProgramCacheKey = () => `apex-car-${key}-${opaque}`;
   m.onBeforeCompile = (s, r) => {
     prev.call(m, s, r); s.uniforms.uLamp = lamp; s.uniforms.uLampColor = G.uLampColor;
@@ -137,7 +143,7 @@ export class VehicleVisual {
       const ck = `${orig.uuid}|${body}`; let m = clones.get(ck);
       if (!m) {
         const role = (orig.userData.role as string | undefined) ?? orig.name.split(':')[0]!;
-        m = canon(orig, role, LIVERY.has(this.manifest.id));
+        m = canon(orig, role, orig.map ? liveryOf(this.manifest) : 0); // el nivel lejano no trae textura
         m.userData = { role };
         this.tune(m, role); if (!role.startsWith('glass')) carLight(m, this.lamp, true);
         if (body && lod !== 'lod3') dentShader(m, this.dents, o.matrixWorld); clones.set(ck, m);
@@ -169,7 +175,7 @@ export class VehicleVisual {
   }
   private tune(m: Mat, role: string): void {
     m.envMapIntensity = 1;
-    if (role === 'paint') { m.userData.livery = LIVERY.has(this.manifest.id); paintShader(m); }
+    if (role === 'paint') { m.userData.livery = m.map ? liveryOf(this.manifest) : 0; m.userData.base = this.manifest.livery; paintShader(m); }
     else if (role === 'glass') { m.roughness = 0.03; m.metalness = 0; m.color.setRGB(0.012, 0.016, 0.018); m.opacity = 0.42; m.depthWrite = false; m.side = THREE.FrontSide; glassShader(m); }
     else if (role === 'glassLight') { m.roughness = 0.02; m.opacity = 0.12; m.depthWrite = false; glassShader(m); }
     else if (role === 'glassRed') { m.roughness = 0.08; m.color.setRGB(0.42, 0.004, 0.006); m.opacity = 0.72; m.depthWrite = false; m.emissive.setRGB(1, 0.02, 0.01); m.emissiveIntensity = 0; glassShader(m); }
@@ -181,10 +187,10 @@ export class VehicleVisual {
   /** Una muestra mínima de cada material posible, para compilar los shaders antes de necesitarlos. Debe quedar viva: si se libera, se pierden. */
   static swatches(library: VehicleLibrary): THREE.Group {
     const out = new THREE.Group(), geo = new THREE.BufferGeometry(); for (const [n, k] of [['position', 3], ['normal', 3], ['uv', 2]] as const) geo.setAttribute(n, new THREE.BufferAttribute(new Float32Array(3 * k), k));
-    const F = THREE.FrontSide, D = THREE.DoubleSide, list: [string, THREE.Side, 'opaque' | 'mask' | 'blend'][] = [['trim', F, 'opaque'], ['trim', D, 'opaque'], ['trim', D, 'mask'], ['lightFront', D, 'opaque'], ['carbon', F, 'opaque'], ['carbon', D, 'opaque'], ['carbon', D, 'mask'], ['paint', F, 'opaque'], ['glass', F, 'blend'], ['glassLight', D, 'blend']];
-    for (const id of ['ccx', 'bmw-m3-gtr']) for (const lod of ['lod1', 'lod3'] as const) {
+    const F = THREE.FrontSide, D = THREE.DoubleSide, list: [string, THREE.Side, 'opaque' | 'mask' | 'blend'][] = [['trim', F, 'opaque'], ['trim', D, 'opaque'], ['trim', D, 'mask'], ['lightFront', D, 'opaque'], ['carbon', F, 'opaque'], ['carbon', D, 'opaque'], ['carbon', D, 'mask'], ['lightFront', D, 'mask'], ['paint', D, 'opaque'], ['glass', F, 'blend'], ['glassLight', D, 'blend']];
+    for (const id of ['ccx', 'bmw-m3-gtr', 'porsche-911-rs-72']) for (const lod of ['lod1', 'lod3'] as const) {
       const src = new THREE.Group(), wheel = new THREE.Group(); wheel.name = 'Wheel_FL'; src.add(wheel);
-      for (const [role, side, kind] of list) { const m = new THREE.MeshPhysicalMaterial({ side, transparent: kind === 'blend', alphaTest: kind === 'mask' ? 0.5 : 0, clearcoat: role === 'paint' || role === 'carbon' ? 1 : 0 }); m.userData.role = role; if (id === 'bmw-m3-gtr' && role !== 'paint') continue; src.add(new THREE.Mesh(geo, m)); if (role === 'trim' || role === 'carbon') wheel.add(new THREE.Mesh(geo, m)); }
+      for (const [role, side, kind] of list) { const m = new THREE.MeshPhysicalMaterial({ side, transparent: kind === 'blend', alphaTest: kind === 'mask' ? 0.5 : 0, clearcoat: role === 'paint' || role === 'carbon' ? 1 : 0 }); m.userData.role = role; if (id !== 'ccx') { if (role !== 'paint' || lod === 'lod3') continue; m.map = WHITE; } src.add(new THREE.Mesh(geo, m)); if (role === 'trim' || role === 'carbon') wheel.add(new THREE.Mesh(geo, m)); }
       const v = new VehicleVisual(library, id); out.add(v.instantiate(src, lod).root);
     }
     return out;

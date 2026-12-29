@@ -1,0 +1,243 @@
+{
+ "id": "mclaren-solus-gt",
+ "pipelineKey": "ca8a08d4add5add368e316388c4a94b76b030e47ddf7e0d22fde5603dc1e2ba4",
+ "sourceFile": "2023_mclaren_solus_gt.glb",
+ "sourceSha256": "d13b4c062b335f79b3796b94f3490a089cfab80d5723e1354267f155536dba63",
+ "sourceBytes": 10736416,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2023-mclaren-solus-gt-452421d5d503479bb6e75e4a627b5490",
+  "title": "2023 McLaren Solus GT"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 192404,
+ "sourceDrawCalls": 1251,
+ "dimensions": {
+  "length": 4.674,
+  "width": 2.138,
+  "height": 1.138,
+  "wheelbase": 2.848,
+  "trackFront": 1.768,
+  "trackRear": 1.764,
+  "boundsMin": [
+   -1.069,
+   -0.022,
+   -2.192
+  ],
+  "boundsMax": [
+   1.069,
+   1.138,
+   2.482
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.884,
+    0.3205,
+    1.424
+   ],
+   "radius": 0.3205,
+   "width": 0.3
+  },
+  "FR": {
+   "position": [
+    -0.884,
+    0.3205,
+    1.424
+   ],
+   "radius": 0.3205,
+   "width": 0.3
+  },
+  "RL": {
+   "position": [
+    0.882,
+    0.3219,
+    -1.424
+   ],
+   "radius": 0.3211,
+   "width": 0.3
+  },
+  "RR": {
+   "position": [
+    -0.882,
+    0.3219,
+    -1.424
+   ],
+   "radius": 0.3211,
+   "width": 0.3
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.432,
+ "cockpitCamera": [
+  0.34,
+  0.85,
+  0.01
+ ],
+ "lights": {
+  "head": [
+   [
+    0.585,
+    0.349,
+    1.948
+   ],
+   [
+    -0.588,
+    0.349,
+    1.946
+   ]
+  ],
+  "tail": [
+   [
+    0.24,
+    0.346,
+    -2.088
+   ],
+   [
+    -0.233,
+    0.343,
+    -2.089
+   ]
+  ]
+ },
+ "livery": [
+  1,
+  0.2196,
+  0
+ ],
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "carbon": {
+   "triangles": 54125,
+   "materials": [
+    "mMcLaren_SolusGT_2023Carbon1_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 43582,
+   "materials": [
+    "mMcLaren_SolusGT_2023Coloured_Material1",
+    "mMcLaren_SolusGT_2023Base_Material1",
+    "phong1",
+    "mMcLaren_SolusGT_2023_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "rim": {
+   "triangles": 38272,
+   "materials": [
+    "mMcLaren_SolusGT_2023Coloured_Material1",
+    "mMcLaren_SolusGT_2023_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 1066,
+   "materials": [
+    "mMcLaren_SolusGT_2023Grille2A_Material1",
+    "mMcLaren_SolusGT_2023Grille1A_Material1"
+   ]
+  },
+  "interior": {
+   "triangles": 14479,
+   "materials": [
+    "mMcLaren_SolusGT_2023InteriorTillingA_Material1",
+    "mMcLaren_SolusGT_2023InteriorA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 23014,
+   "materials": [
+    "mMcLaren_SolusGT_2023Paint_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 3290,
+   "materials": [
+    "mMcLaren_SolusGT_2023Window_Material1"
+   ]
+  },
+  "rimCarbon": {
+   "triangles": 708,
+   "materials": [
+    "mMcLaren_SolusGT_2023Carbon1_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 354,
+   "materials": [
+    "mMcLaren_SolusGT_2023LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2734,
+   "materials": [
+    "mMcLaren_SolusGT_2023LightA_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 304,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "tire": {
+   "triangles": 2560,
+   "materials": [
+    "mMcLaren_SolusGT_2023_Wheel1A_3D_3DWheel1A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 7916,
+   "materials": [
+    "mMcLaren_SolusGT_2023_CallipersCalliperBadgeA_Material1",
+    "mMcLaren_SolusGT_2023_CallipersCalliperA_Zone_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2078712,
+   "triangles": 192404,
+   "drawCalls": 36,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1049068,
+   "triangles": 79198,
+   "drawCalls": 36,
+   "maxErrorMeters": 0.0195
+  },
+  {
+   "id": "lod2",
+   "bytes": 406916,
+   "triangles": 24092,
+   "drawCalls": 34,
+   "maxErrorMeters": 0.0941
+  },
+  {
+   "id": "lod3",
+   "bytes": 72712,
+   "triangles": 5201,
+   "drawCalls": 12,
+   "maxErrorMeters": 0.4463
+  }
+ ]
+}

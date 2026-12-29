@@ -1,0 +1,257 @@
+{
+ "id": "toyota-gr-supra",
+ "pipelineKey": "a6fe3dee654fe538a2b59944eca3ee285418effdb809ef59e1731f25a5bc8b2a",
+ "sourceFile": "2020_toyota_gr_supra.glb",
+ "sourceSha256": "bed127daae53da4de25226fee0f8926b5fe7068aa0002d17f812cd9d7f12fd75",
+ "sourceBytes": 13013752,
+ "license": {
+  "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+  "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "source": "https://sketchfab.com/3d-models/2020-toyota-gr-supra-4b829105275f4e06a824fad6d1eaf259",
+  "title": "2020 Toyota GR Supra"
+ },
+ "axes": "metros; +Y arriba, +Z frente, +X izquierda; origen en el suelo, centro entre ejes",
+ "scaleApplied": 100,
+ "sourceTriangles": 225135,
+ "sourceDrawCalls": 519,
+ "dimensions": {
+  "length": 4.374,
+  "width": 2.032,
+  "height": 1.272,
+  "wheelbase": 2.466,
+  "trackFront": 1.571,
+  "trackRear": 1.569,
+  "boundsMin": [
+   -1.016,
+   -0.017,
+   -2.17
+  ],
+  "boundsMax": [
+   1.016,
+   1.272,
+   2.205
+  ]
+ },
+ "wheels": {
+  "FL": {
+   "position": [
+    0.7854,
+    0.3098,
+    1.233
+   ],
+   "radius": 0.3098,
+   "width": 0.2635
+  },
+  "FR": {
+   "position": [
+    -0.7854,
+    0.3098,
+    1.233
+   ],
+   "radius": 0.3098,
+   "width": 0.2635
+  },
+  "RL": {
+   "position": [
+    0.7844,
+    0.3173,
+    -1.233
+   ],
+   "radius": 0.3098,
+   "width": 0.2635
+  },
+  "RR": {
+   "position": [
+    -0.7844,
+    0.3173,
+    -1.233
+   ],
+   "radius": 0.3098,
+   "width": 0.2635
+  }
+ },
+ "estimatedCenterOfMassHeight": 0.483,
+ "cockpitCamera": [
+  0.34,
+  0.986,
+  0.03
+ ],
+ "lights": {
+  "head": [
+   [
+    0.647,
+    0.58,
+    1.773
+   ],
+   [
+    -0.647,
+    0.58,
+    1.773
+   ]
+  ],
+  "tail": [
+   [
+    0.499,
+    0.665,
+    -1.964
+   ],
+   [
+    -0.496,
+    0.663,
+    -1.965
+   ]
+  ]
+ },
+ "components": {
+  "body": 1,
+  "paint": 0.95,
+  "wheels": 0.95,
+  "tires": 0.8,
+  "rims": 0.8,
+  "calipers": 0.8,
+  "discs": 0.6,
+  "glass": 0.95,
+  "headlights": 0.7,
+  "taillights": 0.6,
+  "interior": 0.9,
+  "doors": 0,
+  "steeringWheel": 0,
+  "activeAero": 0
+ },
+ "roles": {
+  "rim": {
+   "triangles": 24616,
+   "materials": [
+    "phong4",
+    "w_TNRRims_84A18NaTNR_Rim84A_Material1"
+   ]
+  },
+  "caliper": {
+   "triangles": 1884,
+   "materials": [
+    "tToyota_GRSupraTNR0_2020_CallipersCalliperGloss_Material1",
+    "tToyota_GRSupraTNR0_2020_CallipersCalliperBadgeA_Material1",
+    "w_TNRRims_84A18NaBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "tire": {
+   "triangles": 3100,
+   "materials": [
+    "w_TNRRims_84A18NaTireBlur_Material1"
+   ]
+  },
+  "trim": {
+   "triangles": 33025,
+   "materials": [
+    "w_TNRRims_84A18NaTireBlur_Material1",
+    "glass_surr",
+    "tToyota_GRSupraTNR0_2020Coloured_Material1",
+    "tToyota_GRSupraTNR0_2020Base_Material1"
+   ]
+  },
+  "disc": {
+   "triangles": 1660,
+   "materials": [
+    "w_TNRRims_84A18NaBrakeDisc_ForgedDrilled_Material1"
+   ]
+  },
+  "detail": {
+   "triangles": 2138,
+   "materials": [
+    "tToyota_GRSupraTNR0_2020Grille9A_Material1",
+    "tToyota_GRSupraTNR0_2020Grille3A_Material1",
+    "tToyota_GRSupraTNR0_2020Grille5A_Material1",
+    "tToyota_GRSupraTNR0_2020ManufacturerPlateA_Material1",
+    "tToyota_GRSupraTNR0_2020Grille8A_Material1",
+    "tToyota_GRSupraTNR0_2020Grille7A_Material1",
+    "tToyota_GRSupraTNR0_2020BadgeA_Material1",
+    "tToyota_GRSupraTNR0_2020Grille1A_Material1",
+    "tToyota_GRSupraTNR0_2020Grille2A_Material1"
+   ]
+  },
+  "carbon": {
+   "triangles": 160,
+   "materials": [
+    "tToyota_GRSupraTNR0_2020Carbon1_Material1"
+   ]
+  },
+  "lightFront": {
+   "triangles": 8030,
+   "materials": [
+    "tToyota_GRSupraTNR0_2020LightA_Material1"
+   ]
+  },
+  "lightRear": {
+   "triangles": 2874,
+   "materials": [
+    "tToyota_GRSupraTNR0_2020LightA_Material1"
+   ]
+  },
+  "glass": {
+   "triangles": 2542,
+   "materials": [
+    "tToyota_GRSupraTNR0_2020Window_Material1"
+   ]
+  },
+  "glassRed": {
+   "triangles": 700,
+   "materials": [
+    "red_glass"
+   ]
+  },
+  "glassLight": {
+   "triangles": 104,
+   "materials": [
+    "orange_glass"
+   ]
+  },
+  "interior": {
+   "triangles": 63745,
+   "materials": [
+    "tToyota_GRSupraTNR0_2020InteriorA_Material1"
+   ]
+  },
+  "engine": {
+   "triangles": 44541,
+   "materials": [
+    "tToyota_GRSupraTNR0_2020EngineA_Material1"
+   ]
+  },
+  "paint": {
+   "triangles": 36016,
+   "materials": [
+    "tToyota_GRSupraTNR0_2020PaintTNR_Material1"
+   ]
+  }
+ },
+ "lods": [
+  {
+   "id": "lod0",
+   "bytes": 2991960,
+   "triangles": 225135,
+   "drawCalls": 50,
+   "maxErrorMeters": 0
+  },
+  {
+   "id": "lod1",
+   "bytes": 1396612,
+   "triangles": 69124,
+   "drawCalls": 50,
+   "maxErrorMeters": 0.0164
+  },
+  {
+   "id": "lod2",
+   "bytes": 535584,
+   "triangles": 26786,
+   "drawCalls": 48,
+   "maxErrorMeters": 0.0534
+  },
+  {
+   "id": "lod3",
+   "bytes": 85372,
+   "triangles": 6006,
+   "drawCalls": 13,
+   "maxErrorMeters": 0.1933
+  }
+ ]
+}
