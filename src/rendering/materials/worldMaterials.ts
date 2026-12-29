@@ -197,18 +197,27 @@ vec3 nature(vec3 P, vec3 N, float dryness, float rock, float sand, float gravel,
   // Nieve en cumbres: se acumula en lo plano y deja ver la roca en lo vertical.
   float sn = smoothstep(150., 235., P.y + (a.r - .5) * 95. + (b.r - .5) * 30.) * smoothstep(.42, .74, N.y + (r1.g - .5) * .5); c = mix(c, vec3(.66, .7, .76) * (.9 + .14 * g2.r), sn); natR = mix(natR, .72, sn); natN = normalize(mix(natN, N, sn * .75)); return c;
 }`;
-const TERRAIN = /* glsl */ `${WET}${NATURE}
+/** Suelo entre hileras: tierra labrada bajo las cepas, cubierta verde al centro y rodadas de tractor. `u` va en metros desde el eje de una hilera. */
+const VINE = /* glsl */ `
+vec3 vineSoil(vec3 c, float u, vec2 xz, float w, float k){
+  float fw = max(fwidth(u), .001), lod = smoothstep(.5, 1.6, fw), d = abs(fract(u / 3. + .5) - .5) * 3.; vec4 b = texture2D(uNoise, xz / 7.7), g = texture2D(uGround, xz / 1.9);
+  float e = (b.r - .5) * .5 + (g.r - .5) * .25 * k, till = mix(1. - smoothstep(.5 - fw, .78 + fw, d + e), .42, lod), rut = mix((1. - smoothstep(.1, .24 + fw, abs(d - .86 + e * .3))) * .7, .2, lod);
+  vec3 soil = mix(vec3(.15, .098, .06), vec3(.23, .16, .105), b.a) * (.5 + .8 * g.b), cover = mix(vec3(.075, .105, .028), vec3(.17, .15, .06), b.r) * (.5 + .9 * g.r);
+  vec3 v = mix(cover, soil * 1.12, rut); v = mix(v, soil, till); return mix(c, v, smoothstep(.3, .7, w));
+}`;
+const TERRAIN = /* glsl */ `${WET}${NATURE}${VINE}
 void surfaceMain(){
   vec2 xz = vW.xz; float dist = length(cameraPosition - vW), k = 1. - smoothstep(20., 130., dist); vec4 a = texture2D(uNoise, xz / 67.), b = texture2D(uNoise, xz / 7.7);
   float sand = smoothstep(.2, .7, vD.w + (b.r - .5) * .3), pave = smoothstep(.35, .65, vT.r + (b.a - .5) * .25), lawn = smoothstep(.47, .5, texture2D(uNoise, xz / 210.).r + (b.r - .5) * .03); pave *= mix(1., 1. - lawn, step(.5, vT.r));
-  gAlb = nature(vW, gNrm, vD.x, vD.y, sand, vT.b, k); gNrm = natN;
+  gAlb = nature(vW, gNrm, vD.x, vD.y, sand, vT.b, k); gNrm = natN; if (vT.g > .02) gAlb = vineSoil(gAlb, vM.x, xz, vT.g, k);
   vec2 g = abs(fract(xz / 3.) - .5); float j = smoothstep(.485, .495, max(g.x, g.y)) * k; vec4 pg = texture2D(uGround, xz / 1.6), pn = texture2D(uNoise, xz / 1.13); gAlb = mix(gAlb, vec3(.255, .245, .23) * (.68 + .45 * a.r + .2 * b.r) * (1. - .45 * j) * (.88 + .24 * h21(floor(xz / 3.))) * (1. + ((pn.g - .5) * .4 + (pg.b - .45) * .3) * k) * (1. - .4 * smoothstep(.45, .95, b.b) * k), pave); gNrm = normalize(mix(gNrm, normalize(vWN), pave * .85));
   gRough = mix(natR, .85, pave); applyWet(.7, mix(0., a.r * .7 + b.a * .4, pave)); lampLight(2.2);
 }`;
 const FAR = /* glsl */ `${NATURE}
 void surfaceMain(){
   int t = int(vD.x * 255. + .5); gAlb = vT.rgb; gRough = .92; float seed = floor(vD.y * 255. + .5);
-  if (t == 4) { vec3 N = gNrm; gAlb = nature(vW, N, vD.y, smoothstep(.86, .7, N.y), vD.w, 1., 0.); gNrm = natN; gRough = natR; gAlb = mix(gAlb, vec3(.27, .262, .25), smoothstep(.35, .65, vT.r)); gAlb = mix(gAlb, gAlb * mix(vec3(.42, .55, .4), vec3(1.15, .5, .22), smoothstep(-2700., -3500., vW.z) * .8), vT.g * .75); }
+  if (t == 4) { vec3 N = gNrm; gAlb = nature(vW, N, vD.y, smoothstep(.86, .7, N.y), vD.w, 1., 0.); gNrm = natN; gRough = natR; gAlb = mix(gAlb, vec3(.27, .262, .25), smoothstep(.35, .65, vT.r)); gAlb = mix(gAlb, gAlb * mix(vec3(.42, .55, .4), vec3(1.15, .5, .22), smoothstep(-2700., -3500., vW.z) * .8), vT.g * .75);
+    if (vT.b > .02) { float fu = max(fwidth(vM.x), .001), lod = smoothstep(.6, 1.6, fu), d = abs(fract(vM.x / 3. + .5) - .5) * 3., row = mix(1. - smoothstep(.45 - fu, .7 + fu, d), .6, lod), h = vD.z * 4.; vec3 leaf = mix(mix(mix(vec3(.34, .035, .03), vec3(.5, .12, .03), clamp(h, 0., 1.)), mix(vec3(.62, .3, .035), vec3(.6, .42, .06), clamp(h - 2., 0., 1.)), clamp(h - 1., 0., 1.)), vec3(.27, .3, .06), clamp(h - 3., 0., 1.)); vec4 nb = texture2D(uNoise, vW.xz / 13.); gAlb = mix(gAlb, mix(vec3(.1, .08, .04) * (.6 + .6 * nb.r), leaf * mix(vec3(.62), vec3(.52, .42, .5), clamp(h - 1., 0., 1.)) * (.75 + .5 * nb.g), row), smoothstep(.3, .7, vT.b)); } }
   else if (t == 1 && abs(vWN.y) < .5) { vec2 q = vec2(vM.x / 2.6 + seed, vM.y / 3.6), fw = fwidth(q), c = floor(q), f = fract(q); float lf = smoothstep(.3, .9, max(fw.x, fw.y)), w = mix(step(.18, f.x) * step(f.x, .82) * step(.25, f.y) * step(f.y, .82), .37, lf); float l = mix(step(.6, h21(c + seed)), .4, lf); gAlb = mix(gAlb * .85, vec3(.1, .12, .14), w * .75); gRough = mix(.9, .25, w); vec3 tone = mix(vec3(1., .7, .4), vec3(.8, .9, 1.), step(.7, h21(vec2(seed, c.y)))); gEmis = tone * w * l * uNight * .5; }
   else if (t == 2 && abs(vWN.y) < .5) gEmis = vec3(1., .7, .4) * uNight * .12 * step(.5, h21(floor(vM / 4.)));
   else if (t == 3) gEmis = uLampColor * uNight * .075;

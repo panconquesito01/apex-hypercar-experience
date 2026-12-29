@@ -17,15 +17,17 @@ export interface Sector {
   lowMin: number; lowMax: number; top: number; veg: 'none' | 'requested' | 'ready'; visibleLow: boolean; visible: boolean; inFrustum: boolean; props: string[];
 }
 export interface StreamStats { loaded: number; active: number; pending: number; failed: number; bytes: number; lastBuildMs: number; uploads: number }
-const TREES = ['tree', 'pine', 'palm', 'poplar', 'oak', 'jacaranda'] as const;
+const TREES = ['tree', 'pine', 'palm', 'poplar', 'oak', 'jacaranda', 'cypress'] as const;
 /** Con hojas: usan el material de follaje. */
-const LEAFY = new Set(['bush', 'flowers', 'planter']);
+const LEAFY = new Set(['bush', 'flowers', 'planter', 'vine', 'vine#', 'vinepost']);
 /** Encuadre de cada especie al hornear su impostor (m). */
-const CROWN: Record<(typeof TREES)[number], { h: number; w: number }> = { tree: { h: 9.4, w: 7.6 }, pine: { h: 11.4, w: 6.2 }, palm: { h: 9, w: 7.4 }, poplar: { h: 11.6, w: 4.6 }, oak: { h: 9, w: 9.4 }, jacaranda: { h: 8.8, w: 7.4 } };
+const CROWN: Record<(typeof TREES)[number], { h: number; w: number }> = { tree: { h: 9.4, w: 7.6 }, pine: { h: 11.4, w: 6.2 }, palm: { h: 9, w: 7.4 }, poplar: { h: 11.6, w: 4.6 }, oak: { h: 9, w: 9.4 }, jacaranda: { h: 8.8, w: 7.4 }, cypress: { h: 10.8, w: 2.6 } };
 const isTree = (n: string): boolean => (TREES as readonly string[]).includes(n);
+/** Mobiliario con malla lejana propia y distancia (m) a la que se cambia. */
+const COARSE: Record<string, number> = { vine: 62 };
 /** Alcance por tipo: los objetos pequeños desaparecen antes. */
-const RANGE: Record<string, number> = { flowers: 90, grate: 70, recycle: 130, mailbox: 120, cabinet: 130, bollard: 90, meter: 90, newsbox: 110, planter: 150, shelter: 300, dumpster: 170, bin: 110, hydrant: 80, bench: 120, sign: 170, bush: 170, chevron: 260, rock: 260, parked: 260, ad: 300, lamp: 420, lamp2: 460, signal: 330, board: 460, container: 460 };
-const SHADOWED = new Set(['tree', 'pine', 'palm', 'poplar', 'rock', 'parked', 'container', 'lamp', 'lamp2', 'signal', 'board', 'bench', 'ad', 'bush', 'oak', 'jacaranda', 'shelter', 'dumpster', 'planter', 'mailbox', 'recycle', 'cabinet']);
+const RANGE: Record<string, number> = { flowers: 90, vine: 600, vinepost: 110, grate: 70, recycle: 130, mailbox: 120, cabinet: 130, bollard: 90, meter: 90, newsbox: 110, planter: 150, shelter: 300, dumpster: 170, bin: 110, hydrant: 80, bench: 120, sign: 170, bush: 170, chevron: 260, rock: 260, parked: 260, ad: 300, lamp: 420, lamp2: 460, signal: 330, board: 460, container: 460 };
+const SHADOWED = new Set(['tree', 'pine', 'palm', 'poplar', 'rock', 'parked', 'container', 'lamp', 'lamp2', 'signal', 'board', 'bench', 'ad', 'bush', 'oak', 'jacaranda', 'shelter', 'dumpster', 'planter', 'mailbox', 'recycle', 'cabinet', 'cypress', 'vine']);
 
 /** Árboles que se dibujan con esta densidad de vegetación. */
 const keptTrees = (m: Float32Array, density: number): number => (density < 0.98 ? Math.floor((m.length / 16) * density) : m.length / 16);
@@ -51,20 +53,20 @@ export class WorldStreamer {
     const prop = createPropMaterial(null), fol = createPropMaterial(leaves); this.materials.push(prop, fol);
     const geos = propGeometries(); const baked: { geometry: THREE.BufferGeometry; h: number; w: number }[] = [];
     for (const [name, raw] of Object.entries(geos)) { const g = toGeometry(raw), leaf = isTree(name) || LEAFY.has(name); const p = new InstancePool(name, g, leaf ? fol : prop, SHADOWED.has(name)); this.pools.set(name, p); this.group.add(p.mesh); if (isTree(name)) baked[(TREES as readonly string[]).indexOf(name)] = { geometry: g, ...CROWN[name as (typeof TREES)[number]] }; }
-    this.impostor = bakeImpostors(this.renderer, baked, fol); const im = createImpostorMaterial(this.impostor.texture); this.materials.push(im);
+    this.impostor = bakeImpostors(this.renderer, baked, fol); const im = createImpostorMaterial(this.impostor.texture, (TREES.length - 1) / TREES.length); this.materials.push(im);
     TREES.forEach((t, i) => { const b = baked[i]!; const p = new InstancePool(`${t}#`, impostorGeometry(i, TREES.length, b.w, b.h), im, false, 1024); this.pools.set(`${t}#`, p); this.group.add(p.mesh); });
   }
+  /** Arranca los trabajadores antes de tener el mundo aquí: cada uno lo lee por su cuenta mientras el hilo principal hace lo suyo. */
+  static warm(base: string): Promise<Worker[]> {
+    const n = Math.max(2, Math.min(3, (navigator.hardwareConcurrency || 4) - 2)), all = Promise.all(Array.from({ length: n }, (_, i) => new Promise<Worker>((ok, fail) => {
+      const w = new Worker(new URL('../../workers/chunk.worker.ts', import.meta.url), { type: 'module', name: `apex-chunk-${i}` }); w.onerror = (e) => fail(new Error(`Worker de mundo: ${e.message}`)); w.onmessage = (e: MessageEvent<ChunkResponse>) => (e.data.type === 'error' ? fail(new Error(e.data.message)) : ok(w)); w.postMessage({ type: 'init', base } satisfies ChunkRequest);
+    }))); all.catch(() => undefined); return all;
+  }
   private send(i: number, m: ChunkRequest): void { this.workers[i]!.busy++; this.workers[i]!.w.postMessage(m); }
-  async init(base: string, onProgress: (p: number) => void): Promise<void> {
-    const n = Math.max(2, Math.min(3, (navigator.hardwareConcurrency || 4) - 2));
-    await Promise.all(Array.from({ length: n }, (_, i) => new Promise<void>((ok, fail) => {
-      const w = new Worker(new URL('../../workers/chunk.worker.ts', import.meta.url), { type: 'module', name: `apex-chunk-${i}` }); this.workers.push({ w, busy: 0 });
-      w.onerror = (e) => fail(new Error(`Worker de mundo: ${e.message}`));
-      w.onmessage = (e: MessageEvent<ChunkResponse>) => { const m = e.data; if (m.type === 'ready') ok(); else { this.workers[i]!.busy--; if (m.type === 'far') this.farWait?.(m); else if (m.type === 'error' && m.id < 0) fail(new Error(m.message)); else this.inbox.push(m); } };
-      w.postMessage({ type: 'init', base } satisfies ChunkRequest);
-    })));
+  async init(warm: Promise<Worker[]>, onProgress: (p: number) => void): Promise<void> {
+    const list = await warm, n = list.length; let broken: (e: Error) => void = () => undefined; list.forEach((w, i) => { this.workers.push({ w, busy: 0 }); w.onerror = (e) => { console.error('[mundo]', e.message); broken(new Error(`Worker de mundo: ${e.message}`)); }; w.onmessage = (e: MessageEvent<ChunkResponse>) => { const m = e.data; if (m.type === 'ready') return; this.workers[i]!.busy--; if (m.type === 'far') this.farWait?.(m); else { if (m.type === 'error') broken(new Error(m.message)); this.inbox.push(m); } }; });
     const total = this.cols * this.rows, parts: FarChunk[] = new Array<FarChunk>(total); let done = 0;
-    await new Promise<void>((ok) => { this.farWait = (m) => { parts[m.id] = m.data; if (++done % 80 === 0) onProgress(done / total); if (done === total) ok(); }; for (let k = 0; k < total; k++) this.send(k % n, { type: 'far', id: k, cx: k % this.cols, cz: Math.floor(k / this.cols) }); });
+    await new Promise<void>((ok, fail) => { broken = fail; this.farWait = (m) => { parts[m.id] = m.data; if (++done % 80 === 0) onProgress(done / total); if (done === total) ok(); }; for (let k = 0; k < total; k++) this.send(k % n, { type: 'far', id: k, cx: k % this.cols, cz: Math.floor(k / this.cols) }); });
     this.farWait = null; this.buildFar(parts);
     for (let cz = 0; cz < this.rows; cz++) for (let cx = 0; cx < this.cols; cx++) { const key = cz * this.cols + cx, g = parts[key]!.geo; this.sectors.set(key, { key, cx, cz, x: this.world.minX + (cx + 0.5) * CHUNK, z: this.world.minZ + (cz + 0.5) * CHUNK, state: 'UNLOADED', dist: 1e9, requestedAt: 0, tries: 0, terrain: null, road: null, building: null, colliders: null, bytes: 0, lowMin: g.min[1], lowMax: g.max[1], top: g.max[1], veg: 'none', visibleLow: false, visible: false, inFrustum: false, props: [] }); }
   }
@@ -113,7 +115,7 @@ export class WorldStreamer {
   }
   private addVeg(key: number, v: VegChunk): void { const s = this.sectors.get(key)!; if (s.state === 'ACTIVE') return; s.veg = 'ready'; this.addProps(s, v.props); }
   private addProps(s: Sector, p: NearChunk['props']): void {
-    s.props = Object.keys(p); for (const n of s.props) { const b = p[n]!; let m = b.matrix; if (isTree(n)) m = m.slice(0, keptTrees(m, this.vegetation) * 16); this.pools.get(n)?.set(s.key, m, b.color); if (isTree(n)) this.pools.get(`${n}#`)!.set(s.key, m, null); } this.poolDirty = true;
+    s.props = Object.keys(p); for (const n of s.props) { const b = p[n]!; let m = b.matrix; if (isTree(n)) m = m.slice(0, keptTrees(m, this.vegetation) * 16); this.pools.get(n)?.set(s.key, m, b.color); if (isTree(n)) this.pools.get(`${n}#`)!.set(s.key, m, null); else if (COARSE[n]) this.pools.get(`${n}#`)!.set(s.key, m, b.color); } this.poolDirty = true;
   }
   private dropProps(s: Sector): void { for (const n of s.props) { this.pools.get(n)?.remove(s.key); this.pools.get(`${n}#`)?.remove(s.key); } s.props = []; s.veg = 'none'; this.poolDirty = true; }
   private unload(s: Sector): void {
@@ -123,7 +125,7 @@ export class WorldStreamer {
   /** Compacta las instancias tras cambiar la visibilidad. Presupuesto: solo tipos afectados. */
   flushPools(): void {
     if (!this.poolDirty) return; this.poolDirty = false; const S = this.sectors;
-    for (const [name, p] of this.pools) { const imp = name.endsWith('#'), base = imp ? name.slice(0, -1) : name, tree = isTree(base), range = this.smallObjects ? (RANGE[base] ?? 400) : 2400; p.rebuild((k) => { const s = S.get(k)!; if (tree) { const near = s.dist < this.treeLod; return imp ? !near && s.inFrustum && (s.state !== 'ACTIVE' || s.visible) : near && (s.inFrustum || s.dist < 60); } return s.dist < range && (s.visibleLow || (s.dist < 60 && p.mesh.castShadow)); }); }
+    for (const [name, p] of this.pools) { const imp = name.endsWith('#'), base = imp ? name.slice(0, -1) : name, tree = isTree(base), range = this.smallObjects ? (RANGE[base] ?? 400) : 2400; p.rebuild((k) => { const s = S.get(k)!; if (tree) { const near = s.dist < this.treeLod; return imp ? !near && s.inFrustum && (s.state !== 'ACTIVE' || s.visible) : near && (s.inFrustum || s.dist < 60); } const swap = COARSE[base]; if (swap) return s.dist < range && (imp ? s.dist >= swap && s.visibleLow : s.dist < swap && (s.visibleLow || s.dist < 30)); return s.dist < range && (s.visibleLow || (s.dist < 60 && p.mesh.castShadow)); }); }
   }
   /** Tras cambiar densidad o radios: descarga todo y vuelve a pedir. */
   reset(): void { for (const s of this.sectors.values()) if (s.state === 'ACTIVE') this.unload(s); else if (s.veg === 'ready') this.dropProps(s); }

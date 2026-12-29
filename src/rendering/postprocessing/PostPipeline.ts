@@ -79,6 +79,11 @@ void main(){ vec3 m = texture2D(t, vUv).rgb; vec3 c = m; vec3 n = texture2D(t, v
     this.ldr = rt(w, h, THREE.UnsignedByteType); this.ao = rt(w / 2, h / 2, HF); this.aoB = rt(w / 2, h / 2, HF); this.rays = rt(w / 4, h / 4, HF); this.refl = rt(w / 2, h / 2, HF); this.reflB = rt(w / 2, h / 2, HF); for (let i = 1; i <= 6; i++) this.bloom.push(rt(w >> i, h >> i, HF)); this.first = true;
   }
   get estimatedBytes(): number { const p = this.width * this.height; return p * (12 * Math.max(1, this.samples) + 12 + 4) + p * 0.25 * 32 + p * 0.34 * 8; }
+  /** Encarga de una vez todos los programas de posproceso para que se compilen en paralelo con el resto del arranque. */
+  async warm(): Promise<void> {
+    const r = this.renderer, all = Object.values(this as Record<string, unknown>).filter((m): m is THREE.ShaderMaterial => m instanceof THREE.ShaderMaterial), g = new THREE.Scene(); for (const m of all) { const q = new THREE.Mesh(this.quad.geometry, m); q.frustumCulled = false; g.add(q); }
+    const old = r.getRenderTarget(), jobs = [this.scene, null].map((t) => { r.setRenderTarget(t); return r.compileAsync(g, this.cam); }); r.setRenderTarget(old); await Promise.all(jobs);
+  }
   private pass(m: THREE.ShaderMaterial, t: THREE.WebGLRenderTarget | null, clear = true): void { this.quad.material = m; this.renderer.setRenderTarget(t); if (clear && m !== this.mUp) this.renderer.clear(true, false, false); this.renderer.render(this.qs, this.cam); }
   render(cam: THREE.PerspectiveCamera, f: PostFrame): void {
     const o = this.options, r = this.renderer, depth = this.scene.depthTexture, auto = r.autoClear; r.autoClear = false; this.frame++;

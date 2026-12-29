@@ -33,3 +33,12 @@ El 95 % de la espera era compilar shaders dentro del cuadro (`getProgramInfoLog`
 | Mediana hasta ver el auto | 3491 ms (9 autos, web publicada) | 70 ms (29 autos, local) |
 | Mediana del peor cuadro | 3331 ms | 35 ms |
 | GPU por cuadro en la calle | 5.7 ms | 5.8 ms |
+
+## Arranque y viñedos (29-12-2026)
+Local, GTX 1650, hasta ver el menú: 7,8–8,8 s antes y 6,1–6,2 s ahora (tres pasadas). El mundo y el auto se cargan a la vez y los shaders del posproceso se compilan en paralelo.
+
+| GPU por cuadro a 1080p | Sin vides | Con vides |
+|---|---|---|
+| Vuelta de los Viñedos | 8,2 ms | 9,8 ms |
+| Ruta 16 | 8,3 ms | 9,5 ms |
+| Bodega | 9,4 ms | 10,9 ms |

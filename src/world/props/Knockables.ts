@@ -5,7 +5,9 @@ import type { WorldStreamer } from '../streaming/WorldStreamer';
 const KINDS: Record<string, { mass: number; r: number; h: number }> = { lamp: { mass: 130, r: 0.16, h: 6 }, lamp2: { mass: 110, r: 0.14, h: 4 }, hydrant: { mass: 90, r: 0.2, h: 0.8 }, bin: { mass: 22, r: 0.32, h: 1 }, bench: { mass: 55, r: 0.6, h: 0.9 }, sign: { mass: 28, r: 0.1, h: 2.4 }, signal: { mass: 240, r: 0.15, h: 6 }, ad: { mass: 190, r: 0.55, h: 2.8 }, recycle: { mass: 70, r: 0.6, h: 1.2 }, mailbox: { mass: 110, r: 0.28, h: 1.2 }, cabinet: { mass: 160, r: 0.45, h: 1.3 }, meter: { mass: 24, r: 0.1, h: 1.4 }, newsbox: { mass: 40, r: 0.24, h: 1.1 }, planter: { mass: 260, r: 0.52, h: 0.8 }, shelter: { mass: 320, r: 1.3, h: 2.6 }, dumpster: { mass: 280, r: 0.85, h: 1.4 }, chevron: { mass: 24, r: 0.35, h: 1.2 } };
 const MAX = 10;
 interface Debris { mesh: THREE.InstancedMesh; p: THREE.Vector3; v: THREE.Vector3; q: THREE.Quaternion; axis: THREE.Vector3; w: number; s: number; life: number; h: number; floor: number }
-export interface KnockHit { x: number; y: number; z: number; mass: number }
+/** Vid: alambre y poste delgado; el tramo queda tumbado donde estaba. */
+const VINE = { mass: 9, half: 3 };
+export interface KnockHit { soft?: boolean; x: number; y: number; z: number; mass: number }
 /** Mobiliario que cede: al golpearlo sale de su sitio, vuela y queda tirado un rato. Vuelve al recargarse el sector. */
 export class Knockables {
   readonly group = new THREE.Group(); private readonly live: Debris[] = []; private readonly free = new Map<string, THREE.InstancedMesh[]>(); private readonly m = new THREE.Matrix4(); private readonly one = new THREE.Vector3();
@@ -16,9 +18,15 @@ export class Knockables {
   hit(x: number, y: number, z: number, heading: number, hx: number, hz: number, vx: number, vz: number, out: KnockHit[]): void {
     out.length = 0; const speed = Math.hypot(vx, vz); if (speed < 1.5) return; const s = Math.sin(heading), c = Math.cos(heading), seen = new Set<number>();
     for (const [dx, dz] of [[4, 4], [4, -4], [-4, 4], [-4, -4]] as const) { const sec = this.streamer.sectorAt(x + dx, z + dz); if (!sec || seen.has(sec.key)) continue; seen.add(sec.key);
+      if (sec.props.includes('vine')) this.trample(sec.key, x, y, z, s, c, hx, hz, out);
       for (const n of sec.props) { const k = KINDS[n]; if (!k) continue; const pool = this.streamer.pools.get(n), slot = pool?.slot(sec.key); if (!pool || !slot) continue; const M = slot.matrix;
         for (let i = 0; i < slot.count; i++) { const o = i * 16, ox = M[o + 12]! - x, oz = M[o + 14]! - z; if (ox * ox + oz * oz > 14 || Math.abs(M[o + 13]! - y) > 1.6) continue; const f = ox * s + oz * c, l = ox * c - oz * s; if (Math.abs(f) > hz + k.r || Math.abs(l) > hx + k.r) continue;
           out.push({ x: M[o + 12]!, y: M[o + 13]! + 0.5, z: M[o + 14]!, mass: k.mass }); this.launch(n, k, M, o, vx, vz, speed); M[o + 13] = -4000; pool.dirty = true; } } }
+  }
+  private trample(key: number, x: number, y: number, z: number, s: number, c: number, hx: number, hz: number, out: KnockHit[]): void {
+    const pool = this.streamer.pools.get('vine'), slot = pool?.slot(key); if (!pool || !slot) return; const M = slot.matrix;
+    for (let i = 0; i < slot.count; i++) { const o = i * 16, ox = M[o + 12]! - x, oz = M[o + 14]! - z; if (ox * ox + oz * oz > 40 || M[o + 5]! < 0.5 || Math.abs(M[o + 13]! - y) > 2) continue; const dx = M[o + 8]!, dz = M[o + 10]!, t = Math.max(-VINE.half, Math.min(VINE.half, -(ox * dx + oz * dz))), px = ox + dx * t, pz = oz + dz * t; if (Math.abs(px * s + pz * c) > hz + 0.15 || Math.abs(px * c - pz * s) > hx + 0.15) continue;
+      out.push({ x: x + px, y: M[o + 13]! + 0.9, z: z + pz, mass: VINE.mass, soft: true }); M[o + 5] = 0.16; pool.dirty = true; this.streamer.pools.get('vine#')!.dirty = true; this.streamer.markPools(); }
   }
   private launch(n: string, k: { h: number }, M: Float32Array, o: number, vx: number, vz: number, speed: number): void {
     const list = this.free.get(n); if (!list) return; let mesh = list.pop(); if (!mesh) { const i = this.live.findIndex((d) => d.mesh.name === `derribado:${n}`); if (i < 0) return; mesh = this.live[i]!.mesh; this.live.splice(i, 1); } if (this.live.length >= MAX) this.drop(0);

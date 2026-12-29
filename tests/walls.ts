@@ -6,7 +6,7 @@ import { ROADS } from '@/world/types';
 import { newHit, type RoadNetwork } from '@/world/roads/RoadNetwork';
 import { CK } from '@/world/roads/roadMesh';
 import type { NearChunk } from '@/world/streaming/buildChunk';
-const KIND = ['edificio', 'barrera', 'riel', 'árbol', 'objeto'], TREES = ['tree', 'palm', 'poplar', 'pine', 'oak', 'jacaranda'];
+const KIND = ['edificio', 'barrera', 'riel', 'árbol', 'objeto'], TREES = ['tree', 'palm', 'poplar', 'pine', 'oak', 'jacaranda', 'cypress'];
 export interface Ghost { kind: string; x: number; y: number; z: number; share: number; hx: number; hz: number }
 /** Compara cada colisión del sector con lo que se dibuja a la altura del auto y devuelve las que no se ven. */
 export function ghosts(net: RoadNetwork, c: NearChunk): { total: number; bad: Ghost[] } {

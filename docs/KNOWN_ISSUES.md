@@ -35,5 +35,4 @@
 | P3 | Manejo, precio y voz de los 134 autos de las dos últimas tandas ajustados por criterio propio, sin una persona jugando | NOT TESTED |
 | P1 | Teléfono: controles, sensor de inclinación, memoria, calor y FPS solo probados con emulación de Chrome; ningún Android ni iPhone real | NOT TESTED |
 | P3 | iPhone: Safari no permite pantalla completa ni vibración desde la página; a pantalla completa solo instalado con «Agregar a inicio» | Límite del navegador |
-| P3 | La Ruta de los Viñedos todavía no tiene hileras de vid: son lomas con árboles y casas | Pendiente |
 | P2 | Los 13 eventos del norte tienen tiempos y premios ajustados con la IA, sin una persona jugando | NOT TESTED |

@@ -18,7 +18,7 @@ export interface RoadEdge {
   pts: number[]; step: number; length: number; trimA: number; trimB: number;
   tunnels: [number, number][]; bridges: [number, number][];
 }
-export type LotKind = 'tower' | 'midrise' | 'shop' | 'warehouse' | 'house' | 'hotel' | 'parking' | 'tank' | 'yard' | 'crane' | 'garage' | 'lighthouse' | 'stadium' | 'rail' | 'pylon';
+export type LotKind = 'tower' | 'midrise' | 'shop' | 'warehouse' | 'house' | 'hotel' | 'parking' | 'tank' | 'yard' | 'crane' | 'garage' | 'lighthouse' | 'stadium' | 'rail' | 'pylon' | 'winery';
 export interface Lot {
   x: number; z: number; y: number; a: number; w: number; d: number; h: number; kind: LotKind; seed: number; district: DistrictId;
   /** Retiro desde el frente (-Z local) hasta la acera; f: cota de la acera respecto al borde frontal del solar; sx, sz: inclinación del solar. */

@@ -1,6 +1,9 @@
 # Cambios
 
 ## 1.0.0-rc (29-12-2026)
+- Viñedos de verdad en Tierras Altas: hileras de vid por parcelas con colores de otoño, postes, rosales, cipreses junto a la vía y dos bodegas. Un auto puede atravesar las vides: se aplastan y lo frenan.
+- Pantalla de carga nueva: el mapa real del juego con la ruta de Port Meridian a Brumal avanzando con el progreso. Aparece con el propio HTML y el menú entra ya dibujado.
+- Las hojas de todos los árboles ya no se ven pálidas a contraluz.
 - 72 autos nuevos: 163 en total, de 22 marcas. Llegan Aston Martin, Audi, Chevrolet, Ford, Honda, Lexus, Maserati, Mazda, Mercedes-Benz, Mitsubishi, Subaru y Volkswagen, cada auto con ficha, precio, manejo, voz de motor, escapes y colores propios. Por primera vez hay tracción delantera (Civic, Integra, Golf GTI y Scirocco).
 
 ## 1.0.0-rc (28-12-2026)

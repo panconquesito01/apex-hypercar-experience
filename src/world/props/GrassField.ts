@@ -3,6 +3,7 @@ import { G } from '@/rendering/globals';
 import { hash2 } from '@/shared/random';
 import type { RoadNetwork } from '../roads/RoadNetwork';
 import type { WorldStreamer } from '../streaming/WorldStreamer';
+import { ROW } from '../generation/vineyards';
 import { CHUNK } from '../types';
 
 const TILE = 16, PER_TILE = 1000, GRID = CHUNK / 4 + 1, BLADES = 7;
@@ -47,11 +48,11 @@ float gust = sin(uTime * 1.7 + aPos.x * .21 + aPos.z * .17) * .5 + sin(uTime * 3
   /** null: el sector aún no llega; -1: casilla sin pasto. Usa las máscaras ya horneadas en los vértices del terreno. */
   private fill(i: number, j: number): number | null {
     const x0 = i * TILE, z0 = j * TILE, s = this.streamer.sectorAt(x0 + 8, z0 + 8); if (!s) return -1; if (!s.terrain) return null;
-    const g = s.terrain.geometry, D = (g.getAttribute('aData') as THREE.BufferAttribute).array, T = (g.getAttribute('aTint') as THREE.BufferAttribute).array, sx = s.x - CHUNK / 2, sz = s.z - CHUNK / 2; let slot = -1, n = 0; const A = this.attr.array as Float32Array;
+    const g = s.terrain.geometry, D = (g.getAttribute('aData') as THREE.BufferAttribute).array, T = (g.getAttribute('aTint') as THREE.BufferAttribute).array, U = (g.getAttribute('uv') as THREE.BufferAttribute).array, sx = s.x - CHUNK / 2, sz = s.z - CHUNK / 2; let slot = -1, n = 0; const A = this.attr.array as Float32Array;
     for (let q = 0; q < PER_TILE; q++) {
       const x = x0 + hash2(q, i, 201 + (j & 1023)) * TILE, z = z0 + hash2(q, j, 733 + (i & 1023)) * TILE, u = Math.min((x - sx) / 4, GRID - 1.001), v = Math.min((z - sz) / 4, GRID - 1.001); if (u < 0 || v < 0) continue; const a = Math.floor(u), b = Math.floor(v), fu = u - a, fv = v - b, k = (b * GRID + a) * 4;
       const at = (M: ArrayLike<number>, c: number): number => (M[k + c]! * (1 - fu) + M[k + 4 + c]! * fu) * (1 - fv) + (M[k + GRID * 4 + c]! * (1 - fu) + M[k + GRID * 4 + 4 + c]! * fu) * fv;
-      if (at(T, 3) < 36 + 34 * hash2(q, i + j, 5) || at(T, 0) > 60 || at(D, 1) > 90 || at(D, 3) > 60 || this.net.slabAt(x, z, 0.3) > -1e8) continue; if (slot < 0) { const f = this.free.pop(); if (f === undefined) return null; slot = f; }
+      if (at(T, 3) < 36 + 34 * hash2(q, i + j, 5) || at(T, 0) > 60 || at(D, 1) > 90 || at(D, 3) > 60 || this.net.slabAt(x, z, 0.3) > -1e8) continue; if (at(T, 1) > 90) { const q0 = (b * GRID + a) * 2, r = (U[q0]! * (1 - fu) + U[q0 + 2]! * fu) * (1 - fv) + (U[q0 + GRID * 2]! * (1 - fu) + U[q0 + GRID * 2 + 2]! * fu) * fv; if (Math.abs(r - Math.round(r / ROW) * ROW) < 0.62) continue; } if (slot < 0) { const f = this.free.pop(); if (f === undefined) return null; slot = f; }
       const o = (slot * PER_TILE + n++) * 4; A[o] = x; A[o + 1] = this.net.terrainHeight(x, z); A[o + 2] = z; A[o + 3] = Math.floor(hash2(q, i * 7 + j, 9) * 255) + Math.min(0.99, at(D, 0) / 255);
     }
     if (slot >= 0) { this.attr.addUpdateRange(slot * PER_TILE * 4, PER_TILE * 4); this.attr.needsUpdate = true; } return slot;

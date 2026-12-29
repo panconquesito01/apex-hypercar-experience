@@ -156,7 +156,7 @@ function levelLots(lots: Lot[], H: Float32Array, cols: number, rows: number, edg
   const sw = new Float32Array(H.length), sy = new Float32Array(H.length), inf = new Float32Array(H.length);
   for (const l of lots) {
     if (l.kind === 'crane' || l.kind === 'pylon') continue;
-    const c = Math.cos(l.a), s = Math.sin(l.a), b = l.b ?? 0, sx = l.sx ?? 0, sz = l.sz ?? 0, flat = 4.6, blend = l.kind === 'house' ? 11 : 7, R = Math.hypot(l.w, l.d + b * 2) / 2 + flat + blend, drop = l.kind === 'parking' || l.kind === 'yard' ? 0.1 : 0.03;
+    const c = Math.cos(l.a), s = Math.sin(l.a), b = l.b ?? 0, sx = l.sx ?? 0, sz = l.sz ?? 0, flat = 4.6, blend = l.kind === 'house' ? 11 : 7, R = Math.hypot(l.w, l.d + b * 2) / 2 + flat + blend, drop = l.kind === 'parking' || l.kind === 'yard' || l.kind === 'winery' ? 0.1 : 0.03;
     // Con el retiro muy largo solo se allana el carril de acceso, no toda la manzana.
     const lane = b > 20 ? 4 : l.w / 2, front = -l.d / 2;
     for (let j = Math.max(0, Math.ceil((l.z - R - BOUNDS.minZ) / CELL)); j <= Math.min(rows - 1, Math.floor((l.z + R - BOUNDS.minZ) / CELL)); j++) for (let i = Math.max(0, Math.ceil((l.x - R - BOUNDS.minX) / CELL)); i <= Math.min(cols - 1, Math.floor((l.x + R - BOUNDS.minX) / CELL)); i++) {
@@ -259,5 +259,12 @@ function landmarks(net: RoadNetwork, lots: Lot[], grid: Map<number, number[]>, g
   { const [x, z] = brumal(-400, 545); add({ x, z, y: net.terrainHeight(x, z) + 0.1, a: turn(-400, 545), w: 186, d: 138, h: 30, kind: 'stadium', seed: 90, district: 'campus', b: 0 }); }
   const at = Array.from({ length: 9 }, (_, i) => brumal(200 + i * 60, 717)), y = at.reduce((s, [x, z]) => s + net.terrainHeight(x, z), 0) / at.length;
   at.forEach(([x, z], i) => add({ x, z, y, a: turn(0, 660), w: 60, d: 34, h: 5, kind: 'rail', seed: 300 + i, district: 'foundry', b: 0 }));
+  // Bodegas: los dos rellanos más llanos junto a la Vuelta de los Viñedos.
+  const spots: { q: number; l: Lot }[] = [], pt = newPoint(), W = 56, D = 46; for (const v of net.edges.filter((o) => o.name === 'Vuelta de los Viñedos')) for (let s = v.trimA + 60; s < v.length - v.trimB - 60; s += 6) for (const sd of [-1, 1]) for (const b of [9, 15]) {
+    net.pointAt(v.id, s, pt); const o = (ROADS[v.cls].half + b + D / 2) * sd, x = pt.x - pt.tz * o, z = pt.z + pt.tx * o, a = Math.atan2(pt.tz * sd, -pt.tx * sd) + Math.PI, c = Math.cos(a), n = Math.sin(a), hs: number[] = []; let free = true;
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const u = (i * W) / 4, w = (j * D) / 4, X = x + u * c + w * n, Z = z - u * n + w * c; hs.push(net.terrainHeight(X, Z)); if (net.clearance(X, Z) < 4) free = false; } if (!free) continue;
+    const mean = hs.reduce((q, h) => q + h, 0) / hs.length, y = clamp(mean, pt.y - b * 0.1, pt.y + b * 0.1); spots.push({ q: Math.max(...hs) - Math.min(...hs) + Math.abs(mean - y) * 2.5, l: { x, z, y, a, w: W, d: D, h: 19, kind: 'winery', seed: 0, district: 'highlands', b: b + 0.1, f: pt.y + pt.bank * ROADS[v.cls].half * sd - y } });
+  }
+  spots.sort((a, b) => a.q - b.q); const first = spots[0], second = first && spots.find((o) => Math.hypot(o.l.x - first.l.x, o.l.z - first.l.z) > 620); [first, second].forEach((o, i) => { if (o) add({ ...o.l, seed: 40 + i }); });
   const e = net.edges.find((q) => q.name === 'Puente del Lago'), p = newPoint(); if (e) for (const b of e.bridges) { const n = Math.max(1, Math.round((b[1] - b[0]) / 250)); for (let i = 0; i < n; i++) { net.pointAt(e.id, b[0] + ((i + 0.5) / n) * (b[1] - b[0]), p); lots.push({ x: p.x, z: p.z, y: p.y, a: Math.atan2(p.tx, p.tz), w: 32, d: (b[1] - b[0]) / n, h: 62, kind: 'pylon', seed: i, district: 'lakeside' }); } }
 }

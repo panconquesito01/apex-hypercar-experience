@@ -2,6 +2,7 @@ import { SIGN } from '../props/streetProps';
 import { clamp, fbm, hash2, noise2, Rng, smoothstep } from '@/shared/random';
 import { CHUNK, ROADS, SHOULDER, SHOULDER_DROP, type Lot } from '../types';
 import { brumal, districtAt, NORTH, OLDTOWN, riverV, shoreDist, urbanness } from '../generation/natural';
+import { newVine, SPAN, vineColor, Vineyards, wineZone } from '../generation/vineyards';
 import { armsOf, junctionShape } from '../roads/junctions';
 import { newHit, newPoint, WALK_H, type RoadNetwork } from '../roads/RoadNetwork';
 import { buildRoads, chunkRect, CK, edgesInRect, inRect, type ChunkRect, type ColliderList } from '../roads/roadMesh';
@@ -30,9 +31,9 @@ interface Lamp { x: number; y: number; z: number; yaw: number; kind: 'lamp' | 'l
 const SPOT: Record<string, readonly number[]> = { highway: [SIGN.V120, SIGN.NoPass, SIGN.Info, SIGN.Hospital], avenue: [SIGN.V60, SIGN.NoPark, SIGN.Walk, SIGN.NoU, SIGN.Hospital, SIGN.Bike], street: [SIGN.V40, SIGN.NoPark, SIGN.Park, SIGN.School, SIGN.OneWay, SIGN.Bump], coastal: [SIGN.V80, SIGN.Bike, SIGN.Walk, SIGN.Info], mountain: [SIGN.Curve, SIGN.V40, SIGN.Rocks, SIGN.NoPass], ramp: [SIGN.V60, SIGN.Yield], alley: [SIGN.V40] };
 /** Constructor determinista de sectores. Vive en el worker y se reutiliza en pruebas. */
 export class ChunkBuilder {
-  readonly lamps: Lamp[] = []; private readonly lampHash = new Map<number, Lamp[]>(); private readonly lotHash = new Map<number, Lot[]>();
+  readonly vines: Vineyards; readonly lamps: Lamp[] = []; private readonly lampHash = new Map<number, Lamp[]>(); private readonly lotHash = new Map<number, Lot[]>();
   constructor(readonly net: RoadNetwork) {
-    const p = newPoint();
+    this.vines = new Vineyards(net); const p = newPoint();
     for (const e of net.edges) {
       const R = ROADS[e.cls], gap = e.cls === 'highway' ? 46 : e.cls === 'ramp' ? 38 : 34; if (e.cls === 'mountain' || e.cls === 'alley' || (e.cls === 'highway' && !e.elevated)) continue;
       let side = 1;
@@ -74,19 +75,19 @@ export class ChunkBuilder {
     const net = this.net, r = chunkRect(net, cx, cz), col: ColliderList = [], sink = new Sink(), th = (x: number, z: number): number => net.terrainHeight(x, z);
     const road = new Geo(); buildRoads(net, r, road, col, this.lampAt);
     const b = new Geo(); b.lamp = this.lampAt; for (const l of this.lotsIn(r)) buildLot(l, b, col, sink, th);
-    this.street(r, sink, col); this.vegetation(r, sink, col, true);
+    this.street(r, sink, col); this.vineyard(r, sink); this.vegetation(r, sink, col, true);
     return { terrain: this.terrain(r), road: road.finish(), building: b.finish(), colliders: Float32Array.from(col), props: sink.out() };
   }
   veg(cx: number, cz: number): VegChunk { const s = new Sink(); this.vegetation(chunkRect(this.net, cx, cz), s, [], false); return { props: s.out() }; }
 
   private tunnelsNear(r: ChunkRect): { e: number; a: number; b: number; half: number }[] { return edgesInRect(this.net, { x0: r.x0 - 40, z0: r.z0 - 40, x1: r.x1 + 40, z1: r.z1 + 40 }).flatMap((e) => this.net.edges[e]!.tunnels.map((t) => ({ e, a: t[0] - 10, b: t[1] + 10, half: ROADS[this.net.edges[e]!.cls].half + 2 }))); }
   private terrain(r: ChunkRect): RawGeo {
-    const g = new Geo(), n = CHUNK / 4, th = (x: number, z: number): number => this.net.terrainHeight(x, z), tun = this.tunnelsNear(r), near = { edge: -1, s: 0, lat: 0, dist: 0, y: 0 };
+    const vs = newVine(), g = new Geo(), n = CHUNK / 4, th = (x: number, z: number): number => this.net.terrainHeight(x, z), tun = this.tunnelsNear(r), near = { edge: -1, s: 0, lat: 0, dist: 0, y: 0 };
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
       const x = r.x0 + i * 4, z = r.z0 + j * 4, y = th(x, z), gx = (th(x + 4, z) - th(x - 4, z)) / 8, gz = (th(x, z + 4) - th(x, z - 4)) / 8, m = Math.hypot(gx, 1, gz), ny = 1 / m;
       const rock = smoothstep(0.86, 0.7, ny) * (y > 3 ? 1 : 0.4), sand = smoothstep(5.2, 3, y + noise2(x / 14, z / 14, 8) * 0.9) * smoothstep(120, 60, shoreDist(x, z)), pv = this.paved(x, z);
-      g.data(clamp(0.5 + fbm(x / 60, z / 60, 3, 91), 0, 1) * 255, rock * 255, this.lampAt(x, y, z) * 255, sand * 255); const cl = this.net.clearance(x, z), rural = cl < 12 && this.net.nearest(x, z, y, 30, near) && ROADS[this.net.edges[near.edge]!.cls].walk === 0; g.color([pv, 0, rural ? clamp(cl / 5, 0, 1) : 1], this.inLot(x, z, 1.2) ? 0 : clamp(cl / 10, 0, 1));
-      g.vert(x, y, z, -gx / m, ny, -gz / m, x, z);
+      g.data(clamp(0.5 + fbm(x / 60, z / 60, 3, 91), 0, 1) * 255, rock * 255, this.lampAt(x, y, z) * 255, sand * 255); const cl = this.net.clearance(x, z), rural = cl < 12 && this.net.nearest(x, z, y, 30, near) && ROADS[this.net.edges[near.edge]!.cls].walk === 0; const vw = this.vines.planted(x, z, vs); g.color([pv, vw, rural ? clamp(cl / 5, 0, 1) : 1], this.inLot(x, z, 1.2) ? 0 : clamp(cl / 10, 0, 1));
+      g.vert(x, y, z, -gx / m, ny, -gz / m, vs.u, vs.v);
     }
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
       const a = j * (n + 1) + i; let cut = false;
@@ -148,30 +149,40 @@ export class ChunkBuilder {
       for (const a of arms) { const rx = a.uz, rz = -a.ux, x = a.x + rx * (a.half + 0.8), z = a.z + rz * (a.half + 0.8); s.add('signal', x, n.y + WALK_H, z, Math.atan2(-a.ux, -a.uz), 1, [Math.round((a.angle - a0) / (Math.PI / 2)) & 1, ((n.id * 3.7) % 24) / 24, 0]); col.push(x, n.y + 3, z, 0.14, 3, 0.14, 0, CK.Prop); }
     }
   }
+  /** Hileras de vid: tramos de 6 m que siguen el terreno, con cabeceros en las puntas. */
+  private vineyard(r: ChunkRect, s: Sink): void {
+    const th = (x: number, z: number): number => this.net.terrainHeight(x, z); this.vines.each(r.x0, r.z0, r.x1, r.z1, (x, z) => this.inLot(x, z, 3.2), (x, z, a, hue, end, v) => {
+      const dx = Math.sin(a) * (SPAN / 2), dz = Math.cos(a) * (SPAN / 2), h0 = th(x - dx, z - dz), h1 = th(x + dx, z + dz), hm = th(x, z), k = (h1 - h0) / SPAN, y = (h0 + h1) / 4 + hm / 2; if (v > 0.994 && !end) return;
+      s.add('vine', x, y, z, a, 1, vineColor(hue, clamp(0.5 + 0.75 * noise2(x / 17, z / 17, 87) + (v - 0.5) * 0.16, 0, 1)), [Math.sin(a) * k, Math.cos(a) * k], 0.94 + v * 0.16); if (end === 1 || end === 2) s.add('vinepost', x + dx * 1.06, h1, z + dz * 1.06, a + Math.PI, 1); if (end === -1 || end === 2) s.add('vinepost', x - dx * 1.06, h0, z - dz * 1.06, a, 1);
+    });
+  }
   private vegetation(r: ChunkRect, s: Sink, col: ColliderList, near: boolean): void {
-    const net = this.net, g = 7.6, th = (x: number, z: number): number => net.terrainHeight(x, z);
+    const vs = newVine(), net = this.net, g = 7.6, th = (x: number, z: number): number => net.terrainHeight(x, z);
     for (let j = Math.floor(r.z0 / g); j < r.z1 / g; j++) for (let i = Math.floor(r.x0 / g); i < r.x1 / g; i++) {
       const h1 = hash2(i, j, 1), x = (i + 0.15 + 0.7 * hash2(i, j, 2)) * g, z = (j + 0.15 + 0.7 * hash2(i, j, 3)) * g; if (!inRect(r, x, z)) continue;
       const y = th(x, z), park = parkness(x, z); if (y < 2.6 || (urbanness(x, z) > 0.5 && park < 0.4)) continue;
       const beach = shoreDist(x, z), d = districtAt(x, z); let dens = 0.34 + 0.75 * fbm(x / 170, z / 170, 3, 55); if (d === 'ridge') dens += 0.2; if (d === 'heights') dens -= 0.08; if (park > 0) dens = 0.42; if (y > 210) dens -= (y - 210) / 90; if (beach < 95) dens = z < NORTH ? 0.42 : 0.07;
+      const wine = wineZone(x, z); if (wine > 0) { if (this.vines.at(x, z, vs) > 0.02 && this.vines.planted(x, z, vs) > 0.02) continue; dens *= 1 - 0.62 * wine; }
       if (h1 > dens) continue;
       const ny = 1 / Math.hypot((th(x + 2, z) - th(x - 2, z)) / 4, 1, (th(x, z + 2) - th(x, z - 2)) / 4); if (ny < 0.74) { if (near && h1 < dens * 0.25) { const q = 0.6 + hash2(i, j, 5) ** 2 * 2.4; s.add('rock', x, y - q * 0.42, z, h1 * 90, q); } continue; }
       if (net.clearance(x, z) < 3.4 || this.inLot(x, z, 2.5)) continue;
       const v = hash2(i, j, 4), yaw = v * 6.28;
       if (near && beach > 95 && hash2(i, j, 6) < (park > 0 ? 0.12 : 0.42)) { const a = hash2(i, j, 7) * 6.283, bx = x + Math.cos(a) * 2.6, bz = z + Math.sin(a) * 2.6; if (net.clearance(bx, bz) > 1.6 && !this.inLot(bx, bz, 1)) { if (hash2(i, j, 8) < 0.14 && d === 'ridge') s.add('rock', bx, th(bx, bz) - 0.25, bz, a, 0.35 + hash2(i, j, 5) * 0.5); else s.add(hash2(i, j, 12) < 0.4 ? 'flowers' : 'bush', bx, th(bx, bz) - 0.08, bz, a, 0.6 + hash2(i, j, 5) * 0.8); } }
       if (beach < 95 && z > NORTH) { s.add('palm', x, y - 0.15, z, yaw, 0.85 + v * 0.5); if (near) col.push(x, y + 1.5, z, 0.2, 1.7, 0.2, 0, CK.Tree); continue; }
-      const pine = smoothstep(-760, -1050, z) * (1 - 0.9 * smoothstep(-3200, -3700, z)) + smoothstep(38, 90, y) + noise2(x / 120, z / 120, 9) * 0.35 > 0.55;
+      const pine = smoothstep(-760, -1050, z) * (1 - 0.9 * smoothstep(-3200, -3700, z)) + smoothstep(38, 90, y) + noise2(x / 120, z / 120, 9) * 0.35 - wine > 0.55;
       if (v < 0.16 && park === 0) { if (near) s.add('bush', x, y - 0.15, z, yaw, 0.8 + v * 4); continue; }
       const slim = !pine && noise2(x / 90, z / 90, 14) > 0.22; const kd = hash2(i, j, 15); s.add(pine ? 'pine' : slim ? 'poplar' : kd < (park > 0 ? 0.16 : 0.03) ? 'jacaranda' : kd < 0.42 ? 'oak' : 'tree', x, y - 0.2, z, yaw, (pine ? 0.75 : 0.7) + v * 0.6); if (near) col.push(x, y + 1.5, z, 0.24, 1.8, 0.24, 0, CK.Tree);
     }
+    // Cipreses en fila a la vera del camino, por tramos.
+    if (r.z1 < NORTH && wineZone((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2) > 0) { const p = newPoint(); for (const ei of edgesInRect(net, r)) { const e = net.edges[ei]!, R = ROADS[e.cls]; if (R.walk || e.elevated) continue; for (let q = e.trimA + 24, k = 0; q < e.length - e.trimB - 24; q += 13, k++) for (const sd of [-1, 1]) { if (hash2(ei, Math.floor(k / 9), 90 + sd) > 0.36 || k % 9 === 8) continue; net.pointAt(ei, q, p); const o = sd * (R.half + 5.2), x = p.x - p.tz * o, z = p.z + p.tx * o; if (!inRect(r, x, z) || wineZone(x, z) < 0.6 || net.clearance(x, z) < 3.6 || this.inLot(x, z, 2.5) || [...e.bridges, ...e.tunnels].some((t) => q > t[0] - 20 && q < t[1] + 20)) continue; const y = th(x, z), v = hash2(k, ei, 93); if (Math.abs(y - p.y) > 3) continue; s.add('cypress', x, y - 0.15, z, v * 6.28, 0.72 + v * 0.34); if (near) col.push(x, y + 1.5, z, 0.22, 1.8, 0.22, 0, CK.Tree); } } }
   }
   /** Representación residente de coste mínimo: relieve a 16 m, calzadas y volúmenes. */
   far(cx: number, cz: number): FarChunk {
     const net = this.net, r = chunkRect(net, cx, cz), g = new Geo(), n = 8, st = CHUNK / n, th = (x: number, z: number): number => net.terrainHeight(x, z);
     const low = (x: number, z: number): number => Math.min(th(x, z), th(x + 6, z), th(x - 6, z), th(x, z + 6), th(x, z - 6)) - 0.1; g.data(0, 0, 0, 0);
     /** El sombreador lejano calcula el color con la misma función que el cercano; el verde guarda la densidad de bosque. */
-    const mark = (x: number, z: number, y: number, ny: number): void => { const forest = clamp(0.5 + fbm(x / 170, z / 170, 3, 55) * 1.4, 0, 1) * smoothstep(0.7, 0.86, ny) * smoothstep(3, 9, y) * (1 - smoothstep(210, 280, y)); g.data(4, clamp(0.5 + fbm(x / 60, z / 60, 3, 91), 0, 1) * 255, 0, smoothstep(5.2, 3, y) * smoothstep(120, 60, shoreDist(x, z)) * 255); g.color([this.paved(x, z), forest, 0]); };
-    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = r.x0 + i * st, z = r.z0 + j * st, y = low(x, z), gx = (th(x + 8, z) - th(x - 8, z)) / 16, gz = (th(x, z + 8) - th(x, z - 8)) / 16, m = Math.hypot(gx, 1, gz); mark(x, z, y, 1 / m); g.vert(x, y, z, -gx / m, 1 / m, -gz / m, x, z); }
+    const vs = newVine(), mark = (x: number, z: number, y: number, ny: number): void => { const vw = this.vines.planted(x, z, vs), forest = clamp(0.5 + fbm(x / 170, z / 170, 3, 55) * 1.4, 0, 1) * smoothstep(0.7, 0.86, ny) * smoothstep(3, 9, y) * (1 - smoothstep(210, 280, y)) * (1 - 0.75 * wineZone(x, z)); g.data(4, clamp(0.5 + fbm(x / 60, z / 60, 3, 91), 0, 1) * 255, vs.hue * 255, smoothstep(5.2, 3, y) * smoothstep(120, 60, shoreDist(x, z)) * 255); g.color([this.paved(x, z), forest, vw]); };
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = r.x0 + i * st, z = r.z0 + j * st, y = low(x, z), gx = (th(x + 8, z) - th(x - 8, z)) / 16, gz = (th(x, z + 8) - th(x, z - 8)) / 16, m = Math.hypot(gx, 1, gz); mark(x, z, y, 1 / m); g.vert(x, y, z, -gx / m, 1 / m, -gz / m, vs.u, vs.v); }
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i; g.tri(a, a + n + 1, a + 1); g.tri(a + 1, a + n + 1, a + n + 2); }
     for (const [f, nx, nz] of [[(k: number): [number, number] => [k, 0], 0, -1], [(k: number): [number, number] => [k, n], 0, 1], [(k: number): [number, number] => [0, k], -1, 0], [(k: number): [number, number] => [n, k], 1, 0]] as const) for (let k = 0; k < n; k++) { const [a, b] = f(k), [c, d] = f(k + 1), x0 = r.x0 + a * st, z0 = r.z0 + b * st, x1 = r.x0 + c * st, z1 = r.z0 + d * st, y0 = low(x0, z0), y1 = low(x1, z1); mark(x0, z0, y0, 1); g.quad([x0, y0, z0], [x1, y1, z1], [x1, y1 - 14, z1], [x0, y0 - 14, z0], [nx, 0.3, nz]); }
     // Altura de esta misma malla simplificada: el talud lejano baja exactamente hasta ella y la vía no queda en el aire.

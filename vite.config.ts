@@ -2,10 +2,11 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { gpuServer } from './tools/launcher/gpu-server.ts';
+import { bootScreen } from './tools/boot/plugin.ts';
 import { LAN, roomsServer } from './tools/multiplayer/rooms-server.ts';
 
 export default defineConfig({
-  plugins: [react(), gpuServer(fileURLToPath(new URL('.', import.meta.url))), roomsServer()],
+  plugins: [react(), bootScreen(fileURLToPath(new URL('.', import.meta.url))), gpuServer(fileURLToPath(new URL('.', import.meta.url))), roomsServer()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5273, strictPort: true, host: '127.0.0.1', watch: { ignored: ['**/reports/**', '**/.apex/**', '**/.cache/**', '**/docs/**'] } },
   preview: { port: Number(process.env.APEX_PORT ?? 5274), strictPort: true, host: LAN ? '0.0.0.0' : '127.0.0.1' },

@@ -179,7 +179,7 @@
    "files": "src/world/generation/*, src/gameplay/Gps.ts, src/rendering/effects/Effects.ts, src/rendering/effects/mask.ts",
    "acceptance": "Pruebas correctas, capturas revisadas y una persona conforme con el mapa",
    "evidence": "tests/unit/world.test.ts, tests/unit/walls.test.ts, tests/integration/courses.test.ts, tests/integration/gps.test.ts",
-   "next": "Que una persona recorra el norte; hileras de vid en los viñedos"
+   "next": "Que una persona recorra el norte y los viñedos"
   }
  ]
 }

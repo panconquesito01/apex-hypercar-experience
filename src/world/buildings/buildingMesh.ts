@@ -1,7 +1,7 @@
 import { Rng } from '@/shared/random';
 import type { Lot } from '../types';
 import { Frame, Geo, box, prism, type C3 } from '../streaming/Geo';
-import { deco, pylon, rail, stack, stadium } from './landmarks';
+import { deco, pylon, rail, stack, stadium, winery } from './landmarks';
 import { DRIVE_U, slabsOf, type Slab } from './slabs';
 import { CK, type ColliderList } from '../roads/roadMesh';
 
@@ -40,8 +40,8 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
   const collide = (w: number, d: number, h: number, u = 0, v = 0, turn = 0, deep = 4): void => { const p = f.p(u, (h - deep) / 2, v); col.push(p[0], p[1], p[2], w / 2, (h + deep) / 2, d / 2, l.a + turn, CK.Building); };
   /** Losa inclinada con faldón: apoya en el terreno nivelado por todos sus lados. */
   const paveY = (q: Slab, u: number, v: number): number => q.y0 + q.gu * u + q.gv * v;
-  const pave = (q: Slab, c: C3, skirt = 1.4): void => {
-    st(FS.Plain, c)(); const P = (a: number, b: number, h = 0): [number, number, number] => { const u = q.u + a * q.hw, v = q.v + b * q.hd; return [...f.p(u, paveY(q, u, v) + h, v)] as [number, number, number]; };
+  const pave = (q: Slab, c: C3, skirt = 1.4, style: number = FS.Plain): void => {
+    st(style, c)(); const P = (a: number, b: number, h = 0): [number, number, number] => { const u = q.u + a * q.hw, v = q.v + b * q.hd; return [...f.p(u, paveY(q, u, v) + h, v)] as [number, number, number]; };
     g.quad(P(-1, -1), P(1, -1), P(1, 1), P(-1, 1), f.n(-q.gu, 1, -q.gv), 0, q.hw * 2, 0, q.hd * 2);
     for (const [a, b, c2, d2, nx, nz] of [[-1, -1, 1, -1, 0, -1], [1, 1, -1, 1, 0, 1], [1, -1, 1, 1, 1, 0], [-1, 1, -1, -1, -1, 0]] as const) g.quad(P(a, b, -skirt), P(c2, d2, -skirt), P(c2, d2), P(a, b), f.n(nx, 0, nz), 0, nx ? q.hd * 2 : q.hw * 2, 0, skirt);
   };
@@ -70,6 +70,7 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
   if (l.kind === 'stadium') stadium(l, kit);
   else if (l.kind === 'rail') rail(l, kit);
   else if (l.kind === 'pylon') pylon(l, kit);
+  else if (l.kind === 'winery') { for (const q of slabs) pave(q, [0.31, 0.255, 0.18], 1.4, FS.Roof); winery(l, kit); for (const [u, v] of [[-7.4, -1.5], [7.4, -1.5], [-7.4, -7.5], [7.4, -7.5], [-15, 3], [15, 3], [-22, 3], [22, 3]] as const) { const p = f.p(u, 0, -l.d / 2 + v), y = v > 0 ? l.y : terrain(p[0], p[2]); props.add('cypress', p[0], y - 0.1, p[2], u, 0.8 + R.next() * 0.25); col.push(p[0], y + 1.5, p[2], 0.22, 1.7, 0.22, 0, CK.Tree); } }
   else if (l.kind === 'tower' && isDeco(l)) { const brick = R.next() < 0.4; deco(l, kit, brick ? R.pick(BRICK) : R.pick(STONE), brick, sign); awnings(l.w, -l.d / 2); }
   else if (l.kind === 'tower') {
     const t = R.int(0, 4), glass = t < 3, c = glass ? R.pick(GLASS) : R.pick(STONE), trim = glass ? ([0.5, 0.52, 0.54] as C3) : ([c[0] * 0.8, c[1] * 0.8, c[2] * 0.8] as C3), style = glass ? FS.Glass : t === 3 ? FS.Punched : FS.Ribbon, fh = R.range(3.4, 4.1);
@@ -151,6 +152,7 @@ export function buildFar(l: Lot, g: Geo): void {
   if (l.kind === 'parking' || l.kind === 'yard' || l.kind === 'rail') return;
   const R = new Rng(l.seed + 17), f = new Frame(l.x, l.y, l.z, l.a); g.data(1, l.seed % 256, 0, 0);
   const avg = (c: C3): C3 => c;
+  if (l.kind === 'winery') { const m = l.seed % 2 ? -1 : 1; g.data(0, 0, 0, 0); g.color([0.67, 0.57, 0.42]); box(g, f, 0, -4, 11, 34, 10.2, 14, 15); box(g, f, m * -21.5, -4, 12, 9, 8.2, 17, 15); box(g, f, m * 21, -4, 10, 6.6, 19, 6.6, 15); g.color([0.42, 0.18, 0.11]); for (const s of [-1, 1]) g.quad(f.p(-17.5, 6, 11 + s * 7.5), f.p(17.5, 6, 11 + s * 7.5), f.p(17.5, 10.3, 11), f.p(-17.5, 10.3, 11), f.n(0, 0.87, s * 0.5)); box(g, f, m * -21.5, 4.2, 12, 9.6, 1.4, 17.6); box(g, f, m * 21, 15, 10, 6, 2.2, 6); return; }
   if (l.kind === 'stadium') { g.data(0, 0, 0, 0); g.color([0.42, 0.22, 0.16]); prism(g, f, Array.from({ length: 16 }, (_, i) => [Math.cos((i / 8) * Math.PI) * l.w * 0.5, Math.sin((i / 8) * Math.PI) * l.d * 0.5] as [number, number]), -3, 21, () => g.color([0.5, 0.5, 0.51])); return; }
   if (l.kind === 'pylon') { g.data(0, 0, 0, 0); g.color([0.4, 0.13, 0.085]); for (const s of [-1, 1]) box(g, f, s * (l.w / 2 + 0.6), -20, 0, 3, 20 + l.h, 3.4, 31); for (const y of [l.h * 0.5, l.h * 0.93]) box(g, f, 0, y, 0, l.w, 2.4, 2.4, 63); return; }
   if (l.kind === 'tower' && isDeco(l)) { g.color(R.next() < 0.4 ? R.pick(BRICK) : R.pick(STONE)); for (const [k, y0, y1] of [[1, -5, 0.44], [0.8, 0.44, 0.68], [0.6, 0.68, 0.86], [0.36, 0.86, 1.04]] as const) box(g, f, 0, y0 < 0 ? y0 : y0 * l.h, 0, l.w * k, y0 < 0 ? y1 * l.h - y0 : (y1 - y0) * l.h, l.d * k, 31); return; }

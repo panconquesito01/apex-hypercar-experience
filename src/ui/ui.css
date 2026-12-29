@@ -27,7 +27,7 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
 
 /* Voz tipográfica: cursiva condensada para todo lo que se lee a velocidad */
 :where(.apex) :where(h1, h2, h3, .btn, .menu-row > span, .wordmark b, .tabs button, .seg button) { font-family: var(--race); font-style: italic; font-stretch: 70%; font-weight: 700; line-height: 1.05; }
-:where(.apex) :where(.wallet dd, .slats dd, .cost, .car-state, .tower-row b, .tower-row small, .hud b, .hud dd, .st-lead dd, output, .rate b, .event-row > b, .event-row em, .r-gain dd, .load-line b, .menu-row small) { font-family: var(--race); font-style: italic; font-stretch: 72%; font-variant-numeric: tabular-nums; }
+:where(.apex) :where(.wallet dd, .slats dd, .cost, .car-state, .tower-row b, .tower-row small, .hud b, .hud dd, .st-lead dd, output, .rate b, .event-row > b, .event-row em, .r-gain dd, .menu-row small) { font-family: var(--race); font-style: italic; font-stretch: 72%; font-variant-numeric: tabular-nums; }
 
 /* Botones */
 .btn { display: inline-block; position: relative; padding: 0.7rem 1.4rem 0.72rem; font-size: 1.3rem; white-space: nowrap; isolation: isolate; }
@@ -58,16 +58,8 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
 .lamps i.on { background: var(--red); box-shadow: inset 0 0 0 0.1em #ff8a82, 0 0 0.8em rgb(255 59 48 / 0.6); }
 
 /* Carga */
-.loading { position: absolute; inset: 0; background: var(--ink); display: grid; align-content: center; justify-items: center; gap: 3.2rem; }
-.gantry { display: flex; gap: 1.1rem; padding: 1.3rem 1.6rem; background: #000; border-top: 0.35rem solid #2c3236; position: relative; }
-.gantry::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% + 0.35rem); height: 100vh; background: linear-gradient(90deg, transparent 12%, #1f2529 12% 12.7%, transparent 12.7% 87.3%, #1f2529 87.3% 88%, transparent 88%); z-index: 0; }
-.gantry > i { width: 5.6rem; height: 5.6rem; border-radius: 50%; background: #1c0f0e; box-shadow: inset 0 0 0 0.3rem #2a2f33; position: relative; }
-.gantry > i > b { position: absolute; inset: 0.3rem; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #ff7a70, var(--red) 46%, #b9150c); box-shadow: 0 0 2.6rem rgb(255 59 48 / 0.55); }
-.gantry[data-error] > i > b { background: var(--amber); box-shadow: none; }
-.loading .wordmark { position: relative; z-index: 1; background: var(--ink); padding: 0 2rem; }
-.apex .load-line { display: flex; justify-content: space-between; align-items: baseline; width: 34.8rem; font-size: 1.125rem; color: var(--dim); }
-.load-line b { font-size: 3rem; font-weight: 800; line-height: 1; color: var(--paint); } .load-line small { font-size: 0.55em; }
-.load-err { width: 34.8rem; } .load-err h2 { font-size: 2rem; } .apex .load-err p { color: var(--dim); margin: 0.5rem 0 1.4rem; user-select: text; }
+.loading { position: absolute; inset: 0; }
+.load-err { position: absolute; left: 50%; top: 40%; translate: -50% -50%; width: min(34.8rem, 86vw); padding: 1.8rem 2rem; background: var(--veil); border-left: 0.4rem solid var(--red); } .load-err h2 { font-size: 2rem; } .apex .load-err p { color: var(--dim); margin: 0.5rem 0 1.4rem; user-select: text; }
 
 .wordmark { width: max-content; }
 .wordmark b { display: block; font-size: 10rem; font-weight: 900; font-stretch: 84%; line-height: 0.9; letter-spacing: -0.03em; padding: 0 0.12em 0 0.06em; margin: 0 0 0 -0.08em; clip-path: polygon(0 0, 100% 0, 100% 60%, 0 73%, 0 77%, 100% 64%, 100% 100%, 0 100%); }
@@ -376,7 +368,6 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
   html { font-size: clamp(12px, 3.3vh, 14px); }
   .apex { --pl: max(1.8rem, env(safe-area-inset-left, 0px)); --pr: max(1.8rem, env(safe-area-inset-right, 0px)); }
   .wordmark b { font-size: 4rem; } .wordmark span { font-size: 0.8rem; }
-  .loading { gap: 1.6rem; } .gantry { padding: 0.8rem 1.1rem; } .gantry > i { width: 3.6rem; height: 3.6rem; } .apex .load-line { width: 25rem; } .load-line b { font-size: 2.2rem; }
   .menu, .paused { width: 54rem; max-width: 100%; justify-content: safe center; overflow-y: auto; } .apex :is(.menu, .paused) { padding: 0.8rem 2rem 0.8rem var(--pl); }
   .apex .menu-driver { position: absolute; left: calc(var(--pl) + 13rem); top: 1.2rem; margin: 0; } .menu .wordmark { margin-bottom: 0.4rem; }
   :is(.menu, .paused) nav { width: 100%; max-width: 46rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.8rem; flex: none; } .apex .menu-row { padding: 0.72rem 0.6rem 0.72rem 0; min-height: 3.4rem; align-items: center; } .menu-row > span { font-size: 1.55rem; } .menu-row small { display: none; } .menu-row::before { inset: 0 0 0 -0.6rem; }

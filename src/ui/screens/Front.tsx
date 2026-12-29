@@ -9,18 +9,14 @@ import { garageEntry, openSub } from '../route';
 import { useNet } from '@/net/Online';
 import { game, hudFrame, useUi } from '../store';
 
+/** Lo que se ve lo dibuja la pantalla de arranque de index.html (ui/boot); aquí van la accesibilidad y el aviso de error. */
 export function Loading() {
   const { progress, label, error } = useUi((s) => s.loading);
   const pct = Math.floor(Math.min(1, Math.max(0, progress)) * 100);
   return (
     <main className="loading" data-layer aria-label="Cargando">
-      <Wordmark />
-      <div className="gantry" role="progressbar" aria-label="Progreso de carga" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} data-error={error ? '' : undefined}>
-        {[0, 1, 2, 3, 4].map((i) => <i key={i}><b style={{ opacity: Math.min(1, Math.max(0, progress * 5 - i)) }} /></i>)}
-      </div>
-      {error
-        ? <div className="load-err" role="alert"><h2>No se pudo cargar el juego</h2><p>{error}</p><Btn kind="primary" auto onClick={() => location.reload()}>Reintentar</Btn></div>
-        : <p className="load-line"><span aria-live="polite">{label}</span><b>{pct}<small>%</small></b></p>}
+      <div className="sr" role="progressbar" aria-label="Progreso de carga" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={`${label}, ${pct} %`} />
+      {error && <div className="load-err" role="alert"><h2>No se pudo cargar el juego</h2><p>{error}</p><Btn kind="primary" auto onClick={() => location.reload()}>Reintentar</Btn></div>}
     </main>
   );
 }

@@ -4,6 +4,7 @@ import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import './ui.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { installBoot } from './boot/boot';
 import { installNav } from './nav';
 import { installPhone } from './phone';
 
@@ -11,7 +12,7 @@ import { installPhone } from './phone';
 export function mountUi(root: HTMLElement): () => void {
   root.classList.add('apex');
   root.lang = 'es-419';
-  const app = createRoot(root), offNav = installNav(root), offPhone = installPhone(root);
+  const app = createRoot(root), offNav = installNav(root), offPhone = installPhone(root), offBoot = installBoot();
   app.render(<App root={root} />);
-  return () => { offNav(); offPhone(); app.unmount(); root.classList.remove('apex', 'calm', 'contrast'); };
+  return () => { offNav(); offPhone(); offBoot(); app.unmount(); root.classList.remove('apex', 'calm', 'contrast'); };
 }
