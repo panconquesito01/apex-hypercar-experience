@@ -1,7 +1,7 @@
 import { SIGN } from '../props/streetProps';
 import { clamp, fbm, hash2, noise2, Rng, smoothstep } from '@/shared/random';
 import { CHUNK, ROADS, SHOULDER, SHOULDER_DROP, type Lot } from '../types';
-import { districtAt, OLDTOWN, shoreDist, urbanness } from '../generation/natural';
+import { brumal, districtAt, NORTH, OLDTOWN, riverV, shoreDist, urbanness } from '../generation/natural';
 import { armsOf, junctionShape } from '../roads/junctions';
 import { newHit, newPoint, WALK_H, type RoadNetwork } from '../roads/RoadNetwork';
 import { buildRoads, chunkRect, CK, edgesInRect, inRect, type ChunkRect, type ColliderList } from '../roads/roadMesh';
@@ -12,7 +12,7 @@ export interface PropBatch { matrix: Float32Array; color: Float32Array | null }
 export interface NearChunk { terrain: RawGeo; road: RawGeo | null; building: RawGeo | null; colliders: Float32Array; props: Record<string, PropBatch> }
 export interface FarChunk { geo: RawGeo; buildVert: number; buildIndex: number }
 export interface VegChunk { props: Record<string, PropBatch> }
-const PARKS: [number, number, number][] = [[-80, 0, 112], [340, -285, 100], [160, 640, 40], [OLDTOWN.x, OLDTOWN.z, 118]];
+const PARKS: [number, number, number][] = [[-80, 0, 112], [340, -285, 100], [160, 640, 40], [OLDTOWN.x, OLDTOWN.z, 118], [...brumal(-300, 235 + riverV(-300)), 60], [...brumal(300, -270 + riverV(300)), 66], [...brumal(640, -440 + riverV(640)), 70]];
 export const parkness = (x: number, z: number): number => { let p = 0; for (const [a, b, r] of PARKS) p = Math.max(p, 1 - smoothstep(r * 0.72, r, Math.hypot(x - a, z - b))); return p; };
 
 class Sink implements PropSink {
@@ -135,6 +135,8 @@ export class ChunkBuilder {
       if (e.cls === 'mountain' || (e.cls === 'highway' && !e.elevated)) {
         for (let q = e.trimA + 30, k = 0; q < e.length - e.trimB - 20; q += 24, k++) { net.pointAt(ei, q, p); const a = Math.atan2(p.tx, p.tz); const x0 = p.x, z0 = p.z, y0 = p.y; if (!inRect(r, x0, z0)) continue; const nx = -p.tz, nz = p.tx; net.pointAt(ei, Math.min(q + 26, e.length), p); const dA = Math.atan2(Math.sin(Math.atan2(p.tx, p.tz) - a), Math.cos(Math.atan2(p.tx, p.tz) - a)); if (Math.abs(dA) > 0.3 && !e.tunnels.some((t) => q > t[0] - 20 && q < t[1] + 20)) { const sd = dA > 0 ? 1 : -1, o = sd * (R.half + 1.5); s.add('chevron', x0 + nx * o, y0 - 0.1, z0 + nz * o, a, 1, [dA > 0 ? 1 : 0, 0, 0]); } else if (e.cls === 'highway' && k % 12 === 6) { const o = R.half + 2.4; s.add('board', x0 + nx * o, y0, z0 + nz * o, a, 1); col.push(x0 + nx * o, y0 + 3, z0 + nz * o, 0.25, 3, 0.25, 0, CK.Prop); } }
       }
+      // Flechas de curva sobre la acera exterior en las avenidas sinuosas de Brumal.
+      if (R.walk && e.pts[2]! < NORTH) for (let q = e.trimA + 14; q < e.length - e.trimB - 14; q += 9) { net.pointAt(ei, Math.max(0, q - 16), p); const a0 = Math.atan2(p.tx, p.tz); net.pointAt(ei, Math.min(e.length, q + 16), p); const a1 = Math.atan2(p.tx, p.tz), dA = Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)); if (Math.abs(dA) < 0.34) continue; net.pointAt(ei, q, p); const sd = dA > 0 ? 1 : -1, o = sd * (R.half + 0.55), x = p.x - p.tz * o, z = p.z + p.tx * o; if (inRect(r, x, z)) s.add('chevron', x, p.y + WALK_H, z, Math.atan2(p.tx, p.tz) + (dA > 0 ? -0.35 : 0.35), 1.1, [dA > 0 ? 1 : 0, 0, 0]); }
       if (e.cls === 'avenue' || e.cls === 'coastal') for (let q = e.trimA + 143; q < e.length - e.trimB - 30; q += 170) { net.pointAt(ei, q, p); const sd = rng.next() < 0.5 ? 1 : -1, o = sd * (R.half + R.walk - 0.7), x = p.x - p.tz * o, z = p.z + p.tx * o; const c = rng.pick(NEON); if (inRect(r, x, z) && !covered(x, z, p.y)) s.add('ad', x, p.y + WALK_H, z, Math.atan2(p.tx, p.tz), 1, c); }
       if (stops) for (let q = e.trimA + 58; q < e.length - e.trimB - 30; q += 340) { net.pointAt(ei, q, p); const sd = stopSide(q), o = sd * (R.half + 1.55), x = p.x - p.tz * o, z = p.z + p.tx * o; if (inRect(r, x, z) && !covered(x, z, p.y)) s.add('shelter', x, p.y + WALK_H, z, Math.atan2(p.tx, p.tz) + (sd > 0 ? 0 : Math.PI), 1); }
       if (!R.walk) for (let q = e.trimA + 70, k = 0; q < e.length - e.trimB - 40; q += 230, k++) for (const sd of [-1, 1]) { net.pointAt(ei, q + (sd > 0 ? 0 : 90), p); const o = sd * (R.half + 1.7), x = p.x - p.tz * o, z = p.z + p.tx * o, L = SPOT[e.cls]!; if (inRect(r, x, z) && !e.tunnels.some((t) => q > t[0] - 120 && q < t[1] + 30)) s.add('sign', x, net.ground(x, z, p.y, sh).y - 0.05, z, Math.atan2(p.tx, p.tz) + (sd > 0 ? 0 : Math.PI), 1.15, [L[(k + (sd > 0 ? 0 : 2)) % L.length]!, 0, 0]); }
@@ -151,14 +153,14 @@ export class ChunkBuilder {
     for (let j = Math.floor(r.z0 / g); j < r.z1 / g; j++) for (let i = Math.floor(r.x0 / g); i < r.x1 / g; i++) {
       const h1 = hash2(i, j, 1), x = (i + 0.15 + 0.7 * hash2(i, j, 2)) * g, z = (j + 0.15 + 0.7 * hash2(i, j, 3)) * g; if (!inRect(r, x, z)) continue;
       const y = th(x, z), park = parkness(x, z); if (y < 2.6 || (urbanness(x, z) > 0.5 && park < 0.4)) continue;
-      const beach = shoreDist(x, z), d = districtAt(x, z); let dens = 0.34 + 0.75 * fbm(x / 170, z / 170, 3, 55); if (d === 'ridge') dens += 0.2; if (d === 'heights') dens -= 0.08; if (park > 0) dens = 0.42; if (y > 210) dens -= (y - 210) / 90; if (beach < 95) dens = 0.07;
+      const beach = shoreDist(x, z), d = districtAt(x, z); let dens = 0.34 + 0.75 * fbm(x / 170, z / 170, 3, 55); if (d === 'ridge') dens += 0.2; if (d === 'heights') dens -= 0.08; if (park > 0) dens = 0.42; if (y > 210) dens -= (y - 210) / 90; if (beach < 95) dens = z < NORTH ? 0.42 : 0.07;
       if (h1 > dens) continue;
       const ny = 1 / Math.hypot((th(x + 2, z) - th(x - 2, z)) / 4, 1, (th(x, z + 2) - th(x, z - 2)) / 4); if (ny < 0.74) { if (near && h1 < dens * 0.25) { const q = 0.6 + hash2(i, j, 5) ** 2 * 2.4; s.add('rock', x, y - q * 0.42, z, h1 * 90, q); } continue; }
       if (net.clearance(x, z) < 3.4 || this.inLot(x, z, 2.5)) continue;
       const v = hash2(i, j, 4), yaw = v * 6.28;
       if (near && beach > 95 && hash2(i, j, 6) < (park > 0 ? 0.12 : 0.42)) { const a = hash2(i, j, 7) * 6.283, bx = x + Math.cos(a) * 2.6, bz = z + Math.sin(a) * 2.6; if (net.clearance(bx, bz) > 1.6 && !this.inLot(bx, bz, 1)) { if (hash2(i, j, 8) < 0.14 && d === 'ridge') s.add('rock', bx, th(bx, bz) - 0.25, bz, a, 0.35 + hash2(i, j, 5) * 0.5); else s.add(hash2(i, j, 12) < 0.4 ? 'flowers' : 'bush', bx, th(bx, bz) - 0.08, bz, a, 0.6 + hash2(i, j, 5) * 0.8); } }
-      if (beach < 95) { s.add('palm', x, y - 0.15, z, yaw, 0.85 + v * 0.5); if (near) col.push(x, y + 1.5, z, 0.2, 1.7, 0.2, 0, CK.Tree); continue; }
-      const pine = smoothstep(-760, -1050, z) + smoothstep(38, 90, y) + noise2(x / 120, z / 120, 9) * 0.35 > 0.55;
+      if (beach < 95 && z > NORTH) { s.add('palm', x, y - 0.15, z, yaw, 0.85 + v * 0.5); if (near) col.push(x, y + 1.5, z, 0.2, 1.7, 0.2, 0, CK.Tree); continue; }
+      const pine = smoothstep(-760, -1050, z) * (1 - 0.9 * smoothstep(-3200, -3700, z)) + smoothstep(38, 90, y) + noise2(x / 120, z / 120, 9) * 0.35 > 0.55;
       if (v < 0.16 && park === 0) { if (near) s.add('bush', x, y - 0.15, z, yaw, 0.8 + v * 4); continue; }
       const slim = !pine && noise2(x / 90, z / 90, 14) > 0.22; const kd = hash2(i, j, 15); s.add(pine ? 'pine' : slim ? 'poplar' : kd < (park > 0 ? 0.16 : 0.03) ? 'jacaranda' : kd < 0.42 ? 'oak' : 'tree', x, y - 0.2, z, yaw, (pine ? 0.75 : 0.7) + v * 0.6); if (near) col.push(x, y + 1.5, z, 0.24, 1.8, 0.24, 0, CK.Tree);
     }

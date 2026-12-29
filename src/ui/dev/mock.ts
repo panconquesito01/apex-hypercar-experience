@@ -32,7 +32,7 @@ export function world(): WorldMapData {
   const coast: number[] = [];
   for (let x = -3000; x <= 3000; x += 100) coast.push(x, shore(x));
   coast.push(3000, 2700, -3000, 2700);
-  return { bounds: { minX: -3000, minZ: -2500, maxX: 3000, maxZ: 2700 }, roads, blocks: Float32Array.from(Array.from({ length: 900 }, (_, i) => [((i * 73) % 60) * 55 - 1650, Math.floor(i / 15) * 45 - 1500, 0, 34, 28, i % 9 ? 0 : 1]).flat()), coast: new Float32Array(coast), districts: DIST.map(([id, name, x, z]) => ({ id, name, x, z })) };
+  return { bounds: { minX: -3000, minZ: -2500, maxX: 3000, maxZ: 2700 }, roads, blocks: Float32Array.from(Array.from({ length: 900 }, (_, i) => [((i * 73) % 60) * 55 - 1650, Math.floor(i / 15) * 45 - 1500, 0, 34, 28, i % 9 ? 0 : 1]).flat()), coast: new Float32Array(coast), water: [], districts: DIST.map(([id, name, x, z]) => ({ id, name, x, z })) };
 }
 export const settings = (): Settings => ({
   graphics: { preset: 'medium', renderScale: 0.9, dynamicResolution: true, maxFps: 60, antialias: 'fxaa', shadows: 2, reflections: 1, drawDistance: 1400, traffic: 0.6, vegetation: 0.6, particles: 0.7, motionBlur: 0.3, bloom: 0.4, ambientOcclusion: false, volumetrics: false, vehicleDetail: 1, anisotropy: 8 },

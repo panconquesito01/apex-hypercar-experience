@@ -16,7 +16,7 @@ Reglas estudiadas en Most Wanted 2005 (fuentes: Wikibooks, Wikipedia y gamepress
 | Embestidores | Camioneta de 2.5–3.6 t de frente, desde nivel 3 | Dos a la vez desde el 4 |
 | Helicóptero | Desde nivel 4, 55 s; un túnel lo ciega | No baja a rozarte |
 | Enfriamiento y escondites | Estacionamientos marcados; adentro corre 3.5 veces más rápido | — |
-| Estructuras derribables | 18: andamio, valla y tanque; triángulo en el mapa, vuelven a los 90 s | Tres modelos |
+| Estructuras derribables | 32 (14 en el norte): andamio, valla y tanque; triángulo en el mapa, vuelven a los 90 s | Tres modelos |
 | Faltas, costo y marcas | 8 faltas, 9 marcas; cuentan solo si escapas | — |
 | Cámara lenta (Pulso) | X / LB; unos 5 s, más peso y agarre | Desactivada en línea |
 | Capturas | Multa; a la tercera se incauta el auto; se recupera con ficha o pago | Nunca se pierde para siempre |

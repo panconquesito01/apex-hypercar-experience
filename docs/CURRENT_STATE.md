@@ -1,6 +1,6 @@
 # Estado actual (29-12-2026)
 
-Juego completo y jugable: 163 autos de 22 marcas, multijugador por salas (hasta 8, red local), 8 distritos, 30 eventos, 6 rivales, persecuciones, garaje, progresión y guardado.
+Juego completo y jugable: 163 autos de 22 marcas, multijugador por salas (hasta 8, red local), dos ciudades (Port Meridian y Brumal) unidas por Tierras Altas, 13 distritos, 43 eventos, 6 rivales, persecuciones, garaje, progresión y guardado.
 
 - Validación tras añadir autos y salas: tipos, lint, 202 pruebas de Vitest, recursos, 18 e2e, 4 visuales y 2 de rendimiento, por separado y todas correctas. `reports/tests/validation.json` es de la pasada conjunta anterior. La prueba prolongada de 15 min es anterior al último reequilibrio de rivales (solo cambió la IA de carrera).
 - Rendimiento: 60 FPS a 1080p en calidad media con GTX 1650 (`docs/PERFORMANCE.md`).
@@ -14,3 +14,7 @@ Juego completo y jugable: 163 autos de 22 marcas, multijugador por salas (hasta 
 - 62 autos nuevos (91 en total, diez marcas). Última validación: 1.020 pruebas de Vitest, 36 de navegador, 12 visuales y 2 de rendimiento (60 FPS). Recorrer los 91 en el garaje no acumula memoria ni compila materiales nuevos. Las fichas muestran «sin verificar» donde no hubo fuente.
 - Teléfono: `src/shared/device.ts` decide si el dedo es el puntero principal; `src/ui/hud/Touch.tsx` escribe en `src/engine/input/touch.ts` y `Input` lo lee. Perfil `PHONE_GRAPHICS` («Automático» en un teléfono). Se prueba con emulación en `tests/e2e/phone.spec.ts`; falta un teléfono real.
 - 72 autos nuevos (163 en total, 22 marcas; `drivetrain` admite `FWD`). Validado por partes el 29-12-2026: 1.600 pruebas de Vitest, 42 de navegador, 24 visuales y 2 de rendimiento. Recorrer los 163 en el garaje no acumula memoria (máx. 305 MB residentes) ni compila materiales nuevos. `dist` pesa 773 MB. Manejo y voces sin probar por una persona.
+- Mapa al doble: Brumal (ciudad de calles curvas con río, lago, fábricas, campus y estadio) y Tierras Altas (San Telmo, viñedos, laguna, tres rutas) al norte de Port Meridian; 168 km de vías, 13 eventos nuevos. Terreno comprimido en `terrainCodec.ts` (3,5 MB). GPS con destino en el mapa (`src/gameplay/Gps.ts`).
+- Lluvia rehecha con tope de 1.500 gotas y menos a más velocidad; salpicaduras de los autos; piso mojado sin quemarse; los efectos translúcidos ya no tocan la máscara alfa de los reflejos (`src/rendering/effects/mask.ts`: usar `KEEP_MASK` en cualquier efecto nuevo).
+- Neblina con alcance: tapa lo que queda a ras del horizonte y permite no dibujarlo. Medido a 1080p en GTX 1650: la mitad de sectores en montaña, 0,4 ms menos en San Telmo y sin diferencia clara en el resto.
+- Validación del 29-12-2026: 1.701 pruebas de Vitest, 43 de navegador (una rozó su límite con dos tandas a la vez y pasó sola), 24 visuales y 2 de rendimiento.

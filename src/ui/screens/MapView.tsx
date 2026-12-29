@@ -9,6 +9,8 @@ import { game, hudFrame, useUi } from '../store';
 import { COL, drawArrow, drawBlip, paintBase, playerAngle, strokeRoute } from '../mapDraw';
 
 const MAX_SCALE = 1.6;
+/** Quién conserva su nombre cuando dos se enciman al alejar. */
+const RANK: readonly string[] = ['central', 'brumal', 'highlands', 'oldtown', 'valley', 'lakeside', 'ridge', 'heights', 'harbor', 'foundry', 'campus', 'oceanfront', 'expressway'];
 
 /** Mapa completo. `overlay`: abierto sobre la conducción; no toma el teclado. */
 export function MapView({ overlay = false }: { overlay?: boolean }) {
@@ -52,7 +54,7 @@ export function MapView({ overlay = false }: { overlay?: boolean }) {
         bx.textAlign = 'center'; bx.textBaseline = 'middle'; bx.lineJoin = 'round';
         bx.font = `italic 800 ${Math.round(em * 1.7)}px "Saira Variable"`; bx.fontStretch = 'condensed';
         bx.lineWidth = em * 0.4; bx.strokeStyle = COL.land;
-        for (const d of map.districts) { const n = d.name.toUpperCase(), x = d.x * k + ox, y = d.z * k + oy; bx.strokeText(n, x, y); bx.fillStyle = contrast ? '#fff' : 'rgba(243,239,228,.86)'; bx.fillText(n, x, y); }
+        const used: [number, number, number][] = []; for (const d of [...map.districts].sort((a, b) => RANK.indexOf(a.id) - RANK.indexOf(b.id))) { const n = d.name.toUpperCase(), x = d.x * k + ox, y = d.z * k + oy, hw = bx.measureText(n).width / 2 + em * 0.4; if (used.some((u) => Math.abs(u[0] - x) < u[2] + hw && Math.abs(u[1] - y) < em * 2)) continue; used.push([x, y, hw]); bx.strokeText(n, x, y); bx.fillStyle = contrast ? '#fff' : 'rgba(243,239,228,.86)'; bx.fillText(n, x, y); }
       }
       v.dirty = false; last = now;
       tx.clearRect(0, 0, t.width, t.height);
@@ -62,7 +64,7 @@ export function MapView({ overlay = false }: { overlay?: boolean }) {
       }
       for (const e of events) { tx.globalAlpha = rep >= eventGate(e, rivals) ? 1 : 0.45; drawBlip(tx, 'event', e.x * k + ox, e.z * k + oy, (sel?.id === e.id ? 11 : 7.5) * dpr, false); }
       tx.globalAlpha = 1;
-      for (const p of hudFrame.blips) if (p.kind !== 'event' && p.kind !== 'waypoint') drawBlip(tx, p.kind, p.x * k + ox, p.z * k + oy, 7 * dpr, false);
+      for (const p of hudFrame.blips) if (p.kind !== 'event' && p.kind !== 'waypoint' && (p.kind !== 'breaker' || k > 0.14 * dpr)) drawBlip(tx, p.kind, p.x * k + ox, p.z * k + oy, 7 * dpr, false);
       const pin = hudFrame.waypoint, info = trip.current, g = hudFrame.gps; if (pin) drawBlip(tx, 'waypoint', pin.x * k + ox, pin.z * k + oy, 11 * dpr, false);
       if (info) { const s = !pin ? '' : g ? `A ${fmtDistance(g.total, units)} por la ruta` : 'La guía empieza al conducir'; if (info.textContent !== s) info.textContent = s; }
       const tel = hudFrame.telemetry;
@@ -77,7 +79,8 @@ export function MapView({ overlay = false }: { overlay?: boolean }) {
     if (!el) return;
     const k = clamp(v.k * f, v.min, MAX_SCALE), dx = (px ?? el.clientWidth / 2) - el.clientWidth / 2, dy = (py ?? el.clientHeight / 2) - el.clientHeight / 2;
     v.x += dx / v.k - dx / k; v.z += dy / v.k - dy / k; v.k = k; v.dirty = true;
-  }, []);
+    if (map) { const b = map.bounds, fit = (c: number, lo: number, hi: number, half: number): number => (hi - lo <= half * 2 ? (lo + hi) / 2 : clamp(c, lo + half * 0.6, hi - half * 0.6)); v.x = fit(v.x, b.minX, b.maxX, el.clientWidth / 2 / k); v.z = fit(v.z, b.minZ, b.maxZ, el.clientHeight / 2 / k); }
+  }, [map]);
   useEffect(() => {
     const el = top.current;
     if (!el) return;

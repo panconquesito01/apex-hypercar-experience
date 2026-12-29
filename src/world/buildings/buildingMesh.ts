@@ -1,6 +1,7 @@
 import { Rng } from '@/shared/random';
 import type { Lot } from '../types';
 import { Frame, Geo, box, prism, type C3 } from '../streaming/Geo';
+import { deco, pylon, rail, stack, stadium } from './landmarks';
 import { DRIVE_U, slabsOf, type Slab } from './slabs';
 import { CK, type ColliderList } from '../roads/roadMesh';
 
@@ -30,10 +31,13 @@ function signBoard(g: Geo, f: Frame, x: number, y: number, z: number, len: numbe
   if (vertical) for (const s of [1, -1]) g.quad(f.p(x + s * 0.11, y + len, z + (s * h) / 2), f.p(x + s * 0.11, y, z + (s * h) / 2), f.p(x + s * 0.11, y, z - (s * h) / 2), f.p(x + s * 0.11, y + len, z - (s * h) / 2), f.n(s, 0, 0));
   else g.quad(f.p(x + len / 2, y, z), f.p(x - len / 2, y, z), f.p(x - len / 2, y + h, z), f.p(x + len / 2, y + h, z), f.n(0, 0, -1));
 }
+/** En Brumal dos de cada tres torres son escalonadas. */
+const isDeco = (l: Lot): boolean => l.district === 'brumal' && l.seed % 3 !== 0;
+const BRICKY: Partial<Record<Lot['district'], number>> = { brumal: 0.72, foundry: 0.9, campus: 1 };
 export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, terrain: (x: number, z: number) => number): void {
   const R = new Rng(l.seed + 17), f = new Frame(l.x, l.y, l.z, l.a), sd = l.seed % 256;
   const st = (style: number, c: C3, fh = 3.5): (() => void) => () => { g.data(style, sd, 0, Math.min(255, fh * 25)); g.color(c); };
-  const collide = (w: number, d: number, h: number, u = 0, v = 0, turn = 0): void => { const p = f.p(u, h / 2 - 2, v); col.push(p[0], p[1], p[2], w / 2, h / 2 + 2, d / 2, l.a + turn, CK.Building); };
+  const collide = (w: number, d: number, h: number, u = 0, v = 0, turn = 0, deep = 4): void => { const p = f.p(u, (h - deep) / 2, v); col.push(p[0], p[1], p[2], w / 2, (h + deep) / 2, d / 2, l.a + turn, CK.Building); };
   /** Losa inclinada con faldón: apoya en el terreno nivelado por todos sus lados. */
   const paveY = (q: Slab, u: number, v: number): number => q.y0 + q.gu * u + q.gv * v;
   const pave = (q: Slab, c: C3, skirt = 1.4): void => {
@@ -62,7 +66,12 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
     if (style === FS.Brick || style === FS.Punched) { const n = Math.floor(w / 6), pick = Q.next(); if (pick < 0.55) for (let y = 4.2 + fh; y < y1 - 2.5; y += fh) for (let k = 0; k < n; k++) { if (Q.next() < 0.45) continue; const x = ((k + 0.5) / n - 0.5) * w; st(FS.Plain, [c[0] * 0.9, c[1] * 0.9, c[2] * 0.9])(); box(g, f, x, y, -d / 2 - 0.55, 2.7, 0.14, 1.1, 63); st(FS.Metal, [0.09, 0.09, 0.1])(); box(g, f, x, y + 0.14, -d / 2 - 1.07, 2.7, 0.9, 0.04, 12 | 16); for (const s of [-1, 1]) box(g, f, x + s * 1.33, y + 0.14, -d / 2 - 0.55, 0.04, 0.9, 1.06, 3 | 16); } }
     st(FS.Metal, [0.2, 0.2, 0.21])(); box(g, f, w / 2 - 0.9, y0, -d / 2 - 0.1, 0.12, hh, 0.12, 11);
   };
-  if (l.kind === 'tower') {
+  const kit = { g, f, st, collide, R, FS };
+  if (l.kind === 'stadium') stadium(l, kit);
+  else if (l.kind === 'rail') rail(l, kit);
+  else if (l.kind === 'pylon') pylon(l, kit);
+  else if (l.kind === 'tower' && isDeco(l)) { const brick = R.next() < 0.4; deco(l, kit, brick ? R.pick(BRICK) : R.pick(STONE), brick, sign); awnings(l.w, -l.d / 2); }
+  else if (l.kind === 'tower') {
     const t = R.int(0, 4), glass = t < 3, c = glass ? R.pick(GLASS) : R.pick(STONE), trim = glass ? ([0.5, 0.52, 0.54] as C3) : ([c[0] * 0.8, c[1] * 0.8, c[2] * 0.8] as C3), style = glass ? FS.Glass : t === 3 ? FS.Punched : FS.Ribbon, fh = R.range(3.4, 4.1);
     plinth(l.w, l.d);
     const pod = R.range(9, 17), w0 = l.w, d0 = l.d; prism(g, f, rect(w0, d0), 0, 5.2, null, st(FS.Store, R.pick(STONE), 5.2)); prism(g, f, rect(w0, d0), 5.2, pod, st(FS.Roof, ROOF), st(glass ? FS.Ribbon : style, glass ? R.pick(STONE) : c, fh)); parapet(w0, d0, pod, trim, 0.9, 0.35, 0.25); st(FS.Plain, trim)(); box(g, f, 0, 5, 0, w0 + 0.7, 0.45, d0 + 0.7, 63); sign(5.5, w0, -d0 / 2); collide(w0, d0, pod);
@@ -79,7 +88,7 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
     if (l.h > 110 && R.next() < 0.75) { const s = R.range(14, 38); st(FS.Metal, [0.55, 0.56, 0.58])(); box(g, f, 0, y + 3, 0, 1.2, s * 0.6, 1.2); box(g, f, 0, y + 3 + s * 0.6, 0, 0.45, s * 0.4, 0.45); st(FS.Beacon, [1, 0.06, 0.03])(); box(g, f, 0, y + 3 + s, 0, 0.9, 0.9, 0.9); }
     if (R.next() < 0.3) { signBoard(g, f, 0, y - 6.5, -d / 2 / 0.8 - 0.25, w * 0.72, R.int(0, 31), R.pick(NEON)); }
   } else if (l.kind === 'midrise' || l.kind === 'garage') {
-    const old = l.district === 'oldtown', brick = R.next() < 0.5 && !old, c = old ? R.pick(STUCCO) : brick ? R.pick(BRICK) : R.pick(STONE), fh = R.range(3.1, 3.7), style = R.next() < 0.75 ? (brick ? FS.Brick : FS.Punched) : R.next() < 0.5 ? FS.Ribbon : FS.Balcony, trim: C3 = brick ? [0.6, 0.56, 0.5] : [c[0] * 0.72, c[1] * 0.72, c[2] * 0.72];
+    const oldTown = l.district === 'oldtown' || l.district === 'highlands', old = oldTown || l.district === 'campus', brick = R.next() < (BRICKY[l.district] ?? 0.5) && !oldTown, c = oldTown ? R.pick(STUCCO) : brick ? R.pick(BRICK) : R.pick(STONE), fh = R.range(3.1, 3.7), style = R.next() < 0.75 ? (brick ? FS.Brick : FS.Punched) : R.next() < 0.5 ? FS.Ribbon : FS.Balcony, trim: C3 = brick ? [0.6, 0.56, 0.5] : [c[0] * 0.72, c[1] * 0.72, c[2] * 0.72];
     plinth(l.w, l.d); prism(g, f, rect(l.w, l.d), 0, 4.2, null, st(FS.Store, brick ? [0.2, 0.19, 0.18] : c, 4.2));
     const deep = R.next() < 0.35 && l.h > 12, hh = l.h; prism(g, f, rect(l.w, l.d), 4.2, deep ? hh * 0.7 : hh, st(FS.Roof, ROOF), st(style, c, fh)); if (deep) prism(g, f, rect(l.w * 0.8, l.d * 0.75), hh * 0.7, hh, st(FS.Roof, ROOF), st(style, c, fh));
     st(FS.Plain, trim)(); box(g, f, 0, 4.05, 0, l.w + 0.5, 0.4, l.d + 0.5, 63); const top = deep ? hh * 0.7 : hh; parapet(l.w, l.d, top - 0.2, trim, 1.25, 0.4, 0.35);
@@ -96,9 +105,9 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
     for (let k = 0; k <= bays; k++) for (const s of [-1, 1]) { st(FS.Plain, c)(); box(g, f, (k / bays - 0.5) * l.w * 0.97, 5, s * (l.d / 2 + 0.72), 0.28, l.h - 5.5, 1.45, 15); }
     parapet(l.w, l.d, l.h, trim, 1.2); roofKit(l.w, l.d, l.h, 3); if (l.h > 34) { signBoard(g, f, 0, l.h + 1.4, -l.d / 2 + 0.6, l.w * 0.7, R.int(0, 31), R.pick(NEON)); } collide(l.w, l.d, l.h);
   } else if (l.kind === 'warehouse') {
-    const c = R.pick(METAL), w = l.w, d = l.d, h = l.h * 0.78, rise = l.h - h, saw = R.next() < 0.35; plinth(w, d); st(FS.Plain, [0.4, 0.39, 0.38])(); prism(g, f, rect(w + 0.1, d + 0.1), 0, 1.2, null); prism(g, f, rect(w, d), 1.2, h, null, st(FS.Corrugated, c));
+    const mill = l.district === 'foundry', c = mill ? R.pick(BRICK) : R.pick(METAL), WALL = mill ? FS.Brick : FS.Corrugated, w = l.w, d = l.d, h = l.h * 0.78, rise = l.h - h, saw = R.next() < 0.35; plinth(w, d); st(FS.Plain, [0.4, 0.39, 0.38])(); prism(g, f, rect(w + 0.1, d + 0.1), 0, 1.2, null); prism(g, f, rect(w, d), 1.2, h, null, st(WALL, c)); if (mill) relief(w, d, 1.2, h, 5, [c[0] * 0.85, c[1] * 0.85, c[2] * 0.85], FS.Metal); if (mill && l.seed % 5 < 2) stack(kit, w * 0.32, d * 0.26, l.h + 14 + (l.seed % 17));
     if (saw) { const n = Math.round(w / 9); for (let k = 0; k < n; k++) { const x0 = (k / n - 0.5) * w, x1 = ((k + 1) / n - 0.5) * w, L = Math.hypot(x1 - x0, rise); st(FS.Glass, [0.18, 0.22, 0.23], 1.5)(); g.quad(f.p(x0, h, -d / 2), f.p(x0, h, d / 2), f.p(x0, h + rise, d / 2), f.p(x0, h + rise, -d / 2), f.n(-1, 0, 0), 0, d, 0, rise); st(FS.Corrugated, [c[0] * 0.8, c[1] * 0.8, c[2] * 0.8])(); g.quad(f.p(x0, h + rise, -d / 2), f.p(x0, h + rise, d / 2), f.p(x1, h, d / 2), f.p(x1, h, -d / 2), f.n(rise / L, (x1 - x0) / L, 0), 0, d, 0, L); for (const s of [-1, 1]) { const N = f.n(0, 0, s), i = g.vert(...f.p(x0, h, (s * d) / 2), ...N, x0, h); g.vert(...f.p(x0, h + rise, (s * d) / 2), ...N, x0, h + rise); g.vert(...f.p(x1, h, (s * d) / 2), ...N, x1, h); g.tri(i, i + 1, i + 2); } } }
-    else { const L = Math.hypot(d / 2 + 0.6, rise), cr: C3 = [c[0] * 0.75, c[1] * 0.75, c[2] * 0.75]; st(FS.Corrugated, cr)(); for (const s of [-1, 1]) g.quad(f.p(-w / 2 - 0.4, h, s * (d / 2 + 0.6)), f.p(w / 2 + 0.4, h, s * (d / 2 + 0.6)), f.p(w / 2 + 0.4, h + rise, 0), f.p(-w / 2 - 0.4, h + rise, 0), f.n(0, (d / 2) / L, (s * rise) / L), 0, w, 0, L); st(FS.Corrugated, c)(); for (const s of [-1, 1]) { const N = f.n(s, 0, 0), i = g.vert(...f.p((s * w) / 2, h, -d / 2), ...N, 0, h); g.vert(...f.p((s * w) / 2, h, d / 2), ...N, d, h); g.vert(...f.p((s * w) / 2, h + rise, 0), ...N, d / 2, h + rise); g.tri(i, i + 1, i + 2); } st(FS.Metal, [0.5, 0.5, 0.5])(); for (let k = -2; k <= 2; k++) box(g, f, k * w * 0.17, h + rise - 0.4, 0, 1.3, 1.3, 1.3); }
+    else { const L = Math.hypot(d / 2 + 0.6, rise), cr: C3 = [c[0] * 0.75, c[1] * 0.75, c[2] * 0.75]; st(FS.Corrugated, cr)(); for (const s of [-1, 1]) g.quad(f.p(-w / 2 - 0.4, h, s * (d / 2 + 0.6)), f.p(w / 2 + 0.4, h, s * (d / 2 + 0.6)), f.p(w / 2 + 0.4, h + rise, 0), f.p(-w / 2 - 0.4, h + rise, 0), f.n(0, (d / 2) / L, (s * rise) / L), 0, w, 0, L); st(WALL, c)(); for (const s of [-1, 1]) { const N = f.n(s, 0, 0), i = g.vert(...f.p((s * w) / 2, h, -d / 2), ...N, 0, h); g.vert(...f.p((s * w) / 2, h, d / 2), ...N, d, h); g.vert(...f.p((s * w) / 2, h + rise, 0), ...N, d / 2, h + rise); g.tri(i, i + 1, i + 2); } st(FS.Metal, [0.5, 0.5, 0.5])(); for (let k = -2; k <= 2; k++) box(g, f, k * w * 0.17, h + rise - 0.4, 0, 1.3, 1.3, 1.3); }
     const doors = Math.max(2, Math.floor(w / 9)); for (let k = 0; k < doors; k++) { const x = ((k + 0.5) / doors - 0.5) * w; st(FS.Corrugated, R.pick(CONTAINER), 1)(); box(g, f, x, 0.9, -d / 2 - 0.06, 3.8, 4, 0.14, 11 | 16); st(FS.Plain, [0.75, 0.6, 0.1])(); box(g, f, x - 2.2, 0, -d / 2 - 0.4, 0.22, 1.2, 0.22); box(g, f, x + 2.2, 0, -d / 2 - 0.4, 0.22, 1.2, 0.22); }
     for (const q of slabs) pave(q, [0.3, 0.295, 0.29]); collide(w, d, l.h);
   } else if (l.kind === 'house') {
@@ -139,11 +148,14 @@ export function buildLot(l: Lot, g: Geo, col: ColliderList, props: PropSink, ter
 }
 /** Volumen simplificado para HLOD y proxies de sombra. */
 export function buildFar(l: Lot, g: Geo): void {
-  if (l.kind === 'parking' || l.kind === 'yard') return;
+  if (l.kind === 'parking' || l.kind === 'yard' || l.kind === 'rail') return;
   const R = new Rng(l.seed + 17), f = new Frame(l.x, l.y, l.z, l.a); g.data(1, l.seed % 256, 0, 0);
   const avg = (c: C3): C3 => c;
+  if (l.kind === 'stadium') { g.data(0, 0, 0, 0); g.color([0.42, 0.22, 0.16]); prism(g, f, Array.from({ length: 16 }, (_, i) => [Math.cos((i / 8) * Math.PI) * l.w * 0.5, Math.sin((i / 8) * Math.PI) * l.d * 0.5] as [number, number]), -3, 21, () => g.color([0.5, 0.5, 0.51])); return; }
+  if (l.kind === 'pylon') { g.data(0, 0, 0, 0); g.color([0.4, 0.13, 0.085]); for (const s of [-1, 1]) box(g, f, s * (l.w / 2 + 0.6), -20, 0, 3, 20 + l.h, 3.4, 31); for (const y of [l.h * 0.5, l.h * 0.93]) box(g, f, 0, y, 0, l.w, 2.4, 2.4, 63); return; }
+  if (l.kind === 'tower' && isDeco(l)) { g.color(R.next() < 0.4 ? R.pick(BRICK) : R.pick(STONE)); for (const [k, y0, y1] of [[1, -5, 0.44], [0.8, 0.44, 0.68], [0.6, 0.68, 0.86], [0.36, 0.86, 1.04]] as const) box(g, f, 0, y0 < 0 ? y0 : y0 * l.h, 0, l.w * k, y0 < 0 ? y1 * l.h - y0 : (y1 - y0) * l.h, l.d * k, 31); return; }
   if (l.kind === 'tower') { const t = R.int(0, 4), glass = t < 3, c = glass ? R.pick(GLASS) : R.pick(STONE); g.color(avg(c)); box(g, f, 0, -5, 0, l.w, 18, l.d, 31); box(g, f, 0, 12, 0, l.w * 0.84, l.h * 0.62 - 12, l.d * 0.84, 31); box(g, f, 0, l.h * 0.6, 0, l.w * 0.7, l.h * 0.4 + 2, l.d * 0.7, 31); return; }
   if (l.kind === 'house') { g.data(2, 0, 0, 0); g.color(R.pick(STUCCO)); box(g, f, 0, -4, 0, l.w, l.h * 0.7 + 4, l.d, 15); g.data(0, 0, 0, 0); g.color(R.pick(TILE)); const e = l.h * 0.7; for (const s of [-1, 1]) g.quad(f.p(-l.w / 2, e, (s * l.d) / 2), f.p(l.w / 2, e, (s * l.d) / 2), f.p(l.w * 0.2, l.h, 0), f.p(-l.w * 0.2, l.h, 0), f.n(0, 0.8, s * 0.6)); return; }
   if (l.kind === 'crane') { g.data(0, 0, 0, 0); g.color([0.45, 0.2, 0.1]); for (const x of [-11, 11]) box(g, f, x, 0, 0, 1.6, 32, 12, 15); box(g, f, 0, 31, 14, 5, 2.4, 78, 63); return; }
-  const c = l.kind === 'midrise' ? (R.next() < 0.5 && l.district !== 'oldtown' ? R.pick(BRICK) : l.district === 'oldtown' ? R.pick(STUCCO) : R.pick(STONE)) : l.kind === 'warehouse' ? R.pick(METAL) : R.pick(STUCCO); if (l.kind === 'warehouse' || l.kind === 'tank') g.data(0, 0, 0, 0); g.color(c); box(g, f, 0, -5, 0, l.w, l.h + 5, l.d, 31);
+  const c = l.kind === 'midrise' ? (R.next() < (BRICKY[l.district] ?? 0.5) && l.district !== 'oldtown' && l.district !== 'highlands' ? R.pick(BRICK) : l.district === 'oldtown' || l.district === 'highlands' ? R.pick(STUCCO) : R.pick(STONE)) : l.kind === 'warehouse' ? R.pick(l.district === 'foundry' ? BRICK : METAL) : R.pick(STUCCO); if (l.kind === 'warehouse' || l.kind === 'tank') g.data(0, 0, 0, 0); g.color(c); box(g, f, 0, -5, 0, l.w, l.h + 5, l.d, 31);
 }

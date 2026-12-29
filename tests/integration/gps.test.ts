@@ -16,4 +16,5 @@ it('el GPS lleva de un punto cualquiera a otro siguiendo su propia ruta', () => 
   }
   expect(long).toBeGreaterThan(25);
 }, 60_000);
+it('un clic en medio de la nada lleva a la calle más cercana', () => { for (const [x, z] of [[-2700, -7200], [-900, -4700], [200, 1600], [5300, -3000]] as const) { const t = new Gps(graph).set(x, z), q = graph.nearestLeg(t.x, t.z, null); expect(q).not.toBeNull(); expect(q!.dist).toBeLessThan(4); } });
 it('cada maniobra nombra la calle a la que se entra', () => { const a = graph.nearestLeg(-500, 100, null)!, b = graph.nearestLeg(3000, 400, null)!, legs = graph.route({ edge: a.edge, dir: a.dir }, b.edge)!, m = maneuvers(graph, legs, 50); expect(m.length).toBeGreaterThan(1); for (const s of m) expect(s.street.length).toBeGreaterThan(2); expect(m.map((s) => s.at)).toEqual([...m.map((s) => s.at)].sort((x, y) => x - y)); });

@@ -5,7 +5,7 @@ export type CameraMode = 'near' | 'far' | 'hood' | 'bumper' | 'cockpit' | 'cinem
 export type WeatherKind = 'clear' | 'cloudy' | 'rain' | 'storm' | 'fog';
 export type QualityPreset = 'low' | 'medium' | 'high' | 'ultra' | 'custom' | 'auto';
 export type RaceKind = 'circuit' | 'sprint' | 'timetrial' | 'elimination' | 'speedtrap' | 'drift' | 'evasion' | 'drag' | 'toll';
-export type DistrictId = 'central' | 'harbor' | 'heights' | 'ridge' | 'expressway' | 'oceanfront' | 'oldtown' | 'valley';
+export type DistrictId = 'central' | 'harbor' | 'heights' | 'ridge' | 'expressway' | 'oceanfront' | 'oldtown' | 'valley' | 'brumal' | 'foundry' | 'campus' | 'lakeside' | 'highlands';
 
 /** Escrito por la simulación, leído por HUD y audio cada fotograma SIN pasar por React. */
 export interface Telemetry {
@@ -143,6 +143,7 @@ export interface WorldMapData {
   bounds: { minX: number; minZ: number; maxX: number; maxZ: number };
   roads: { points: Float32Array; width: number; cls: 'highway' | 'avenue' | 'street' | 'ramp' | 'mountain' | 'coastal' | 'alley' }[]; // xz intercalado
   districts: { id: DistrictId; name: string; x: number; z: number }[];
+  /** Contornos de lagos y ríos (xz intercalado). */ water: Float32Array[];
   /** Huella de edificios y estacionamientos: x, z, giro, ancho, fondo, tipo (0 edificio, 1 estacionamiento). */ blocks: Float32Array;
   coast: Float32Array; // contorno del mar, xz intercalado, polígono cerrado
 }

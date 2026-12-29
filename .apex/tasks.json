@@ -166,6 +166,20 @@
    "acceptance": "Pruebas correctas, capturas revisadas y una persona conforme con la curva de progresión",
    "evidence": "tests/unit/progression.test.ts, tests/integration/courses.test.ts, tests/e2e/photo.spec.ts",
    "next": "Que una persona empiece desde cero con el Beetle"
+  },
+  {
+   "id": "T-12",
+   "name": "Mapa ampliado, GPS, lluvia y neblina",
+   "description": "Brumal, Tierras Altas, GPS con destino, lluvia, reflejos y neblina con alcance",
+   "priority": "P1",
+   "state": "PARTIAL",
+   "dependencies": [],
+   "updated": "2026-12-29T20:39:09.424Z",
+   "agent": "01-game-director",
+   "files": "src/world/generation/*, src/gameplay/Gps.ts, src/rendering/effects/Effects.ts, src/rendering/effects/mask.ts",
+   "acceptance": "Pruebas correctas, capturas revisadas y una persona conforme con el mapa",
+   "evidence": "tests/unit/world.test.ts, tests/unit/walls.test.ts, tests/integration/courses.test.ts, tests/integration/gps.test.ts",
+   "next": "Que una persona recorra el norte; hileras de vid en los viñedos"
   }
  ]
 }

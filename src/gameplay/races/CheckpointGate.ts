@@ -1,8 +1,9 @@
+import { KEEP_MASK } from '@/rendering/effects/mask';
 import * as THREE from 'three';
 import { G } from '@/rendering/globals';
 
 /** Luz aditiva que respeta el alfa del destino (es una máscara, no se toca). */
-const GLOW = { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor } as const;
+const GLOW = { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, ...KEEP_MASK, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor } as const;
 const VERT = 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
 const HOT = new THREE.Color(1, 0.42, 0.07), COOL = new THREE.Color(0.42, 0.62, 0.8), GOAL = new THREE.Color(1, 0.86, 0.5);
 const HEIGHT = 6.6, PANEL = 1.15;

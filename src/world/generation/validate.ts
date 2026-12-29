@@ -24,7 +24,7 @@ export function validateWorld(net: RoadNetwork): Issue[] {
     if (poke) add('terreno sobre calzada', poke > 3 ? 'error' : 'warn', `${e.name} #${e.id} ${poke} muestras cerca de s=${pokeS.toFixed(0)}`);
     if (hits) add('solape de vías', 'error', `${e.name} #${e.id} con ${[...crossed].map(([o, dy]) => `${net.edges[o]!.name} #${o} (Δ${dy.toFixed(1)} m)`).join(', ')}`);
   }
-  for (const l of net.world.lots) { if (net.clearance(l.x, l.z) < 0 && l.kind !== 'crane') add('edificio sobre vía', 'error', `${l.kind} ${l.x},${l.z}`); if (l.y - net.terrainHeight(l.x, l.z) > 5) add('objeto flotante', 'warn', `${l.kind} ${l.x},${l.z}`); }
+  for (const l of net.world.lots) { if (net.clearance(l.x, l.z) < 0 && l.kind !== 'crane' && l.kind !== 'pylon') add('edificio sobre vía', 'error', `${l.kind} ${l.x},${l.z}`); if (l.kind !== 'pylon' && l.y - net.terrainHeight(l.x, l.z) > 5) add('objeto flotante', 'warn', `${l.kind} ${l.x},${l.z}`); }
   net.pointAt(net.world.spawn.edge, net.world.spawn.s, p); if (net.inJunction(p.x, p.z) >= 0) add('aparición', 'error', 'aparición dentro de un cruce');
   return out;
 }

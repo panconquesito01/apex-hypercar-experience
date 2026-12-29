@@ -19,11 +19,14 @@ export class VisibilityManager {
     for (let i = 0; i < 4; i++) { let a = Math.atan2(s.x + (i & 1 ? H : -H) - cam.x, s.z + (i & 2 ? H : -H) - cam.z) - c; if (a > Math.PI) a -= Math.PI * 2; if (a < -Math.PI) a += Math.PI * 2; a0 = Math.min(a0, a); a1 = Math.max(a1, a); }
     const b0 = Math.floor(((c + a0) / (Math.PI * 2)) * BINS), b1 = Math.ceil(((c + a1) / (Math.PI * 2)) * BINS); for (let b = b0; b <= b1; b++) if (this.horizon[((b % BINS) + BINS) % BINS]! < slope) return false; return true;
   }
-  update(cam: THREE.PerspectiveCamera, drawDistance: number): void {
+  /** Alcance del relieve bajo: a partir de aquí la neblina ya lo cubre (≥ 97 %), así que no se dibuja. */
+  static reach(drawDistance: number, fog: number): number { return Math.min(drawDistance * 0.8, fog > 0 ? 3.6 / fog : 1e9); }
+  update(cam: THREE.PerspectiveCamera, drawDistance: number, fog = 0): void {
     if (this.frozen) return; const t0 = performance.now(), st = this.stats, S = this.s; st.visible = st.frustum = st.occlusion = st.distance = 0; this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const p = cam.position; this.horizon.fill(-1e9); this.list.length = 0; this.near.length = 0;
     for (const b of this.blockers) { b.d = Math.hypot(b.x - p.x, b.z - p.z); if (b.d < 330 && b.d > b.r + 6) this.near.push(b); } this.near.sort((a, b) => a.d - b.d);
-    // Más allá del alcance solo quedan las siluetas altas (cerros y torres), o todo cuando se mira desde una altura.
-    for (const s of S.sectors.values()) if (s.dist < drawDistance || (s.dist < drawDistance * 2.6 && (s.top > 52 || p.y > 48))) this.list.push(s); else { st.distance++; this.set(s, false, false, false); }
+    // Más allá del alcance solo quedan las siluetas que sobresalen de la neblina: cerros, torres y lo que se ve desde una altura.
+    const reach = VisibilityManager.reach(drawDistance, fog), far = Math.min(drawDistance * 2.6, fog > 0 ? 4.4 / fog : 1e9);
+    for (const s of S.sectors.values()) if (s.dist < reach + 90 || (s.dist < far && Math.max(s.top - p.y, p.y - s.lowMin) > (s.dist - 90) * 0.02)) this.list.push(s); else { st.distance++; this.set(s, false, false, false); }
     this.list.sort((a, b) => a.dist - b.dist); let k = 0, dirty = false;
     for (const s of this.list) {
       const dn = Math.hypot(Math.max(0, Math.abs(s.x - p.x) - 64), Math.max(0, Math.abs(s.z - p.z) - 64));

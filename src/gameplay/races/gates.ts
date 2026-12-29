@@ -1,3 +1,4 @@
+import { KEEP_MASK } from '@/rendering/effects/mask';
 import * as THREE from 'three';
 import type { PhysicsWorld } from '@/physics/PhysicsWorld';
 import { G } from '@/rendering/globals';
@@ -89,7 +90,7 @@ export function straight(q: number[]): number[] {
 }
 function material(len: number): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, // el alfa del destino es una máscara: no se toca
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, ...KEEP_MASK, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, // el alfa del destino es una máscara: no se toca
     uniforms: { uTime: G.uTime, uNight: G.uNight, uLen: { value: len } }, vertexShader: 'varying vec2 vU; varying float vD; void main(){ vU = uv; vec4 p = modelViewMatrix * vec4(position, 1.); vD = -p.z; gl_Position = projectionMatrix * p; }',
     fragmentShader: `varying vec2 vU; varying float vD; uniform float uTime, uNight, uLen;
 const float H = ${HEIGHT.toFixed(2)};

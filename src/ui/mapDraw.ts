@@ -20,7 +20,7 @@ export function mapPaths(map: WorldMapData): MapPaths {
   if (hit) return hit;
   const sea = new Path2D();
   trace(sea, map.coast);
-  sea.closePath();
+  sea.closePath(); for (const w of map.water) { trace(sea, w); sea.closePath(); }
   const built = new Path2D(), lots = new Path2D(), B = map.blocks;
   for (let i = 0; i + 5 < B.length; i += 6) {
     const x = B[i]!, z = B[i + 1]!, c = Math.cos(B[i + 2]!), n = Math.sin(B[i + 2]!), w = B[i + 3]! / 2, d = B[i + 4]! / 2, p = B[i + 5] ? lots : built;
@@ -42,8 +42,8 @@ export function mapPaths(map: WorldMapData): MapPaths {
 /** `ctx` ya debe tener la transformación mundo -> píxel aplicada; `scale` en px/m. */
 export function paintBase(ctx: CanvasRenderingContext2D, map: WorldMapData, scale: number, boost = 1): void {
   const p = mapPaths(map);
-  ctx.fillStyle = COL.sea; ctx.fill(p.sea);
-  ctx.strokeStyle = COL.shore; ctx.lineWidth = 2 / scale; ctx.stroke(p.sea);
+  ctx.strokeStyle = COL.shore; ctx.lineWidth = 4 / scale; ctx.stroke(p.sea);
+  for (const f of [p.sea]) { ctx.fillStyle = COL.sea; ctx.fill(f); }
   if (scale > 0.18) { ctx.fillStyle = COL.lot; ctx.fill(p.lots); ctx.fillStyle = COL.block; ctx.fill(p.built); }
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   for (const casing of [true, false]) for (const r of p.roads) {

@@ -1,3 +1,4 @@
+import { KEEP_MASK } from '@/rendering/effects/mask';
 import * as THREE from 'three';
 import { G } from '@/rendering/globals';
 import type { GpsHud, GpsTurn } from '@/shared/contracts';
@@ -5,7 +6,7 @@ import { clamp } from '@/shared/random';
 import { newPoint } from '@/world/roads/RoadNetwork';
 import { advance, type Leg, type Path, type RoadGraph } from '@/world/roads/RoadGraph';
 
-const GLOW = { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor } as const;
+const GLOW = { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, ...KEEP_MASK, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor } as const;
 const MARKS = 26, GAP = 8, /** Un cruce cuenta como maniobra desde este ángulo (rad). */ BEND = 0.42;
 /** Maniobra según el giro (positivo = derecha). */
 export function turnKind(a: number): GpsTurn { const s = a > 0 ? 'right' : 'left', m = Math.abs(a); return m < BEND ? 'straight' : m < 0.9 ? `slight-${s}` : m > 2.2 ? `sharp-${s}` : s; }
@@ -25,7 +26,9 @@ export class Gps {
     this.beacon = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 60, 28, 1, true).translate(0, 30, 0), new THREE.ShaderMaterial({ ...GLOW, uniforms: { uTime: G.uTime }, vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 vU; uniform float uTime; void main(){ float a = pow(1. - vU.y, 3.5) * (.35 + .35 * smoothstep(.6, 1., fract(vU.y * 10. - uTime * .8))) + smoothstep(.012, 0., vU.y); gl_FragColor = vec4(vec3(.16, .66, 1.) * a * 1.5, a * .3); }' })); this.beacon.renderOrder = 6; this.group.add(this.marks, this.beacon); this.group.visible = false;
   }
   /** Fija el destino; si hay una calle cerca, lo lleva a ella. */
-  set(x: number, z: number): { x: number; z: number } { const q = this.graph.nearestLeg(x, z, null), p = q && this.graph.net.pointAt(q.edge, q.s, newPoint()); this.target = p ? { x: p.x, y: p.y, z: p.z } : { x, y: 0, z }; this.beacon.position.set(this.target.x, this.target.y, this.target.z); this.wait = 0; this.path = this.route = null; return this.target; }
+  set(x: number, z: number): { x: number; z: number } { const q = this.graph.nearestLeg(x, z, null) ?? this.closest(x, z), p = q && this.graph.net.pointAt(q.edge, q.s, newPoint()); this.target = p ? { x: p.x, y: p.y, z: p.z } : { x, y: 0, z }; this.beacon.position.set(this.target.x, this.target.y, this.target.z); this.wait = 0; this.path = this.route = null; return this.target; }
+  /** Calle más cercana a cualquier distancia, para clics en el campo o en el agua. */
+  private closest(x: number, z: number): { edge: number; s: number } | null { let b = Infinity, o: { edge: number; s: number } | null = null; for (const e of this.graph.net.edges) { const p = this.graph.net.points(e.id); for (let k = 0; k < p.length; k += 12) { const d = (p[k]! - x) ** 2 + (p[k + 2]! - z) ** 2; if (d < b) { b = d; o = { edge: e.id, s: (k / 4) * e.step }; } } } return o; }
   clear(): void { this.target = this.path = this.route = null; this.steps = []; this.group.visible = false; }
   private plan(p: { x: number; y: number; z: number }, heading: number): void {
     const t = this.target!, a = this.graph.nearestLeg(p.x, p.z, heading, undefined, p.y), b = this.graph.nearestLeg(t.x, t.z, null, undefined, t.y); let legs = a && b && this.graph.route({ edge: a.edge, dir: a.dir }, b.edge); if (!a || !b) return;

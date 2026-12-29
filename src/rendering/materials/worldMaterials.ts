@@ -25,6 +25,7 @@ function surface(key: string, body: string, params: THREE.MeshStandardMaterialPa
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gMetal;')
       .replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(gNrm, 0.)).xyz);')
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = gEmis;')
+      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectSpecular *= mix(1., .3, max(gMirror, uWet * .6 * step(.8, vWN.y)));')
       .replace('#include <opaque_fragment>', 'outgoingLight = mix(outgoingLight, gAlb * vec3(1., .86, .66) * vD.z * 1.5 + gEmis, gIndoor);\n#include <opaque_fragment>\ngl_FragColor.a = 1. - .34 * gMirror;');
   };
   return m;
@@ -32,8 +33,8 @@ function surface(key: string, body: string, params: THREE.MeshStandardMaterialPa
 const WET = /* glsl */ `
 void applyWet(float porous, float puddle){
   float w = uWet * (1. - gIndoor); if (w < .005) return;
-  gAlb *= mix(1., .52, w * porous); float p = smoothstep(.62 - w * .34, .74 - w * .3, puddle) * smoothstep(.15, .5, w);
-  gRough = mix(gRough, mix(gRough * .5, .035, p), w); gMirror = w * mix(.3 * porous, 1., p) * smoothstep(.8, .97, vWN.y);
+  gAlb *= mix(1., .52, w * porous); float p = smoothstep(.58 - w * .16, .9 - w * .1, puddle) * smoothstep(.15, .5, w);
+  gRough = mix(gRough, mix(gRough * .62, .07, p), w); gMirror = w * mix(.3 * porous, 1., p) * smoothstep(.8, .97, vWN.y);
   vec3 flatN = normalize(vWN); gNrm = normalize(mix(gNrm, flatN, max(p, w * .5)));
   if (uRain > .02 && p > .1) { vec2 q = vW.xz * 3.; vec2 c = floor(q); vec3 r = h23(c); float t = fract(uTime * 1.6 + r.z); vec2 d = fract(q) - .2 - r.xy * .6; float l = length(d); float ring = sin((l - t * .5) * 46.) * exp(-abs(l - t * .5) * 26.) * (1. - t); gNrm = normalize(gNrm + vec3(d.x, 0., d.y) * ring * 1.6 * uRain * p); }
 }
@@ -207,7 +208,7 @@ void surfaceMain(){
 const FAR = /* glsl */ `${NATURE}
 void surfaceMain(){
   int t = int(vD.x * 255. + .5); gAlb = vT.rgb; gRough = .92; float seed = floor(vD.y * 255. + .5);
-  if (t == 4) { vec3 N = gNrm; gAlb = nature(vW, N, vD.y, smoothstep(.86, .7, N.y), vD.w, 1., 0.); gNrm = natN; gRough = natR; gAlb = mix(gAlb, vec3(.27, .262, .25), smoothstep(.35, .65, vT.r)); gAlb = mix(gAlb, gAlb * vec3(.42, .55, .4), vT.g * .75); }
+  if (t == 4) { vec3 N = gNrm; gAlb = nature(vW, N, vD.y, smoothstep(.86, .7, N.y), vD.w, 1., 0.); gNrm = natN; gRough = natR; gAlb = mix(gAlb, vec3(.27, .262, .25), smoothstep(.35, .65, vT.r)); gAlb = mix(gAlb, gAlb * mix(vec3(.42, .55, .4), vec3(1.15, .5, .22), smoothstep(-2700., -3500., vW.z) * .8), vT.g * .75); }
   else if (t == 1 && abs(vWN.y) < .5) { vec2 q = vec2(vM.x / 2.6 + seed, vM.y / 3.6), fw = fwidth(q), c = floor(q), f = fract(q); float lf = smoothstep(.3, .9, max(fw.x, fw.y)), w = mix(step(.18, f.x) * step(f.x, .82) * step(.25, f.y) * step(f.y, .82), .37, lf); float l = mix(step(.6, h21(c + seed)), .4, lf); gAlb = mix(gAlb * .85, vec3(.1, .12, .14), w * .75); gRough = mix(.9, .25, w); vec3 tone = mix(vec3(1., .7, .4), vec3(.8, .9, 1.), step(.7, h21(vec2(seed, c.y)))); gEmis = tone * w * l * uNight * .5; }
   else if (t == 2 && abs(vWN.y) < .5) gEmis = vec3(1., .7, .4) * uNight * .12 * step(.5, h21(floor(vM / 4.)));
   else if (t == 3) gEmis = uLampColor * uNight * .075;
