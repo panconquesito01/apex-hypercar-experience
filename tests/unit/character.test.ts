@@ -46,13 +46,15 @@ describe('ajustes del jugador', () => {
   it('de fábrica no cambian nada y cada uno mueve lo suyo', () => {
     const base = DRIVE.get('ccx')!, at = (s: Partial<CarSetup>) => tuned(base, withSetup('ccx', s));
     expect(at({})).toEqual({ ...base, nitroPush: 1, gears: at({}).gears }); at({}).gears.forEach((g, i) => expect(g).toBeCloseTo(base.gears[i]!));
-    expect(at({ steering: 1 }).response).toBeGreaterThan(base.response); expect(at({ brakes: 1 }).brakeFront).toBeGreaterThan(base.brakeFront); expect(at({ drift: 1 }).driftAngle).toBeGreaterThan(base.driftAngle);
+    expect(at({ steering: 1 }).turn).toBeGreaterThan(base.turn); expect(at({ steering: 1 }).response).toBe(base.response); expect(at({ response: 1 }).response).toBeGreaterThan(base.response); expect(at({ response: 1 }).turn).toBe(base.turn); expect(at({ brakes: 1 }).brakeFront).toBeGreaterThan(base.brakeFront); expect(at({ drift: 1 }).driftAngle).toBeGreaterThan(base.driftAngle);
     expect(at({ suspension: 1 }).spring).toBeGreaterThan(base.spring); expect(at({ gearing: -1 }).gears[0]!).toBeLessThan(base.gears[0]!);
   });
   it.each(['ccx', 'bmw-m4-csl', 'ferrari-f50', 'bugatti-chiron'])('%s: cada control hace lo que dice su descripción', async (id) => {
     const at = async (s: Partial<CarSetup>, speed: number) => { const c = await car(id); c.v.spec = tuned(DRIVE.get(id)!, withSetup(id, s)); c.v.teleport(0, 0, 0, 0, speed); return c; };
-    const turn = async (steering: number): Promise<number> => { const { v, run } = await at({ steering }, 33); Object.assign(v.input, { throttle: 0.4, steer: 1 }); run(0.12); return v.ang.y; };
-    expect(await turn(1)).toBeGreaterThan((await turn(-1)) * 1.1);
+    const turn = async (s: Partial<CarSetup>, t: number): Promise<number> => { const { v, run } = await at(s, 33); Object.assign(v.input, { throttle: 0.4, steer: 1 }); run(t); return v.ang.y; };
+    expect(await turn({ response: 1 }, 0.12)).toBeGreaterThan((await turn({ response: -1 }, 0.12)) * 1.25);
+    const mid = await turn({}, 1.5); expect(await turn({ steering: 1 }, 1.5)).toBeGreaterThan(mid * 1.12); expect(await turn({ steering: -1 }, 1.5)).toBeLessThan(mid * 0.88);
+    const wet = async (suspension: number): Promise<number> => { const { v, run } = await at({ suspension }, 33); v.wetness = 1; Object.assign(v.input, { throttle: 0.4, steer: 1 }); run(1.5); return v.ang.y; }; expect(await wet(-1)).toBeGreaterThan((await wet(1)) * 1.1);
     const stop = async (brakes: number, steer: number): Promise<[number, number]> => { const { v, run } = await at({ brakes }, 40); Object.assign(v.input, { brake: 1, steer }); if (steer) run(1.2); else run(9, () => v.forward < 1); return [v.pos.z, v.heading]; };
     expect((await stop(-1, 0))[0]).toBeGreaterThan((await stop(0, 0))[0] + 0.5); expect((await stop(-1, 0.6))[1]).toBeGreaterThan((await stop(1, 0.6))[1] * 1.1);
     const slide = async (drift: number): Promise<[number, number]> => { const { v, run } = await at({ drift }, 30); Object.assign(v.input, { throttle: 1, steer: 1, handbrake: true }); run(0.35); v.input.handbrake = false; run(2); return [Math.abs(v.driftAngle), v.speed]; }, wide = await slide(1), tight = await slide(-1);
@@ -63,7 +65,7 @@ describe('ajustes del jugador', () => {
   it.each(VEHICLES.map((v) => v.id))('%s: con los extremos sigue controlable', async (id) => {
     const pull = async (spec: DriveSpec): Promise<[number, number]> => { const { v, run } = await car(id); v.spec = spec; v.input.throttle = 1; run(20); return [v.forward, v.gear]; }, [stock] = await pull(DRIVE.get(id)!);
     for (const k of [-1, 1]) {
-      const { v, run } = await car(id); v.spec = tuned(DRIVE.get(id)!, withSetup(id, { steering: k, brakes: k, drift: k, suspension: k, gearing: k }));
+      const { v, run } = await car(id); v.spec = tuned(DRIVE.get(id)!, withSetup(id, { steering: k, response: k, brakes: k, drift: k, suspension: k, gearing: k }));
       v.teleport(0, 0, 0, 0, 33); Object.assign(v.input, { throttle: 0.6, steer: 1, handbrake: true }); let m = 0; run(1.5, () => { m = Math.max(m, Math.abs(v.driftAngle)); }); expect(m).toBeLessThan(1);
       Object.assign(v.input, { steer: 0, handbrake: false }); run(1.8); expect(Math.abs(v.driftAngle)).toBeLessThan(0.15);
       Object.assign(v.input, { throttle: 0, brake: 1 }); run(9, () => v.forward < 1); expect(Math.abs(v.driftAngle)).toBeLessThan(0.15); expect(v.upright).toBeGreaterThan(0.97);

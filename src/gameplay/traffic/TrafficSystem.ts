@@ -17,7 +17,7 @@ import { POLICE_CARS, policeShape, type PoliceCars, type PoliceKind } from '@/ga
 import type { CarDecals } from '@/rendering/effects/Effects';
 
 export type Kind = keyof typeof CARS;
-export const civilSpec = (mass: number, power = 110, top = 190): DriveSpec => ({ ...PLAIN_FEEL, mass, power: power * 745.7, idle: 800, maxRpm: 6000, gears: [14, 24, 36, top / 3.6], topSpeed: top / 3.6, grip: 1.1, downforce: 0.2, brake: 1, frontDrive: 0.8, steer: 0.55, spring: 1, damping: 1, travel: 0.17, comHeight: 0.5, nitro: 0, shiftTime: 0.2, torquePeak: 0.6, audio: { ...PLAIN_VOICE, cylinders: 4, bank: '0', idleRpm: 800, maxRpm: 6000, brightness: 0.4 } });
+export const civilSpec = (mass: number, power = 110, top = 190): DriveSpec => ({ ...PLAIN_FEEL, mass, power: power * 745.7, idle: 800, maxRpm: 6000, gears: [14, 24, 36, top / 3.6], topSpeed: top / 3.6, grip: 1.1, downforce: 0.2, brake: 1, turn: 1, rough: 1, frontDrive: 0.8, steer: 0.55, spring: 1, damping: 1, travel: 0.17, comHeight: 0.5, nitro: 0, shiftTime: 0.2, torquePeak: 0.6, audio: { ...PLAIN_VOICE, cylinders: 4, bank: '0', idleRpm: 800, maxRpm: 6000, brightness: 0.4 } });
 export const civilShape = (k: Kind): VehicleShape => { const c = CARS[k], x = c.w / 2 - 0.12; return { wheels: [[x, c.axF], [-x, c.axF], [x, c.axR], [-x, c.axR]].map(([a, z]) => ({ x: a!, y: c.wheel, z: z!, radius: c.wheel })), half: { x: c.w / 2, y: c.h / 2, z: c.l / 2 }, centerZ: 0, wheelbase: c.axF - c.axR, track: x * 2 }; };
 const MASS: Record<Kind, number> = { sedan: 1450, suv: 2000, hatch: 1150, van: 2200, pickup: 2100, truck: 6500 };
 /** Auto de tráfico tal como lo manda quien lo simula. */

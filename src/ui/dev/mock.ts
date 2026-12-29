@@ -66,7 +66,7 @@ export function mockApi(): GameApi {
     peekVehicle: () => undefined,
     selectVehicle: (id) => { log('selectVehicle', id); set({ previewVehicle: id, profile: P().owned.includes(id) ? { ...P(), vehicle: id } : P() }); },
     buyVehicle: (id) => { log('buyVehicle', id); const v = vehicles.find((x) => x.id === id)!; if (P().credits < v.price) return false; set({ profile: { ...P(), credits: P().credits - v.price, owned: [...P().owned, id], vehicle: id } }); return true; },
-    setBuild: (id, patch) => { log('setBuild', id, patch); set({ profile: { ...P(), builds: { ...P().builds, [id]: { ...(P().builds[id] ?? DEFAULT_BUILD), ...patch } } } }); },
+    setupAll: () => undefined, setBuild: (id, patch) => { log('setBuild', id, patch); set({ profile: { ...P(), builds: { ...P().builds, [id]: { ...(P().builds[id] ?? DEFAULT_BUILD), ...patch } } } }); },
     buyUpgrade: (id, u) => { log('buyUpgrade', id, u); const b = P().builds[id] ?? DEFAULT_BUILD, c = 6000 * (b.upgrades[u] + 1); if (P().credits < c) return false; set({ profile: { ...P(), credits: P().credits - c, builds: { ...P().builds, [id]: { ...b, upgrades: { ...b.upgrades, [u]: b.upgrades[u] + 1 } } } } }); return true; },
     upgradeCost: (id, u) => { const l = (P().builds[id] ?? DEFAULT_BUILD).upgrades[u]; return l >= 3 ? null : u === 'engine' ? 60000 : 6000 * (l + 1); },
     garageEngine: (on) => log('garageEngine', on), garageLights: (on) => log('garageLights', on), garageFocus: (t) => log('garageFocus', t),

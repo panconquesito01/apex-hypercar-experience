@@ -4,7 +4,7 @@ import { touchInput as T } from './touch';
 export const DEFAULT_KEYS: KeyBindings = { throttle: ['KeyW', 'ArrowUp'], brake: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], handbrake: ['Space'], nitro: ['ShiftLeft', 'ShiftRight'], pulse: ['KeyX'], camera: ['KeyC'], lookBack: ['KeyB'], reset: ['KeyR'], lights: ['KeyL'], map: ['KeyM'], pause: ['Escape', 'KeyP'], diagnostics: ['F3'], interact: ['Enter', 'KeyF'], shiftUp: ['KeyE'], shiftDown: ['KeyQ'], horn: ['KeyH'] };
 const PAD: Partial<Record<ActionId, number>> = { pulse: 4, handbrake: 0, nitro: 2, camera: 3, reset: 8, pause: 9, lookBack: 11, lights: 12, map: 13, interact: 1, shiftUp: 5, shiftDown: 4, horn: 10 };
 /** Velocidad del volante con teclas (1/s): responde al instante, afina cerca del tope y cruza rápido al contravolantear. */
-export const keyRate = (into: number, speed: number): number => (into < 0 ? 13 : into < 0.45 ? 8 : 4.2 - Math.min(1.6, speed * 0.022));
+export const keyRate = (into: number, speed: number): number => (into < 0 ? 13 : into < 0.45 ? 9 : 5.6 - Math.min(1.6, speed * 0.022));
 /** Teclado (código físico) + mando estándar. Dirección de teclado suavizada; mando con zona muerta y curva. */
 export class Input {
   throttle = 0; brake = 0; steer = 0; handbrake = false; nitro = false; lookBack = false; horn = false; lookX = 0; lookY = 0; padActive = false; enabled = false;

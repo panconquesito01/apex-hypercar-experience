@@ -69,6 +69,7 @@ function cleanBuild(v) {
 		},
 		setup: {
 			steering: num(t.steering, -1, 1, 0),
+			response: num(t.response, -1, 1, 0),
 			brakes: num(t.brakes, -1, 1, 0),
 			drift: num(t.drift, -1, 1, 0),
 			suspension: num(t.suspension, -1, 1, 0),

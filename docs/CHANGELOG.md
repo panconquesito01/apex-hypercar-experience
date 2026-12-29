@@ -1,6 +1,8 @@
 # Cambios
 
 ## 1.0.0-rc (29-12-2026)
+- Dirección: cerca de 30 % más giro entre 40 y 130 km/h. En el garaje, «Dirección» cambia de verdad cuánto gira el auto (antes solo la rapidez) y «Reacción» va aparte; los demás ajustes pesan más, muestran su efecto y se pueden copiar a todos los autos.
+- Reversa: de 50 km/h de tope a 61–90 según el auto, y llega a 50 en menos de 2 s.
 - Partida abierta: desde la pausa, «Invitar amigos» da un enlace y hasta siete personas entran a tu conducción libre cuando quieran. Cada quien conserva su auto, dinero, eventos y garaje; de cerca comparten tráfico, hora, clima, semáforos y las patrullas que persiguen a cada uno.
 - Viñedos de verdad en Tierras Altas: hileras de vid por parcelas con colores de otoño, postes, rosales, cipreses junto a la vía y dos bodegas. Un auto puede atravesar las vides: se aplastan y lo frenan.
 - Pantalla de carga nueva: el mapa real del juego con la ruta de Port Meridian a Brumal avanzando con el progreso. Aparece con el propio HTML y el menú entra ya dibujado.

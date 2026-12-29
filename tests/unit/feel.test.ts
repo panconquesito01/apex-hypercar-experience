@@ -24,6 +24,9 @@ describe('dirección', () => {
   it('con teclas responde rápido a cualquier velocidad y cruza más rápido de lo que entra', () => { for (const v of [10, 40, 80]) { let s = 0, t = 0; while (s < 0.45) { s = clamp(s + keyRate(s, v) * DT, -1, 1); t += DT; } expect(t).toBeLessThan(0.08); while (s < 1) { s = clamp(s + keyRate(s, v) * DT, -1, 1); t += DT; } expect(t).toBeLessThan(0.3); expect(keyRate(-1, v)).toBeGreaterThan(keyRate(0, v)); } });
   it.each(['ccx', 'jesko-attack', 'bugatti-chiron'])('%s: a 280 km/h gira con peso, no sobre rieles', async (id) => { const { v, run } = await car(id); v.teleport(0, 0, 0, 0, 78); Object.assign(v.input, { throttle: 0.5, steer: 1 }); run(1.5); const g = (v.ang.y * v.speed) / 9.81; expect(g).toBeGreaterThan(1.2); expect(g).toBeLessThan(3); });
 });
+describe('reversa', () => {
+  it.each(ids)('%s: arranca con fuerza, tiene tope y gira sin trompos', async (id) => { const { v, w, run } = await car(id); v.input.brake = 1; run(2); expect(-v.forward).toBeGreaterThan(9); run(5); expect(-v.forward).toBeGreaterThan(15); expect(-v.forward).toBeLessThan(25.5); v.input.steer = 1; run(1.5); expect(v.upright).toBeGreaterThan(0.97); expect(Math.abs(v.lateral)).toBeLessThan(9); Object.assign(v.input, { steer: 0, brake: 0, throttle: 1 }); expect(run(4, () => v.forward > 1), 'no vuelve a avanzar').toBeLessThan(3.9); w.dispose(); });
+});
 describe('peso', () => {
   it('en el aire cae más rápido que en caída libre', async () => { const { v, run } = await car('ccx', flat(Surface.Asphalt, () => -8)); let t = 0; v.teleport(0, 0, 0, 0, 30); run(3, (q) => { t = q; return v.wheels[0]!.ground; }); expect(t).toBeLessThan(Math.sqrt((2 * 8) / 9.81) * 0.85); });
   it('salirse a fondo por cualquier parte del mapa no lanza ni vuelca el auto', async () => {

@@ -38,7 +38,7 @@ export const insideHideout = (h: Hideout, x: number, z: number): boolean => { co
 /** La policía manda patrullas acordes al auto que persigue: imposibles de dejar atrás solo por acelerar, pero alcanzables para uno lento. */
 const fit = { top: 102, power: 1 };
 const ram = (k: number): DriveSpec => ({ ...spec(0.8 + k * 0.4), mass: 2500 + 1100 * k, comHeight: 0.5, travel: 0.2 });
-const spec = (k: number): DriveSpec => ({ ...PLAIN_FEEL, mass: 1750, power: 720 * 745.7 * k * fit.power, idle: 850, maxRpm: 7000, gears: [22, 36, 52, 70, 92, 104], topSpeed: Math.min(82 + 20 * k, fit.top * (0.94 + 0.16 * k)), grip: 1.45 + 0.1 * k, downforce: 1.8, brake: 1.4, frontDrive: 0.4, steer: 0.6, spring: 1.1, damping: 1.1, travel: 0.15, comHeight: 0.42, nitro: 0, shiftTime: 0.12, torquePeak: 0.6, audio: { ...PLAIN_VOICE, idleRpm: 850, maxRpm: 7000, turbo: 0.3 } });
+const spec = (k: number): DriveSpec => ({ ...PLAIN_FEEL, mass: 1750, power: 720 * 745.7 * k * fit.power, idle: 850, maxRpm: 7000, gears: [22, 36, 52, 70, 92, 104], topSpeed: Math.min(82 + 20 * k, fit.top * (0.94 + 0.16 * k)), grip: 1.45 + 0.1 * k, downforce: 1.8, brake: 1.4, turn: 1.25, rough: 1, frontDrive: 0.4, steer: 0.6, spring: 1.1, damping: 1.1, travel: 0.15, comHeight: 0.42, nitro: 0, shiftTime: 0.12, torquePeak: 0.6, audio: { ...PLAIN_VOICE, idleRpm: 850, maxRpm: 7000, turbo: 0.3 } });
 export const levelFor = (bounty: number, min: number): number => { let l = min; for (let i = 1; i <= 5; i++) if (bounty >= LEVELS[i]!.bounty) l = Math.max(l, i); return Math.min(5, l); };
 
 const clean = (): PursuitHud => ({ level: 0, state: 'none', evade: 0, bust: 0, units: 0, duration: 0, bounty: 0, backup: 0, taken: 0, evaded: 0, cost: 0, infractions: 0, hidden: false, heat: 0 });
@@ -102,7 +102,7 @@ export class PoliceSystem {
       if (u.driver && u.driver.path.n > 3) { u.driver.pace = search ? 0.6 : 1; u.driver.update(dt, obs, t); return; }
     }
     // Cerca: apunta a la posición anticipada; el rol define flanco, empuje o encierro.
-    if (u.rev > 0) { u.rev -= dt; I.throttle = 0; I.brake = 1; I.steer = u.role === 1 ? 1 : -1; if (u.rev <= 0) I.brake = 0; return; }
+    if (u.rev > 0) { u.rev -= dt; I.throttle = 0; I.brake = 0.5; I.steer = u.role === 1 ? 1 : -1; if (u.rev <= 0) I.brake = 0; return; }
     const lead = clamp(d / Math.max(18, b.speed + 6), 0, 1.3), side = u.role === 0 ? 0 : u.role === 1 ? 2.3 : -2.3, h = p.heading, ahead = p.speed < 12 ? 1.5 : u.role === 0 ? 0 : 3.4, tx = tx0 + p.vel.x * lead + Math.sin(h) * ahead + Math.cos(h) * side, tz = tz0 + p.vel.z * lead + Math.cos(h) * ahead - Math.sin(h) * side, a = angleDelta(b.heading, Math.atan2(tx - b.pos.x, tz - b.pos.z)); let av = 0; const fx = Math.sin(b.heading), fz = Math.cos(b.heading); for (const o of obs) { if (o.id === u.id || o.id === 1) continue; const ox = o.x - b.pos.x, oz = o.z - b.pos.z, f = ox * fx + oz * fz, l = ox * fz - oz * fx; if (f > 1 && f < 7 + b.speed * 0.7 && Math.abs(l) < 2.4) av += l > 0 ? -0.5 : 0.5; }
     I.steer = clamp((a * 1.15) / Math.max(0.08, b.steerLimit) + av, -1, 1); const vt = d < 9 ? p.speed + (u.role === 0 ? 5 : 1.5) : p.speed + clamp(d * 0.55, 4, 30); const e = vt - b.speed; I.throttle = clamp(0.25 + e * 0.3, 0, 1); I.brake = e < -3 ? clamp(-e * 0.12, 0, 1) : 0; if (Math.abs(a) > 1.2 && b.speed > 9) { I.throttle = 0.3; I.brake = 0.35; I.handbrake = b.speed > 14; } u.stuck = b.speed < 1.3 && d > 7 ? u.stuck + dt : 0; if (u.stuck > 1.4) { u.stuck = 0; u.rev = 1.1; }
   }

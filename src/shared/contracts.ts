@@ -104,7 +104,7 @@ export interface VehicleBuild {
   upgrades: Record<UpgradeId, 0 | 1 | 2 | 3>; setup: CarSetup; /** Preparación: agarre para correr o drift para ir de costado. */ handling: 'grip' | 'drift';
 }
 /** Ajustes de manejo de cada auto, -1..1; 0 = de fábrica. */
-export interface CarSetup { steering: number; brakes: number; drift: number; suspension: number; gearing: number; aero: number; nitro: number; turbo: number }
+export interface CarSetup { /** Cuánto cierra la curva. */ steering: number; /** Qué tan pronto obedece. */ response: number; brakes: number; drift: number; suspension: number; gearing: number; aero: number; nitro: number; turbo: number }
 export interface Profile {
   version: number; vehicle: string; owned: string[]; builds: Record<string, VehicleBuild>;
   credits: number; reputation: number; completed: Record<string, { best: number; medal: 0 | 1 | 2 | 3; wins: number }>;
@@ -162,7 +162,7 @@ export interface GameApi {
   enterGarage(): void; leaveGarage(): void; toMenu(): void; pause(): void; resume(): void;
   /** El jugador apunta a un auto de la lista: se deja descargado. */ peekVehicle(id: string): void;
   selectVehicle(id: string): void; // previsualiza; si está en propiedad lo activa
-  buyVehicle(id: string): boolean; setBuild(id: string, patch: Partial<VehicleBuild>): void; buyUpgrade(id: string, upgrade: UpgradeId): boolean; upgradeCost(id: string, upgrade: UpgradeId): number | null;
+  buyVehicle(id: string): boolean; setBuild(id: string, patch: Partial<VehicleBuild>): void; /** Copia los ajustes de un auto a todos los comprados. */ setupAll(id: string): void; buyUpgrade(id: string, upgrade: UpgradeId): boolean; upgradeCost(id: string, upgrade: UpgradeId): number | null;
   /** Elige una ficha del rival vencido. */ claimPrize(i: number): void; /** Recupera un auto incautado, con ficha o pagando. */ releaseVehicle(id: string): boolean; releaseCost(id: string): number; startPursuit(): void;
   garageEngine(on: boolean): void; garageLights(on: boolean): void; garageFocus(target: 'orbit' | 'wheel' | 'front' | 'rear' | 'interior' | 'cinematic'): void;
   setWaypoint(x: number, z: number): void; clearWaypoint(): void;
