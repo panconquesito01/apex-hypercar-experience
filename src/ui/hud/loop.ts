@@ -1,4 +1,4 @@
-import type { PursuitHud, RaceKind } from '@/shared/contracts';
+import type { GpsTurn, PursuitHud, RaceKind } from '@/shared/contracts';
 import { fmtClock, fmtDistance, fmtInt, fmtTime, speedUnit, toSpeed, type Units } from '../format';
 import { KIND } from '../labels';
 import { snd } from '../nav';
@@ -13,6 +13,8 @@ const GEAR = ['R', 'N', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
 const digit = (n: number): string => String(n);
 const isScored = (k: RaceKind): boolean => k === 'drift' || k === 'speedtrap';
 
+const ARROW: Record<GpsTurn, string> = { straight: 'M12 22V4M5.5 10.5 12 4l6.5 6.5', left: 'M17 22V11H4M10.5 4.5 4 11l6.5 6.5', right: 'M7 22V11h13M13.5 4.5 20 11l-6.5 6.5', 'slight-left': 'M15 22v-8L6 5M6 13.5V5h8.500', 'slight-right': 'M9 22v-8l9-9M18 13.5V5H9.5', 'sharp-left': 'M17 22V6L5 17M5 8.500V17h8.500', 'sharp-right': 'M7 22V6l12 11M19 8.500V17h-8.500', back: 'M18 22V9a5.500 5.500 0 0 0-11 0v9M2.500 13.500 7 18l4.500-4.500', arrive: 'M12 22S5 14.500 5 9a7 7 0 0 1 14 0c0 5.500-7 13-7 13ZM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5' };
+const SAY: Record<Exclude<GpsTurn, 'straight' | 'back' | 'arrive'>, string> = { left: 'Gira a la izquierda', right: 'Gira a la derecha', 'slight-left': 'Mantente a la izquierda', 'slight-right': 'Mantente a la derecha', 'sharp-left': 'Giro cerrado a la izquierda', 'sharp-right': 'Giro cerrado a la derecha' };
 /** Un único requestAnimationFrame: lee `hudFrame` y escribe nodos ya existentes. */
 export function startHud(root: HTMLElement): () => void {
   const q = (n: string): HTMLElement => root.querySelector<HTMLElement>(`[data-h="${n}"]`)!;
@@ -43,6 +45,9 @@ export function startHud(root: HTMLElement): () => void {
   const count = new ClassSlot(q('count'), 'show'), countN = new NumSlot(q('countn'), (n) => (n > 0 ? String(n) : '¡YA!')), countGo = new ClassSlot(q('count'), 'go'), countLamps = all('clamp').map((e) => new ClassSlot(e, 'on'));
   const chase = new ClassSlot(q('pursuit'), 'show'), chaseState = new StrSlot(q('pstate')), chaseLamps = all('lamp').map((e) => new ClassSlot(e, 'on')), calm = new ClassSlot(q('pursuit'), 'calm');
   const evade = new BarSlot(q('evade')), bust = new BarSlot(q('bust')), bustHot = new ClassSlot(q('bustbox'), 'hot'), unitsN = new NumSlot(q('units'), digit), dur = new NumSlot(q('dur'), (n) => fmtTime(n, 0)), bounty = new NumSlot(q('bounty'), fmtInt), evLabel = new StrSlot(q('evlabel')), backupBox = new ClassSlot(q('backupbox'), 'gone'), backup = new NumSlot(q('backup'), (n) => `${n} s`), taken = new NumSlot(q('taken'), digit), evaded = new NumSlot(q('evaded'), digit), faults = new NumSlot(q('faults'), digit), cost = new NumSlot(q('cost'), fmtInt);
+  const plevel = new NumSlot(q('plevel'), digit), heat = new BarSlot(q('heat')), hunt = new ClassSlot(q('pursuit'), 'hunt');
+  const chain = new ClassSlot(q('chain'), 'show'), chainBank = new ClassSlot(q('chain'), 'banked'), chainLost = new ClassSlot(q('chain'), 'lost'), cPoints = new NumSlot(q('cpoints'), fmtInt), cMult = new StrSlot(q('cmult')), cLabel = new StrSlot(q('clabel')), cGrace = new BarSlot(q('cgrace')), arcEl = q('arc'); let arcAt = -1;
+  const gps = new ClassSlot(q('gps'), 'show'), gpsSoon = new ClassSlot(q('gps'), 'soon'), gArrow = q('garrow') as Element, gDist = new StrSlot(q('gdist')), gText = new StrSlot(q('gtext')), gTotal = new StrSlot(q('gtotal')); let navTurn = '';
   const announce = q('announce'), announceText = q('announcetext');
 
   const tags = all('tag').map((e) => ({ e, show: new ClassSlot(e, 'show'), n: new StrSlot(e.children[0] as HTMLElement), d: new NumSlot(e.children[1] as HTMLElement, dist) }));
@@ -91,11 +96,20 @@ export function startHud(root: HTMLElement): () => void {
     const chased = p.level > 0 && p.state !== 'none';
     chase.set(chased);
     if (chased) {
-      chaseState.set(p.hidden ? 'Escondido' : STATE[p.state]); evLabel.set(p.state === 'searching' ? 'Enfriamiento' : 'Escape'); backupBox.set(p.backup <= 0); backup.set(Math.ceil(p.backup)); taken.set(p.taken); evaded.set(p.evaded); faults.set(p.infractions); cost.set(Math.round(p.cost / 100) * 100); calm.set(p.state === 'cooldown');
+      chaseState.set(p.hidden ? 'Escondido' : STATE[p.state]); evLabel.set(p.state === 'searching' ? 'Enfriamiento' : 'Escape'); backupBox.set(p.backup <= 0); backup.set(Math.ceil(p.backup)); taken.set(p.taken); evaded.set(p.evaded); faults.set(p.infractions); cost.set(Math.round(p.cost / 100) * 100); calm.set(p.state === 'cooldown'); hunt.set(p.state === 'searching'); plevel.set(p.level); heat.set(p.heat);
       for (let i = 0; i < chaseLamps.length; i++) chaseLamps[i]!.set(i < p.level);
       evade.set(p.evade); bust.set(p.bust); bustHot.set(p.bust > 0.55);
       unitsN.set(p.units); dur.set(Math.floor(p.duration)); bounty.set(Math.round(p.bounty / 10) * 10);
     }
+
+    // GPS
+    const nav = f.gps; gps.set(nav !== null && !f.race);
+    if (nav) { const near = nav.dist < 100 ? 10 : nav.dist < 1000 ? 20 : 100; if (nav.turn !== navTurn) { navTurn = nav.turn; gArrow.setAttribute('d', ARROW[nav.turn]); } gpsSoon.set(nav.turn !== 'straight' && nav.turn !== 'back' && nav.dist < 120); gDist.set(nav.turn === 'back' ? 'Da la vuelta' : fmtDistance(Math.max(near, Math.round(nav.dist / near) * near), units)); gText.set(nav.turn === 'back' ? 'El destino quedó atrás' : nav.turn === 'arrive' ? 'Llegas a tu destino' : nav.turn === 'straight' ? 'Sigue derecho' : `${SAY[nav.turn]}${nav.street ? `, ${nav.street}` : ''}`); gTotal.set(nav.turn === 'straight' || nav.turn === 'arrive' || nav.turn === 'back' ? '' : `Destino a ${fmtDistance(Math.round(nav.total / 50) * 50, units)}`); }
+
+    // Derrape en cadena
+    const k = f.drift, live = k.state !== 'idle' && (k.state !== 'live' || k.points > 120);
+    chain.set(live); chainBank.set(k.state === 'banked'); chainLost.set(k.state === 'lost');
+    if (live) { cPoints.set(Math.round(k.points / 10) * 10); cMult.set(k.state === 'live' ? `×${k.mult.toFixed(1)}` : ''); cLabel.set(k.state === 'live' ? `${Math.round((k.angle * 180) / Math.PI)}°${k.links ? `, ${k.links} ${k.links === 1 ? 'enlace' : 'enlaces'}` : ''}` : k.label); cGrace.set(k.state === 'live' ? k.grace : 0); const a = Math.round(Math.min(1, k.angle / 0.9) * 100); if (a !== arcAt) { arcAt = a; arcEl.style.strokeDashoffset = String(100 - a); } }
 
     for (let i = 0; i < TAGS; i++) { const g = tags[i]!, v = f.tags[i]; g.show.set(!!v); if (v) { g.n.set(v.name); g.d.set(v.dist < 100 ? Math.round(v.dist) : Math.round(v.dist / 10) * 10); g.e.style.transform = `translate(${(v.x * root.clientWidth).toFixed(1)}px, ${(v.y * root.clientHeight).toFixed(1)}px) translate(-50%, -100%)`; } }
     // Aviso contextual

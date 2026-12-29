@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as RKey, type PointerEvent as RPointer } from 'react';
 import type { EventInfo } from '@/shared/contracts';
 import { Btn, H_BACK, Hints, Lock, cx } from '../components';
-import { clamp, fmtCredits, fmtDec, fmtInt } from '../format';
+import { clamp, fmtCredits, fmtDec, fmtDistance, fmtInt } from '../format';
 import { KIND, eventGate } from '../labels';
 import { snd, useBack } from '../nav';
 import { closeSub, openedFromPause } from '../route';
@@ -17,8 +17,8 @@ export function MapView({ overlay = false }: { overlay?: boolean }) {
   const base = useRef<HTMLCanvasElement>(null), top = useRef<HTMLCanvasElement>(null);
   const view = useRef({ x: 0, z: 0, k: 0.1, min: 0.05, dirty: true });
   const [sel, setSel] = useState<EventInfo | null>(null);
-  const [marked, setMarked] = useState(() => hudFrame.route !== null);
-  const rep = profile?.reputation ?? 0;
+  const [marked, setMarked] = useState(() => hudFrame.waypoint !== null);
+  const rep = profile?.reputation ?? 0, trip = useRef<HTMLParagraphElement>(null), units = useUi((s) => s.settings?.gameplay.units ?? 'kmh');
   const close = useCallback((): void => { if (overlay) useUi.setState({ mapOpen: false }); else closeSub(); }, [overlay]);
 
   useEffect(() => {
@@ -58,17 +58,19 @@ export function MapView({ overlay = false }: { overlay?: boolean }) {
       tx.clearRect(0, 0, t.width, t.height);
       if (hudFrame.route) {
         strokeRoute(tx, hudFrame.route, k, ox, oy);
-        tx.lineWidth = 8 * dpr; tx.strokeStyle = COL.ink; tx.stroke(); tx.lineWidth = 4.5 * dpr; tx.strokeStyle = COL.amber; tx.stroke();
+        tx.lineWidth = 8 * dpr; tx.strokeStyle = COL.ink; tx.stroke(); tx.lineWidth = 4.5 * dpr; tx.strokeStyle = hudFrame.race ? COL.amber : COL.gps; tx.stroke();
       }
       for (const e of events) { tx.globalAlpha = rep >= eventGate(e, rivals) ? 1 : 0.45; drawBlip(tx, 'event', e.x * k + ox, e.z * k + oy, (sel?.id === e.id ? 11 : 7.5) * dpr, false); }
       tx.globalAlpha = 1;
-      for (const p of hudFrame.blips) if (p.kind !== 'event') drawBlip(tx, p.kind, p.x * k + ox, p.z * k + oy, 7 * dpr, false);
+      for (const p of hudFrame.blips) if (p.kind !== 'event' && p.kind !== 'waypoint') drawBlip(tx, p.kind, p.x * k + ox, p.z * k + oy, 7 * dpr, false);
+      const pin = hudFrame.waypoint, info = trip.current, g = hudFrame.gps; if (pin) drawBlip(tx, 'waypoint', pin.x * k + ox, pin.z * k + oy, 11 * dpr, false);
+      if (info) { const s = !pin ? '' : g ? `A ${fmtDistance(g.total, units)} por la ruta` : 'La guía empieza al conducir'; if (info.textContent !== s) info.textContent = s; }
       const tel = hudFrame.telemetry;
       drawArrow(tx, tel.x * k + ox, tel.z * k + oy, playerAngle(tel.heading), 13 * dpr, COL.paint);
     };
     raf = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); };
-  }, [map, events, rivals, rep, sel, overlay, contrast]);
+  }, [map, events, rivals, rep, sel, overlay, contrast, units]);
 
   const zoom = useCallback((f: number, px?: number, py?: number): void => {
     const v = view.current, el = top.current;
@@ -90,6 +92,7 @@ export function MapView({ overlay = false }: { overlay?: boolean }) {
     const el = top.current, v = view.current;
     if (!el || !map) return;
     const x = v.x + (px - el.clientWidth / 2) / v.k, z = v.z + (py - el.clientHeight / 2) / v.k;
+    const pin = hudFrame.waypoint; if (pin && Math.hypot(pin.x - x, pin.z - z) < 14 / v.k) { game().clearWaypoint(); setMarked(false); snd('back'); return; }
     let hit: EventInfo | null = null, d = 18 / v.k;
     for (const e of events) { const q = Math.hypot(e.x - x, e.z - z); if (q < d) { d = q; hit = e; } }
     setSel(hit);
@@ -128,7 +131,7 @@ export function MapView({ overlay = false }: { overlay?: boolean }) {
       {!map && <p className="empty map-empty">El mapa todavía no está disponible.</p>}
       <aside className="map-side">
         <h1>Mapa</h1>
-        <ul className="map-key" aria-label="Leyenda"><li><i className="l-you" />Tú</li><li><i className="l-event" />Evento</li><li><i className="l-garage" />Garaje</li><li><i className="l-police" />Policía</li><li><i className="l-route" />Ruta</li></ul>
+        <ul className="map-key" aria-label="Leyenda"><li><i className="l-you" />Tú</li><li><i className="l-event" />Evento</li><li><i className="l-garage" />Garaje</li><li><i className="l-police" />Policía</li><li><i className="l-pin" />Destino</li><li><i className="l-route" />Ruta</li></ul>
         {sel ? (
           <section className="map-sel" aria-live="polite">
             <h2>{sel.name}</h2><p>{KIND[sel.kind]}, {fmtDec(sel.lengthKm)} km{sel.laps > 1 ? ` × ${sel.laps} vueltas` : ''}. Premio de {fmtCredits(sel.reward)}.</p>
@@ -136,7 +139,8 @@ export function MapView({ overlay = false }: { overlay?: boolean }) {
             {!overlay && <Btn onClick={() => mark(sel.x, sel.z)} snd="none">Marcar ruta</Btn>}
             {!overlay && <Btn kind="primary" locked={rep < gate} onClick={() => game().startEvent(sel.id)}>Iniciar evento</Btn>}
           </section>
-        ) : <p className="fine">Elige un evento o cualquier punto para trazar la ruta.</p>}
+        ) : <p className="fine">Haz clic en cualquier punto y el GPS te guía hasta ahí. Otro clic en el marcador lo quita.</p>}
+        <p className="map-trip" ref={trip} role="status" />
         <div className="map-act">
           <div className="map-zoom"><button type="button" data-lb onClick={() => zoom(0.75)} aria-label="Alejar">−</button><button type="button" data-rb onClick={() => zoom(1.33)} aria-label="Acercar">+</button><Btn onClick={center}>Centrar en mi auto</Btn></div>
           {marked && <Btn onClick={() => { game().clearWaypoint(); setMarked(false); }}>Quitar destino</Btn>}

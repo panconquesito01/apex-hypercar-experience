@@ -2,7 +2,7 @@
 import type { MapBlip, WorldMapData } from '@/shared/contracts';
 
 type RoadCls = WorldMapData['roads'][number]['cls'];
-export const COL = { ink: '#0c0f12', land: '#1b2226', sea: '#10303f', shore: '#4f8ba0', block: '#313c43', lot: '#232c31', green: '#3ddc84', amber: '#ffb224', red: '#ff3b30', paint: '#f3efe4', police: '#6cb0ff' } as const;
+export const COL = { ink: '#0c0f12', land: '#1b2226', sea: '#10303f', shore: '#4f8ba0', block: '#313c43', lot: '#232c31', green: '#3ddc84', amber: '#ffb224', red: '#ff3b30', paint: '#f3efe4', police: '#6cb0ff', gps: '#38b6ff' } as const;
 const ROAD: Record<RoadCls, { color: string; min: number; detail: number }> = {
   alley: { color: '#56636a', min: 0.8, detail: 0.12 }, street: { color: '#7d8a90', min: 1.4, detail: 0.05 }, ramp: { color: '#d9a441', min: 1.6, detail: 0.05 },
   mountain: { color: '#b9b49c', min: 2, detail: 0 }, coastal: { color: '#e4dfce', min: 2.4, detail: 0 }, avenue: { color: '#dcdfdd', min: 2.4, detail: 0 }, highway: { color: '#f0b64a', min: 3.4, detail: 0 },
@@ -73,6 +73,7 @@ export function drawBlip(ctx: CanvasRenderingContext2D, kind: MapBlip['kind'], x
   ctx.lineJoin = ctx.lineCap = 'round';
   if (kind === 'police') { badge(flash ? COL.red : COL.police, 0.95); ctx.arc(x, y, s * 0.34, 0, 6.2832); glyph('#fff'); }
   else if (kind === 'heli') { badge(flash ? COL.red : COL.police, 1.3); ctx.lineWidth = s * 0.34; ctx.strokeStyle = '#fff'; ctx.moveTo(x - s * 0.7, y - s * 0.7); ctx.lineTo(x + s * 0.7, y + s * 0.7); ctx.moveTo(x + s * 0.7, y - s * 0.7); ctx.lineTo(x - s * 0.7, y + s * 0.7); ctx.stroke(); }
+  else if (kind === 'waypoint') { ctx.beginPath(); ctx.arc(x, y - s * 1.7, s * 1.15, 2.6, 6.8); ctx.lineTo(x, y); ctx.closePath(); ctx.lineWidth = s * 0.6; ctx.strokeStyle = COL.ink; ctx.stroke(); ctx.fillStyle = COL.gps; ctx.fill(); ctx.beginPath(); ctx.arc(x, y - s * 1.7, s * 0.42, 0, 6.2832); ctx.fillStyle = COL.ink; ctx.fill(); }
   else if (kind === 'rival') badge(COL.paint, 0.85);
   else if (kind === 'player') badge('#63d891', 0.95);
   else if (kind === 'checkpoint') { badge(COL.amber, 1.15); ctx.arc(x, y, s * 0.45, 0, 6.2832); glyph(); }

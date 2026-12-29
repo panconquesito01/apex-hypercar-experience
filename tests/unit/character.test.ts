@@ -45,7 +45,7 @@ const SR_SKIP = 24000;
 describe('ajustes del jugador', () => {
   it('de fábrica no cambian nada y cada uno mueve lo suyo', () => {
     const base = DRIVE.get('ccx')!, at = (s: Partial<CarSetup>) => tuned(base, withSetup('ccx', s));
-    expect(at({})).toEqual({ ...base, gears: at({}).gears }); at({}).gears.forEach((g, i) => expect(g).toBeCloseTo(base.gears[i]!));
+    expect(at({})).toEqual({ ...base, nitroPush: 1, gears: at({}).gears }); at({}).gears.forEach((g, i) => expect(g).toBeCloseTo(base.gears[i]!));
     expect(at({ steering: 1 }).response).toBeGreaterThan(base.response); expect(at({ brakes: 1 }).brakeFront).toBeGreaterThan(base.brakeFront); expect(at({ drift: 1 }).driftAngle).toBeGreaterThan(base.driftAngle);
     expect(at({ suspension: 1 }).spring).toBeGreaterThan(base.spring); expect(at({ gearing: -1 }).gears[0]!).toBeLessThan(base.gears[0]!);
   });

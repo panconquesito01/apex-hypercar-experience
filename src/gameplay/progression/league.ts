@@ -34,7 +34,7 @@ export function recordMarks(p: Profile, r: PursuitReport): MarkId[] {
 // --- Alerta por auto e incautación ---
 export const STRIKES = 3;
 export const impounded = (p: Profile, id: string): boolean => (p.strikes[id] ?? 0) >= STRIKES;
-export const releaseCost = (id: string): number => Math.max(2500, Math.round(((VEHICLES.find((v) => v.id === id)?.price ?? 0) * 0.12) / 500) * 500);
+export const releaseCost = (id: string): number => Math.max(500, Math.round(((VEHICLES.find((v) => v.id === id)?.price ?? 0) * 0.12) / 500) * 500);
 /** La alerta queda en el auto con el que se huyó. */
 export const heatAfter = (now: number, level: number): number => Math.min(5, Math.max(now, level * 0.8) + 0.35);
 /** Correr con otro auto enfría los que quedaron guardados. */

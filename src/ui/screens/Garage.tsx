@@ -1,14 +1,16 @@
 import { impounded } from '@/gameplay/progression/league';
 import { useEffect, useState } from 'react';
 import type { CarSetup, GameApi, Profile, UpgradeId, VehicleBuild, VehicleInfo } from '@/shared/contracts';
-import { Btn, H_BACK, H_MOVE, H_OK, H_TABS, Hints, Lock, Slider, Stepper, Swatches, Tabs, Wallet, cx } from '../components';
+import { CarBrowser } from '../CarBrowser';
+import { Btn, ClassBadge, H_BACK, H_MOVE, H_OK, H_TABS, Hints, Slider, Stars, Stepper, Swatches, Tabs, Wallet, cx } from '../components';
+import { DRIVE, classOf, performanceOf, tuned, type DriveSpec } from '@/vehicles/config/specs';
 import { fmtCredits, fmtInt, hexToHsl, hslToHex, type Hsl } from '../format';
 import { CALIPERS, DEFAULT_BUILD, FINISH, PAINTS, RIMS, STAGE, UPGRADE, UPGRADE_IDS } from '../labels';
 import { snd, useBack } from '../nav';
 import { garageEntry, type GarageTab } from '../route';
 import { game, useUi } from '../store';
 
-const TABS: { id: GarageTab; label: string }[] = [{ id: 'ficha', label: 'Ficha' }, { id: 'comparar', label: 'Comparar' }, { id: 'apariencia', label: 'Apariencia' }, { id: 'ajustes', label: 'Ajustes' }, { id: 'taller', label: 'Taller' }];
+const TABS: { id: GarageTab; label: string }[] = [{ id: 'ficha', label: 'Ficha' }, { id: 'comparar', label: 'Comparar' }, { id: 'apariencia', label: 'Apariencia' }, { id: 'ajustes', label: 'Ajustes' }, { id: 'taller', label: 'Mejoras' }];
 type Focus = Parameters<GameApi['garageFocus']>[0];
 const FOCUS: { id: Focus; label: string }[] = [{ id: 'orbit', label: 'Órbita' }, { id: 'front', label: 'Frente' }, { id: 'rear', label: 'Trasera' }, { id: 'wheel', label: 'Rueda' }, { id: 'interior', label: 'Interior' }, { id: 'cinematic', label: 'Cine' }];
 
@@ -18,7 +20,6 @@ export function Garage() {
   const [focus, setFocus] = useState<Focus>('orbit');
   const [engine, setEngine] = useState(false);
   const [lights, setLights] = useState(false);
-  const [brand, setBrand] = useState('');
   const setTab = (t: GarageTab): void => { garageEntry.tab = t; setTabState(t); };
   const leave = (): void => { if (engine) game().garageEngine(false); game().leaveGarage(); };
   useBack(leave);
@@ -30,15 +31,12 @@ export function Garage() {
     <main className="garage" data-layer aria-label="Garaje">
       <section className="g-left panel" aria-label="Vehículos">
         <h1>Garaje</h1><Wallet />
-        <Stepper label="Marca" value={brand} options={[{ v: '', t: `Todas (${vehicles.length})` }, ...[...new Set(vehicles.map((v) => v.brand))].sort().map((b) => ({ v: b, t: b }))]} onChange={setBrand} />
-        <ul className="car-list">
-          {vehicles.filter((v) => !brand || v.brand === brand).map((v) => <li key={v.id}><CarRow v={v} p={profile} active={v.id === car.id} auto={listFirst && v.id === car.id} /></li>)}
-        </ul>
+        <CarBrowser vehicles={vehicles} profile={profile} value={car.id} auto={listFirst} onPick={(id) => game().selectVehicle(id)} />
         <Btn onClick={leave} snd="back" className="btn-back">Salir del garaje</Btn>
       </section>
 
       <div className="g-stage">
-        <div className="g-name"><h2>{car.name}</h2><p>{vehicleLoading ? 'Cargando modelo…' : owned ? (profile.vehicle === car.id ? 'En uso' : 'En tu garaje') : 'Vista previa'}</p>{owned && <Heat id={car.id} p={profile} />}</div>
+        <div className="g-name"><h2>{car.name}</h2><Rated id={car.id} v={car} build={owned ? profile.builds[car.id] : undefined} /><p>{vehicleLoading ? 'Cargando modelo…' : owned ? (profile.vehicle === car.id ? 'En uso' : 'En tu garaje') : 'Vista previa'}</p>{owned && <Heat id={car.id} p={profile} />}</div>
         <div className="g-tools">
           <div role="radiogroup" aria-label="Cámara" className="seg">
             {FOCUS.map((f) => <button key={f.id} type="button" role="radio" aria-checked={focus === f.id} onClick={() => { setFocus(f.id); game().garageFocus(f.id); }}><span>{f.label}</span></button>)}
@@ -66,22 +64,12 @@ export function Garage() {
   );
 }
 
-function CarRow({ v, p, active, auto }: { v: VehicleInfo; p: Profile; active: boolean; auto: boolean }) {
-  const owned = p.owned.includes(v.id), locked = !owned && p.reputation < v.requiredReputation;
-  return (
-    <button type="button" className={cx('car-row', active && 'is-active')} aria-current={active || undefined} data-autofocus={auto || undefined} onPointerEnter={() => game().peekVehicle(v.id)} onFocus={() => game().peekVehicle(v.id)} onClick={() => game().selectVehicle(v.id)}>
-      <b>{v.name}</b><small>{v.year}</small>
-      <span className={cx('car-state', owned && 'own')}>{impounded(p, v.id) ? 'Incautado' : p.vehicle === v.id ? 'En uso' : owned ? 'Tuyo' : locked ? <><Lock /> {fmtInt(v.requiredReputation)} REP</> : fmtCredits(v.price)}</span>
-    </button>
-  );
-}
-
 /** Alerta y capturas del auto; si está incautado, cómo recuperarlo. */
 function Heat({ id, p }: { id: string; p: Profile }) {
   const h = p.heat[id] ?? 0, s = p.strikes[id] ?? 0, cost = game().releaseCost(id), free = p.tokens.release > 0;
   if (impounded(p, id)) return <div className="g-heat"><span className="red">Incautado por la policía</span><Btn snd="none" locked={!free && p.credits < cost} onClick={() => snd(game().releaseVehicle(id) ? 'purchase' : 'error')}>{free ? 'Recuperar con ficha' : `Recuperar por ${fmtCredits(cost)}`}</Btn></div>;
   if (h < 0.1 && !s) return null;
-  return <div className="g-heat">{h >= 0.1 && <span className="lamps" role="img" aria-label={`Alerta ${Math.round(h)} de 5`}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= Math.round(h) ? 'on' : ''} />)}</span>}{h >= 0.1 && <small>Otro color o correr con otro auto la baja</small>}{s > 0 && <small className="red">{s} de 3 capturas</small>}</div>;
+  return <div className="g-heat">{h >= 0.1 && <Stars level={Math.round(h)} label={`Alerta ${Math.round(h)} de 5`} />}{h >= 0.1 && <small>Otro color o correr con otro auto la baja</small>}{s > 0 && <small className="red">{s} de 3 capturas</small>}</div>;
 }
 const RATINGS: { id: keyof VehicleInfo['ratings']; t: string }[] = [{ id: 'speed', t: 'Velocidad' }, { id: 'acceleration', t: 'Aceleración' }, { id: 'handling', t: 'Manejo' }, { id: 'braking', t: 'Frenado' }, { id: 'drift', t: 'Derrape' }];
 function Sheet({ v }: { v: VehicleInfo }) {
@@ -102,7 +90,7 @@ function Sheet({ v }: { v: VehicleInfo }) {
           <div><dt>Marchas</dt><dd>{v.specs.gears}</dd></div>
         </dl>
       </div>
-      <p className="fine">Cifras publicadas del modelo real. Las barras describen cómo se siente en el juego.</p>
+      <p className="fine">Cifras publicadas del modelo real. Las barras describen cómo se siente en el juego{DRIVE.has(v.id) && <>, donde llega a {fmtInt(DRIVE.get(v.id)!.topSpeed * (imperial ? 2.236936 : 3.6))} {imperial ? 'mph' : 'km/h'} sin mejoras</>}.</p>
       <div className="ratings">{RATINGS.map((r) => <Rate key={r.id} t={r.t} a={v.ratings[r.id]} />)}</div>
     </>
   );
@@ -182,6 +170,20 @@ function Setup({ id, build }: { id: string; build: VehicleBuild }) {
   );
 }
 
+/** Clase y desempeño con las mejoras puestas. */
+function Rated({ id, v, build }: { id: string; v: VehicleInfo; build?: VehicleBuild }) {
+  const d = DRIVE.get(id), n = d && build ? performanceOf(tuned(d, build)) : v.performance;
+  return <ClassBadge v={{ cls: classOf(n), performance: n }} />;
+}
+/** Lo que cambia con una pieza, en cifras del juego. */
+const EFFECT: Record<UpgradeId, { t: string; f: (d: DriveSpec) => number; u: string; less?: boolean }[]> = {
+  engine: [{ t: 'Potencia', f: (d) => d.power / 745.7, u: 'hp' }, { t: 'Punta', f: (d) => d.topSpeed * 3.6, u: 'km/h' }],
+  transmission: [{ t: 'Cambio', f: (d) => d.shiftTime * 1000, u: 'ms', less: true }, { t: 'Punta', f: (d) => d.topSpeed * 3.6, u: 'km/h' }],
+  tires: [{ t: 'Agarre', f: (d) => d.grip * 100, u: '' }],
+  brakes: [{ t: 'Frenado', f: (d) => d.brake * 100, u: '' }],
+  suspension: [{ t: 'Firmeza', f: (d) => d.spring * 100, u: '' }, { t: 'Apoyo', f: (d) => d.downforce * 100, u: '' }],
+  nitro: [{ t: 'Duración', f: (d) => d.nitro * 100, u: '%' }, { t: 'Empuje', f: (d) => (d.nitroPush ?? 1) * 100, u: '%' }],
+};
 function Workshop({ id, build, credits }: { id: string; build: VehicleBuild; credits: number }) {
   const [msg, setMsg] = useState<{ t: string; bad: boolean } | null>(null);
   const buy = (u: UpgradeId, cost: number | null): void => {
@@ -191,21 +193,24 @@ function Workshop({ id, build, credits }: { id: string; build: VehicleBuild; cre
     snd(ok ? 'purchase' : 'error');
     setMsg(ok ? { t: `${UPGRADE[u].name} mejorado.`, bad: false } : { t: 'No se pudo completar la compra.', bad: true });
   };
+  const base = DRIVE.get(id), now = base && tuned(base, build), pi = now ? performanceOf(now) : 0;
   return (
     <>
+      <div className="shop-head"><span>Desempeño</span><b>{pi}</b><small>Clase {classOf(pi)}</small><em>{Object.values(build.upgrades).reduce<number>((a, b) => a + b, 0)} de {18 - (base?.gears.length === 1 ? 3 : 0)} etapas</em></div>
       <ul className="shop">
         {UPGRADE_IDS.map((u) => {
-          const lv = build.upgrades[u], cost = lv >= 3 ? null : game().upgradeCost(id, u);
+          const lv = build.upgrades[u], cost = lv >= 3 ? null : game().upgradeCost(id, u), next = base && cost !== null ? tuned(base, { ...build, upgrades: { ...build.upgrades, [u]: (lv + 1) as 1 | 2 | 3 } }) : null, gain = next ? performanceOf(next) - pi : 0;
           return (
             <li key={u}><button type="button" data-snd="none" aria-disabled={cost === null || cost > credits || undefined} onClick={() => buy(u, cost)}>
               <b>{UPGRADE[u].name}</b><small>{UPGRADE[u].effect}</small>
-              <span className="stages" aria-label={STAGE[lv]}>{[1, 2, 3].map((n) => <i key={n} className={n <= lv ? 'on' : ''} />)}</span>
+              {now && <span className="fx">{EFFECT[u].map((q) => { const a = Math.round(q.f(now)), b = next && Math.round(q.f(next)); return <span key={q.t}>{q.t} <b>{fmtInt(a)}</b>{b !== null && b !== a && <> → <b className="up">{fmtInt(b)}</b></>}{q.u && ` ${q.u}`}</span>; })}{gain > 0 && <span className="pi">+{gain}</span>}</span>}
+              <span className="stages" role="img" aria-label={STAGE[lv]}>{[1, 2, 3].map((n) => <i key={n} className={n <= lv ? 'on' : ''} />)}</span>
               <span className="cost">{cost === null ? 'Al máximo' : fmtCredits(cost)}</span>
             </button></li>
           );
         })}
       </ul>
-      <p className={cx('inline-msg', msg?.bad && 'bad')} role="status">{msg?.t ?? 'Cada mejora sube una etapa y se aplica de inmediato.'}</p>
+      <p className={cx('inline-msg', msg?.bad && 'bad')} role="status">{msg?.t ?? 'Cada pieza tiene tres etapas y se nota al instante. En los autos modestos rinden más y cuestan menos.'}</p>
     </>
   );
 }

@@ -4,7 +4,7 @@ import { DEFAULT_BUILD } from '../labels';
 import { hudFrame, toast, useUi } from '../store';
 
 const car = (id: string, name: string, year: number, price: number, rep: number, hp: number | null, r: [number, number, number, number]): VehicleInfo => ({
-  id, name, brand: name.split(' ')[0]!, year, price, requiredReputation: rep, drivetrain: id === 'gemera' ? 'AWD' : 'RWD', specs: { powerHp: hp, torqueNm: hp ? Math.round(hp * 0.95) : null, massKg: id === 'ccx' ? null : 1420, topSpeedKmh: id === 'cc850' ? null : 400, gears: 7 },
+  id, name, brand: name.split(' ')[0]!, year, price, requiredReputation: rep, performance: Math.round(r[0] * 900), cls: r[0] > 0.88 ? 'S' : r[0] > 0.84 ? 'A' : 'B', drivetrain: id === 'gemera' ? 'AWD' : 'RWD', specs: { powerHp: hp, torqueNm: hp ? Math.round(hp * 0.95) : null, massKg: id === 'ccx' ? null : 1420, topSpeedKmh: id === 'cc850' ? null : 400, gears: 7 },
   ratings: { speed: r[0], acceleration: r[1], handling: r[2], braking: r[3], drift: 0.6 }, trait: 'Carácter de muestra', engine: 'Motor de muestra', blurb: 'Texto de muestra: carrocería baja, reacción inmediata y un final de recta que exige respeto.', author: 'Autor de prueba', license: 'CC-BY-4.0', sourceUrl: id === 'one-1' ? '' : 'https://example.com/modelo',
 });
 export const vehicles: VehicleInfo[] = [

@@ -1,3 +1,4 @@
+import { Star } from '../components';
 import { memo, useEffect, useRef } from 'react';
 import { game } from '../store';
 import { ROWS, TAGS, startHud } from './loop';
@@ -25,14 +26,25 @@ export const Hud = memo(function Hud() {
       </section>
 
       <section className="h-pursuit" data-h="pursuit" aria-label="Persecución policial">
-        <div className="h-alert"><span data-h="pstate" /><div className="lamps">{[1, 2, 3, 4, 5].map((n) => <i key={n} data-h="lamp" />)}</div></div>
-        <div className="h-meters">
-          <div className="m-evade"><span data-h="evlabel">Escape</span><div className="bar"><i data-h="evade" /></div></div>
-          <div className="m-bust" data-h="bustbox"><span>Captura</span><div className="bar"><i data-h="bust" /></div></div>
+        <div className="p-plate">
+          <div className="p-level"><small>Nivel</small><b data-h="plevel" /></div>
+          <div className="p-mid"><div className="stars">{[1, 2, 3, 4, 5].map((n) => <Star key={n} h="lamp" />)}</div><div className="p-heat"><i data-h="heat" /></div><span className="p-state" data-h="pstate" /></div>
+          <div className="p-bounty"><small>Botín</small><b data-h="bounty" /></div>
         </div>
+        <div className="p-duel">
+          <div className="m-bust" data-h="bustbox"><span>Captura</span><div className="bar"><i data-h="bust" /></div></div>
+          <div className="m-evade"><span data-h="evlabel">Escape</span><div className="bar"><i data-h="evade" /></div></div>
+        </div>
+        <p className="p-info"><span>Patrullas <b data-h="units" /></span><span><b data-h="dur" /></span><span className="p-more">Fuera <b data-h="taken" /></span><span className="p-more">Perdidas <b data-h="evaded" /></span><span className="p-more">Faltas <b data-h="faults" /></span><span className="p-more">Costo <b data-h="cost" /></span></p>
         <p className="h-backup" data-h="backupbox"><span>Refuerzos en <b data-h="backup" /></span></p>
-        <p><span>Patrullas <b data-h="units" /></span><span><b data-h="dur" /></span><span>Botín <b data-h="bounty" /></span></p>
-        <p className="h-tally"><span>Fuera <b data-h="taken" /></span><span>Perdidas <b data-h="evaded" /></span><span>Faltas <b data-h="faults" /></span><span>Costo <b data-h="cost" /></span></p>
+      </section>
+
+      <section className="h-gps" data-h="gps" aria-label="GPS"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-h="garrow" /></svg><div><b data-h="gdist" /><span data-h="gtext" /></div><small data-h="gtotal" /></section>
+
+      <section className="h-chain" data-h="chain" aria-label="Derrape">
+        <svg viewBox="0 0 120 62" aria-hidden="true"><path d="M10 58A50 50 0 0 1 110 58" /><path className="fill" data-h="arc" pathLength={100} d="M10 58A50 50 0 0 1 110 58" /></svg>
+        <div className="c-main"><b data-h="cpoints" /><em data-h="cmult" /></div>
+        <span data-h="clabel" /><div className="c-grace"><i data-h="cgrace" /></div>
       </section>
 
       <div className="h-count" data-h="count" aria-live="assertive"><div className="lamps">{[1, 2, 3].map((n) => <i key={n} data-h="clamp" />)}</div><b data-h="countn" /></div>

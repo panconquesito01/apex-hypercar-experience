@@ -1,0 +1,10 @@
+import { expect, screen, test } from './fixture';
+const near = (last: boolean): string => `(() => { const g = window.__apex.game, r = g.race, P = r.path, n = r.checkpoints.length; r.count = 0; if (${last}) { r.lap = r.laps - 1; r.cp = n * r.laps - 1; r.place(0, r.cp); r.place(1, r.cp + 1); } const i = Math.max(2, r.checkpoints[r.cp % n] - 10); r.index = i; g.player.body.teleport(P.x[i], P.y[i] + 0.1, P.z[i], Math.atan2(P.tx[i], P.tz[i]), 38); })()`;
+test('foto: cada radar deja su copia y la llegada se congela antes del resultado', async ({ game: p }) => {
+  await p.evaluate(() => { const g = window.__apex.game; g.profile.reputation = 900; g.police.enabled = false; g.startEvent('radares-del-anillo'); }); await screen(p, 'driving'); await p.waitForTimeout(500);
+  const shot = (): Promise<{ kind: string; full: boolean; speed: number; src: string } | null> => p.evaluate(() => window.__apex.ui.getState().shot), size = (): Promise<number[]> => p.locator('.print img').evaluate(async (e) => { const i = e as HTMLImageElement; await i.decode(); return [i.naturalWidth, i.naturalHeight]; });
+  await p.evaluate(near(false)); await expect.poll(async () => (await shot())?.kind, { timeout: 10_000 }).toBe('trap'); expect(await size()).toEqual([560, 350]); expect((await shot())!.speed).toBeGreaterThan(20); await expect.poll(shot, { timeout: 6000 }).toBeNull(); expect(await p.evaluate(() => window.__apex.ui.getState().screen)).toBe('driving');
+  await p.evaluate(near(true)); await expect.poll(async () => (await shot())?.full, { timeout: 10_000 }).toBe(true); expect(await size()).toEqual([1280, 800]);
+  const at = await p.evaluate(() => ({ ...window.__apex.game.player.body.pos })); await p.waitForTimeout(500); expect(await p.evaluate(() => ({ ...window.__apex.game.player.body.pos }))).toEqual(at);
+  await screen(p, 'results'); await expect(p.locator('.print-pin img')).toBeVisible(); await p.evaluate(() => window.__apex.game.continueGame()); await screen(p, 'driving'); await expect(p.locator('.print')).toHaveCount(0);
+});

@@ -10,9 +10,9 @@ test('garaje: la lista se desplaza con la rueda y el M3 GTR conserva su librea a
 });
 test('garaje: el botón de comprar se ve, explica lo que falta y compra con un clic', async ({ game: p }) => {
   await p.getByRole('button', { name: /^Garaje/ }).click(); await p.locator('.car-list').getByRole('button', { name: /Sport Evolution/ }).click(); const buy = p.getByRole('button', { name: /^Comprar por/ });
-  await expect(buy).toBeInViewport({ ratio: 1 }); await expect(p.getByText(/^Te faltan 10,000\sCR/)).toBeVisible(); await expect(buy).toHaveAttribute('aria-disabled', 'true');
+  await expect(buy).toBeInViewport({ ratio: 1 }); await expect(p.getByText(/^Te faltan 8,000\sCR/)).toBeVisible(); await expect(buy).toHaveAttribute('aria-disabled', 'true');
   await p.evaluate(() => { const g = window.__apex.game; g.profile.credits = 20_000; g.publish(); }); await expect(buy).not.toHaveAttribute('aria-disabled', 'true'); const b = (await buy.boundingBox())!; await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
-  await expect.poll(() => p.evaluate(() => { const q = window.__apex.ui.getState().profile; return [q.vehicle, q.owned.includes('bmw-m3-e30'), q.credits]; })).toEqual(['bmw-m3-e30', true, 4000]);
+  await expect.poll(() => p.evaluate(() => { const q = window.__apex.ui.getState().profile; return [q.vehicle, q.owned.includes('bmw-m3-e30'), q.credits]; })).toEqual(['bmw-m3-e30', true, 6000]);
 });
 test('garaje: cambiar de auto no congela el juego y el modelo queda guardado en el navegador', async ({ game: p }) => {
   await p.getByRole('button', { name: /^Garaje/ }).click(); await p.waitForTimeout(6000); // la preparación de fondo termina

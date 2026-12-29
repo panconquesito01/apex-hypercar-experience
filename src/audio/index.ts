@@ -10,7 +10,7 @@ import { TrafficAudio } from './traffic';
 
 type BusName = 'engine' | 'effects' | 'ambient' | 'ui';
 const BUS: Readonly<Record<OneShot, BusName>> = {
-  impact: 'effects', scrape: 'effects', shift: 'engine', blowoff: 'engine', nitroStart: 'effects', horn: 'effects', rotor: 'effects', collapse: 'effects', pulseIn: 'effects', pulseOut: 'effects', thunder: 'ambient',
+  impact: 'effects', scrape: 'effects', shift: 'engine', blowoff: 'engine', nitroStart: 'effects', horn: 'effects', rotor: 'effects', collapse: 'effects', pulseIn: 'effects', pulseOut: 'effects', shutter: 'ui', thunder: 'ambient',
   checkpoint: 'ui', win: 'ui', lose: 'ui', busted: 'ui', hover: 'ui', select: 'ui', back: 'ui', error: 'ui', purchase: 'ui', countdown: 'ui', go: 'ui',
 };
 /** Intervalo mínimo entre repeticiones (s): evita ráfagas y dobles disparos juego + detección automática. */

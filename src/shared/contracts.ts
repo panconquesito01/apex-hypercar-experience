@@ -23,7 +23,10 @@ export interface Telemetry {
   x: number; y: number; z: number; heading: number; // heading: rad, 0 = +Z, crece hacia +X
 }
 
-export interface MapBlip { kind: 'police' | 'rival' | 'event' | 'checkpoint' | 'garage' | 'player' | 'breaker' | 'hideout' | 'heli'; x: number; z: number; heading?: number; label?: string }
+export type GpsTurn = 'straight' | 'left' | 'right' | 'slight-left' | 'slight-right' | 'sharp-left' | 'sharp-right' | 'back' | 'arrive';
+/** Próxima maniobra: metros hasta ella, calle a la que se entra y metros hasta el destino. */
+export interface GpsHud { turn: GpsTurn; dist: number; street: string; total: number }
+export interface MapBlip { kind: 'police' | 'rival' | 'event' | 'checkpoint' | 'garage' | 'player' | 'breaker' | 'hideout' | 'heli' | 'waypoint'; x: number; z: number; heading?: number; label?: string }
 
 export interface RaceHud {
   name: string; kind: RaceKind; position: number; racers: number; lap: number; laps: number;
@@ -43,7 +46,10 @@ export interface PursuitHud {
   backup: number; // s hasta que llegan refuerzos; 0 = nadie en camino
   taken: number; evaded: number; cost: number; infractions: number; // unidades fuera de combate, perdidas, costo y faltas
   hidden: boolean; // dentro de un escondite
+  heat: number; // 0..1 hacia la siguiente estrella
 }
+/** Cadena de derrape en curso. `live` suma, `banked` se cobró, `lost` se perdió por un choque. */
+export interface DriftHud { state: 'idle' | 'live' | 'banked' | 'lost'; points: number; mult: number; /** rad */ angle: number; /** 1..0: lo que queda para enlazar con otro derrape. */ grace: number; label: string; links: number }
 /** Lo que deja una persecución al terminar. */
 export interface PursuitReport { duration: number; level: number; bounty: number; cost: number; taken: number; paint: number; blocks: number; spikes: number; breakers: number; infractions: number }
 export type MarkId = 'bounty' | 'cost' | 'time' | 'taken' | 'paint' | 'blocks' | 'spikes' | 'breakers' | 'infractions';
@@ -53,7 +59,8 @@ export interface PrizeCard { kind: 'part' | 'cash' | 'cool' | 'car' | 'pardon' |
 
 /** Objeto mutable único que comparte simulación -> HUD. */
 export interface HudFrame {
-  telemetry: Telemetry; race: RaceHud | null; pursuit: PursuitHud;
+  telemetry: Telemetry; race: RaceHud | null; pursuit: PursuitHud; drift: DriftHud;
+  /** Guía al destino marcado; null si no hay o no se está conduciendo. */ gps: GpsHud | null; waypoint: { x: number; z: number } | null;
   blips: MapBlip[]; route: Float32Array | null; // xz intercalado de la ruta GPS
   prompt: string | null; // p. ej. "ENTER — Iniciar Costa Rápida"
   district: string; clock: number; // hora 0..24
@@ -107,7 +114,10 @@ export interface Profile {
   stats: { distance: number; topSpeed: number; races: number; wins: number; pursuits: number; escapes: number; busts: number; longestPursuit: number; bounty: number; driftScore: number; playTime: number };
 }
 
+/** Clase por desempeño, de la más modesta (D) a la más rápida (S). */
+export type VehicleClass = 'D' | 'C' | 'B' | 'A' | 'S';
 export interface VehicleInfo {
+  /** Índice de desempeño de fábrica, 100..999. */ performance: number; cls: VehicleClass;
   id: string; name: string; brand: string; year: number; price: number; requiredReputation: number; drivetrain: 'RWD' | 'AWD' | 'FWD';
   /** Cifras publicadas; null = sin verificar. */
   specs: { powerHp: number | null; torqueNm: number | null; massKg: number | null; topSpeedKmh: number | null; gears: number };
@@ -124,7 +134,9 @@ export interface EventInfo {
 export interface RaceResult {
   eventId: string; name: string; kind: RaceKind; position: number; racers: number; time: number; bestTime: number | null; newRecord: boolean;
   won: boolean; medal: 0 | 1 | 2 | 3; credits: number; reputation: number; topSpeed: number; score: number; unlocked: string[]; prizes: PrizeCard[] | null; picks: number;
+  /** Orden de llegada. `time` null = no había terminado; `gap` son los metros que le faltaban. */ standings: FinishRow[];
 }
+export interface FinishRow { name: string; vehicle: string; time: number | null; gap: number; isPlayer: boolean }
 export interface BustResult { strikes: number; impounded: string | null; pardoned: boolean; fine: number; duration: number; level: number; bounty: number }
 
 export interface WorldMapData {
@@ -176,7 +188,7 @@ export interface EngineAudioProfile {
   cylinders: number; idleRpm: number; maxRpm: number; /** Colector al que va cada encendido, en orden de encendido (0..3). */ bank: string; turbo: number; spool: number; brightness: number; pipe: number; growl: number; rasp: number; pops: number; whine: number; whineRatio: number;
   /** Cuánto se juntan los colectores antes de salir (0 = dos escapes separados, 1 = uno). */ merge: number; /** Desigualdad de los tubos primarios. */ spread: number; /** Bramido de admisión. */ intake: number; /** Irregularidad en ralentí. */ lope: number; /** Resonancia principal del escape (Hz). */ formant: number; /** Corrección de volumen para que ninguno tape a los demás. */ level: number;
 }
-export type OneShot = 'impact' | 'scrape' | 'shift' | 'blowoff' | 'nitroStart' | 'checkpoint' | 'win' | 'lose' | 'busted' | 'thunder' | 'hover' | 'select' | 'back' | 'error' | 'purchase' | 'countdown' | 'go' | 'horn' | 'rotor' | 'collapse' | 'pulseIn' | 'pulseOut';
+export type OneShot = 'shutter' | 'impact' | 'scrape' | 'shift' | 'blowoff' | 'nitroStart' | 'checkpoint' | 'win' | 'lose' | 'busted' | 'thunder' | 'hover' | 'select' | 'back' | 'error' | 'purchase' | 'countdown' | 'go' | 'horn' | 'rotor' | 'collapse' | 'pulseIn' | 'pulseOut';
 export interface IAudioEngine {
   /** Llamar tras un gesto del usuario; idempotente. */
   start(): Promise<void>; setVolumes(v: AudioSettings): void; update(dt: number, frame: AudioFrame): void;

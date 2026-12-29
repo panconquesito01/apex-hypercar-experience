@@ -10,8 +10,8 @@ export const FINISH: Record<VehicleBuild['finish'], string> = { gloss: 'Brillant
 export const MARK: Record<'wins' | 'total' | MarkId, { t: string; f: 'n' | 's' | 'c' }> = { wins: { t: 'Eventos ganados', f: 'n' }, total: { t: 'Botín acumulado', f: 'n' }, bounty: { t: 'Botín en una persecución', f: 'n' }, cost: { t: 'Costo para la ciudad', f: 'c' }, time: { t: 'Duración de una persecución', f: 's' }, taken: { t: 'Patrullas fuera de combate', f: 'n' }, paint: { t: 'Patrullas rozadas', f: 'n' }, blocks: { t: 'Bloqueos superados', f: 'n' }, spikes: { t: 'Clavos esquivados', f: 'n' }, breakers: { t: 'Estructuras derribadas', f: 'n' }, infractions: { t: 'Faltas distintas', f: 'n' } };
 export const MEDAL = ['Sin medalla', 'Bronce', 'Plata', 'Oro'] as const;
 export const UPGRADE: Record<UpgradeId, { name: string; effect: string }> = {
-  engine: { name: 'Motor', effect: 'Más potencia en todo el rango' },
-  transmission: { name: 'Transmisión', effect: 'Cambios más rápidos' },
+  engine: { name: 'Motor', effect: 'Más potencia y velocidad punta' },
+  transmission: { name: 'Transmisión', effect: 'Cambios más rápidos y algo más de punta' },
   tires: { name: 'Neumáticos', effect: 'Más agarre en curva' },
   brakes: { name: 'Frenos', effect: 'Frenadas más cortas' },
   suspension: { name: 'Suspensión', effect: 'Menos balanceo, más control' },

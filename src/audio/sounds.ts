@@ -113,6 +113,8 @@ const RECIPES: Readonly<Record<SoundName, Recipe>> = {
       return Math.tanh((f(n, 22, 170 + 260 * Math.exp(-t / 0.7)) * e * 5 + g(n, 500, 5000) * (env(t, 0.002, 0.05) + 0.6 * env(t - 0.07, 0.002, 0.09)) * 0.9) * 1.2) * Math.min(1, (4.6 - t) / 0.8);
     };
   } },
+  /** Obturador: espejo que sube, cortina y el silbido del destello cargando. */
+  shutter: { length: 0.75, peak: 0.8, build: (sr, r) => { const f = band(sr), g = band(sr), o = osc(), w = osc(); return (t, dt) => { const n = r() * 2 - 1; return f(n, 900, 7000) * (env(t, 0.0005, 0.012) + 0.8 * env(t - 0.075, 0.0005, 0.018)) + g(n, 200, 900) * env(t, 0.0005, 0.02) * 0.7 + o(140, dt) * env(t, 0.0008, 0.02) * 0.5 + w(3200 + 5200 * t, dt) * env(t - 0.12, 0.05, 0.22) * 0.05; }; } },
   hover: { length: 0.07, peak: 0.16, build: () => { const o = osc(); return (t, dt) => o(1450 + 300 * t, dt) * env(t, 0.002, 0.012); } },
   select: { length: 0.22, peak: 0.36, build: (sr, r) => { const v = bell([71, 78], 0.035, 0.05), f = band(sr); return (t, dt) => v(t, dt) + f(r() * 2 - 1, 1500, 6000) * env(t, 0.0008, 0.006) * 0.5; } },
   back: { length: 0.2, peak: 0.3, build: () => bell([71, 64], 0.04, 0.045, 0.1) },

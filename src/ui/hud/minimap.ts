@@ -34,7 +34,7 @@ export class Minimap {
     if (f.route) {
       strokeRoute(ctx, f.route, k, -t.x * k, -t.z * k);
       ctx.lineWidth = 11 * unit; ctx.strokeStyle = COL.ink; ctx.stroke();
-      ctx.lineWidth = 7 * unit; ctx.strokeStyle = COL.amber; ctx.stroke();
+      ctx.lineWidth = 7 * unit; ctx.strokeStyle = f.race ? COL.amber : COL.gps; ctx.stroke();
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     // Cono de visión y borde sombreado.

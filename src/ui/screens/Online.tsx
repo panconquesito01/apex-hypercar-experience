@@ -1,12 +1,13 @@
 /** Multijugador: lista de salas y sala. El estado llega de `useNet`; las acciones pasan por `game().online`. */
 import { useEffect, useRef, useState } from 'react';
-import type { WeatherKind } from '@/shared/contracts';
+import type { EventInfo, Profile, VehicleInfo, WeatherKind } from '@/shared/contracts';
 import { useNet } from '@/net/Online';
 import { CHAT_MAX, MAX_PLAYERS, NAME_MAX, cleanCode, type Member, type RoomPhase, type RoomState } from '@/net/protocol';
-import { Btn, Confirm, Field, H_BACK, H_MOVE, H_OK, Page, Slider, Stepper, Toggle, cx } from '../components';
+import { CarBrowser } from '../CarBrowser';
+import { Btn, ClassBadge, Confirm, Field, H_BACK, H_MOVE, H_OK, Page, Row, Slider, Stepper, Toggle, cx } from '../components';
 import { fmtClock, fmtTime } from '../format';
-import { WEATHER } from '../labels';
-import { focusFirst } from '../nav';
+import { DISTRICT, KIND, WEATHER } from '../labels';
+import { focusFirst, useBack } from '../nav';
 import { game, toast, useUi } from '../store';
 
 const PHASE: Record<RoomPhase, string> = { lobby: 'En espera', loading: 'Cargando', race: 'En carrera', roam: 'Paseo libre' };
@@ -54,7 +55,7 @@ function Lobby() {
 
 function Room({ room }: { room: RoomState }) {
   const { me: myId, urls, error, ping } = useNet(), { vehicles, events, profile, map } = useUi(), api = game().online;
-  const [leaving, setLeaving] = useState(false);
+  const [leaving, setLeaving] = useState(false), [pick, setPick] = useState<'' | 'car' | 'course'>('');
   const me = room.members.find((m) => m.id === myId), host = me?.host ?? false, c = room.config, lobby = room.phase === 'lobby', edit = host && lobby;
   if (!me) return null;
   const courses = events.filter((e) => e.kind !== 'evasion'), course = events.find((e) => e.id === c.event), cars = c.equal ? vehicles : vehicles.filter((v) => profile?.owned.includes(v.id));
@@ -63,15 +64,18 @@ function Room({ room }: { room: RoomState }) {
   const link = `${urls[0] ?? `${location.origin}/`}?sala=${room.code}`;
   const copy = (): void => { (navigator.clipboard?.writeText(link) ?? Promise.reject(new Error())).then(() => toast('Enlace copiado', undefined, 'good'), () => toast('No se pudo copiar', 'Dicta el código de la sala.', 'bad')); };
   const why = !lobby ? (room.phase === 'roam' ? '' : 'Hay una carrera en curso. Entrarás en la próxima.') : host ? (c.mode === 'race' && room.members.length < 2 ? 'Una carrera necesita al menos dos jugadores.' : c.mode === 'race' && waiting ? `Falta${waiting > 1 ? 'n' : ''} ${waiting} por marcar «Listo».` : '') : me.ready ? 'Esperando a que el anfitrión inicie.' : 'Marca «Listo» para participar.';
-  const race = c.mode === 'race';
+  const race = c.mode === 'race', free = Math.max(0, MAX_PLAYERS - room.members.length);
+  if (pick === 'car' && me.where === 'room' && profile && mine) return <CarPick cars={cars} profile={profile} value={mine} equal={c.equal} onPick={api.car} onDone={() => setPick('')} />;
+  if (pick === 'course' && edit) return <CoursePick courses={courses} value={c.event} onPick={(event) => { api.config({ event }); setPick(''); }} onDone={() => setPick('')} />;
   return (
     <Page title={`Sala ${room.code}`} note={`${PHASE[room.phase]}, ${room.members.length} de ${MAX_PLAYERS} jugadores${ping === null ? '' : `, ${ping} ms`}`} onBack={() => setLeaving(true)} hints={[H_MOVE, H_OK, { ...H_BACK, t: 'Salir de la sala' }]} className="online is-room">
       <section className="o-side">
         <h2>Jugadores</h2>
-        <ul className="players">{room.members.map((m) => (
-          <li key={m.id} className={cx(m.id === myId && 'me')}><b>{m.name}</b><small>{vehicles.find((v) => v.id === m.vehicle)?.name ?? m.vehicle}</small>
-            <em className={cx((m.host || m.ready) && 'ok')}>{WHERE[m.where] || (m.host ? 'Anfitrión' : m.ready ? 'Listo' : 'Sin marcar')}</em>
-            {host && m.id !== myId && <button type="button" onClick={() => api.kick(m.id)} aria-label={`Sacar a ${m.name}`}>Sacar</button>}</li>))}
+        <ul className="players">{room.members.map((m) => { const v = vehicles.find((q) => q.id === m.vehicle), ok = m.host || m.ready; return (
+          <li key={m.id} className={cx(m.id === myId && 'me', ok && 'is-ok')}>{v ? <ClassBadge v={v} /> : <span className="cls" />}<b>{m.name}</b><small>{v?.name ?? m.vehicle}</small>
+            <em className={cx(ok && 'ok')}>{WHERE[m.where] || (m.host ? 'Anfitrión' : m.ready ? 'Listo' : 'Sin marcar')}</em>
+            {host && m.id !== myId && <button type="button" onClick={() => api.kick(m.id)} aria-label={`Sacar a ${m.name}`}>Sacar</button>}</li>); })}
+          {free > 0 && <li className="free">{free === 1 ? 'Queda 1 lugar libre' : `Quedan ${free} lugares libres`}</li>}
         </ul>
         <div className="invite"><p>Invita con el código <b>{room.code}</b>{shared && <> o esta dirección:<span>{link}</span></>}</p>
           {shared ? <Btn onClick={copy}>Copiar enlace</Btn> : <p className="fine">Ahora solo se puede entrar desde este equipo. Para jugar con otros de tu red, abre el juego con Iniciar-APEX.ps1 -Multijugador.</p>}</div>
@@ -80,10 +84,11 @@ function Room({ room }: { room: RoomState }) {
       <section className="o-main">
         <h2>{race ? course?.name ?? 'Carrera' : 'Paseo libre'}</h2>
         <p className="blurb">{race ? `${course ? `${map?.districts.find((d) => d.id === course.district)?.name ?? ''}, ${course.lengthKm.toLocaleString('es', { maximumFractionDigits: 1 })} km${course.laps > 1 ? `, ${course.laps} vueltas` : ''}. ` : ''}Sin tráfico ni policía: solo ustedes.` : 'Recorran juntos Port Meridian, sin tráfico ni policía.'}</p>
+        {mine && me.where === 'room' && <button type="button" className="o-car" onClick={() => setPick('car')}><ClassBadge v={mine} /><b>{mine.name}</b><small>{c.equal ? 'Todos los autos rinden igual en esta sala' : 'Corre con el rendimiento y las mejoras de tu garaje'}</small><em>Cambiar auto</em></button>}
         <div className="o-config">
           {edit ? <>
             <Stepper label="Modo" value={c.mode} options={[{ v: 'race' as const, t: 'Carrera' }, { v: 'roam' as const, t: 'Paseo libre' }]} onChange={(mode) => api.config({ mode })} />
-            {race && <Stepper label="Trazado" value={c.event} options={courses.map((e) => ({ v: e.id, t: e.name }))} onChange={(event) => api.config({ event })} />}
+            {race && <Row label="Trazado"><button type="button" className="o-open" onClick={() => setPick('course')}><span>{course?.name ?? 'Elegir'}</span><small>Cambiar</small></button></Row>}
             <Slider label="Hora" value={c.hour} min={0} max={23.5} step={0.5} format={fmtClock} onChange={(hour) => api.config({ hour })} />
             <Stepper label="Clima" value={c.weather} options={(Object.keys(WEATHER) as WeatherKind[]).map((v) => ({ v, t: WEATHER[v] }))} onChange={(weather) => api.config({ weather })} />
             <Toggle label="Igualar rendimiento" hint="Cualquier auto, mismas prestaciones" value={c.equal} onChange={(equal) => api.config({ equal })} />
@@ -92,7 +97,6 @@ function Room({ room }: { room: RoomState }) {
           </> : <dl className="slats">
             <div><dt>Hora</dt><dd>{fmtClock(c.hour)}</dd></div><div><dt>Clima</dt><dd>{WEATHER[c.weather]}</dd></div><div><dt>Rendimiento</dt><dd>{c.equal ? 'Igualado' : 'El de cada auto'}</dd></div><div><dt>Choques</dt><dd>{c.collisions ? 'Sí' : 'No'}</dd></div>
           </dl>}
-          {mine && me.where === 'room' && <Stepper label="Tu auto" hint={c.equal ? undefined : 'Solo los de tu garaje'} value={mine.id} options={cars.map((v) => ({ v: v.id, t: v.name }))} onChange={api.car} />}
         </div>
         <div className="o-go">
           <p role="status" className={cx(error && 'bad')}>{error || why}</p>
@@ -111,6 +115,35 @@ function Room({ room }: { room: RoomState }) {
         <Chat />
       </section>
       {leaving && <Confirm title="¿Salir de la sala?" body={host && room.members.length > 1 ? 'Otro jugador quedará como anfitrión.' : 'Puedes volver a entrar con el código.'} ok="Salir" onCancel={() => setLeaving(false)} onOk={api.leave} />}
+    </Page>
+  );
+}
+
+/** Selector de auto a pantalla completa: la lista a la izquierda y el auto elegido girando en el escenario. */
+function CarPick({ cars, profile, value, equal, onPick, onDone }: { cars: VehicleInfo[]; profile: Profile; value: VehicleInfo; equal: boolean; onPick: (id: string) => void; onDone: () => void }) {
+  const loading = useUi((s) => s.vehicleLoading); useBack(onDone);
+  useEffect(() => { game().garageFocus('orbit'); return () => game().garageFocus('cinematic'); }, []);
+  useEffect(() => { const root = document.querySelector<HTMLElement>('.apex'); if (root) focusFirst(root); return () => { setTimeout(() => { const r = document.querySelector<HTMLElement>('.apex'); if (r) focusFirst(r); }, 0); }; }, []);
+  return (
+    <main className="garage is-pick" data-layer aria-label="Elegir auto">
+      <section className="g-left panel" aria-label="Autos"><h1>Tu auto</h1><CarBrowser vehicles={cars} profile={profile} value={value.id} auto picking onPick={onPick} /></section>
+      <div className="g-stage">
+        <div className="g-name"><h2>{value.name}</h2><ClassBadge v={value} /><p>{loading ? 'Cargando modelo…' : value.engine}</p></div>
+        <div className="g-tools pick-go"><div className="pick-rates">{STATS.map(([k, t]) => <div className="rate" key={k}><span>{t}</span><div><div className="rbar a" role="img" aria-label={`${t}: ${Math.round(value.ratings[k] * 100)} de 100`}><i style={{ width: `${value.ratings[k] * 100}%` }} /></div><b>{Math.round(value.ratings[k] * 100)}</b></div></div>)}</div>
+          <p>{equal ? 'Rendimiento igualado: elige por gusto, todos corren lo mismo.' : 'Aquí aparecen solo los autos de tu garaje.'}</p><Btn kind="primary" onClick={onDone}>Usar este auto</Btn></div>
+      </div>
+    </main>
+  );
+}
+const STATS: [keyof VehicleInfo['ratings'], string][] = [['speed', 'Velocidad'], ['acceleration', 'Aceleración'], ['handling', 'Manejo'], ['drift', 'Derrape']];
+
+function CoursePick({ courses, value, onPick, onDone }: { courses: EventInfo[]; value: string; onPick: (id: string) => void; onDone: () => void }) {
+  const [kind, setKind] = useState(''), kinds = [...new Set(courses.map((e) => e.district))], list = courses.filter((e) => !kind || e.district === kind);
+  useEffect(() => { const root = document.querySelector<HTMLElement>('.apex'); if (root) focusFirst(root); }, []);
+  return (
+    <Page title="Elegir trazado" note={`${list.length} trazados`} onBack={onDone} hints={[H_MOVE, H_OK, H_BACK]} className="courses">
+      <div className="cb-cls" role="radiogroup" aria-label="Zona">{['', ...kinds].map((k) => <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)}>{k ? DISTRICT[k as EventInfo['district']] : 'Todas'}</button>)}</div>
+      <ul className="course-grid">{list.map((e) => <li key={e.id}><button type="button" className={cx(e.id === value && 'is-active')} data-autofocus={e.id === value || undefined} onClick={() => onPick(e.id)}><b>{e.name}</b><small>{DISTRICT[e.district]}, {KIND[e.kind].toLowerCase()}</small><em>{e.lengthKm.toLocaleString('es', { maximumFractionDigits: 1 })} km{e.laps > 1 ? `, ${e.laps} vueltas` : ''}</em></button></li>)}</ul>
     </Page>
   );
 }

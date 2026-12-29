@@ -152,6 +152,20 @@
    "acceptance": "60 FPS a 1080p en calidad media, sin congelamientos y capturas revisadas",
    "evidence": "tests/performance/budget.spec.ts, tests/visual/capture.spec.ts, tests/e2e/garage.spec.ts",
    "next": ""
+  },
+  {
+   "id": "T-11",
+   "name": "Progresión, persecución y llegada",
+   "description": "Clases y velocidades por auto, mejoras, estrellas, pórticos, derrape, foto de llegada, victoria y selector de autos",
+   "priority": "P1",
+   "state": "PARTIAL",
+   "dependencies": [],
+   "updated": "2026-12-29T18:00:00.000Z",
+   "agent": "01-game-director",
+   "files": "src/vehicles/config/specs.ts, src/gameplay/DriftMeter.ts, src/gameplay/races/CheckpointGate.ts, src/ui/CarBrowser.tsx, src/ui/hud/Photo.tsx, src/ui/screens/Outcome.tsx",
+   "acceptance": "Pruebas correctas, capturas revisadas y una persona conforme con la curva de progresión",
+   "evidence": "tests/unit/progression.test.ts, tests/integration/courses.test.ts, tests/e2e/photo.spec.ts",
+   "next": "Que una persona empiece desde cero con el Beetle"
   }
  ]
 }

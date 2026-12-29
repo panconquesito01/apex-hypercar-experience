@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import type { Screen } from '@/shared/contracts';
 import { Diagnostics } from './Diagnostics';
 import { Hud } from './hud/Hud';
+import { PhotoFinish } from './hud/Photo';
 import { Touch, touching } from './hud/Touch';
 import { focusFirst } from './nav';
 import { closeSub } from './route';
@@ -55,6 +56,7 @@ export function App({ root }: { root: HTMLElement }) {
     <>
       <View key={screen} screen={screen} />
       {screen === 'driving' && touch && <Touch />}
+      {screen === 'driving' && <PhotoFinish />}
       {screen === 'driving' && mapOpen && <MapView overlay />}
       <Toasts />
       {diag && <Diagnostics />}

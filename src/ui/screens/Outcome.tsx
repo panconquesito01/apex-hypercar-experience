@@ -1,39 +1,58 @@
 /** Resultados, captura y estadísticas. */
-import { Btn, H_BACK, H_MOVE, H_OK, Hints, Page, cx } from '../components';
+import { useEffect, useState } from 'react';
+import { Print } from '../hud/Photo';
+import { Btn, H_BACK, H_MOVE, H_OK, Hints, Page, Stars, cx } from '../components';
 import { fmtCredits, fmtDistance, fmtDuration, fmtInt, fmtTime, speedUnit, toSpeed, type Units } from '../format';
 import { KIND, MARK, MEDAL } from '../labels';
 import { useBack } from '../nav';
 import { garageEntry, openSub } from '../route';
 import { game, useUi } from '../store';
 
+/** Cuenta de 0 al valor, después de una pausa. Con movimiento reducido aparece directo. */
+function Count({ to, wait, pre = '' }: { to: number; wait: number; pre?: string }) {
+  const calm = useUi((s) => s.settings?.gameplay.reducedMotion ?? false), [v, setV] = useState(calm ? to : 0);
+  useEffect(() => {
+    if (calm) { setV(to); return undefined; }
+    let raf = 0; const t0 = performance.now() + wait;
+    const step = (now: number): void => { const k = Math.min(1, Math.max(0, (now - t0) / 900)); setV(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
+  }, [to, wait, calm]);
+  return <>{pre}{fmtInt(v)}</>;
+}
+const PLACE = ['', 'Victoria', 'Segundo lugar', 'Tercer lugar'];
+
+/** Llegada: el auto queda en cámara a la derecha y el resultado entra por la izquierda. */
 export function Results() {
   const r = useUi((s) => s.result), units: Units = useUi((s) => s.settings?.gameplay.units ?? 'kmh');
-  const { vehicles, events, rivals } = useUi();
+  const { vehicles, events, rivals, profile, finishShot } = useUi();
   const go = (): void => game().continueGame();
   useBack(go);
   if (!r) return <main className="results" data-layer aria-label="Resultados"><div className="r-board"><p className="empty">No hay resultados que mostrar.</p><Btn auto kind="primary" onClick={go}>Continuar</Btn></div></main>;
   const name = (id: string): string => vehicles.find((v) => v.id === id)?.name ?? events.find((e) => e.id === id)?.name ?? rivals.find((x) => x.id === id)?.alias ?? id;
-  const scored = r.kind === 'drift' || r.kind === 'speedtrap';
+  const scored = r.kind === 'drift' || r.kind === 'speedtrap', field = r.standings.length > 0, title = r.won ? 'Victoria' : field && r.position <= 3 && r.medal > 0 ? PLACE[r.position]! : 'Evento terminado';
+  const first = r.standings[0]?.time ?? null, rep = profile?.reputation ?? 0, gates = [...vehicles.map((v) => ({ n: v.name, at: v.requiredReputation })), ...events.map((e) => ({ n: e.name, at: e.requiredReputation }))], next = gates.filter((g) => g.at > rep).sort((x, y) => x.at - y.at)[0], floor = gates.reduce((m, g) => (g.at <= rep ? Math.max(m, g.at) : m), 0);
   return (
-    <main className="results" data-layer aria-label="Resultados">
-      <div className={cx('r-board', r.won && 'won')}>
-        <header><p>{r.name}, {KIND[r.kind].toLowerCase()}</p><h1>{r.won ? 'Victoria' : 'Evento terminado'}</h1></header>
-        <div className="r-main">
-          {r.racers > 1 && <div className="r-pos"><b>{r.position}</b><span>de {r.racers}</span></div>}
-          <dl className="slats">
-            {scored && <div><dt>Puntos</dt><dd>{fmtInt(r.score)}</dd></div>}
-            <div><dt>Tiempo</dt><dd>{fmtTime(r.time)}</dd></div>
-            <div><dt>{scored ? 'Mejor puntuación' : 'Mejor tiempo'}</dt><dd>{r.bestTime === null ? 'Sin marca previa' : scored ? fmtInt(r.bestTime) : fmtTime(r.bestTime)}</dd></div>
-            <div><dt>Velocidad máx.</dt><dd>{fmtInt(toSpeed(r.topSpeed, units))} <small>{speedUnit(units)}</small></dd></div>
-            <div><dt>Medalla</dt><dd className={`medal m${r.medal}`}>{MEDAL[r.medal]}</dd></div>
-          </dl>
-        </div>
+    <main className={cx('results', 'is-finish', r.won && 'won')} data-layer aria-label="Resultados">
+      <div className="r-frame" aria-hidden="true" />
+      <div className="r-board">
+        <header><p>{r.name}, {KIND[r.kind].toLowerCase()}</p><h1>{title}</h1>{r.medal > 0 && <span className={`r-medal m${r.medal}`}>{MEDAL[r.medal]}</span>}</header>
+        {field && <ol className="r-rows">{r.standings.map((s, i) => <li key={s.name} className={cx(s.isPlayer && 'me')} style={{ animationDelay: `${0.35 + i * 0.07}s` }}><b>{i + 1}</b><span>{s.name}<small>{s.isPlayer ? name(profile?.vehicle ?? '') : name(s.vehicle)}</small></span><em>{s.time === null ? (s.gap > 0 ? `a ${fmtDistance(s.gap, units)}` : 'No llegó') : i === 0 || first === null ? fmtTime(s.time) : `+${(s.time - first).toFixed(2)} s`}</em></li>)}</ol>}
+        <dl className="r-stats">
+          {scored && <div><dt>Puntos</dt><dd>{fmtInt(r.score)}</dd></div>}
+          <div><dt>Tiempo</dt><dd>{fmtTime(r.time)}</dd></div>
+          <div><dt>{scored ? 'Tu mejor marca' : 'Tu mejor tiempo'}</dt><dd>{r.bestTime === null ? '—' : scored ? fmtInt(r.bestTime) : fmtTime(r.bestTime)}</dd></div>
+          <div><dt>Velocidad máx.</dt><dd>{fmtInt(toSpeed(r.topSpeed, units))} <small>{speedUnit(units)}</small></dd></div>
+        </dl>
         {r.newRecord && <p className="r-record">Nuevo récord personal</p>}
-        <dl className="r-gain"><div><dt>Créditos</dt><dd>+{fmtInt(r.credits)}</dd></div><div><dt>Reputación</dt><dd>+{fmtInt(r.reputation)}</dd></div></dl>
-        {r.unlocked.length > 0 && <div className="r-unlock"><h2>Desbloqueaste</h2><ul>{r.unlocked.map((u) => <li key={u}>{name(u)}</li>)}</ul></div>}
+        <div className="r-pay">
+          <dl className="r-gain"><div><dt>Créditos</dt><dd><Count to={r.credits} wait={700} pre="+" /></dd></div><div><dt>Reputación</dt><dd><Count to={r.reputation} wait={950} pre="+" /></dd></div></dl>
+          {next && <div className="r-next"><div className="bar"><i style={{ transform: `scaleX(${Math.min(1, (rep - floor) / Math.max(1, next.at - floor))})` }} /></div><p>{next.n} se abre con {fmtInt(next.at - rep)} más de reputación</p></div>}
+        </div>
+        {r.unlocked.length > 0 && <div className="r-unlock"><h2>Desbloqueaste</h2><ul>{r.unlocked.slice(0, 5).map((u) => <li key={u}>{name(u)}</li>)}{r.unlocked.length > 5 && <li>y {r.unlocked.length - 5} más</li>}</ul></div>}
         {r.prizes && <section className="r-prizes" aria-label="Fichas del rival"><h2>{r.picks > 0 ? `Elige ${r.picks} ${r.picks === 1 ? 'ficha' : 'fichas'} de tu rival` : 'Fichas elegidas'}</h2><ul>{r.prizes.map((c, i) => <li key={i}><button type="button" data-snd="none" className={cx(c.hidden && 'shut', c.taken && 'won')} disabled={!!c.taken || r.picks <= 0} onClick={() => game().claimPrize(i)}>{c.taken ?? (c.hidden ? 'Ficha tapada' : c.amount ? `${fmtInt(c.amount)} créditos` : c.label)}</button></li>)}</ul></section>}
         <div className="actions"><Btn kind="primary" auto onClick={go}>Continuar</Btn><Btn onClick={() => game().restartEvent()}>Repetir</Btn><Btn onClick={() => openSub('career')}>Otro evento</Btn><Btn onClick={() => game().toMenu()}>Menú</Btn></div>
       </div>
+      {finishShot && <Print s={finishShot} className="print-pin" />}
       <Hints items={[H_MOVE, H_OK, { ...H_BACK, t: 'Continuar' }]} />
     </main>
   );
@@ -44,11 +63,12 @@ export function Busted() {
   const go = (): void => game().continueGame();
   useBack(go);
   return (
-    <main className="results busted" data-layer aria-label="Captura">
+    <main className="results is-finish busted" data-layer aria-label="Captura">
+      <div className="r-frame" aria-hidden="true" />
       <div className="r-board">
         <header><p>La policía te detuvo</p><h1>Capturado</h1></header>
         {b && <dl className="slats">
-          <div><dt>Nivel de alerta</dt><dd><span className="lamps" role="img" aria-label={`${b.level} de 5`}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= b.level ? 'on' : ''} />)}</span></dd></div>
+          <div><dt>Nivel de alerta</dt><dd><Stars level={b.level} label={`${b.level} de 5`} /></dd></div>
           <div><dt>Duración</dt><dd>{fmtTime(b.duration, 0)}</dd></div>
           <div><dt>Botín perdido</dt><dd>{fmtInt(b.bounty)}</dd></div>
           <div><dt>Multa</dt><dd className={b.pardoned ? undefined : 'red'}>{b.pardoned ? 'Perdonada con ficha' : `−${fmtCredits(b.fine)}`}</dd></div>
