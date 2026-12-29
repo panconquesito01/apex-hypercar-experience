@@ -6,7 +6,7 @@ import { ACTION, ACTION_GROUPS, PRESET } from '../labels';
 import { allConflicts, findConflict, isReserved, keyLabel, rebind, unbind } from '../keys';
 import { keyCapture, snd } from '../nav';
 import { cleanGpuName, gpuKind, type GpuKind } from '@/shared/gpu';
-import { chooseGpu, gpuMode } from '../gpu';
+import { canGuideGpu, chooseGpu, GPU_FLAG, gpuMode } from '../gpu';
 import { game, useUi } from '../store';
 
 type Tab = 'graphics' | 'audio' | 'gameplay' | 'keys' | 'gamepad' | 'data';
@@ -93,9 +93,23 @@ function Gpu() {
       {gpu && gpu.options.length > 1
         ? <Stepper label="Gráfica" hint={`En uso: ${cleanGpuName(adapter)}`} value={used} options={gpu.options.map((o) => ({ v: o.kind, t: `${o.name} (${KIND_GPU[o.kind].toLowerCase()})` }))} onChange={setAsk} />
         : <Row label="Gráfica" hint={`${KIND_GPU[used]}, la única que ofrece este navegador`}><output className="gpu-one">{cleanGpuName(adapter)}</output></Row>}
+      {gpu && gpu.options.length < 2 && canGuideGpu() && <GpuGuide used={used} />}
       <p className={cx('inline-msg', msg?.bad && 'bad')} role="status">{msg?.t}</p>
       {ask && <Confirm title={`¿Usar ${name(ask)}?`} body={body(ask)} ok={gpuMode() === 'tab' ? 'Abrir ventana' : 'Cambiar y reabrir'} onCancel={() => setAsk(null)} onOk={() => void apply(ask)} />}
     </>
+  );
+}
+/** En la web publicada la gráfica la decide el navegador al arrancar: se explica cómo cambiarla allí. */
+function GpuGuide({ used }: { used: GpuKind }) {
+  const [msg, setMsg] = useState(''); const other = used === 'integrated' ? 'dedicated' : 'integrated';
+  const copy = (): void => { navigator.clipboard.writeText(GPU_FLAG).then(() => setMsg('Dirección copiada.'), () => setMsg('No se pudo copiar. Selecciona la dirección y cópiala a mano.')); };
+  return (
+    <div className="gpu-guide"><p>Si tu equipo tiene gráfica {KIND_GPU[other].toLowerCase()}, puedes cambiar a ella desde el navegador:</p>
+      <ol><li>Copia esta dirección y ábrela en una pestaña nueva: <code>{GPU_FLAG}</code></li>
+        <li>En «Force High Performance GPU» elige <b>{used === 'integrated' ? 'Habilitado (Enabled)' : 'Inhabilitado (Disabled)'}</b>.</li>
+        <li>Pulsa el botón para reiniciar el navegador y vuelve a entrar. Tu partida se conserva.</li></ol>
+      <Btn onClick={copy}>Copiar dirección</Btn><p className="inline-msg" role="status">{msg}</p>
+      <p>El cambio vale para todas las páginas{used === 'integrated' ? ' y gasta más batería' : ''}.</p></div>
   );
 }
 const VOL: { id: keyof AudioSettings; t: string }[] = [{ id: 'master', t: 'General' }, { id: 'engine', t: 'Motores' }, { id: 'effects', t: 'Efectos' }, { id: 'ambient', t: 'Ambiente' }, { id: 'music', t: 'Música' }, { id: 'ui', t: 'Interfaz' }];

@@ -12,6 +12,10 @@ export type GpuMode = 'window' | 'tab' | 'reload';
 let server = false;
 export const gpuMode = (): GpuMode => (!server ? 'reload' : new URLSearchParams(location.search).has('ventana') ? 'window' : 'tab');
 
+/** Opción de Chrome y Edge en Windows que fija la gráfica dedicada. Una página no puede abrir ni cambiar esta dirección: solo mostrarla. */
+export const GPU_FLAG = 'chrome://flags/#force-high-performance-gpu';
+export const canGuideGpu = (): boolean => gpuMode() === 'reload' && /Windows/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent);
+
 /** Pide un contexto por preferencia: si los nombres difieren, este navegador deja elegir. */
 function probe(): GpuInfo {
   const names = (['dedicated', 'integrated'] as const).map((k) => { const gl = document.createElement('canvas').getContext('webgl2', { powerPreference: powerPreference(k) }), e = gl?.getExtension('WEBGL_debug_renderer_info'), n = gl ? String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : ''; gl?.getExtension('WEBGL_lose_context')?.loseContext(); return n; });

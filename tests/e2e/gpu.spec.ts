@@ -21,6 +21,10 @@ test('sin servidor, un navegador que respeta la preferencia cambia al recargar',
   await open(p, [], ''); const s = p.getByRole('spinbutton', { name: 'Gráfica', exact: true }); await expect(s).toHaveAttribute('aria-valuetext', /GTX 1650/); await s.press('ArrowRight'); await Promise.all([p.waitForEvent('load'), p.getByRole('button', { name: 'Cambiar y reabrir' }).click()]); await screen(p, 'menu');
   await p.getByRole('button', { name: /Configuración/i }).click(); await expect(s).toHaveAttribute('aria-valuetext', /UHD Graphics \(integrada\)/);
 });
+test('en la web publicada, con una gráfica visible, explica cómo cambiarla en el navegador', async ({ game: p }) => {
+  await open(p, [], ''); await expect(p.getByText('chrome://flags/#force-high-performance-gpu')).toBeVisible(); await expect(p.getByText('Inhabilitado (Disabled)')).toBeVisible();
+  await p.context().grantPermissions(['clipboard-read', 'clipboard-write']); await p.getByRole('button', { name: 'Copiar dirección' }).click(); await expect(p.getByText('Dirección copiada.')).toBeVisible(); await p.screenshot({ path: 'reports/visual/grafica-guia.png' });
+});
 test('con una sola gráfica no hay selector', async ({ game: p }) => {
-  await open(p, [I], '&ventana'); await expect(p.getByText(/la única que ofrece/)).toBeVisible(); await expect(p.getByRole('spinbutton', { name: 'Gráfica', exact: true })).toHaveCount(0);
+  await open(p, [I], '&ventana'); await expect(p.getByText(/la única que ofrece/)).toBeVisible(); await expect(p.getByRole('spinbutton', { name: 'Gráfica', exact: true })).toHaveCount(0); await expect(p.getByText(/chrome:\/\/flags/)).toHaveCount(0);
 });
