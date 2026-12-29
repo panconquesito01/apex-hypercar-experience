@@ -36,3 +36,4 @@
 | P1 | Teléfono: controles, sensor de inclinación, memoria, calor y FPS solo probados con emulación de Chrome; ningún Android ni iPhone real | NOT TESTED |
 | P3 | iPhone: Safari no permite pantalla completa ni vibración desde la página; a pantalla completa solo instalado con «Agregar a inicio» | Límite del navegador |
 | P2 | Los 13 eventos del norte tienen tiempos y premios ajustados con la IA, sin una persona jugando | NOT TESTED |
+| P3 | Partida abierta: los rivales de un evento, los clavos y las estructuras derribadas solo los ve quien los provoca; los restos de un choque pueden quedar en sitios algo distintos en cada pantalla | Aceptado |

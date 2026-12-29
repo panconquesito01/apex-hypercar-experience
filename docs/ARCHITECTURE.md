@@ -24,3 +24,9 @@
 - El servidor decide salida, orden de llegada y anfitrión. El tiempo de carrera se acota con su reloj, para que un equipo lento no gane ventaja. No hay protección contra trampas más allá de eso.
 - En línea no hay tráfico, policía, rivales de IA ni reputación, y ni la pausa ni perder el foco detienen la simulación.
 - Seguridad: solo loopback salvo `APEX_LAN=1`; se exige que la página venga del mismo servidor abierto por IP, mensajes de hasta 4 KB, límite de frecuencia y validación de cada campo. La ruta que cambia la gráfica solo responde a este equipo.
+
+### Partida abierta
+- Sala con `config.live`: siempre en `roam`, sin sala de espera; solo acepta `s`, `w`, `hit`, `here`, `leave`, `config`, `kick` y `chat`. `here` dice si el jugador está en la calle; el cliente lo repite hasta que el servidor coincide (`Online.settle`).
+- `Online.active` = sala clásica (juego en modo en línea). `Online.linked` = partida abierta y en la calle: el juego sigue siendo el de un jugador.
+- `src/net/Crowd.ts`: de los que están a menos de 360 m, el que llegó primero simula el tráfico y los demás lo siguen (`TrafficSystem.feed`); a más de 460 m, o si deja de mandar 1,3 s (pausa, pestaña oculta), cada uno adopta los autos que tenía (`adopt`). Cada quien comparte además sus patrullas. El servidor no reenvía tráfico a más de 650 m.
+- La hora y el clima son los del anfitrión. Los eventos son individuales: los amigos ven tu auto, no a tus rivales.

@@ -2,7 +2,7 @@ import type { Screen } from '@/shared/contracts';
 import { useUi } from './store';
 
 /** Pantallas puramente de interfaz: se abren desde menú o pausa y vuelven a donde estaban. */
-type Sub = Extract<Screen, 'map' | 'career' | 'stats' | 'settings' | 'credits'>;
+type Sub = Extract<Screen, 'map' | 'career' | 'stats' | 'settings' | 'credits' | 'party'>;
 let origin: Screen = 'menu';
 
 export function openSub(screen: Sub): void {

@@ -16,11 +16,12 @@ export class RemoteCar {
     this.visual = new VehicleVisual(lib, vehicle); this.visual.applyBuild(build); this.visual.group.visible = false; void this.visual.setLod('lod2'); this.lod = new LodPicker(this.visual, 'lod2'); const d = this.visual.manifest.dimensions; this.body = collisions ? physics.createKinematic({ x: d.width * 0.45, y: d.height * 0.36, z: d.length * 0.48 }) : null; this.body?.setEnabled(false);
   }
   get speed(): number { const p = this.buffer.pose; return Math.hypot(p.vx, p.vz); }
+  get paused(): boolean { return this.flag(F.Paused); }
   get heading(): number { FWD.set(0, 0, 1).applyQuaternion(this.quat); return Math.atan2(FWD.x, FWD.z); }
   flag(f: F): boolean { return (this.buffer.pose.flags & f) !== 0; }
   /** Un paso de física. Aparece como fantasma y solo se vuelve sólido cuando hay espacio: así nadie sale despedido. */
   step(now: number, me: { x: number; z: number }): void {
-    const b = this.body; if (!b) return; if (!this.buffer.sample(now) || this.buffer.age(now) > STALE) { this.ghost(); return; } const p = this.buffer.pose; if (this.jumps !== this.buffer.jumps) { this.jumps = this.buffer.jumps; this.ghost(); }
+    const b = this.body; if (!b) return; if (!this.buffer.sample(now) || this.buffer.age(now) > STALE || this.paused) { this.ghost(); return; } const p = this.buffer.pose; if (this.jumps !== this.buffer.jumps) { this.jumps = this.buffer.jumps; this.ghost(); }
     const t = { x: p.x, y: p.y, z: p.z }, q = { x: p.qx, y: p.qy, z: p.qz, w: p.qw }; if (!this.solid) { if (Math.hypot(p.x - me.x, p.z - me.z) < CLEAR) return; this.solid = true; b.setEnabled(true); b.setTranslation(t, true); b.setRotation(q, true); } b.setNextKinematicTranslation(t); b.setNextKinematicRotation(q);
   }
   private ghost(): void { if (this.solid) { this.solid = false; this.body!.setEnabled(false); } }

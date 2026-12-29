@@ -23,12 +23,12 @@ export const lanUrls = (port: number): string[] => Object.values(networkInterfac
 interface Upgradable { on(e: 'upgrade', f: (q: IncomingMessage, s: Duplex, head: Buffer) => void): unknown; on(e: 'close', f: () => void): unknown; address(): unknown }
 export function attachRooms(http: Upgradable, lan = LAN, /** Vercel corta cada conexión a los 300 s: se renueva antes. */ web = false): void {
   const port = (): number => { const a = http.address(); return a && typeof a === 'object' && 'port' in a ? Number(a.port) : 0; };
-  const hub = new Hub(Date.now, Math.random, () => (lan ? lanUrls(port()) : []), web ? 230 : 0), wss = new WebSocketServer({ noServer: true, maxPayload: 4096, perMessageDeflate: false }), alive = new WeakSet<WebSocket>();
+  const hub = new Hub(Date.now, Math.random, () => (lan ? lanUrls(port()) : []), web ? 230 : 0), wss = new WebSocketServer({ noServer: true, maxPayload: 8192, perMessageDeflate: false }), alive = new WeakSet<WebSocket>();
   http.on('upgrade', (q, s, head) => {
     if (q.url?.split('?')[0] !== WS_PATH) return; // lo demás (recarga de Vite) no es nuestro
     if (!(web ? sameDomain : sameSite)(q.headers) || wss.clients.size >= MAX_CLIENTS) { s.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n'); return; }
     wss.handleUpgrade(q, s, head, (w) => {
-      const id = hub.connect((m) => { if (w.readyState === w.OPEN && (m.t !== 's' || w.bufferedAmount < 65_536)) w.send(JSON.stringify(m)); }, () => w.close()); alive.add(w);
+      const id = hub.connect((m) => { if (w.readyState === w.OPEN && ((m.t !== 's' && m.t !== 'w') || w.bufferedAmount < 65_536)) w.send(JSON.stringify(m)); }, () => w.close()); alive.add(w);
       w.on('pong', () => alive.add(w)); w.on('close', (code) => hub.disconnect(id, code !== 1000 && code !== 1001)); // 1000 y 1001: se fue o cerró la pestaña
       w.on('error', () => w.terminate());
       w.on('message', (d, bin) => { if (bin) { w.close(); return; } let m: unknown; try { m = JSON.parse((d as Buffer).toString('utf8')); } catch { w.close(); return; } hub.receive(id, m); });

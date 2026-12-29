@@ -27,7 +27,7 @@ export function Menu() {
   const { profile, vehicles, events, rivals, map, gpuWarning } = useUi();
   const [warn, setWarn] = useState(true);
   useBack(() => undefined);
-  const car = vehicles.find((v) => v.id === profile?.vehicle);
+  const car = vehicles.find((v) => v.id === profile?.vehicle), party = useNet((s) => (s.room?.config.live ? s.room.members.length : 0));
   const started = !!profile && (profile.stats.playTime > 0 || profile.stats.distance > 0);
   const next = rivals.filter((r) => !profile?.defeatedRivals.includes(r.id)).sort((a, b) => b.rank - a.rank)[0];
   const units = useUi((s) => s.settings?.gameplay.units ?? 'kmh');
@@ -35,7 +35,7 @@ export function Menu() {
     { t: 'Continuar', v: started ? 'Última partida' : 'Sin partida previa', go: () => game().continueGame(), off: !started },
     { t: 'Conducción libre', v: map ? `${map.districts.length} distritos` : '', go: () => game().startFreeRoam() },
     { t: 'Modo carrera', v: next ? `Rival n.º ${next.rank}: ${next.alias}` : `${events.length} eventos`, go: () => openSub('career') },
-    { t: 'Multijugador', v: 'Salas de hasta 8', go: () => useUi.setState({ screen: 'online' }) },
+    { t: 'Multijugador', v: party ? `Partida abierta, ${party} en línea` : 'Con amigos, hasta 8', go: () => useUi.setState({ screen: 'online' }) },
     { t: 'Garaje', v: car?.name ?? '', go: () => { garageEntry.tab = 'apariencia'; game().enterGarage(); } },
     { t: 'Selección de vehículo', v: `${profile?.owned.length ?? 0} de ${vehicles.length}`, go: () => { garageEntry.tab = 'ficha'; game().enterGarage(); } },
     { t: 'Mapa', v: '', go: () => openSub('map') },
@@ -69,7 +69,7 @@ export function Paused() {
   const [hour, setHour] = useState(() => Math.round(hudFrame.clock * 2) / 2 % 24);
   const [weather, setWeather] = useState<WeatherKind | ''>('');
   const [ask, setAsk] = useState<'abandon' | 'menu' | null>(null);
-  const room = useNet((s) => s.room), online = room !== null, host = room?.members.find((m) => m.id === useNet.getState().me)?.host ?? false;
+  const room = useNet((s) => s.room), live = room?.config.live === true, friends = live ? room.members.length - 1 : 0, online = room !== null && !live, host = room?.members.find((m) => m.id === useNet.getState().me)?.host ?? false;
   const resume = (): void => game().resume();
   useBack(resume);
   return (
@@ -83,6 +83,7 @@ export function Paused() {
           {online && host && <button type="button" className="menu-row" onClick={() => game().online.end()}><span>Terminar para todos</span></button>}
           {!online && race && <button type="button" className="menu-row" onClick={() => game().restartEvent()}><span>Reiniciar evento</span></button>}
           {!online && race && <button type="button" className="menu-row" onClick={() => setAsk('abandon')}><span>Abandonar evento</span></button>}
+          {!online && <button type="button" className="menu-row" onClick={() => openSub('party')}><span>{live ? 'Partida con amigos' : 'Invitar amigos'}</span>{live && <small>{friends ? `${friends + 1} jugadores` : 'Abierta'}</small>}</button>}
           <button type="button" className="menu-row" onClick={() => openSub('map')}><span>Mapa</span></button>
           {!online && !race && !chased && <button type="button" className="menu-row" onClick={() => game().startPursuit()}><span>Provocar persecución</span></button>}
           {!online && !race && <button type="button" className="menu-row" onClick={() => openSub('career')}><span>Modo carrera</span></button>}
@@ -91,7 +92,8 @@ export function Paused() {
           {!online && <button type="button" className="menu-row" onClick={() => (race ? setAsk('menu') : game().toMenu())}><span>Menú principal</span></button>}
         </nav>
         {online && <p className="paused-at">La partida sigue mientras este menú está abierto.</p>}
-        {!online && !race && (
+        {live && friends > 0 && <p className="paused-at">Tus amigos siguen jugando; tu auto queda quieto y no estorba.</p>}
+        {!online && !race && (!live || host) && (
           <section className="conditions" aria-label="Condiciones">
             <Slider label="Hora" value={hour} min={0} max={23.5} step={0.5} format={fmtClock} onChange={(h) => { setHour(h); game().setTime(h); }} />
             <Stepper label="Clima" value={weather} options={weather === '' ? [{ v: '' as const, t: 'Sin cambios' }, ...WEATHERS] : WEATHERS} onChange={(w) => { setWeather(w); if (w) game().setWeather(w); }} />

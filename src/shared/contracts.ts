@@ -1,6 +1,6 @@
 /** Contratos entre sistemas. Unidades SI salvo indicación. Sin dependencias de Three/React. */
 
-export type Screen = 'loading' | 'menu' | 'garage' | 'map' | 'career' | 'stats' | 'settings' | 'credits' | 'driving' | 'paused' | 'results' | 'busted' | 'online';
+export type Screen = 'loading' | 'menu' | 'garage' | 'map' | 'career' | 'stats' | 'settings' | 'credits' | 'driving' | 'paused' | 'results' | 'busted' | 'online' | 'party';
 export type CameraMode = 'near' | 'far' | 'hood' | 'bumper' | 'cockpit' | 'cinematic' | 'free';
 export type WeatherKind = 'clear' | 'cloudy' | 'rain' | 'storm' | 'fog';
 export type QualityPreset = 'low' | 'medium' | 'high' | 'ultra' | 'custom' | 'auto';
@@ -153,6 +153,7 @@ export interface OnlineApi {
   connect(name: string): void; exit(): void; create(): void; join(code: string): void; leave(): void;
   ready(on: boolean): void; car(vehicle: string): void; config(patch: Partial<{ mode: 'roam' | 'race'; event: string; hour: number; weather: WeatherKind; equal: boolean; collisions: boolean; open: boolean }>): void; kick(id: number): void; chat(text: string): void;
   start(): void; enter(): void; /** Vuelve a la sala desde la pista. */ back(): void; /** El anfitrión termina la partida de todos. */ end(): void;
+  /** Abre la partida en curso (o empieza una) para que entren amigos. */ share(name: string): void; /** Aparece junto a otro jugador de la partida abierta. */ goTo(id: number): boolean; /** Marca a otro jugador en el GPS. */ track(id: number): void; /** Sale de la partida abierta sin dejar de jugar. */ part(): void;
 }
 
 /** Única puerta de entrada de la interfaz hacia el juego. */

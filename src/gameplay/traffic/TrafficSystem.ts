@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { LAYER } from '@/rendering/globals';
 import { CAR_COLORS, toGeometry } from '@/world/props/PropLibrary';
 import { CARS, carGeometry } from '@/world/props/propGeometry';
-import { Rng, clamp, damp } from '@/shared/random';
+import { Rng, angleDelta, clamp, damp } from '@/shared/random';
 import type { DriveSpec } from '@/vehicles/config/specs';
 import { PLAIN_FEEL, PLAIN_VOICE } from '@/vehicles/config/character';
 import { VehicleBody, type VehicleShape } from '@/physics/VehicleBody';
@@ -20,7 +20,10 @@ export type Kind = keyof typeof CARS;
 export const civilSpec = (mass: number, power = 110, top = 190): DriveSpec => ({ ...PLAIN_FEEL, mass, power: power * 745.7, idle: 800, maxRpm: 6000, gears: [14, 24, 36, top / 3.6], topSpeed: top / 3.6, grip: 1.1, downforce: 0.2, brake: 1, frontDrive: 0.8, steer: 0.55, spring: 1, damping: 1, travel: 0.17, comHeight: 0.5, nitro: 0, shiftTime: 0.2, torquePeak: 0.6, audio: { ...PLAIN_VOICE, cylinders: 4, bank: '0', idleRpm: 800, maxRpm: 6000, brightness: 0.4 } });
 export const civilShape = (k: Kind): VehicleShape => { const c = CARS[k], x = c.w / 2 - 0.12; return { wheels: [[x, c.axF], [-x, c.axF], [x, c.axR], [-x, c.axR]].map(([a, z]) => ({ x: a!, y: c.wheel, z: z!, radius: c.wheel })), half: { x: c.w / 2, y: c.h / 2, z: c.l / 2 }, centerZ: 0, wheelbase: c.axF - c.axR, track: x * 2 }; };
 const MASS: Record<Kind, number> = { sedan: 1450, suv: 2000, hatch: 1150, van: 2200, pickup: 2100, truck: 6500 };
-interface Agent { id: number; kind: Kind; color: [number, number, number]; leg: Leg; next: Leg; s: number; lane: number; v: number; want: number; braking: number; turn: { p: Float32Array; len: number; t: number } | null; x: number; y: number; z: number; heading: number; pitch: number; body: VehicleBody | null; hit: boolean; hitTime: number; patrol: boolean; honk: number; quat: THREE.Quaternion; pos: THREE.Vector3; prev: THREE.Vector3; prevH: number }
+/** Auto de tráfico tal como lo manda quien lo simula. */
+export interface AgentState { id: number; kind: Kind; color: number; patrol: boolean; hit: boolean; brake: boolean; x: number; y: number; z: number; h: number; v: number }
+export interface Agent { id: number; kind: Kind; color: [number, number, number]; leg: Leg; next: Leg; s: number; lane: number; v: number; want: number; braking: number; turn: { p: Float32Array; len: number; t: number } | null; x: number; y: number; z: number; heading: number; pitch: number; body: VehicleBody | null; hit: boolean; hitTime: number; patrol: boolean; honk: number; quat: THREE.Quaternion; pos: THREE.Vector3; prev: THREE.Vector3; prevH: number; /** Lo simula otro jugador: aquí solo se sigue su posición. */ net: AgentState | null }
+export const KIND_LIST: readonly Kind[] = ['sedan', 'suv', 'hatch', 'van', 'pickup', 'truck'];
 const KINDS: [Kind, number][] = [['sedan', 0.34], ['suv', 0.24], ['hatch', 0.22], ['van', 0.08], ['pickup', 0.08], ['truck', 0.04]];
 /** Fase del semáforo: misma fórmula que el shader de señales. */
 export const signalGreen = (t: number, node: number, group: number): 'green' | 'yellow' | 'red' => { const k = (((t + ((node * 3.7) % 24) + (group ? 12 : 0)) % 24) + 24) % 24; return k < 10 ? 'green' : k < 12 ? 'yellow' : 'red'; };
@@ -31,6 +34,7 @@ export function signalGroups(net: RoadNetwork): Map<number, number> { const m = 
 /** Tráfico con carriles, IDM, semáforos y giros; pasa a dinámica completa al ser golpeado. */
 export class TrafficSystem {
   readonly agents: Agent[] = []; private readonly groups: Map<number, number>; readonly group = new THREE.Group(); private readonly meshes = new Map<string, { mesh: THREE.InstancedMesh; inst: THREE.InstancedBufferAttribute; n: number }>(); private readonly rng = new Rng(4471); private nextId = 1000; density = 0.7; enabled = true; private spawnTimer = 0; private readonly byEdge = new Map<number, Agent[]>(); private readonly pt = newPoint(); onHit: ((a: { x: number; z: number; speed: number; patrol: boolean }) => void) | null = null; onHonk: ((x: number, y: number, z: number) => void) | null = null; private readonly m = new THREE.Matrix4(); private readonly one = new THREE.Vector3(1, 1, 1); patrolMax = 2;
+  /** Otro jugador cercano lleva el tráfico: no nace nada nuevo aquí. */ follow = false; /** Un auto ajeno fue golpeado (con su velocidad) o retirado. */ onShare: ((id: number, vel: { x: number; z: number } | null) => void) | null = null; private readonly gone = new Map<number, number>();
   constructor(private readonly net: RoadNetwork, private readonly graph: RoadGraph, private readonly physics: PhysicsWorld, material: THREE.Material, /** Modelos de policía; sin ellos se usan los generados. */ private readonly fleet: PoliceCars | null = null) {
     if (fleet) this.group.add(fleet.group);
     this.groups = signalGroups(net);
@@ -41,21 +45,24 @@ export class TrafficSystem {
   private pick(l: Leg): Leg | null { const ex = this.graph.exits(l).filter((x) => Math.abs(this.graph.turn(l, x)) < 2.2 && this.net.edges[x.edge]!.cls !== 'alley'); if (!ex.length) return null; const w = ex.map((x) => (Math.abs(this.graph.turn(l, x)) < 0.4 ? 3 : 1)); let r = this.rng.next() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < ex.length; i++) if ((r -= w[i]!) < 0) return ex[i]!; return ex[0]!; }
   private spawn(px: number, pz: number, visible: (x: number, y: number, z: number) => boolean, min: number, max: number): boolean {
     const a = this.rng.next() * 6.283, d = min + this.rng.next() * (max - min), x = px + Math.sin(a) * d, z = pz + Math.cos(a) * d, near = this.graph.nearestLeg(x, z, this.rng.next() * 6.283, (e) => e.cls !== 'ramp' && e.cls !== 'alley'); if (!near || near.dist > 60) return false; const leg: Leg = { edge: near.edge, dir: near.dir }, e = this.net.edges[leg.edge]!, [s0, s1] = this.range(leg), s = clamp(leg.dir > 0 ? near.s : e.length - near.s, s0 + 6, s1 - 14); if (s1 - s0 < 30) return false; const lane = this.rng.int(0, ROADS[e.cls].lanes - 1), o = { x: 0, y: 0, z: 0, h: 0, p: 0 }; this.laneXZ(leg, s, lane, o); const dd = Math.hypot(o.x - px, o.z - pz); if (dd < min * 0.8 || dd > max * 1.25 || (dd < 190 && visible(o.x, o.y + 1, o.z))) return false; for (const b of this.agents) if (Math.hypot(b.x - o.x, b.z - o.z) < 13) return false; const next = this.pick(leg); if (!next) return false;
-    const patrol = this.agents.filter((q) => q.patrol).length < this.patrolMax && this.rng.next() < 0.07; let kind: Kind = 'sedan'; if (!patrol) { let r = this.rng.next(); for (const [k, w] of KINDS) if ((r -= w) < 0) { kind = k; break; } } const lim = ROADS[e.cls].limit; this.agents.push({ id: this.nextId++, kind, color: this.rng.pick(CAR_COLORS), leg, next, s, lane, v: lim * 0.7, want: 0.82 + this.rng.next() * 0.26, braking: 0, turn: null, x: o.x, y: o.y, z: o.z, heading: o.h, pitch: o.p, body: null, hit: false, hitTime: 0, patrol, honk: 0, quat: new THREE.Quaternion(), pos: new THREE.Vector3(o.x, o.y, o.z), prev: new THREE.Vector3(o.x, o.y, o.z), prevH: o.h }); return true;
+    const patrol = this.agents.filter((q) => q.patrol).length < this.patrolMax && this.rng.next() < 0.07; let kind: Kind = 'sedan'; if (!patrol) { let r = this.rng.next(); for (const [k, w] of KINDS) if ((r -= w) < 0) { kind = k; break; } } const lim = ROADS[e.cls].limit; this.agents.push({ id: this.nextId++, kind, color: this.rng.pick(CAR_COLORS), leg, next, s, lane, v: lim * 0.7, want: 0.82 + this.rng.next() * 0.26, braking: 0, turn: null, x: o.x, y: o.y, z: o.z, heading: o.h, pitch: o.p, body: null, hit: false, hitTime: 0, patrol, honk: 0, quat: new THREE.Quaternion(), pos: new THREE.Vector3(o.x, o.y, o.z), prev: new THREE.Vector3(o.x, o.y, o.z), prevH: o.h, net: null }); return true;
   }
   private remove(i: number): void { const a = this.agents[i]!; a.body?.dispose(); this.agents.splice(i, 1); }
   /** Retira la patrulla de tráfico para que la unidad de persecución ocupe su lugar. */
-  takePatrol(x: number, z: number, r: number): { x: number; y: number; z: number; heading: number; v: number } | null { let bi = -1, bd = r; this.agents.forEach((a, i) => { if (a.patrol && !a.hit) { const d = Math.hypot(a.x - x, a.z - z); if (d < bd) { bd = d; bi = i; } } }); if (bi < 0) return null; const a = this.agents[bi]!, o = { x: a.x, y: a.y, z: a.z, heading: a.heading, v: a.v }; this.remove(bi); return o; }
+  takePatrol(x: number, z: number, r: number): { x: number; y: number; z: number; heading: number; v: number } | null { let bi = -1, bd = r; this.agents.forEach((a, i) => { if (a.patrol && !a.hit) { const d = Math.hypot(a.x - x, a.z - z); if (d < bd) { bd = d; bi = i; } } }); if (bi < 0) return null; const a = this.agents[bi]!, o = { x: a.x, y: a.y, z: a.z, heading: a.heading, v: a.v }; this.take(bi); return o; }
+  /** Retira un auto a propósito; si lo lleva otro jugador, se le avisa. */
+  private take(i: number): void { const n = this.agents[i]!.net; if (n) { this.gone.set(n.id, performance.now()); this.onShare?.(n.id, null); } this.remove(i); }
   clear(): void { while (this.agents.length) this.remove(this.agents.length - 1); }
-  clearAround(x: number, z: number, r: number): void { for (let i = this.agents.length - 1; i >= 0; i--) if (Math.hypot(this.agents[i]!.x - x, this.agents[i]!.z - z) < r) this.remove(i); }
+  clearAround(x: number, z: number, r: number): void { for (let i = this.agents.length - 1; i >= 0; i--) if (Math.hypot(this.agents[i]!.x - x, this.agents[i]!.z - z) < r) this.take(i); }
   get target(): number { return this.enabled ? Math.round(this.density * 46) : 0; }
   /** Paso fijo de IA (se llama a la frecuencia de física; coste O(n)). */
   step(dt: number, t: number, px: number, pz: number, others: readonly { x: number; z: number; r: number; v: number }[]): void {
-    this.byEdge.clear(); for (const a of this.agents) if (!a.hit && !a.turn) { const k = a.leg.edge * 2 + (a.leg.dir > 0 ? 0 : 1), l = this.byEdge.get(k); if (l) l.push(a); else this.byEdge.set(k, [a]); }
+    this.byEdge.clear(); for (const a of this.agents) if (!a.hit && !a.turn && !a.net) { const k = a.leg.edge * 2 + (a.leg.dir > 0 ? 0 : 1), l = this.byEdge.get(k); if (l) l.push(a); else this.byEdge.set(k, [a]); }
     const o = { x: 0, y: 0, z: 0, h: 0, p: 0 };
     for (const a of this.agents) {
       a.prev.copy(a.pos); a.prevH = a.heading; const dp = Math.hypot(a.x - px, a.z - pz);
       if (a.hit) { const b = a.body!; a.hitTime += dt; b.input.throttle = 0; b.input.brake = a.hitTime < 0.6 ? 0.25 : 0.8; b.input.steer = 0; b.gear = 1; b.update(dt); a.x = b.pos.x; a.y = b.pos.y; a.z = b.pos.z; a.heading = b.heading; a.v = b.speed; a.braking = 1; continue; }
+      if (a.net) { this.shadow(a, a.net, dt); this.embody(a, dp, dt); continue; }
       const e = this.net.edges[a.leg.edge]!, [, s1] = this.range(a.leg), lim = ROADS[e.cls].limit * a.want; let gap = 1e3, dv = 0;
       const lead = (g: number, v: number): void => { if (g < gap) { gap = g; dv = a.v - v; } }; if (!a.turn) { for (const b of this.byEdge.get(a.leg.edge * 2 + (a.leg.dir > 0 ? 0 : 1)) ?? []) if (b !== a && b.lane === a.lane && b.s > a.s) lead(b.s - a.s - 5.2, b.v); if (s1 - a.s < 30) for (const b of this.byEdge.get(a.next.edge * 2 + (a.next.dir > 0 ? 0 : 1)) ?? []) if (b.s < 26) lead(s1 - a.s + b.s + 6, b.v); }
       const fx = Math.sin(a.heading), fz = Math.cos(a.heading); for (const q of others) { const dx = q.x - a.x, dz = q.z - a.z, f = dx * fx + dz * fz, l = dx * fz - dz * fx; if (f > 1 && f < 26 && Math.abs(l) < 1.5 + q.r) { lead(f - 4.6, q.v * 0.8); if (f < 9 && a.v < 2) { a.honk += dt; if (a.honk > 2.2) { a.honk = -5; this.onHonk?.(a.x, a.y + 1, a.z); } } } }
@@ -64,15 +71,44 @@ export class TrafficSystem {
       if (a.turn) { const T = a.turn; T.t += (a.v * dt) / T.len; if (T.t >= 1) { a.leg = a.next; a.s = this.range(a.leg)[0] + 0.01; a.lane = Math.min(a.lane, ROADS[this.net.edges[a.leg.edge]!.cls].lanes - 1); a.turn = null; const nx = this.pick(a.leg); a.next = nx ?? { edge: a.leg.edge, dir: a.leg.dir === 1 ? -1 : 1 }; this.laneXZ(a.leg, a.s, a.lane, o); } else { const p = T.p, u = T.t, w = 1 - u; o.x = w * w * w * p[0]! + 3 * w * w * u * p[2]! + 3 * w * u * u * p[4]! + u * u * u * p[6]!; o.z = w * w * w * p[1]! + 3 * w * w * u * p[3]! + 3 * w * u * u * p[5]! + u * u * u * p[7]!; const dx = 3 * w * w * (p[2]! - p[0]!) + 6 * w * u * (p[4]! - p[2]!) + 3 * u * u * (p[6]! - p[4]!), dz = 3 * w * w * (p[3]! - p[1]!) + 6 * w * u * (p[5]! - p[3]!) + 3 * u * u * (p[7]! - p[5]!); o.h = Math.atan2(dx, dz); o.y = p[8]! + (p[9]! - p[8]!) * u; o.p = 0; } }
       else { a.s += a.v * dt; if (a.s >= s1) { const A = { ...o }, B = { ...o }, ln = Math.min(a.lane, ROADS[this.net.edges[a.next.edge]!.cls].lanes - 1); this.laneXZ(a.leg, s1, a.lane, A); this.laneXZ(a.next, this.range(a.next)[0], ln, B); const d = Math.hypot(B.x - A.x, B.z - A.z); if (d < 1.5) { a.leg = a.next; a.lane = ln; a.s = this.range(a.leg)[0]; a.next = this.pick(a.leg) ?? a.next; } else { const k = d * 0.4; a.turn = { p: Float32Array.of(A.x, A.z, A.x + Math.sin(A.h) * k, A.z + Math.cos(A.h) * k, B.x - Math.sin(B.h) * k, B.z - Math.cos(B.h) * k, B.x, B.z, A.y, B.y), len: d * 1.08, t: 0 }; } Object.assign(o, A); } else this.laneXZ(a.leg, a.s, a.lane, o); }
       a.x = o.x; a.y = o.y; a.z = o.z; a.heading = o.h; a.pitch = damp(a.pitch, o.p, 8, dt);
+      this.embody(a, dp, dt);
+    }
+  }
+  /** Sigue al original: avanza con su velocidad y corrige el resto sin tirones. */
+  private shadow(a: Agent, n: AgentState, dt: number): void {
+    const s = Math.sin(n.h) * n.v * dt, c = Math.cos(n.h) * n.v * dt; n.x += s; n.z += c; a.x += s; a.z += c; a.s += n.v * dt; const k = 1 - Math.exp(-7 * dt), dx = n.x - a.x, dz = n.z - a.z, far = dx * dx + dz * dz > 400; a.x += far ? dx : dx * k; a.y += far ? n.y - a.y : (n.y - a.y) * k; a.z += far ? dz : dz * k; if (far) { a.prev.set(a.x, a.y, a.z); } a.heading += angleDelta(a.heading, n.h) * k; a.v = n.v; a.braking = n.brake ? 1 : 0;
+  }
+  private embody(a: Agent, dp: number, dt: number): void {
       if (dp < 60 && !a.body) { a.body = new VehicleBody(this.physics, this.net, a.patrol ? policeShape('sedan') : civilShape(a.kind), civilSpec(MASS[a.kind])); a.body.teleport(a.x, a.y, a.z, a.heading, a.v); } else if (dp > 85 && a.body) { a.body.dispose(); a.body = null; }
-      if (a.body) { const b = a.body.body, s = Math.sin(a.heading / 2), c = Math.cos(a.heading / 2); b.setTranslation({ x: a.x, y: a.y, z: a.z }, true); b.setRotation({ x: 0, y: s, z: 0, w: c }, true); b.setLinvel({ x: fx * a.v, y: 9.81 * dt, z: fz * a.v }, true); b.setAngvel({ x: 0, y: 0, z: 0 }, true); }
+      if (a.body) { const b = a.body.body, fx = Math.sin(a.heading), fz = Math.cos(a.heading), s = Math.sin(a.heading / 2), c = Math.cos(a.heading / 2); b.setTranslation({ x: a.x, y: a.y, z: a.z }, true); b.setRotation({ x: 0, y: s, z: 0, w: c }, true); b.setLinvel({ x: fx * a.v, y: 9.81 * dt, z: fz * a.v }, true); b.setAngvel({ x: 0, y: 0, z: 0 }, true); }
+  }
+  /** Lo que manda otro jugador: crea, corrige y quita sus autos. */
+  feed(list: readonly AgentState[]): void {
+    const t = performance.now(); for (const [id, at] of this.gone) if (t - at > 2500) this.gone.delete(id); const by = new Map<number, Agent>(); for (const a of this.agents) if (a.net) by.set(a.net.id, a);
+    for (const n of list) {
+      if (this.gone.has(n.id)) continue; let a = by.get(n.id); by.delete(n.id); if (a) { if (a.hit) continue; a.net = n; }
+      else { const l = this.graph.nearestLeg(n.x, n.z, n.h); if (!l) continue; const leg: Leg = { edge: l.edge, dir: l.dir }, p = new THREE.Vector3(n.x, n.y, n.z); a = { id: this.nextId++, kind: n.kind, color: CAR_COLORS[n.color] ?? CAR_COLORS[0]!, leg, next: leg, s: 0, lane: 0, v: n.v, want: 1, braking: 0, turn: null, x: n.x, y: n.y, z: n.z, heading: n.h, pitch: 0, body: null, hit: false, hitTime: 0, patrol: n.patrol, honk: 0, quat: new THREE.Quaternion(), pos: p, prev: p.clone(), prevH: n.h, net: n }; this.agents.push(a); }
+      if (n.hit) this.wreck(a, Math.sin(n.h) * n.v, Math.cos(n.h) * n.v); else if (n.patrol) { const l = this.graph.nearestLeg(n.x, n.z, n.h); if (l) a.leg = { edge: l.edge, dir: l.dir }; }
+    }
+    for (let i = this.agents.length - 1; i >= 0; i--) { const a = this.agents[i]!; if (a.net && !a.hit && by.get(a.net.id) === a) this.remove(i); }
+  }
+  private wreck(a: Agent, vx: number, vz: number): void {
+    a.body ??= new VehicleBody(this.physics, this.net, a.patrol ? policeShape('sedan') : civilShape(a.kind), civilSpec(MASS[a.kind])); a.body.teleport(a.x, a.y, a.z, a.heading, a.v); a.body.body.setLinvel({ x: vx, y: 0.4, z: vz }, true); a.body.read(); a.body.savePrevious(); a.hit = true; a.hitTime = 0;
+  }
+  /** Otro jugador golpeó (o retiró) uno de los autos que se simulan aquí. */
+  struck(id: number, vel: { x: number; z: number } | null): void { const i = this.agents.findIndex((a) => a.id === id && !a.net); if (i < 0) return; if (vel) { if (!this.agents[i]!.hit) this.wreck(this.agents[i]!, clamp(vel.x, -60, 60), clamp(vel.z, -60, 60)); } else this.remove(i); }
+  /** Quien los llevaba se alejó o se fue: siguen su camino, ahora simulados aquí. */
+  adopt(): void {
+    this.follow = false; const o = { x: 0, y: 0, z: 0, h: 0, p: 0 }; for (let i = this.agents.length - 1; i >= 0; i--) {
+      const a = this.agents[i]!; if (!a.net) continue; a.net = null; if (a.hit) continue; const l = this.graph.nearestLeg(a.x, a.z, a.heading, (e) => e.cls !== 'alley'), next = l && this.pick({ edge: l.edge, dir: l.dir }); if (!l || !next || l.dist > 14) { this.remove(i); continue; }
+      const e = this.net.edges[l.edge]!, leg: Leg = { edge: l.edge, dir: l.dir }, [s0, s1] = this.range(leg); if (s1 - s0 < 12) { this.remove(i); continue; } a.leg = leg; a.next = next; a.turn = null; a.s = clamp(leg.dir > 0 ? l.s : e.length - l.s, s0 + 0.1, s1 - 0.1); let best = 1e9; for (let k = 0; k < ROADS[e.cls].lanes; k++) { this.laneXZ(leg, a.s, k, o); const d = Math.hypot(o.x - a.x, o.z - a.z); if (d < best) { best = d; a.lane = k; } }
     }
   }
   private turnCache(a: Agent): number { return this.net.nodes[this.graph.endNode(a.leg)]!.kind === 'merge' ? 0 : Math.abs(this.graph.turn(a.leg, a.next)); }
   /** Tras el paso físico: convierte en restos a los golpeados. */
-  contact(handle: number, force: number): boolean { for (const a of this.agents) if (a.body?.body.handle === handle) { if (!a.hit && force > 14000) { a.hit = true; a.hitTime = 0; a.body.read(); a.body.savePrevious(); this.onHit?.({ x: a.x, z: a.z, speed: a.v, patrol: a.patrol }); } return true; } return false; }
+  contact(handle: number, force: number): boolean { for (const a of this.agents) if (a.body?.body.handle === handle) { if (!a.hit && force > 14000) { a.hit = true; a.hitTime = 0; a.body.read(); a.body.savePrevious(); if (a.net) this.onShare?.(a.net.id, a.body.vel); this.onHit?.({ x: a.x, z: a.z, speed: a.v, patrol: a.patrol }); } return true; } return false; }
   manage(dt: number, px: number, pz: number, visible: (x: number, y: number, z: number) => boolean): void {
-    for (let i = this.agents.length - 1; i >= 0; i--) { const a = this.agents[i]!, d = Math.hypot(a.x - px, a.z - pz); if (d > 400 || (a.hit && a.hitTime > 14 && !visible(a.x, a.y + 1, a.z)) || (this.agents.length > this.target + 2 && d > 120 && !visible(a.x, a.y + 1, a.z))) this.remove(i); } if ((this.spawnTimer -= dt) > 0) return; this.spawnTimer = 0.12; for (let k = 0; k < 5 && this.agents.length < this.target; k++) this.spawn(px, pz, visible, 90, 340);
+    for (let i = this.agents.length - 1; i >= 0; i--) { const a = this.agents[i]!, d = Math.hypot(a.x - px, a.z - pz); if (a.net && !a.hit) continue; if ((this.follow && !a.hit && (d > 130 || !visible(a.x, a.y + 1, a.z))) || d > 400 || (a.hit && a.hitTime > 14 && !visible(a.x, a.y + 1, a.z)) || (this.agents.length > this.target + 2 && d > 120 && !visible(a.x, a.y + 1, a.z))) this.remove(i); } if ((this.spawnTimer -= dt) > 0) return; this.spawnTimer = 0.12; if (this.follow) return; for (let k = 0; k < 5 && this.agents.length < this.target; k++) this.spawn(px, pz, visible, 90, 340);
   }
   sync(alpha: number, decals: CarDecals, night: number, cam: THREE.Vector3): void {
     this.fleet?.begin(); for (const m of this.meshes.values()) m.n = 0; for (const a of this.agents) { if (a.hit) { const b = a.body!; a.pos.set(b.prevPos.x + (b.pos.x - b.prevPos.x) * alpha, b.prevPos.y + (b.pos.y - b.prevPos.y) * alpha, b.prevPos.z + (b.pos.z - b.prevPos.z) * alpha); a.quat.set(b.rot.x, b.rot.y, b.rot.z, b.rot.w); } else { a.pos.set(a.x, a.y, a.z); EUL.set(-a.pitch, a.heading, 0, 'YXZ'); a.quat.setFromEuler(EUL); } const at = a.hit ? a.pos : V.copy(a.prev).lerp(a.pos, alpha), st = a.hit ? 1 : a.braking > 0.5 ? 1 : 0; if (a.patrol) this.police('sedan', at, a.quat, a.hit ? a.body!.wheels[0]!.spin : a.s / POLICE_CARS.sedan.wheel, 0, st, 0, decals, night, cam); else this.draw(a.kind, at, a.quat, a.color, st, decals, a.kind, night, cam); }

@@ -1,8 +1,9 @@
 /** Multijugador: lista de salas y sala. El estado llega de `useNet`; las acciones pasan por `game().online`. */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { EventInfo, Profile, VehicleInfo, WeatherKind } from '@/shared/contracts';
 import { useNet } from '@/net/Online';
-import { CHAT_MAX, MAX_PLAYERS, NAME_MAX, cleanCode, type Member, type RoomPhase, type RoomState } from '@/net/protocol';
+import { MAX_PLAYERS, NAME_MAX, cleanCode, type Member, type RoomPhase, type RoomState } from '@/net/protocol';
+import { Chat, Party } from './Party';
 import { CarBrowser } from '../CarBrowser';
 import { Btn, ClassBadge, Confirm, Field, H_BACK, H_MOVE, H_OK, Page, Row, Slider, Stepper, Toggle, cx } from '../components';
 import { fmtClock, fmtTime } from '../format';
@@ -16,9 +17,26 @@ const invited = (): string => cleanCode(new URLSearchParams(location.search).get
 let usedInvite = false;
 
 export function Online() {
-  const room = useNet((s) => s.room), code = room?.code;
+  const room = useNet((s) => s.room), code = room?.code, [fresh] = useState(() => invited().length === 5 && !usedInvite && !useNet.getState().name), on = useNet((s) => s.status === 'on');
+  useEffect(() => { const c = invited(); if (fresh && on && c && !usedInvite) { usedInvite = true; game().online.join(c); } }, [fresh, on]);
   useEffect(() => { const root = document.querySelector<HTMLElement>('.apex'); if (root) focusFirst(root); }, [code]);
-  return room ? <Room room={room} /> : <Lobby />;
+  return room ? room.config.live ? <Party onBack={() => useUi.setState({ screen: 'menu' })} /> : <Room room={room} /> : fresh ? <Invited /> : <Lobby />;
+}
+
+/** Llegó con un enlace: solo falta su nombre. */
+function Invited() {
+  const { status, name, error } = useNet(), api = game().online, [nick, setNick] = useState(name), [asked, setAsked] = useState(false), busy = asked && status !== 'off' && !error;
+  const enter = (): void => { if (!nick.trim() || busy) return; setAsked(true); if (status === 'on' && nick.trim() === name) api.join(invited()); else { usedInvite = false; api.connect(nick); } };
+  return (
+    <Page title="Te invitaron a jugar" note={`Partida ${invited()}`} onBack={api.exit} hints={[H_MOVE, H_OK, H_BACK]} className="party">
+      <section className="p-open">
+        <p className="p-lead">Escribe cómo quieres que te vean y entra a la ciudad de tu amigo.</p>
+        <h2>Tu nombre</h2>
+        <div className="p-row"><Field label="Nombre" value={nick} max={NAME_MAX} auto onChange={setNick} onEnter={enter} /><Btn kind="primary" locked={!nick.trim() || busy} onClick={enter}>{busy ? 'Entrando…' : 'Entrar'}</Btn></div>
+        <p className={cx('inline-msg', error && 'bad')} role="status">{error}</p>
+      </section>
+    </Page>
+  );
 }
 
 function Lobby() {
@@ -40,14 +58,15 @@ function Lobby() {
         <p className={cx('inline-msg', error && 'bad')} role="status">{error}</p>
       </section>
       <section className="o-main">
-        <header><h2>Salas abiertas</h2><Btn kind="primary" auto={on} locked={!on} onClick={api.create}>Crear sala</Btn></header>
+        <header><h2>Salas abiertas</h2><Btn locked={!on} onClick={api.create}>Crear sala</Btn></header>
+        <button type="button" className="o-live" aria-disabled={!on || undefined} data-autofocus={on || undefined} onClick={() => { if (on) api.share(name); }}><b>Jugar mi partida con amigos</b><small>Sales a conducir como siempre, con tráfico, policía y eventos, y ellos entran cuando quieran con tu enlace.</small></button>
         <ul className="room-list">
           {rooms.map((r) => { const full = r.players >= MAX_PLAYERS; return (
             <li key={r.code}><button type="button" className="event-row" aria-disabled={full || undefined} onClick={() => { if (!full) api.join(r.code); }}>
-              <b>{r.players}/{MAX_PLAYERS}</b><span>Sala de {r.host}<small>{r.mode === 'race' ? events.find((e) => e.id === r.event)?.name ?? 'Carrera' : 'Paseo libre'}, código {r.code}</small></span><em>{full ? 'Llena' : PHASE[r.phase]}</em>
+              <b>{r.players}/{MAX_PLAYERS}</b><span>{r.live ? 'Partida' : 'Sala'} de {r.host}<small>{r.live ? 'Conducción libre' : r.mode === 'race' ? events.find((e) => e.id === r.event)?.name ?? 'Carrera' : 'Paseo libre'}, código {r.code}</small></span><em>{full ? 'Llena' : r.live ? 'Abierta' : PHASE[r.phase]}</em>
             </button></li>); })}
         </ul>
-        {rooms.length === 0 && <p className="empty">{on ? 'No hay salas abiertas. Crea una e invita con su código.' : 'Conéctate para ver las salas.'}</p>}
+        {rooms.length === 0 && <p className="empty">{on ? 'No hay salas públicas ahora. Crea una e invita con su código.' : 'Conéctate para ver las salas.'}</p>}
       </section>
     </Page>
   );
@@ -145,18 +164,5 @@ function CoursePick({ courses, value, onPick, onDone }: { courses: EventInfo[]; 
       <div className="cb-cls" role="radiogroup" aria-label="Zona">{['', ...kinds].map((k) => <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)}>{k ? DISTRICT[k as EventInfo['district']] : 'Todas'}</button>)}</div>
       <ul className="course-grid">{list.map((e) => <li key={e.id}><button type="button" className={cx(e.id === value && 'is-active')} data-autofocus={e.id === value || undefined} onClick={() => onPick(e.id)}><b>{e.name}</b><small>{DISTRICT[e.district]}, {KIND[e.kind].toLowerCase()}</small><em>{e.lengthKm.toLocaleString('es', { maximumFractionDigits: 1 })} km{e.laps > 1 ? `, ${e.laps} vueltas` : ''}</em></button></li>)}</ul>
     </Page>
-  );
-}
-
-function Chat() {
-  const chat = useNet((s) => s.chat), [text, setText] = useState(''), list = useRef<HTMLUListElement>(null);
-  useEffect(() => { list.current?.scrollTo(0, 1e6); }, [chat]);
-  const send = (): void => { if (text.trim()) { game().online.chat(text); setText(''); } };
-  return (
-    <>
-      <h2>Mensajes</h2>
-      <ul className="chat" ref={list} aria-live="polite">{chat.map((m) => <li key={m.n}><b>{m.from}</b> {m.text}</li>)}{chat.length === 0 && <li className="empty">Todavía nadie escribió.</li>}</ul>
-      <div className="say"><Field label="Escribe un mensaje" value={text} max={CHAT_MAX} onChange={setText} onEnter={send} /><Btn locked={!text.trim()} onClick={send}>Enviar</Btn></div>
-    </>
   );
 }

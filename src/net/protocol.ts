@@ -1,32 +1,37 @@
 /** Mensajes entre el juego y el servidor de salas. Lo comparten ambos lados: sin dependencias de navegador ni de Node. */
 import type { VehicleBuild, WeatherKind } from '@/shared/contracts';
 
-export const PROTOCOL = 3, WS_PATH = '/api/salas' /* la misma ruta en el servidor local y en Vercel (api/salas.js) */, MAX_PLAYERS = 8, SEND_MS = 50, NAME_MAX = 16, CHAT_MAX = 120;
+export const PROTOCOL = 4, WS_PATH = '/api/salas' /* la misma ruta en el servidor local y en Vercel (api/salas.js) */, MAX_PLAYERS = 8, SEND_MS = 50, NAME_MAX = 16, CHAT_MAX = 120;
 export type RoomPhase = 'lobby' | 'loading' | 'race' | 'roam';
-export interface RoomConfig { mode: 'roam' | 'race'; event: string; hour: number; weather: WeatherKind; equal: boolean; collisions: boolean; open: boolean }
+export interface RoomConfig { mode: 'roam' | 'race'; event: string; hour: number; weather: WeatherKind; equal: boolean; collisions: boolean; open: boolean; /** Partida abierta: cada quien sigue en su conducción libre y los demás entran y salen cuando quieren. No hay sala de espera. */ live: boolean }
 export interface Member { id: number; name: string; vehicle: string; build: VehicleBuild; ready: boolean; host: boolean; where: 'room' | 'loading' | 'track' }
 /** time null = no terminó. */
 export interface RaceRow { id: number; name: string; vehicle: string; time: number | null }
 export interface RoomState { code: string; phase: RoomPhase; members: Member[]; config: RoomConfig; results: RaceRow[] }
-export interface RoomSummary { code: string; host: string; players: number; phase: RoomPhase; mode: RoomConfig['mode']; event: string }
+export interface RoomSummary { code: string; host: string; players: number; phase: RoomPhase; mode: RoomConfig['mode']; event: string; live: boolean }
 
 export type ClientMsg =
   | { t: 'hello'; v: number; name: string; vehicle: string; build: VehicleBuild; /** Retoma el mismo jugador tras un corte. */ resume?: { id: number; key: string }; /** Si el servidor ya no lo recuerda, vuelve a levantar la sala. */ restore?: { code: string; config: RoomConfig }; /** Entra directo a esta sala. */ find?: string; /** Si esta copia del servidor no tiene al jugador ni la sala, responde `miss` y se vuelve a marcar: el alojamiento reparte entre varias. */ soft?: boolean }
-  | { t: 'list' } | { t: 'create' } | { t: 'join'; code: string } | { t: 'leave' }
+  | { t: 'list' } | { t: 'create'; live?: Partial<RoomConfig> } | { t: 'join'; code: string } | { t: 'leave' }
   | { t: 'ready'; on: boolean } | { t: 'car'; vehicle: string; build: VehicleBuild } | { t: 'config'; patch: Partial<RoomConfig> } | { t: 'kick'; id: number } | { t: 'chat'; text: string }
   | { t: 'start' } | { t: 'enter' } | { t: 'loaded' } | { t: 'finish'; time: number } | { t: 'back' } | { t: 'end' }
+  | { t: 'here'; on: boolean; vehicle: string; build: VehicleBuild } | { t: 'w'; w: number[] } | { t: 'hit'; to: number; a: number[] }
   | { t: 's'; s: number[] } | { t: 'ping'; at: number };
 export type ServerMsg =
   | { t: 'welcome'; id: number; key: string; urls: string[]; /** Segundos tras los que conviene renovar la conexión; 0 = nunca. */ ttl: number } | { t: 'rooms'; rooms: RoomSummary[] } | { t: 'room'; room: RoomState } | { t: 'out'; reason: string } | { t: 'error'; text: string } | { t: 'miss' }
-  | { t: 'launch'; grid: number[] } | { t: 'go' } | { t: 'end'; reason: string } | { t: 'chat'; from: string; text: string } | { t: 's'; id: number; s: number[] } | { t: 'pong'; at: number };
+  | { t: 'launch'; grid: number[] } | { t: 'go' } | { t: 'end'; reason: string } | { t: 'chat'; from: string; text: string } | { t: 's'; id: number; s: number[] } | { t: 'w'; id: number; w: number[] } | { t: 'hit'; a: number[] } | { t: 'pong'; at: number };
 
 /** Estado de un auto en un arreglo plano: es lo que más se repite. */
 export const enum S { T, X, Y, Z, QX, QY, QZ, QW, VX, VY, VZ, Steer, Rpm, Flags, Progress, Length }
-export const enum F { Brake = 1, Nitro = 2, Lights = 4 }
+export const enum F { Brake = 1, Nitro = 2, Lights = 4, /** En pausa o con la pestaña oculta: su auto no estorba. */ Paused = 8 }
 export const validState = (v: unknown): v is number[] => Array.isArray(v) && v.length === S.Length && v.every((n) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 1e10);
 
+/** Tráfico y patrullas de quien los simula (ver Crowd.ts). El contenido lo comprueba quien lo recibe. */
+export const CROWD_MAX = 640;
+export const validCrowd = (v: unknown, max = CROWD_MAX): v is number[] => Array.isArray(v) && v.length <= max && v.every((n) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 1e7);
+
 const WEATHERS: readonly WeatherKind[] = ['clear', 'cloudy', 'rain', 'storm', 'fog'];
-export const defaultConfig = (): RoomConfig => ({ mode: 'race', event: 'vuelta-meridian', hour: 17, weather: 'clear', equal: true, collisions: true, open: true });
+export const defaultConfig = (): RoomConfig => ({ mode: 'race', event: 'vuelta-meridian', hour: 17, weather: 'clear', equal: true, collisions: true, open: true, live: false });
 const text = (v: unknown, max: number): string => (typeof v === 'string' ? v.replace(/[\p{C}<>]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '');
 export const cleanName = (v: unknown): string => text(v, NAME_MAX) || 'Piloto';
 export const cleanChat = (v: unknown): string => text(v, CHAT_MAX);
@@ -37,7 +42,8 @@ export function mergeConfig(c: RoomConfig, p: unknown): RoomConfig {
   if (typeof q.event === 'string' && /^[a-z0-9-]{1,40}$/.test(q.event)) out.event = q.event;
   if (typeof q.hour === 'number' && q.hour >= 0 && q.hour < 24) out.hour = q.hour;
   if (WEATHERS.includes(q.weather as WeatherKind)) out.weather = q.weather as WeatherKind;
-  for (const k of ['equal', 'collisions', 'open'] as const) if (typeof q[k] === 'boolean') out[k] = q[k];
+  for (const k of ['equal', 'collisions', 'open', 'live'] as const) if (typeof q[k] === 'boolean') out[k] = q[k];
+  if (out.live) { out.mode = 'roam'; out.equal = false; }
   return out;
 }
 /** El identificador del auto se vuelve a comprobar en cada cliente contra su propio catálogo. */

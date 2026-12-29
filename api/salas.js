@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
 import { WebSocketServer } from "ws";
 const validState = (v) => Array.isArray(v) && v.length === 15 && v.every((n) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) < 1e10);
+const validCrowd = (v, max = 640) => Array.isArray(v) && v.length <= max && v.every((n) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) < 1e7);
 const WEATHERS = [
 	"clear",
 	"cloudy",
@@ -17,7 +18,8 @@ const defaultConfig = () => ({
 	weather: "clear",
 	equal: true,
 	collisions: true,
-	open: true
+	open: true,
+	live: false
 });
 const text = (v, max) => typeof v === "string" ? v.replace(/[\p{C}<>]/gu, " ").replace(/\s+/g, " ").trim().slice(0, max) : "";
 const cleanName = (v) => text(v, 16) || "Piloto";
@@ -32,8 +34,13 @@ function mergeConfig(c, p) {
 	for (const k of [
 		"equal",
 		"collisions",
-		"open"
+		"open",
+		"live"
 	]) if (typeof q[k] === "boolean") out[k] = q[k];
+	if (out.live) {
+		out.mode = "roam";
+		out.equal = false;
+	}
 	return out;
 }
 /** El identificador del auto se vuelve a comprobar en cada cliente contra su propio catálogo. */
@@ -107,6 +114,7 @@ var Hub = class {
 			tokens: BURST,
 			refill: this.now(),
 			greeted: false,
+			last: null,
 			member: {
 				id,
 				name: "Piloto",
@@ -166,7 +174,7 @@ var Hub = class {
 		if (!raw || typeof raw !== "object") return;
 		const m = raw;
 		if (m.t === "hello") {
-			if (m.v !== 3) {
+			if (m.v !== 4) {
 				c.peer.send({
 					t: "out",
 					reason: "Tu versión del juego es distinta a la del servidor. Actualicen los dos."
@@ -229,7 +237,12 @@ var Hub = class {
 		}
 		if (m.t === "create") {
 			if (c.room) return;
-			this.join(c, this.open(this.code(), defaultConfig()));
+			const live = m.live && typeof m.live === "object" ? m.live : null;
+			this.join(c, this.open(this.code(), live ? mergeConfig(defaultConfig(), {
+				open: false,
+				...live,
+				live: true
+			}) : defaultConfig()));
 			return;
 		}
 		if (m.t === "join") {
@@ -245,10 +258,12 @@ var Hub = class {
 		}
 		const r = c.room;
 		if (!r) return;
-		const me = c.member, host = me.host, lobby = r.phase === "lobby";
+		const me = c.member, host = me.host, lobby = r.phase === "lobby", live = r.config.live;
+		if (live && !LIVE.has(m.t)) return;
 		switch (m.t) {
 			case "s":
 				if (me.where === "track" && validState(m.s)) {
+					c.last = m.s;
 					for (const o of r.clients) if (o !== c && o.member.where !== "room") o.peer.send({
 						t: "s",
 						id,
@@ -256,6 +271,29 @@ var Hub = class {
 					});
 				}
 				return;
+			case "w":
+				if (live && me.where === "track" && validCrowd(m.w)) {
+					for (const o of r.clients) if (o !== c && o.member.where === "track" && near(c, o)) o.peer.send({
+						t: "w",
+						id,
+						w: m.w
+					});
+				}
+				return;
+			case "hit": {
+				const o = r.clients.find((q) => q.member.id === m.to);
+				if (live && o && o !== c && me.where === "track" && validCrowd(m.a, 4)) o.peer.send({
+					t: "hit",
+					a: m.a
+				});
+				return;
+			}
+			case "here":
+				if (!live) return;
+				me.where = m.on === true ? "track" : "room";
+				if (m.on === true) this.car(c, m);
+				else c.last = null;
+				break;
 			case "leave":
 				this.leave(c);
 				c.peer.send({
@@ -272,8 +310,11 @@ var Hub = class {
 				this.car(c, m);
 				break;
 			case "config":
-				if (!host || !lobby) return;
-				r.config = mergeConfig(r.config, m.patch);
+				if (!host || !lobby && !live) return;
+				r.config = mergeConfig(r.config, {
+					...m.patch,
+					live
+				});
 				for (const o of r.clients) if (!o.member.host) o.member.ready = false;
 				break;
 			case "kick": {
@@ -374,7 +415,7 @@ var Hub = class {
 	open(code, config) {
 		const r = {
 			code,
-			phase: "lobby",
+			phase: config.live ? "roam" : "lobby",
 			clients: [],
 			config,
 			results: [],
@@ -401,6 +442,12 @@ var Hub = class {
 			ready: false,
 			where: "room"
 		});
+		for (const o of r.clients) if (r.config.live && o.last) c.peer.send({
+			t: "s",
+			id: o.member.id,
+			s: o.last
+		});
+		c.last = null;
 		r.clients.push(c);
 		c.room = r;
 		this.publish(r);
@@ -409,6 +456,7 @@ var Hub = class {
 		const r = c.room;
 		if (!r) return;
 		c.room = null;
+		c.last = null;
 		r.clients.splice(r.clients.indexOf(c), 1);
 		const host = c.member.host;
 		Object.assign(c.member, {
@@ -473,6 +521,7 @@ var Hub = class {
 		for (const c of on) c.peer.send({ t: "go" });
 	}
 	maybeEnd(r) {
+		if (r.config.live) return;
 		if (r.phase === "roam") {
 			if (r.clients.every((c) => c.member.where === "room")) this.finish(r, "");
 			return;
@@ -522,7 +571,8 @@ var Hub = class {
 			players: r.clients.length,
 			phase: r.phase,
 			mode: r.config.mode,
-			event: r.config.event
+			event: r.config.event,
+			live: r.config.live
 		});
 		c.peer.send({
 			t: "rooms",
@@ -530,6 +580,18 @@ var Hub = class {
 		});
 	}
 };
+/** Lo único que vale en una partida abierta: no hay salida, meta ni sala a la que volver. */
+const LIVE = /* @__PURE__ */ new Set([
+	"s",
+	"w",
+	"hit",
+	"here",
+	"leave",
+	"config",
+	"kick",
+	"chat"
+]);
+const near = (a, b) => !a.last || !b.last || Math.hypot(a.last[1] - b.last[1], a.last[3] - b.last[3]) < 650;
 // tools/multiplayer/rooms-server.ts
 const LAN = process.env.APEX_LAN === "1";
 const MAX_CLIENTS = 64, BEAT = 15e3;
@@ -553,7 +615,7 @@ function attachRooms(http, lan = LAN, /** Vercel corta cada conexión a los 300 
 	};
 	const hub = new Hub(Date.now, Math.random, () => lan ? lanUrls(port()) : [], web ? 230 : 0), wss = new WebSocketServer({
 		noServer: true,
-		maxPayload: 4096,
+		maxPayload: 8192,
 		perMessageDeflate: false
 	}), alive = /* @__PURE__ */ new WeakSet();
 	http.on("upgrade", (q, s, head) => {
@@ -564,7 +626,7 @@ function attachRooms(http, lan = LAN, /** Vercel corta cada conexión a los 300 
 		}
 		wss.handleUpgrade(q, s, head, (w) => {
 			const id = hub.connect((m) => {
-				if (w.readyState === w.OPEN && (m.t !== "s" || w.bufferedAmount < 65536)) w.send(JSON.stringify(m));
+				if (w.readyState === w.OPEN && (m.t !== "s" && m.t !== "w" || w.bufferedAmount < 65536)) w.send(JSON.stringify(m));
 			}, () => w.close());
 			alive.add(w);
 			w.on("pong", () => alive.add(w));

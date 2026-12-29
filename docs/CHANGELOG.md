@@ -1,6 +1,7 @@
 # Cambios
 
 ## 1.0.0-rc (29-12-2026)
+- Partida abierta: desde la pausa, «Invitar amigos» da un enlace y hasta siete personas entran a tu conducción libre cuando quieran. Cada quien conserva su auto, dinero, eventos y garaje; de cerca comparten tráfico, hora, clima, semáforos y las patrullas que persiguen a cada uno.
 - Viñedos de verdad en Tierras Altas: hileras de vid por parcelas con colores de otoño, postes, rosales, cipreses junto a la vía y dos bodegas. Un auto puede atravesar las vides: se aplastan y lo frenan.
 - Pantalla de carga nueva: el mapa real del juego con la ruta de Port Meridian a Brumal avanzando con el progreso. Aparece con el propio HTML y el menú entra ya dibujado.
 - Las hojas de todos los árboles ya no se ven pálidas a contraluz.
