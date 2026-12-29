@@ -2,8 +2,12 @@ import { useEffect, useLayoutEffect } from 'react';
 import type { Screen } from '@/shared/contracts';
 import { Diagnostics } from './Diagnostics';
 import { Hud } from './hud/Hud';
+import { Touch, touching } from './hud/Touch';
 import { focusFirst } from './nav';
 import { closeSub } from './route';
+import { PHONE } from '@/shared/device';
+import { Btn } from './components';
+import { canFullscreen, goFullscreen } from './phone';
 import { Career } from './screens/Career';
 import { Credits, Loading, Menu, Paused } from './screens/Front';
 import { Garage } from './screens/Garage';
@@ -34,6 +38,8 @@ function View({ screen }: { screen: Screen }) {
 export function App({ root }: { root: HTMLElement }) {
   const screen = useUi((s) => s.screen), mapOpen = useUi((s) => s.mapOpen), diag = useUi((s) => s.diagnosticsOpen);
   const scale = useUi((s) => s.settings?.gameplay.hudScale ?? 1), calm = useUi((s) => s.settings?.gameplay.reducedMotion ?? false), contrast = useUi((s) => s.settings?.gameplay.highContrast ?? false);
+  const touch = useUi(touching);
+  useLayoutEffect(() => { root.classList.toggle('touching', touch); }, [root, touch]);
   useLayoutEffect(() => {
     root.style.setProperty('--hud', String(scale));
     root.classList.toggle('calm', calm);
@@ -48,12 +54,23 @@ export function App({ root }: { root: HTMLElement }) {
   return (
     <>
       <View key={screen} screen={screen} />
+      {screen === 'driving' && touch && <Touch />}
       {screen === 'driving' && mapOpen && <MapView overlay />}
       <Toasts />
       {diag && <Diagnostics />}
+      {PHONE && <Turn />}
     </>
   );
 }
+
+/** Solo se ve con el teléfono en vertical (lo decide la hoja de estilos). */
+const Turn = () => (
+  <div className="turn" role="alert">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="21" y="8" width="22" height="40" rx="3" /><path d="M8 40c2 10 10 16 20 16m0 0-6-5m6 5-6 4" /></svg>
+    <h2>Gira el teléfono</h2><p>APEX se juega en horizontal. Si la pantalla no gira, quita el bloqueo de rotación.</p>
+    {canFullscreen() && <Btn kind="primary" snd="none" onClick={() => void goFullscreen()}>Pantalla completa</Btn>}
+  </div>
+);
 
 function Toasts() {
   const toasts = useUi((s) => s.toasts);

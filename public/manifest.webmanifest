@@ -1,0 +1,38 @@
+{
+ "name": "APEX — Hypercar Experience",
+ "short_name": "APEX",
+ "description": "Carreras en mundo abierto con autos reales y salas multijugador.",
+ "lang": "es-419",
+ "id": "/",
+ "start_url": "/",
+ "scope": "/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#0b0c0e",
+ "theme_color": "#0b0c0e",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "/icons/apex-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/apex-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/apex-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef } from 'react';
+import { game } from '../store';
 import { ROWS, TAGS, startHud } from './loop';
 
 /** Marcado estático: tras montar, solo el bucle de `loop.ts` escribe en él. */
@@ -36,11 +37,11 @@ export const Hud = memo(function Hud() {
 
       <div className="h-count" data-h="count" aria-live="assertive"><div className="lamps">{[1, 2, 3].map((n) => <i key={n} data-h="clamp" />)}</div><b data-h="countn" /></div>
 
-      <div className="h-prompt" data-h="prompt" role="status"><kbd data-h="pkey" /><span data-h="ptext" /></div>
+      <div className="h-prompt" data-h="prompt" role="status" onPointerDown={() => game().press('interact')}><kbd data-h="pkey" /><span data-h="ptext" /></div>
 
       <section className="h-map" aria-label="Minimapa">
         <div className="h-announce" data-h="announce"><small>Entras a</small><b data-h="announcetext" /></div>
-        <div className="h-mini"><canvas data-h="mini" /></div>
+        <div className="h-mini" onPointerDown={() => game().press('map')}><canvas data-h="mini" /></div>
         <div className="h-place"><span data-h="district" /><b data-h="clock" /></div>
       </section>
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ActionId, AudioSettings, GameplaySettings, GamepadSettings, GraphicsSettings, KeyBindings, QualityPreset, Settings as S } from '@/shared/contracts';
+import type { ActionId, AudioSettings, GameplaySettings, GamepadSettings, GraphicsSettings, KeyBindings, QualityPreset, Settings as S, TouchSettings } from '@/shared/contracts';
 import { Btn, Confirm, H_BACK, H_MOVE, H_TABS, Page, Row, Slider, Stepper, Tabs, Toggle, cx } from '../components';
 import { fmtDec, fmtInt } from '../format';
 import { ACTION, ACTION_GROUPS, PRESET } from '../labels';
@@ -7,10 +7,12 @@ import { allConflicts, findConflict, isReserved, keyLabel, rebind, unbind } from
 import { keyCapture, snd } from '../nav';
 import { cleanGpuName, gpuKind, type GpuKind } from '@/shared/gpu';
 import { canGuideGpu, chooseGpu, GPU_FLAG, gpuMode } from '../gpu';
+import { askTilt, canFullscreen, goFullscreen, tiltFailed } from '../phone';
+import { PHONE } from '@/shared/device';
 import { game, useUi } from '../store';
 
-type Tab = 'graphics' | 'audio' | 'gameplay' | 'keys' | 'gamepad' | 'data';
-const TABS: { id: Tab; label: string }[] = [{ id: 'graphics', label: 'Gráficos' }, { id: 'audio', label: 'Audio' }, { id: 'gameplay', label: 'Jugabilidad' }, { id: 'keys', label: 'Teclado' }, { id: 'gamepad', label: 'Mando' }, { id: 'data', label: 'Partida guardada' }];
+type Tab = 'graphics' | 'touch' | 'audio' | 'gameplay' | 'keys' | 'gamepad' | 'data';
+const TABS: { id: Tab; label: string }[] = [{ id: 'graphics', label: 'Gráficos' }, { id: 'audio', label: 'Audio' }, { id: 'gameplay', label: 'Jugabilidad' }, ...(PHONE ? [] : [{ id: 'keys' as const, label: 'Teclado' }]), { id: 'touch', label: 'Táctil' }, { id: 'gamepad', label: 'Mando' }, { id: 'data', label: 'Partida guardada' }];
 const LEVEL = [{ v: 0, t: 'No' }, { v: 1, t: 'Baja' }, { v: 2, t: 'Media' }, { v: 3, t: 'Alta' }] as const;
 
 export function Settings({ onBack }: { onBack: () => void }) {
@@ -27,6 +29,7 @@ export function Settings({ onBack }: { onBack: () => void }) {
           {tab === 'audio' && <Audio a={settings.audio} />}
           {tab === 'gameplay' && <Gameplay g={settings.gameplay} />}
           {tab === 'keys' && <Keys keys={settings.keys} />}
+          {tab === 'touch' && <Touch t={settings.touch} />}
           {tab === 'gamepad' && <Pad g={settings.gamepad} />}
           {tab === 'data' && <Data />}
         </div>
@@ -180,6 +183,27 @@ function Keys({ keys }: { keys: KeyBindings }) {
       {clash && <Confirm title={`${keyLabel(clash.code)} ya está en uso`} body={`Ahora controla «${ACTION[clash.with]}». Si la asignas a «${ACTION[clash.id]}», ${keys[clash.with].length > 1 ? 'la otra acción conserva su tecla alterna' : 'la otra acción queda sin tecla'}.`} ok="Reasignar"
         onCancel={() => setClash(null)} onOk={() => { patch('keys', rebind(keys, clash.id, clash.slot, clash.code)); setMsg(`${ACTION[clash.id]}: ${keyLabel(clash.code)}`); setClash(null); }} />}
     </>
+  );
+}
+
+function Touch({ t }: { t: TouchSettings }) {
+  const set = (v: Partial<TouchSettings>): void => patch('touch', v);
+  const steer = (steering: TouchSettings['steering']): void => { set({ steering }); if (steering === 'tilt') void askTilt().then((ok) => { if (!ok) tiltFailed(); }); };
+  return (
+    <div className="cols">
+      <section><h2>Dirección</h2>
+        <Stepper label="Cómo se gira" hint={{ slide: 'Desliza el pulgar a los lados', buttons: 'Un botón para cada lado', tilt: 'Rota el teléfono como un volante' }[t.steering]} value={t.steering} options={[{ v: 'slide', t: 'Deslizar' }, { v: 'buttons', t: 'Botones' }, { v: 'tilt', t: 'Inclinar' }]} onChange={steer} />
+        <Slider label="Sensibilidad" hint="No afecta a los botones" value={t.sensitivity} min={0.5} max={1.6} step={0.05} onChange={(sensitivity) => set({ sensitivity })} />
+        <Toggle label="Acelerador automático" hint="El auto avanza solo; frenas tú" value={t.autoThrottle} onChange={(autoThrottle) => set({ autoThrottle })} />
+      </section>
+      <section><h2>Pantalla</h2>
+        <Stepper label="Controles en pantalla" value={t.show} options={[{ v: 'auto', t: 'Automático' }, { v: 'on', t: 'Siempre' }, { v: 'off', t: 'Nunca' }]} onChange={(show) => set({ show })} />
+        <Toggle label="Pedales a la izquierda" value={t.swap} onChange={(swap) => set({ swap })} />
+        <Toggle label="Vibración" hint="No disponible en iPhone" value={t.vibration} onChange={(vibration) => set({ vibration })} />
+        {PHONE && canFullscreen() && <Row label="Pantalla completa"><Btn onClick={() => void goFullscreen()}>Activar</Btn></Row>}
+        {PHONE && <p className="fine install">Para abrirlo como una app: en Android, menú del navegador › «Agregar a la pantalla principal»; en iPhone, Compartir › «Agregar a inicio».</p>}
+      </section>
+    </div>
   );
 }
 

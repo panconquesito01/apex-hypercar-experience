@@ -31,3 +31,5 @@
 | P2 | Al empezar a conducir hay un tirón de 0,2–0,5 s (más con el equipo ocupado) si se entra antes de que termine la preparación del menú. Ya existía | Pendiente |
 | P3 | Los autos ocupan 420 MB en total; cada uno se descarga solo al verlo (hasta unos 5 MB) | Aceptado |
 | P3 | Manejo, precio y voz de los 62 autos nuevos ajustados por criterio propio, sin una persona jugando | NOT TESTED |
+| P1 | Teléfono: controles, sensor de inclinación, memoria, calor y FPS solo probados con emulación de Chrome; ningún Android ni iPhone real | NOT TESTED |
+| P3 | iPhone: Safari no permite pantalla completa ni vibración desde la página; a pantalla completa solo instalado con «Agregar a inicio» | Límite del navegador |

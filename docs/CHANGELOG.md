@@ -1,6 +1,8 @@
 # Cambios
 
 ## 1.0.0-rc (28-12-2026)
+- Se juega en teléfonos y tabletas desde la misma web: pedales, nitro, freno de mano y dirección en pantalla (deslizar, botones o inclinar), HUD y menús para pantallas bajas, gráficos propios y opción de instalarla como app a pantalla completa.
+- Importar una partida ya no cambia los gráficos del equipo: la copia puede venir de un teléfono o de una PC.
 - En la web publicada, Configuración › Gráficos explica cómo cambiar de tarjeta gráfica desde Chrome o Edge en Windows, porque una página no puede hacerlo sola.
 - 62 autos nuevos: 91 en total, de diez marcas. Llegan McLaren, Nissan, Pagani, Porsche y Toyota, y crecen BMW, Bugatti, Ferrari y Lamborghini. Cada uno con ficha, precio, manejo, voz de motor, escapes y colores propios; diez conservan la librea o los dos tonos al pintarlos.
 - Preparación de drift para cualquier auto (Garaje › Ajustes): entra sin freno de mano, enlaza de lado a lado y aguanta más ángulo, a cambio de agarre y punta. También vale en línea.

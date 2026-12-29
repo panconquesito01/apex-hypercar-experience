@@ -25,6 +25,8 @@ Requisitos: Node.js 20+, Chrome o Edge con WebGL2.
 
 El resto (cámara, mapa, luces, reinicio, cambios, bocina) se ve y se reasigna en Configuración → Controles. F3 abre el diagnóstico.
 
+En un teléfono o tableta los controles aparecen en pantalla: se juega en horizontal y en Configuración → Táctil se elige girar deslizando, con botones o inclinando el equipo.
+
 ## Multijugador
 En la [web publicada](https://apex-hypercar-experience-lake.vercel.app): Multijugador → escribe tu nombre → **Crear sala** y comparte el enlace o el código. Las salas las atiende la función `api/salas.js` en Vercel.
 

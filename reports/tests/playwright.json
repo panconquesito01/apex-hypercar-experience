@@ -4,9 +4,9 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "tests/e2e/gpu.spec.ts",
-      "tests/e2e/responsive.spec.ts",
-      "tests/e2e/setup.spec.ts"
+      "tests/e2e/game.spec.ts:11",
+      "tests/performance/budget.spec.ts:4",
+      "--repeat-each=2"
     ],
     "configFile": "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\playwright.config.ts",
     "rootDir": "C:/GENERAL/PERSONAL/APEX — HYPERCAR EXPERIENCE/tests",
@@ -26,7 +26,7 @@
     "projects": [
       {
         "outputDir": "C:/GENERAL/PERSONAL/APEX — HYPERCAR EXPERIENCE/test-results",
-        "repeatEach": 1,
+        "repeatEach": 2,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
@@ -46,7 +46,7 @@
         "grep": {},
         "grepInvert": null,
         "outputDir": "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\test-results",
-        "repeatEach": 1,
+        "repeatEach": 2,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
@@ -114,13 +114,13 @@
   },
   "suites": [
     {
-      "title": "e2e\\gpu.spec.ts",
-      "file": "e2e/gpu.spec.ts",
+      "title": "e2e\\game.spec.ts",
+      "file": "e2e/game.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "en la ventana del lanzador, cambiar de gráfica pide confirmación y reabre",
+          "title": "persecución: captura con multa",
           "ok": true,
           "tags": [],
           "tests": [
@@ -135,29 +135,18 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 14925,
+                  "duration": 27774,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T04:26:03.059Z",
+                  "startTime": "2026-12-29T11:57:24.691Z",
                   "annotations": [],
                   "attachments": []
                 }
               ],
               "status": "expected"
-            }
-          ],
-          "id": "9434653d2edd23e9e7b0-8887fe01043ce3722db7",
-          "file": "e2e/gpu.spec.ts",
-          "line": 10,
-          "column": 1
-        },
-        {
-          "title": "en una pestaña normal, abre la ventana de APEX con la otra gráfica",
-          "ok": true,
-          "tags": [],
-          "tests": [
+            },
             {
               "timeout": 90000,
               "annotations": [],
@@ -166,15 +155,15 @@
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10008,
+                  "duration": 20661,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T04:26:18.233Z",
+                  "startTime": "2026-12-29T11:58:26.013Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -182,124 +171,22 @@
               "status": "expected"
             }
           ],
-          "id": "9434653d2edd23e9e7b0-c097521452bd84724835",
-          "file": "e2e/gpu.spec.ts",
-          "line": 15,
-          "column": 1
-        },
-        {
-          "title": "sin servidor, un navegador que respeta la preferencia cambia al recargar",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 11166,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-29T04:26:28.250Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "9434653d2edd23e9e7b0-be9de942c23f4f5594a5",
-          "file": "e2e/gpu.spec.ts",
-          "line": 18,
-          "column": 1
-        },
-        {
-          "title": "en la web publicada, con una gráfica visible, explica cómo cambiarla en el navegador",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 8020,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-29T04:26:39.423Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "9434653d2edd23e9e7b0-f3e1a819278c079ac133",
-          "file": "e2e/gpu.spec.ts",
-          "line": 24,
-          "column": 1
-        },
-        {
-          "title": "con una sola gráfica no hay selector",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 7254,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-29T04:26:47.452Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "9434653d2edd23e9e7b0-7c892222415e5c5840ff",
-          "file": "e2e/gpu.spec.ts",
-          "line": 28,
+          "id": "d9f73351e205385ae9a8-e7ac20664a44be3be19e",
+          "file": "e2e/game.spec.ts",
+          "line": 11,
           "column": 1
         }
       ]
     },
     {
-      "title": "e2e\\responsive.spec.ts",
-      "file": "e2e/responsive.spec.ts",
+      "title": "performance\\budget.spec.ts",
+      "file": "performance/budget.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "el HUD se adapta al tamaño de la ventana",
-          "ok": true,
+          "title": "presupuesto a 1080p en calidad media",
+          "ok": false,
           "tags": [],
           "tests": [
             {
@@ -312,59 +199,79 @@
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 19558,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-29T04:26:54.734Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "820ea5b6d0e1f5b849bb-b96faa34c33c2706b20c",
-          "file": "e2e/responsive.spec.ts",
-          "line": 3,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "e2e\\setup.spec.ts",
-      "file": "e2e/setup.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "ajustes: se mueven, llegan al auto, sobreviven a recargar y el motor de cada auto suena",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 12620,
-                  "errors": [],
+                  "status": "failed",
+                  "duration": 27385,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m57\u001b[39m\nReceived:   \u001b[31m41.04090147464507\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m57\u001b[39m\nReceived:   \u001b[31m41.04090147464507\u001b[39m\n    at C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\tests\\performance\\budget.spec.ts:6:638",
+                    "location": {
+                      "file": "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\tests\\performance\\budget.spec.ts",
+                      "column": 638,
+                      "line": 6
+                    },
+                    "snippet": " \u001b[90m 4 |\u001b[39m test(\u001b[32m'presupuesto a 1080p en calidad media'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ game\u001b[33m:\u001b[39m p }) \u001b[33m=>\u001b[39m {\n \u001b[90m 5 |\u001b[39m   \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39msetViewportSize({ width\u001b[33m:\u001b[39m \u001b[35m1920\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m1080\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m gpu \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m window\u001b[33m.\u001b[39m__apex\u001b[33m.\u001b[39mgame\u001b[33m.\u001b[39mengine\u001b[33m.\u001b[39madapter \u001b[36mas\u001b[39m string)\u001b[33m;\u001b[39m test\u001b[33m.\u001b[39mskip(\u001b[33m!\u001b[39m\u001b[35m/nvidia|radeon|geforce/i\u001b[39m\u001b[33m.\u001b[39mtest(gpu)\u001b[33m,\u001b[39m \u001b[32m`GPU no dedicada: ${gpu}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m roam(p)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m window\u001b[33m.\u001b[39m__apex\u001b[33m.\u001b[39mautopilot(\u001b[32m'vuelta-meridian'\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m4000\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 6 |\u001b[39m   \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m window\u001b[33m.\u001b[39m__apex\u001b[33m;\u001b[39m a\u001b[33m.\u001b[39mgame\u001b[33m.\u001b[39mresetFrameStats()\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m dc \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m tri \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m end \u001b[33m=\u001b[39m performance\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m12_000\u001b[39m\u001b[33m;\u001b[39m \u001b[36mwhile\u001b[39m (performance\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m end) { \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m((q) \u001b[33m=>\u001b[39m setTimeout(q\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m a\u001b[33m.\u001b[39mstats()\u001b[33m;\u001b[39m dc \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmax(dc\u001b[33m,\u001b[39m d\u001b[33m.\u001b[39mdrawCalls)\u001b[33m;\u001b[39m tri \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmax(tri\u001b[33m,\u001b[39m d\u001b[33m.\u001b[39mtriangles)\u001b[33m;\u001b[39m } \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m a\u001b[33m.\u001b[39mstats()\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m { fps\u001b[33m:\u001b[39m d\u001b[33m.\u001b[39mfpsAvg\u001b[33m,\u001b[39m p95\u001b[33m:\u001b[39m d\u001b[33m.\u001b[39mp95\u001b[33m,\u001b[39m p99\u001b[33m:\u001b[39m d\u001b[33m.\u001b[39mp99\u001b[33m,\u001b[39m dc\u001b[33m,\u001b[39m tri\u001b[33m,\u001b[39m mb\u001b[33m:\u001b[39m d\u001b[33m.\u001b[39mestimatedGpuMB }\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m mkdirSync(\u001b[32m'reports/performance'\u001b[39m\u001b[33m,\u001b[39m { recursive\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m writeFileSync(\u001b[32m'reports/performance/budget.json'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ gpu\u001b[33m,\u001b[39m date\u001b[33m:\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m()\u001b[33m.\u001b[39mtoISOString()\u001b[33m,\u001b[39m \u001b[33m...\u001b[39mr }\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m))\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(r)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mfps)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m57\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mp95)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m22\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mdc)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mtri)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m2_300_000\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mmb)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m2500\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m \u001b[90m/** Un cambio de luces o de sombras recompila todos los materiales: aquí se cruza el ocaso, el alba, la lluvia y una persecución. */\u001b[39m\n \u001b[90m 9 |\u001b[39m test(\u001b[32m'ningún cambio del mundo congela la imagen'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ game\u001b[33m:\u001b[39m p }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\tests\\performance\\budget.spec.ts",
+                        "column": 638,
+                        "line": 6
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m57\u001b[39m\nReceived:   \u001b[31m41.04090147464507\u001b[39m\n\n  4 | test('presupuesto a 1080p en calidad media', async ({ game: p }) => {\n  5 |   await p.setViewportSize({ width: 1920, height: 1080 }); const gpu = await p.evaluate(() => window.__apex.game.engine.adapter as string); test.skip(!/nvidia|radeon|geforce/i.test(gpu), `GPU no dedicada: ${gpu}`); await roam(p); await p.evaluate(() => window.__apex.autopilot('vuelta-meridian')); await p.waitForTimeout(4000);\n> 6 |   const r = await p.evaluate(async () => { const a = window.__apex; a.game.resetFrameStats(); let dc = 0, tri = 0; const end = performance.now() + 12_000; while (performance.now() < end) { await new Promise((q) => setTimeout(q, 250)); const d = a.stats(); dc = Math.max(dc, d.drawCalls); tri = Math.max(tri, d.triangles); } const d = a.stats(); return { fps: d.fpsAvg, p95: d.p95, p99: d.p99, dc, tri, mb: d.estimatedGpuMB }; }); mkdirSync('reports/performance', { recursive: true }); writeFileSync('reports/performance/budget.json', JSON.stringify({ gpu, date: new Date().toISOString(), ...r }, null, 1)); console.log(r); expect(r.fps).toBeGreaterThan(57); expect(r.p95).toBeLessThan(22); expect(r.dc).toBeLessThan(500); expect(r.tri).toBeLessThan(2_300_000); expect(r.mb).toBeLessThan(2500);\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n  7 | });\n  8 | /** Un cambio de luces o de sombras recompila todos los materiales: aquí se cruza el ocaso, el alba, la lluvia y una persecución. */\n  9 | test('ningún cambio del mundo congela la imagen', async ({ game: p }) => {\n    at C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\tests\\performance\\budget.spec.ts:6:638"
+                    }
+                  ],
                   "stdout": [
                     {
-                      "text": "{\n  out: [ \u001b[33m0.018079505621224408\u001b[39m, \u001b[33m0.019850851900311755\u001b[39m, \u001b[33m0.022846310920706152\u001b[39m ],\n  state: \u001b[32m'running'\u001b[39m,\n  worklet: \u001b[33mtrue\u001b[39m\n}\n"
+                      "text": "{\n  fps: \u001b[33m41.04090147464507\u001b[39m,\n  p95: \u001b[33m50\u001b[39m,\n  p99: \u001b[33m83.30000305175781\u001b[39m,\n  dc: \u001b[33m275\u001b[39m,\n  tri: \u001b[33m1911203\u001b[39m,\n  mb: \u001b[33m236.343893254598\u001b[39m\n}\n"
                     }
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T04:27:14.319Z",
+                  "startTime": "2026-12-29T11:57:52.853Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\test-results\\performance-budget-presupuesto-a-1080p-en-calidad-media\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\test-results\\performance-budget-presupuesto-a-1080p-en-calidad-media\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\GENERAL\\PERSONAL\\APEX — HYPERCAR EXPERIENCE\\tests\\performance\\budget.spec.ts",
+                    "column": 638,
+                    "line": 6
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23263,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\n  fps: \u001b[33m60.00811022486901\u001b[39m,\n  p95: \u001b[33m16.799999237060547\u001b[39m,\n  p99: \u001b[33m16.899999618530273\u001b[39m,\n  dc: \u001b[33m277\u001b[39m,\n  tri: \u001b[33m1865402\u001b[39m,\n  mb: \u001b[33m251.73514874776205\u001b[39m\n}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T11:58:47.063Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -372,9 +279,9 @@
               "status": "expected"
             }
           ],
-          "id": "da1bd6720fb8d8a7218d-a17de6fe7b4268300da6",
-          "file": "e2e/setup.spec.ts",
-          "line": 2,
+          "id": "41fb367b6c5e925c607f-227b34a896f2f4758cab",
+          "file": "performance/budget.spec.ts",
+          "line": 4,
           "column": 1
         }
       ]
@@ -382,11 +289,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-29T04:26:00.453Z",
-    "duration": 87129.70999999999,
-    "expected": 7,
+    "startTime": "2026-12-29T11:57:22.205Z",
+    "duration": 108691.586,
+    "expected": 3,
     "skipped": 0,
-    "unexpected": 0,
+    "unexpected": 1,
     "flaky": 0
   }
 }

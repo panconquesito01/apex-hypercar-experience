@@ -39,7 +39,7 @@ export const settings = (): Settings => ({
   audio: { master: 0.8, engine: 0.9, effects: 0.8, ambient: 0.6, ui: 0.7, music: 0.5 },
   gameplay: { units: 'kmh', difficulty: 'normal', tractionControl: true, abs: true, stability: 0.5, autoShift: true, cameraShake: 0.6, reducedMotion: false, highContrast: false, hudScale: 1, timeFlow: true },
   keys: { throttle: ['KeyW', 'ArrowUp'], brake: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], handbrake: ['Space'], nitro: ['ShiftLeft'], pulse: ['KeyX'], camera: ['KeyC'], lookBack: ['KeyB'], reset: ['KeyR'], lights: ['KeyL'], map: ['KeyM'], pause: ['Escape', 'KeyP'], diagnostics: ['F3'], interact: ['Enter'], shiftUp: ['KeyE'], shiftDown: ['KeyQ'], horn: ['KeyH'] },
-  gamepad: { deadzone: 0.12, steerCurve: 1.6, vibration: 0.7 },
+  touch: { show: 'auto', steering: 'slide', sensitivity: 1, autoThrottle: false, swap: false, vibration: true }, gamepad: { deadzone: 0.12, steerCurve: 1.6, vibration: 0.7 },
 });
 export const profile = (): Profile => ({
   version: 1, vehicle: 'agera-rs', owned: ['ccx', 'agera-rs'], builds: { 'agera-rs': { ...DEFAULT_BUILD, paint: '#ffab17', upgrades: { engine: 2, transmission: 1, tires: 3, brakes: 0, suspension: 0, nitro: 1 } } }, credits: 48650, reputation: 1240, defeatedRivals: ['r7'], heat: { 'agera-rs': 2.4 }, strikes: { ccx: 1 }, marks: { time: 140, infractions: 4, cost: 9000 }, tokens: { pardon: 1, release: 0 },
@@ -71,10 +71,11 @@ export function mockApi(): GameApi {
     upgradeCost: (id, u) => { const l = (P().builds[id] ?? DEFAULT_BUILD).upgrades[u]; return l >= 3 ? null : u === 'engine' ? 60000 : 6000 * (l + 1); },
     garageEngine: (on) => log('garageEngine', on), garageLights: (on) => log('garageLights', on), garageFocus: (t) => log('garageFocus', t),
     setWaypoint: (x, z) => { log('setWaypoint', Math.round(x), Math.round(z)); const t = hudFrame.telemetry; hudFrame.route = new Float32Array([t.x, t.z, x, t.z, x, z]); }, clearWaypoint: () => { log('clearWaypoint'); hudFrame.route = null; },
-    updateSettings: (p) => { log('updateSettings', p); const s = useUi.getState().settings!; set({ settings: { graphics: { ...s.graphics, ...p.graphics }, audio: { ...s.audio, ...p.audio }, gameplay: { ...s.gameplay, ...p.gameplay }, keys: { ...s.keys, ...p.keys }, gamepad: { ...s.gamepad, ...p.gamepad } } }); },
+    updateSettings: (p) => { log('updateSettings', p); const s = useUi.getState().settings!; set({ settings: { graphics: { ...s.graphics, ...p.graphics }, audio: { ...s.audio, ...p.audio }, gameplay: { ...s.gameplay, ...p.gameplay }, keys: { ...s.keys, ...p.keys }, gamepad: { ...s.gamepad, ...p.gamepad }, touch: { ...s.touch, ...p.touch } } }); },
     resetSettings: () => { log('resetSettings'); set({ settings: settings() }); },
     exportSave: async () => { log('exportSave'); return new Blob(['{}'], { type: 'application/json' }); }, importSave: async (f) => { log('importSave', f.name); return { ok: false, error: 'El archivo no es una partida de APEX.' }; }, resetProfile: async () => { log('resetProfile'); toast('Partida nueva'); },
     online: Object.fromEntries(['connect', 'exit', 'create', 'join', 'leave', 'ready', 'car', 'config', 'kick', 'chat', 'start', 'enter', 'back', 'end'].map((k) => [k, (...a: unknown[]) => { log(`online.${k}`, ...a); if (k === 'exit') set({ screen: 'menu' }); }])) as unknown as GameApi['online'],
+    press: (a) => log('press', a),
     setWeather: (k) => log('setWeather', k), setTime: (h) => log('setTime', h), setDebugView: (i, o) => log('setDebugView', i, o), uiSound: (n) => log('uiSound', n),
   };
 }

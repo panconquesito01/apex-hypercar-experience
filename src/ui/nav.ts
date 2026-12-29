@@ -1,5 +1,6 @@
 /** Navegación espacial de menús con teclado y mando. Inactiva mientras el juego es dueño de la entrada. */
 import { useEffect, useRef } from 'react';
+import { PHONE } from '@/shared/device';
 import { game, useUi } from './store';
 
 export type Dir = 'up' | 'down' | 'left' | 'right';
@@ -58,12 +59,13 @@ export function focusFirst(root: HTMLElement): void {
   const layers = root.querySelectorAll<HTMLElement>('[data-layer]');
   const layer = layers[layers.length - 1];
   if (!layer) return;
-  (layer.querySelector<HTMLElement>('[data-autofocus]') ?? layer.querySelector<HTMLElement>(FOCUSABLE))?.focus();
+  const el = layer.querySelector<HTMLElement>('[data-autofocus]') ?? layer.querySelector<HTMLElement>(FOCUSABLE);
+  if (!(PHONE && el instanceof HTMLInputElement)) el?.focus(); // en un teléfono abriría el teclado sin pedirlo
 }
 
 export function installNav(root: HTMLElement): () => void {
   const setInput = (k: InputKind): void => { if (root.dataset.input !== k) root.dataset.input = k; };
-  setInput('keys');
+  setInput(PHONE ? 'mouse' : 'keys');
   let screenAt = performance.now();
   const topLayer = (): HTMLElement | null => { const l = root.querySelectorAll<HTMLElement>('[data-layer]'); return l[l.length - 1] ?? null; };
 

@@ -86,7 +86,9 @@ export interface GameplaySettings {
 export type ActionId = 'throttle' | 'brake' | 'left' | 'right' | 'handbrake' | 'nitro' | 'pulse' | 'camera' | 'lookBack' | 'reset' | 'lights' | 'map' | 'pause' | 'diagnostics' | 'interact' | 'shiftUp' | 'shiftDown' | 'horn';
 export type KeyBindings = Record<ActionId, string[]>; // KeyboardEvent.code
 export interface GamepadSettings { deadzone: number; steerCurve: number; vibration: number }
-export interface Settings { graphics: GraphicsSettings; audio: AudioSettings; gameplay: GameplaySettings; keys: KeyBindings; gamepad: GamepadSettings }
+/** Controles en pantalla. `steering`: deslizar el pulgar, dos botones o inclinar el teléfono. */
+export interface TouchSettings { show: 'auto' | 'on' | 'off'; steering: 'slide' | 'buttons' | 'tilt'; sensitivity: number; autoThrottle: boolean; swap: boolean; vibration: boolean }
+export interface Settings { touch: TouchSettings; graphics: GraphicsSettings; audio: AudioSettings; gameplay: GameplaySettings; keys: KeyBindings; gamepad: GamepadSettings }
 
 export type UpgradeId = 'engine' | 'transmission' | 'tires' | 'brakes' | 'suspension' | 'nitro';
 export interface VehicleBuild {
@@ -153,6 +155,7 @@ export interface GameApi {
   updateSettings(patch: { [K in keyof Settings]?: Partial<Settings[K]> }): void; resetSettings(): void;
   exportSave(): Promise<Blob>; importSave(file: File): Promise<{ ok: boolean; error?: string }>; resetProfile(): Promise<void>;
   online: OnlineApi;
+  /** Acción de un toque (pausa, cámara, mapa…) desde los controles en pantalla. */ press(a: ActionId): void;
   setWeather(kind: WeatherKind): void; setTime(hour: number): void;
   /** Visualizaciones de F3. */
   setDebugView(id: DebugViewId, on: boolean): void;
