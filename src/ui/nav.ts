@@ -72,7 +72,7 @@ export function installNav(root: HTMLElement): () => void {
   const move = (dir: Dir): void => {
     const layer = topLayer();
     if (!layer) return;
-    const els = [...layer.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((e) => e.offsetParent !== null);
+    const els = [...layer.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((e) => e.getClientRects().length > 0); // offsetParent descarta también lo fijo
     const cur = els.indexOf(document.activeElement as HTMLElement);
     if (cur < 0) { focusFirst(root); return; }
     let next = pickNext(els.map((e) => e.getBoundingClientRect()), cur, dir);

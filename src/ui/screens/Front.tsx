@@ -23,6 +23,9 @@ export function Loading() {
 
 export const Wordmark = () => <div className="wordmark"><b>APEX</b><span>Hypercar Experience</span></div>;
 
+/** Aporte voluntario: es un enlace normal, sin código de terceros, y no da nada dentro del juego. */
+const COFFEE = 'https://buymeacoffee.com/davidrivera2077';
+
 export function Menu() {
   const { profile, vehicles, events, rivals, map, gpuWarning } = useUi();
   const [warn, setWarn] = useState(true);
@@ -57,6 +60,10 @@ export function Menu() {
       </nav>
       {gpuWarning && warn && <div className="warn" role="alert"><p>{gpuWarning}</p><Btn onClick={() => setWarn(false)}>Entendido</Btn></div>}
       <Hints items={[{ ...H_MOVE, k: '↑ ↓' }, H_OK]} />
+      <a className="coffee" href={COFFEE} target="_blank" rel="noopener noreferrer" aria-label="Invítame un café, opcional (se abre en otra pestaña)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3.2c-1 1.2 1 2 0 3.3M12.5 3.2c-1 1.2 1 2 0 3.3" /></svg>
+        <span><b>Invítame un café</b><small>Opcional: el juego es gratis</small></span>
+      </a>
     </main>
   );
 }

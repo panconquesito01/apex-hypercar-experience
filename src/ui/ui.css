@@ -85,6 +85,12 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
 /* Una sola fila encendida: si el puntero está en otra, la enfocada se apaga */
 .apex nav:has(.menu-row:hover) .menu-row:focus:not(:hover) { color: var(--paint); } nav:has(.menu-row:hover) .menu-row:focus:not(:hover)::before { transform: skewX(-12deg) scaleX(0); } .apex nav:has(.menu-row:hover) .menu-row:focus:not(:hover) small { color: var(--dim); font-weight: 500; }
 .apex :is(.menu, .paused) > .hints { margin-top: 1.8rem; }
+/* Aporte voluntario, abajo a la derecha del menú principal. */
+.apex .coffee { position: fixed; right: calc(2.4rem + env(safe-area-inset-right, 0px)); bottom: calc(2.2rem + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 0.8rem; min-height: 44px; padding: 0.7rem 1.4rem 0.7rem 1.2rem; color: var(--paint); text-decoration: none; isolation: isolate; }
+.coffee::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(-12deg); background: rgb(12 15 18 / 0.82); box-shadow: inset 0.25rem 0 0 var(--amber), inset 0 0 0 1px var(--line); transition: background 0.12s; }
+.coffee svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--amber); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.coffee b { display: block; font: italic 700 1.3rem/1.1 var(--race); font-stretch: 74%; } .coffee small { display: block; font-size: 0.875rem; color: var(--dim); }
+.apex .coffee:is(:hover, :focus-visible) { color: var(--ink); } .coffee:is(:hover, :focus-visible)::before { background: var(--amber); } .coffee:is(:hover, :focus-visible) :is(svg, small) { color: var(--ink); stroke: var(--ink); }
 .warn { position: absolute; left: calc(100% + 2rem); bottom: 2.4rem; width: 30rem; background: var(--ink); border-top: 0.3rem solid var(--red); display: grid; gap: 0.8rem; justify-items: start; }
 .apex .warn { padding: 1.1rem 1.4rem 1.3rem; }
 .paused h1 { font-size: 6rem; font-weight: 900; text-transform: uppercase; line-height: 0.85; }
@@ -390,7 +396,8 @@ html { font-size: clamp(13px, min(0.8333vw, 1.4815vh), 34px); }
   .apex .menu-driver { position: absolute; left: calc(var(--pl) + 13rem); top: 1.2rem; margin: 0; } .menu .wordmark { margin-bottom: 0.4rem; }
   :is(.menu, .paused) nav { width: 100%; max-width: 46rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.8rem; flex: none; } .apex .menu-row { padding: 0.72rem 0.6rem 0.72rem 0; min-height: 3.4rem; align-items: center; } .menu-row > span { font-size: 1.55rem; } .menu-row small { display: none; } .menu-row::before { inset: 0 0 0 -0.6rem; }
   .paused h1 { font-size: 2.6rem; } .apex .paused-at { margin: 0.2rem 0 0.5rem; } .apex .conditions { width: 100%; max-width: 46rem; margin-top: 0.5rem; flex: none; }
-  .warn { left: auto; right: 1rem; bottom: 1rem; width: 20rem; }
+  .warn { left: auto; right: 1rem; bottom: 4.4rem; width: 20rem; }
+  .apex .coffee { right: calc(0.9rem + env(safe-area-inset-right, 0px)); bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)); padding: 0.3rem 1rem 0.3rem 0.9rem; gap: 0.6rem; } .coffee small { display: none; } .coffee svg { width: 1.5rem; height: 1.5rem; } .coffee b { font-size: 1.15rem; }
   .apex .page { padding: 0.9rem var(--pr) 0.7rem var(--pl); } .page-head { padding-bottom: 0.7rem; align-items: center; } .page-head h1 { font-size: 2.3rem; line-height: 1; } .page-head > p { font-size: 0.95rem; } .page-head .wallet dd { font-size: 1.25rem; } .page-foot { padding-top: 0.6rem; } .page h2 { font-size: 1.3rem; }
   .apex .btn { padding: 0.62rem 1.2rem; font-size: 1.15rem; }
   .garage { grid-template-columns: calc(16rem + var(--pl)) minmax(0, 1fr) calc(20rem + var(--pr)); } .apex .g-left { padding: 0.9rem 0 0.8rem var(--pl); } .g-left h1 { font-size: 1.9rem; } .apex .g-left .wallet { margin: 0.4rem 0; gap: 1.2rem; } .g-left .wallet dt { display: none; } .g-left .wallet dd { font-size: 1.15rem; } .apex .g-left > .btn-back { margin-top: 0.6rem; } .g-left > .row { min-height: 2.6rem; }

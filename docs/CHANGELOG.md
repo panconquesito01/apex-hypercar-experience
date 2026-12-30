@@ -5,6 +5,7 @@
 - Las patrullas tienen vida: se abollan, echan humo y, tras varios choques fuertes, estallan, saltan piezas y quedan ardiendo; a los 8 segundos se desvanecen.
 - Cinco estructuras derribables (nuevas: grúa y tótem de combustible, que explota). Crujen, se quiebran en tramos al caer y levantan polvo, escombros, agua o fuego.
 - Sirenas rehechas con tres tonos y eco de calle. Policía con seis voces firmes, de hombre y de mujer, y subtítulos: central y patrullas por radio, altavoz de la patrulla cuando está cerca y megáfono desde el helicóptero y los bloqueos.
+- «Invítame un café» en el menú principal: enlace opcional que se abre en otra pestaña y no da nada a cambio.
 - La web publicada cuenta visitas con Vercel Web Analytics, sin enviar los códigos de sala. En local no se activa.
 
 ## 1.0.0-rc (29-12-2026)
