@@ -2,7 +2,9 @@
 import { createServer } from "node:http";
 import { networkInterfaces } from "node:os";
 import { WebSocketServer } from "ws";
-const validState = (v) => Array.isArray(v) && v.length === 15 && v.every((n) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) < 1e10);
+/** Milisegundos del reloj del servidor, recortados para que quepan en pocos dígitos. */
+const CLOCK_WRAP = 1e9;
+const validState = (v) => Array.isArray(v) && v.length === 20 && v.every((n) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) < 1e10);
 const validCrowd = (v, max = 640) => Array.isArray(v) && v.length <= max && v.every((n) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) < 1e7);
 const WEATHERS = [
 	"clear",
@@ -110,6 +112,8 @@ var Hub = class {
 			},
 			conn: id,
 			key: globalThis.crypto.randomUUID(),
+			who: "",
+			heard: this.now(),
 			lostAt: 0,
 			room: null,
 			tokens: BURST,
@@ -162,7 +166,7 @@ var Hub = class {
 		const id = c.member.id;
 		const n = this.now();
 		c.tokens = Math.min(BURST, c.tokens + (n - c.refill) / 1e3 * RATE);
-		c.refill = n;
+		c.refill = c.heard = n;
 		if (--c.tokens < 0) {
 			c.peer.send({
 				t: "out",
@@ -175,7 +179,7 @@ var Hub = class {
 		if (!raw || typeof raw !== "object") return;
 		const m = raw;
 		if (m.t === "hello") {
-			if (m.v !== 4) {
+			if (m.v !== 5) {
 				c.peer.send({
 					t: "out",
 					reason: "Tu versión del juego es distinta a la del servidor. Actualicen los dos."
@@ -185,6 +189,7 @@ var Hub = class {
 				return;
 			}
 			if (c.greeted) return;
+			c.who = typeof m.who === "string" && /^[\w-]{8,40}$/.test(m.who) ? m.who : "";
 			const back = this.resume(conn, c, m.resume);
 			if (back) {
 				this.welcome(back);
@@ -203,7 +208,7 @@ var Hub = class {
 			this.car(c, m);
 			this.welcome(c);
 			if (found) {
-				if (found.clients.length < 8) this.join(c, found);
+				if (!this.full(c, found)) this.join(c, found);
 				else {
 					c.peer.send({
 						t: "error",
@@ -216,7 +221,7 @@ var Hub = class {
 			const code = cleanCode(m.restore?.code);
 			if (code.length === 5) {
 				const r = this.rooms.get(code) ?? this.open(code, mergeConfig(defaultConfig(), m.restore?.config));
-				if (r.clients.length < 8) {
+				if (!this.full(c, r)) {
 					this.join(c, r);
 					return;
 				}
@@ -228,7 +233,8 @@ var Hub = class {
 		if (m.t === "ping") {
 			c.peer.send({
 				t: "pong",
-				at: Number(m.at) || 0
+				at: Number(m.at) || 0,
+				now: n % CLOCK_WRAP
 			});
 			return;
 		}
@@ -250,7 +256,7 @@ var Hub = class {
 			if (c.room) return;
 			const r = this.rooms.get(cleanCode(m.code));
 			if (!r) c.peer.send({ t: "miss" });
-			else if (r.clients.length >= 8) c.peer.send({
+			else if (this.full(c, r)) c.peer.send({
 				t: "error",
 				text: "La sala está llena."
 			});
@@ -277,7 +283,8 @@ var Hub = class {
 					for (const o of r.clients) if (o !== c && o.member.where === "track" && near(c, o)) o.peer.send({
 						t: "w",
 						id,
-						w: m.w
+						w: m.w,
+						...Number.isFinite(m.at) && { at: m.at }
 					});
 				}
 				return;
@@ -436,22 +443,42 @@ var Hub = class {
 		}
 	}
 	join(c, r) {
-		const taken = new Set(r.clients.map((o) => o.member.name)), base = c.member.name;
+		const old = this.ghost(c, r), was = old?.member.host ?? false, taken = new Set(r.clients.filter((o) => o !== old).map((o) => o.member.name)), base = c.member.name;
 		for (let k = 2; taken.has(c.member.name); k++) c.member.name = `${base.slice(0, 13)} ${k}`;
 		Object.assign(c.member, {
-			host: r.clients.length === 0,
+			host: was || r.clients.length === 0,
 			ready: false,
 			where: "room"
 		});
-		for (const o of r.clients) if (r.config.live && o.last) c.peer.send({
+		if (old) {
+			const close = old.peer.close;
+			old.room = null;
+			this.players.delete(old.member.id);
+			this.conns.delete(old.conn);
+			r.clients[r.clients.indexOf(old)] = c;
+			close();
+		}
+		for (const o of r.clients) if (r.config.live && o !== c && o.last) c.peer.send({
 			t: "s",
 			id: o.member.id,
 			s: o.last
 		});
 		c.last = null;
-		r.clients.push(c);
+		if (!old) r.clients.push(c);
 		c.room = r;
+		if (old) {
+			this.maybeGo(r);
+			this.maybeEnd(r);
+		}
 		this.publish(r);
+	}
+	/** Conexión caída de este mismo navegador (recargó, se cerró o cambió de red). Dos pestañas vivas siguen siendo dos jugadores. */
+	ghost(c, r) {
+		const n = this.now();
+		return c.who ? r.clients.find((o) => o !== c && o.who === c.who && (o.lostAt > 0 || n - o.heard > 8e3)) : void 0;
+	}
+	full(c, r) {
+		return r.clients.length >= 8 && !this.ghost(c, r);
 	}
 	leave(c) {
 		const r = c.room;

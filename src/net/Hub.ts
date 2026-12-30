@@ -1,11 +1,11 @@
 /** Salas de juego. Lógica pura: recibe mensajes y responde por `send`; los sockets y el reloj los pone quien la usa. */
-import { MAX_PLAYERS, PROTOCOL, cleanBuild, cleanChat, cleanCode, cleanName, defaultConfig, mergeConfig, validCrowd, validState, type ClientMsg, type Member, type RoomConfig, type RoomPhase, type RoomState, type RoomSummary, type ServerMsg, S } from './protocol.ts';
+import { CLOCK_WRAP, MAX_PLAYERS, PROTOCOL, cleanBuild, cleanChat, cleanCode, cleanName, defaultConfig, mergeConfig, validCrowd, validState, type ClientMsg, type Member, type RoomConfig, type RoomPhase, type RoomState, type RoomSummary, type ServerMsg, S } from './protocol.ts';
 
 export interface Peer { id: number; send(m: ServerMsg): void; close(): void }
-interface Client { peer: Peer; /** Conexión vigente: cambia al reconectar; `member.id` no. */ conn: number; key: string; lostAt: number; member: Member; room: Room | null; tokens: number; refill: number; greeted: boolean; /** Último estado: quien entra a una partida abierta ya sabe dónde está cada uno. */ last: number[] | null }
+interface Client { peer: Peer; /** Conexión vigente: cambia al reconectar; `member.id` no. */ conn: number; key: string; who: string; /** Última señal de vida. */ heard: number; lostAt: number; member: Member; room: Room | null; tokens: number; refill: number; greeted: boolean; /** Último estado: quien entra a una partida abierta ya sabe dónde está cada uno. */ last: number[] | null }
 interface Room { code: string; phase: RoomPhase; clients: Client[]; config: RoomConfig; results: { id: number; name: string; vehicle: string; time: number | null }[]; racers: Set<number>; since: number; firstFinish: number; rounds: number }
 
-export const LOAD_LIMIT = 60_000, FINISH_LIMIT = 60_000, /** 3 s de cuenta regresiva y medio segundo de red. */ START_SLACK = 3.5, /** Margen para volver tras un corte sin perder el lugar. */ GRACE = 20_000;
+export const LOAD_LIMIT = 60_000, FINISH_LIMIT = 60_000, /** 3 s de cuenta regresiva y medio segundo de red. */ START_SLACK = 3.5, /** Margen para volver tras un corte sin perder el lugar. */ GRACE = 20_000, /** Tanto silencio de una conexión que parece viva: ya no lo está (el juego habla cada 2,5 s). */ SILENCE = 8000;
 /** Más lejos que esto nadie ve el tráfico ajeno: no se reenvía. */
 export const NEARBY = 650;
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', RATE = 60, BURST = 120;
@@ -16,7 +16,7 @@ export class Hub {
   constructor(private readonly now: () => number = Date.now, private readonly random: () => number = Math.random, private readonly urls: () => string[] = () => [], private readonly ttl = 0) {}
 
   connect(send: (m: ServerMsg) => void, close: () => void): number {
-    const id = this.nextId++, c: Client = { peer: { id, send, close }, conn: id, key: globalThis.crypto.randomUUID(), lostAt: 0, room: null, tokens: BURST, refill: this.now(), greeted: false, last: null, member: { id, name: 'Piloto', vehicle: 'ccx', build: cleanBuild(null), ready: false, host: false, where: 'room' } }; this.conns.set(id, c); this.players.set(id, c); return id;
+    const id = this.nextId++, c: Client = { peer: { id, send, close }, conn: id, key: globalThis.crypto.randomUUID(), who: '', heard: this.now(), lostAt: 0, room: null, tokens: BURST, refill: this.now(), greeted: false, last: null, member: { id, name: 'Piloto', vehicle: 'ccx', build: cleanBuild(null), ready: false, host: false, where: 'room' } }; this.conns.set(id, c); this.players.set(id, c); return id;
   }
   /** `lost`: se cortó sin despedirse; se le guarda el lugar un momento. */
   disconnect(conn: number, lost = false): void { const c = this.conns.get(conn); this.conns.delete(conn); if (!c || c.conn !== conn) return; if (lost && c.room) { c.lostAt = this.now(); c.peer.send = c.peer.close = () => undefined; } else this.drop(c); }
@@ -28,20 +28,20 @@ export class Hub {
 
   receive(conn: number, raw: unknown): void {
     const c = this.conns.get(conn); if (!c) return; const id = c.member.id;
-    const n = this.now(); c.tokens = Math.min(BURST, c.tokens + ((n - c.refill) / 1000) * RATE); c.refill = n; if (--c.tokens < 0) { c.peer.send({ t: 'out', reason: 'Demasiados mensajes seguidos.' }); c.peer.close(); this.disconnect(conn); return; }
+    const n = this.now(); c.tokens = Math.min(BURST, c.tokens + ((n - c.refill) / 1000) * RATE); c.refill = c.heard = n; if (--c.tokens < 0) { c.peer.send({ t: 'out', reason: 'Demasiados mensajes seguidos.' }); c.peer.close(); this.disconnect(conn); return; }
     if (!raw || typeof raw !== 'object') return; const m = raw as ClientMsg;
-    if (m.t === 'hello') { if (m.v !== PROTOCOL) { c.peer.send({ t: 'out', reason: 'Tu versión del juego es distinta a la del servidor. Actualicen los dos.' }); c.peer.close(); this.disconnect(conn); return; } if (c.greeted) return; const back = this.resume(conn, c, m.resume); if (back) { this.welcome(back); if (back.room) this.publish(back.room); return; }
+    if (m.t === 'hello') { if (m.v !== PROTOCOL) { c.peer.send({ t: 'out', reason: 'Tu versión del juego es distinta a la del servidor. Actualicen los dos.' }); c.peer.close(); this.disconnect(conn); return; } if (c.greeted) return; c.who = typeof m.who === 'string' && /^[\w-]{8,40}$/.test(m.who) ? m.who : ''; const back = this.resume(conn, c, m.resume); if (back) { this.welcome(back); if (back.room) this.publish(back.room); return; }
       const found = this.rooms.get(cleanCode(m.find)); if (m.soft === true && !found) { c.peer.send({ t: 'miss' }); c.peer.close(); this.disconnect(conn); return; }
-      c.greeted = true; c.member.name = cleanName(m.name); this.car(c, m); this.welcome(c); if (found) { if (found.clients.length < MAX_PLAYERS) this.join(c, found); else { c.peer.send({ t: 'error', text: 'La sala está llena.' }); this.list(c); } return; } const code = cleanCode(m.restore?.code); if (code.length === 5) { const r = this.rooms.get(code) ?? this.open(code, mergeConfig(defaultConfig(), m.restore?.config)); if (r.clients.length < MAX_PLAYERS) { this.join(c, r); return; } } this.list(c); return; }
+      c.greeted = true; c.member.name = cleanName(m.name); this.car(c, m); this.welcome(c); if (found) { if (!this.full(c, found)) this.join(c, found); else { c.peer.send({ t: 'error', text: 'La sala está llena.' }); this.list(c); } return; } const code = cleanCode(m.restore?.code); if (code.length === 5) { const r = this.rooms.get(code) ?? this.open(code, mergeConfig(defaultConfig(), m.restore?.config)); if (!this.full(c, r)) { this.join(c, r); return; } } this.list(c); return; }
     if (!c.greeted) return;
-    if (m.t === 'ping') { c.peer.send({ t: 'pong', at: Number(m.at) || 0 }); return; }
+    if (m.t === 'ping') { c.peer.send({ t: 'pong', at: Number(m.at) || 0, now: n % CLOCK_WRAP }); return; }
     if (m.t === 'list') { this.list(c); return; }
     if (m.t === 'create') { if (c.room) return; const live = m.live && typeof m.live === 'object' ? m.live : null; this.join(c, this.open(this.code(), live ? mergeConfig(defaultConfig(), { open: false, ...live, live: true }) : defaultConfig())); return; }
-    if (m.t === 'join') { if (c.room) return; const r = this.rooms.get(cleanCode(m.code)); if (!r) c.peer.send({ t: 'miss' }); else if (r.clients.length >= MAX_PLAYERS) c.peer.send({ t: 'error', text: 'La sala está llena.' }); else this.join(c, r); return; }
+    if (m.t === 'join') { if (c.room) return; const r = this.rooms.get(cleanCode(m.code)); if (!r) c.peer.send({ t: 'miss' }); else if (this.full(c, r)) c.peer.send({ t: 'error', text: 'La sala está llena.' }); else this.join(c, r); return; }
     const r = c.room; if (!r) return; const me = c.member, host = me.host, lobby = r.phase === 'lobby', live = r.config.live; if (live && !LIVE.has(m.t)) return;
     switch (m.t) {
       case 's': if (me.where === 'track' && validState(m.s)) { c.last = m.s; for (const o of r.clients) if (o !== c && o.member.where !== 'room') o.peer.send({ t: 's', id, s: m.s }); } return;
-      case 'w': if (live && me.where === 'track' && validCrowd(m.w)) for (const o of r.clients) if (o !== c && o.member.where === 'track' && near(c, o)) o.peer.send({ t: 'w', id, w: m.w }); return;
+      case 'w': if (live && me.where === 'track' && validCrowd(m.w)) for (const o of r.clients) if (o !== c && o.member.where === 'track' && near(c, o)) o.peer.send({ t: 'w', id, w: m.w, ...(Number.isFinite(m.at) && { at: m.at }) }); return;
       case 'hit': { const o = r.clients.find((q) => q.member.id === m.to); if (live && o && o !== c && me.where === 'track' && validCrowd(m.a, 4)) o.peer.send({ t: 'hit', a: m.a }); return; }
       case 'here': if (!live) return; me.where = m.on === true ? 'track' : 'room'; if (m.on === true) this.car(c, m); else c.last = null; break;
       case 'leave': this.leave(c); c.peer.send({ t: 'out', reason: '' }); this.list(c); return;
@@ -73,7 +73,10 @@ export class Hub {
   private welcome(c: Client): void { c.peer.send({ t: 'welcome', id: c.member.id, key: c.key, urls: this.urls(), ttl: this.ttl }); }
   private open(code: string, config: RoomConfig): Room { const r: Room = { code, phase: config.live ? 'roam' : 'lobby', clients: [], config, results: [], racers: new Set(), since: this.now(), firstFinish: 0, rounds: 0 }; this.rooms.set(code, r); return r; }
   private code(): string { for (;;) { let s = ''; for (let i = 0; i < 5; i++) s += LETTERS[Math.floor(this.random() * LETTERS.length)]!; if (!this.rooms.has(s)) return s; } }
-  private join(c: Client, r: Room): void { const taken = new Set(r.clients.map((o) => o.member.name)), base = c.member.name; for (let k = 2; taken.has(c.member.name); k++) c.member.name = `${base.slice(0, 13)} ${k}`; Object.assign(c.member, { host: r.clients.length === 0, ready: false, where: 'room' }); for (const o of r.clients) if (r.config.live && o.last) c.peer.send({ t: 's', id: o.member.id, s: o.last }); c.last = null; r.clients.push(c); c.room = r; this.publish(r); }
+  private join(c: Client, r: Room): void { const old = this.ghost(c, r), was = old?.member.host ?? false, taken = new Set(r.clients.filter((o) => o !== old).map((o) => o.member.name)), base = c.member.name; for (let k = 2; taken.has(c.member.name); k++) c.member.name = `${base.slice(0, 13)} ${k}`; Object.assign(c.member, { host: was || r.clients.length === 0, ready: false, where: 'room' }); if (old) { const close = old.peer.close; old.room = null; this.players.delete(old.member.id); this.conns.delete(old.conn); r.clients[r.clients.indexOf(old)] = c; close(); } for (const o of r.clients) if (r.config.live && o !== c && o.last) c.peer.send({ t: 's', id: o.member.id, s: o.last }); c.last = null; if (!old) r.clients.push(c); c.room = r; if (old) { this.maybeGo(r); this.maybeEnd(r); } this.publish(r); }
+  /** Conexión caída de este mismo navegador (recargó, se cerró o cambió de red). Dos pestañas vivas siguen siendo dos jugadores. */
+  private ghost(c: Client, r: Room): Client | undefined { const n = this.now(); return c.who ? r.clients.find((o) => o !== c && o.who === c.who && (o.lostAt > 0 || n - o.heard > SILENCE)) : undefined; }
+  private full(c: Client, r: Room): boolean { return r.clients.length >= MAX_PLAYERS && !this.ghost(c, r); }
   private leave(c: Client): void {
     const r = c.room; if (!r) return; c.room = null; c.last = null; r.clients.splice(r.clients.indexOf(c), 1); const host = c.member.host; Object.assign(c.member, { host: false, ready: false, where: 'room' });
     if (!r.clients.length) { this.rooms.delete(r.code); return; } if (host) { r.clients[0]!.member.host = true; } this.maybeGo(r); this.maybeEnd(r); this.publish(r);

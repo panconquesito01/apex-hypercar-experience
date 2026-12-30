@@ -1,32 +1,33 @@
 import { S } from './protocol';
-export interface Pose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; vx: number; vy: number; vz: number; steer: number; rpm: number; flags: number; progress: number }
-const KEEP = 24, EXTRAPOLATE = 250, JUMP = 30;
+export interface Pose { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; vx: number; vy: number; vz: number; steer: number; rpm: number; flags: number; progress: number; gas: number; gear: number; slip: number; slipFront: number; ax: number; az: number }
+const /** Lo que se predice como mucho si dejan de llegar datos (ms). */ AHEAD = 350, JUMP = 30, /** Con qué rapidez se disuelve una corrección (ms). */ BLEND = 110, GRAB = 22;
 
-/** Reproduce el movimiento de otro jugador un instante en el pasado para que la red irregular no se note. */
+/**
+ * Muestra a otro jugador donde está ahora, no donde estaba: parte del último estado y avanza con su velocidad, su aceleración y su giro
+ * hasta el instante actual. Si la predicción falló, la diferencia se disuelve en décimas de segundo en vez de saltar.
+ * Los estados vienen fechados con el reloj del servidor; `clock` es lo que hay que sumarle al reloj local para obtenerlo.
+ */
 export class SnapshotBuffer {
-  private readonly list: number[][] = []; private offset = Infinity; private jitter = 20; private lastAt = -Infinity; private lag = NaN; private at = -Infinity; /** Cambia con cada salto brusco (reaparición). */ jumps = 0;
-  readonly pose: Pose = { x: 0, y: 0, z: 0, qx: 0, qy: 0, qz: 0, qw: 1, vx: 0, vy: 0, vz: 0, steer: 0, rpm: 0, flags: 0, progress: 0 };
+  clock = NaN; private s: number[] | null = null; private ax = 0; private az = 0; private lastAt = -Infinity; private readonly e = { x: 0, y: 0, z: 0, yaw: 0, steer: 0, rpm: 0 }; private at = 0; /** Cambia con cada salto brusco (reaparición). */ jumps = 0;
+  readonly pose: Pose = { x: 0, y: 0, z: 0, qx: 0, qy: 0, qz: 0, qw: 1, vx: 0, vy: 0, vz: 0, steer: 0, rpm: 0, flags: 0, progress: 0, gas: 0, gear: 1, slip: 0, slipFront: 0, ax: 0, az: 0 };
   push(s: number[], now: number): void {
-    const last = this.list[this.list.length - 1]; if (last && s[S.T]! <= last[S.T]!) return; const o = now - s[S.T]!;
-    // El menor retraso visto define el reloj del emisor; sube despacio por si los relojes derivan.
-    this.jitter += (Math.min(200, Math.max(0, o - Math.min(o, this.offset))) - this.jitter) * 0.08; this.offset = Math.min(o, this.offset + 0.25);
-    if (last && Math.hypot(s[S.X]! - last[S.X]!, s[S.Z]! - last[S.Z]!) > JUMP) { this.list.length = 0; this.jumps++; }
-    this.list.push(s); if (this.list.length > KEEP) this.list.shift(); this.lastAt = now;
+    const last = this.s, p = this.pose; if (last) { const d = s[S.T]! - last[S.T]!; if (d <= 0 && d > -5000) return; /* llegó tarde; un salto grande hacia atrás es otro reloj */ }
+    if (!last) { this.s = s; this.lastAt = this.at = now; return; }
+    const h = (s[S.T]! - last[S.T]!) / 1000, jump = h <= 0 || Math.hypot(s[S.X]! - last[S.X]! - last[S.VX]! * h, s[S.Z]! - last[S.Z]! - last[S.VZ]! * h) > JUMP; this.sample(now); const x = p.x, y = p.y, z = p.z, yaw = heading(p), steer = p.steer, rpm = p.rpm;
+    if (jump) { this.ax = this.az = 0; } else if (h > 0.01) { const k = Math.min(1, h / 0.07), ax = (s[S.VX]! - last[S.VX]!) / h, az = (s[S.VZ]! - last[S.VZ]!) / h, m = Math.hypot(ax, az), c = m > 60 ? 0 /* un choque no es una aceleración sostenida */ : m > GRAB ? GRAB / m : 1; this.ax += (ax * c - this.ax) * k; this.az += (az * c - this.az) * k; }
+    this.s = s; this.lastAt = this.at = now; const e = this.e; e.x = e.y = e.z = e.yaw = e.steer = e.rpm = 0; if (jump) { this.jumps++; return; }
+    this.sample(now); e.x = x - p.x; e.y = y - p.y; e.z = z - p.z; e.yaw = wrap(yaw - heading(p)); e.steer = steer - p.steer; e.rpm = rpm - p.rpm;
   }
   age(now: number): number { return now - this.lastAt; }
-  get delay(): number { return 80 + Math.min(150, this.jitter * 2.5); }
-  /** Diferencia entre este reloj y el instante reproducido. Se corrige a lo sumo un 8 %: un ajuste de golpe se vería como un tirón. */
-  private playhead(now: number): number {
-    const want = this.offset + this.delay, dt = now - this.at; if (!Number.isFinite(this.lag) || Math.abs(want - this.lag) > 300) this.lag = want; else if (dt > 0) this.lag += Math.max(-dt * 0.08, Math.min(dt * 0.08, want - this.lag)); this.at = Math.max(this.at, now); return this.lag;
-  }
   /** false mientras no haya datos. */
   sample(now: number): boolean {
-    const L = this.list, n = L.length; if (!n) return false; const t = now - this.playhead(now), p = this.pose; let i = n - 1; while (i > 0 && L[i]![S.T]! > t) i--;
-    const a = L[i]!, b = L[i + 1]; 
-    if (!b || t < a[S.T]!) { const dt = Math.min(EXTRAPOLATE, Math.max(0, t - a[S.T]!)) / 1000; this.copy(a, p); p.x += a[S.VX]! * dt; p.y += a[S.VY]! * dt; p.z += a[S.VZ]! * dt; return true; }
-    const h = (b[S.T]! - a[S.T]!) / 1000, u = (t - a[S.T]!) / 1000 / h, u2 = u * u, u3 = u2 * u, h0 = 2 * u3 - 3 * u2 + 1, h1 = u3 - 2 * u2 + u, h2 = -2 * u3 + 3 * u2, h3 = u3 - u2, mix = (k: S): number => a[k]! + (b[k]! - a[k]!) * u, her = (k: S, v: S): number => h0 * a[k]! + h1 * h * a[v]! + h2 * b[k]! + h3 * h * b[v]!;
-    this.copy(u < 0.5 ? a : b, p); p.x = her(S.X, S.VX); p.y = her(S.Y, S.VY); p.z = her(S.Z, S.VZ); p.vx = mix(S.VX); p.vy = mix(S.VY); p.vz = mix(S.VZ); p.steer = mix(S.Steer); p.rpm = mix(S.Rpm); p.progress = mix(S.Progress);
-    const d = a[S.QX]! * b[S.QX]! + a[S.QY]! * b[S.QY]! + a[S.QZ]! * b[S.QZ]! + a[S.QW]! * b[S.QW]!, g = d < 0 ? -1 : 1, q = [S.QX, S.QY, S.QZ, S.QW].map((k) => a[k]! * (1 - u) + b[k]! * g * u), l = Math.hypot(...q) || 1; p.qx = q[0]! / l; p.qy = q[1]! / l; p.qz = q[2]! / l; p.qw = q[3]! / l; return true;
+    const s = this.s; if (!s) return false; const p = this.pose, vx = s[S.VX]!, vy = s[S.VY]!, vz = s[S.VZ]!, still = (s[S.Flags]! & 8) !== 0, ahead = Number.isFinite(this.clock) ? now + this.clock - s[S.T]! : now - this.lastAt, dt = still ? 0 : Math.min(AHEAD, Math.max(0, ahead)) / 1000;
+    // Al frenar se detiene: la aceleración nunca lo hace retroceder.
+    const v2 = vx * vx + vz * vz, along = this.ax * vx + this.az * vz, ta = along < 0 ? Math.min(dt, v2 / -along) : dt, stop = ta < dt ? ta : dt; const ax = this.ax, az = this.az;
+    p.x = s[S.X]! + vx * stop + 0.5 * ax * ta * ta; p.y = s[S.Y]! + vy * stop; p.z = s[S.Z]! + vz * stop + 0.5 * az * ta * ta; p.vx = ta < dt ? 0 : vx + ax * ta; p.vy = vy; p.vz = ta < dt ? 0 : vz + az * ta; p.ax = still ? 0 : ax; p.az = still ? 0 : az;
+    const e = this.e, k = Math.exp(-Math.max(0, now - this.at) / BLEND), a = (s[S.Yaw]! * stop + e.yaw * k) / 2, sa = Math.sin(a), ca = Math.cos(a), qx = s[S.QX]!, qy = s[S.QY]!, qz = s[S.QZ]!, qw = s[S.QW]!; p.x += e.x * k; p.y += e.y * k; p.z += e.z * k;
+    p.qx = ca * qx + sa * qz; p.qy = ca * qy + sa * qw; p.qz = ca * qz - sa * qx; p.qw = ca * qw - sa * qy; // giro sobre la vertical del mundo
+    p.steer = s[S.Steer]! + e.steer * k * k * k; p.rpm = s[S.Rpm]! + e.rpm * k; p.flags = s[S.Flags]!; p.progress = s[S.Progress]! + Math.hypot(p.vx, p.vz) * dt * (s[S.Progress]! > 0 ? 1 : 0); p.gas = s[S.Gas]!; p.gear = s[S.Gear]!; p.slip = s[S.Slip]!; p.slipFront = s[S.SlipFront]!; return true;
   }
-  private copy(s: number[], p: Pose): void { p.x = s[S.X]!; p.y = s[S.Y]!; p.z = s[S.Z]!; p.qx = s[S.QX]!; p.qy = s[S.QY]!; p.qz = s[S.QZ]!; p.qw = s[S.QW]!; p.vx = s[S.VX]!; p.vy = s[S.VY]!; p.vz = s[S.VZ]!; p.steer = s[S.Steer]!; p.rpm = s[S.Rpm]!; p.flags = s[S.Flags]!; p.progress = s[S.Progress]!; }
 }
+const heading = (p: Pose): number => Math.atan2(2 * (p.qx * p.qz + p.qw * p.qy), 1 - 2 * (p.qx * p.qx + p.qy * p.qy)), wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));

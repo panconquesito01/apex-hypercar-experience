@@ -25,7 +25,8 @@
 | P3 | Chrome abierto sin el lanzador puede usar la gráfica Intel; el menú lo avisa y deja cambiarla | Mitigado |
 | P3 | Con dos gráficas dedicadas no se puede elegir cuál: Chrome solo distingue alto rendimiento y bajo consumo | Aceptado |
 | P3 | Selector de gráfica en equipos AMD, con Edge o en navegadores que respetan `powerPreference`: solo pruebas simuladas | NOT TESTED |
-| P2 | Multijugador sin probar entre dos equipos físicos ni con más de dos jugadores a la vez | NOT TESTED |
+| P2 | Multijugador probado con 5 juegos a la vez en un solo equipo y red simulada (`tools/multiplayer/crew.mjs`); falta con equipos y redes distintos | NOT TESTED |
+| P3 | En un choque o giro repentino, lo que tarda la red (~65 ms) no se puede predecir: el auto ajeno se corrige durante décimas de segundo | Límite del diseño |
 | P3 | En línea cada equipo resuelve sus choques: dos jugadores pueden ver un golpe distinto. Sin protección contra trampas | Límite del diseño |
 | P3 | Por red local (http) el navegador no permite mando ni el motor de audio principal: se usa teclado y un sonido más simple | Límite del navegador |
 | P3 | Helicóptero, embestidores, cámara lenta y estructuras existen solo en un jugador | Límite del diseño |

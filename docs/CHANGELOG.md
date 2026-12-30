@@ -1,6 +1,8 @@
 # Cambios
 
 ## 1.0.0-rc (30-12-2026)
+- Multijugador: cada auto se ve donde está en ese instante (antes, unos 0,2 s atrás) y sin tirones; se ven el derrape, el humo, las huellas, el freno de mano, las marchas y el peso de los demás.
+- Multijugador: quien vuelve tras una caída no sale repetido, nadie aparece encima de otro y los choques entre jugadores ya no hacen volar los autos.
 - Chispas al chocar y mientras el auto se raya contra muros u otros autos, en el punto exacto donde toca; un árbol suelta virutas.
 - Las patrullas tienen vida: se abollan, echan humo y, tras varios choques fuertes, estallan, saltan piezas y quedan ardiendo; a los 8 segundos se desvanecen.
 - Cinco estructuras derribables (nuevas: grúa y tótem de combustible, que explota). Crujen, se quiebran en tramos al caer y levantan polvo, escombros, agua o fuego.

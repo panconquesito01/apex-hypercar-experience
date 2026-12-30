@@ -43,8 +43,8 @@ export class Crowd {
   constructor(private readonly physics: PhysicsWorld, private readonly traffic: TrafficSystem, private readonly police: PoliceSystem, private readonly link: Link) { traffic.onShare = (id, v) => { if (this.leader) link.hit(this.leader, v ? [id, r1(v.x), r1(v.z)] : [id]); }; }
   /** Reloj de los semáforos: el de quien lleva el tráfico. */
   clock(t: number): number { return t + this.skew; }
-  receive(id: number, w: readonly number[], now: number, simT: number): void {
-    const f = decode(w); if (!f) return; let p = this.peers.get(id); if (!p) this.peers.set(id, (p = { at: now, frame: f, ghosts: new Map() })); p.at = now; p.frame = f;
+  receive(id: number, w: readonly number[], now: number, simT: number, /** Segundos que tardó en llegar: se adelanta todo ese tanto. */ lag = 0): void {
+    const f = decode(w); if (!f) return; if (lag > 0) { for (const a of f.agents) if (!a.hit) { a.x += Math.sin(a.h) * a.v * lag; a.z += Math.cos(a.h) * a.v * lag; } for (const u of f.units) { u.x += Math.sin(u.h) * u.v * lag; u.z += Math.cos(u.h) * u.v * lag; } f.clock += lag; } let p = this.peers.get(id); if (!p) this.peers.set(id, (p = { at: now, frame: f, ghosts: new Map() })); p.at = now; p.frame = f;
     if (this.leader === id && f.leads) { this.traffic.feed(f.agents); if (Math.abs(f.clock - this.clock(simT)) > 0.4) this.skew = f.clock - simT; }
     const old = new Set(p.ghosts.keys()); for (const u of f.units) { old.delete(u.id); const g = p.ghosts.get(u.id); if (g) g.s = u; else p.ghosts.set(u.id, { s: u, pos: new THREE.Vector3(u.x, u.y, u.z), h: u.h, spin: 0, body: null, solid: false }); } for (const k of old) this.lose(p, k);
   }

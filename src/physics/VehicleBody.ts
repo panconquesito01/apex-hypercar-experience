@@ -40,6 +40,8 @@ export class VehicleBody {
   }
   /** Golpe contra un objeto suelto de masa `mass` en un punto: el auto pierde el impulso que se lleva el objeto. */
   strike(x: number, z: number, mass: number): void { const m = this.spec.mass, k = -(mass / (mass + m)) * m, P = this.pos, V = this.vel; this.body.applyImpulseAtPoint({ x: V.x * k, y: 0, z: V.z * k }, { x, y: P.y + this.spec.comHeight, z }, true); }
+  /** Golpe contra el auto de otro jugador, que en este equipo es una caja que no cede: se reparte como entre dos autos y no levanta ni voltea. */
+  shareBlow(): void { this.heft = Math.max(this.heft, 0.5); const w = this.body.angvel(), k = 0.35; this.body.setAngvel({ x: w.x * k, y: w.y * 0.7, z: w.z * k }, true); const v = this.body.linvel(); if (v.y > 0.6) this.body.setLinvel({ x: v.x, y: 0.6, z: v.z }, true); }
   savePrevious(): void { Object.assign(this.prevPos, this.pos); Object.assign(this.prevRot, this.rot); }
   /** Corte de encendido: por encima del régimen máximo de la marcha no hay tracción. */
   private revLimit(v: number): number { const g = this.spec.gears; return this.gear >= g.length ? 1 : 1 - smoothstep(1, 1.04, v / g[Math.max(1, this.gear) - 1]!); }
