@@ -114,7 +114,7 @@ const FONTS = [
 export function Credits({ onBack }: { onBack: () => void }) {
   const vehicles = useUi((s) => s.vehicles);
   return (
-    <Page title="Créditos" note="Los modelos 3D de los vehículos son obra de sus autores y se usan según la licencia indicada." onBack={onBack} hints={[H_MOVE, { ...H_OK, t: 'Abrir fuente' }, H_BACK]} className="credits">
+    <Page title="Créditos" note="Los modelos 3D de los vehículos son obra de sus autores y se usan según la licencia indicada. Voces de la policía generadas con ElevenLabs (elevenlabs.io)." onBack={onBack} hints={[H_MOVE, { ...H_OK, t: 'Abrir fuente' }, H_BACK]} className="credits">
       <section>
         <h2>Vehículos</h2>
         <ul className="credit-list">

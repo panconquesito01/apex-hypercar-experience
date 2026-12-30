@@ -22,7 +22,7 @@ export const useUi = create<UiState>(() => ({
 /** Mutables compartidos por fotograma; la UI los lee en su propio rAF. */
 export const hudFrame: HudFrame = {
   telemetry: { speed: 0, rpm: 900, idleRpm: 900, maxRpm: 8000, gear: 1, gears: 7, throttle: 0, brake: 0, steer: 0, handbrake: false, nitro: 1, nitroActive: false, pulse: 1, pulseOn: false, boost: 0, slip: 0, drifting: false, airborne: false, surface: 'asphalt', x: 0, y: 0, z: 0, heading: 0 },
-  race: null, pursuit: { level: 0, state: 'none', evade: 0, bust: 0, units: 0, duration: 0, bounty: 0, backup: 0, taken: 0, evaded: 0, cost: 0, infractions: 0, hidden: false, heat: 0 }, drift: { state: 'idle', points: 0, mult: 1, angle: 0, grace: 0, label: '', links: 0 }, blips: [], gps: null, waypoint: null, route: null, prompt: null, district: '', clock: 18, tags: [],
+  race: null, pursuit: { level: 0, state: 'none', evade: 0, bust: 0, units: 0, duration: 0, bounty: 0, backup: 0, taken: 0, evaded: 0, cost: 0, infractions: 0, hidden: false, heat: 0 }, drift: { state: 'idle', points: 0, mult: 1, angle: 0, grace: 0, label: '', links: 0 }, blips: [], gps: null, waypoint: null, route: null, radio: null, prompt: null, district: '', clock: 18, tags: [],
 };
 export const diagnostics: { current: Diagnostics | null } = { current: null };
 

@@ -5,12 +5,13 @@ import { MusicPlayer } from './music';
 import { chooseMood, type Mood } from './music-patterns';
 import { NodeBag, SmoothParam, toBuffer } from './params';
 import { PlayerEngine, workletUrl } from './player-engine';
+import { PoliceRadio, type SpeakOptions } from './radio';
 import { SOUND_NAMES, renderNoiseLoop, renderSound, renderTunnelImpulse, soundRate, type SoundName } from './sounds';
 import { TrafficAudio } from './traffic';
 
 type BusName = 'engine' | 'effects' | 'ambient' | 'ui';
 const BUS: Readonly<Record<OneShot, BusName>> = {
-  impact: 'effects', scrape: 'effects', shift: 'engine', blowoff: 'engine', nitroStart: 'effects', horn: 'effects', rotor: 'effects', collapse: 'effects', pulseIn: 'effects', pulseOut: 'effects', shutter: 'ui', thunder: 'ambient',
+  impact: 'effects', scrape: 'effects', shift: 'engine', blowoff: 'engine', nitroStart: 'effects', horn: 'effects', rotor: 'effects', collapse: 'effects', explosion: 'effects', crumple: 'effects', creak: 'effects', squelch: 'ui', pulseIn: 'effects', pulseOut: 'effects', shutter: 'ui', thunder: 'ambient',
   checkpoint: 'ui', win: 'ui', lose: 'ui', busted: 'ui', hover: 'ui', select: 'ui', back: 'ui', error: 'ui', purchase: 'ui', countdown: 'ui', go: 'ui',
 };
 /** Intervalo mínimo entre repeticiones (s): evita ráfagas y dobles disparos juego + detección automática. */
@@ -29,13 +30,13 @@ interface Graph {
   volume: Record<keyof AudioSettings, SmoothParam>;
   duck: SmoothParam; cabin: SmoothParam; body: SmoothParam; reverb: SmoothParam;
   reverbIn: GainNode; convolver: ConvolverNode; sounds: Map<string, AudioBuffer>;
-  player: PlayerEngine; ambience: Ambience; traffic: TrafficAudio; music: MusicPlayer;
+  player: PlayerEngine; ambience: Ambience; traffic: TrafficAudio; music: MusicPlayer; radio: PoliceRadio;
 }
 
 const pause = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
 
 export class ApexAudioEngine implements IAudioEngine {
-  private g: Graph | null = null;
+  private g: Graph | null = null; speaker: SpeakOptions['at'] = null; private talk = false;
   private live: AudioContext | null = null;
   private starting: Promise<void> | null = null;
   private disposed = false;
@@ -123,6 +124,7 @@ export class ApexAudioEngine implements IAudioEngine {
       reverbIn, convolver, sounds,
       player: new PlayerEngine(ctx, playerGain, worklet), ambience: new Ambience(ctx, noise, bus.effects, bus.ambient),
       traffic: new TrafficAudio(ctx, noise.pink, bus.engine, bus.effects), music: new MusicPlayer(ctx, music, sounds, this.options.musicSeed ?? 0x4150),
+      radio: new PoliceRadio(ctx, noise.pink, bus.ui, bus.effects, (n, gain) => this.fire(n, 'ui', gain, 0, 1)),
     };
     this.applyVolumes();
     if (this.live) this.g.music.run();
@@ -160,6 +162,7 @@ export class ApexAudioEngine implements IAudioEngine {
     g.player.update(step, frame, true);
     g.ambience.update(step, frame);
     g.traffic.update(step, frame);
+    g.radio.update(step, this.ear, this.speaker); if (g.radio.speaking !== this.talk) { this.talk = g.radio.speaking; g.volume.music.set(volumeCurve(this.volumes.music) * (this.talk ? 0.45 : 1)); } // la música deja oír a la policía
 
     // Eventos derivados de la telemetría; comparten enfriamiento con play().
     if (frame.active) {
@@ -183,6 +186,9 @@ export class ApexAudioEngine implements IAudioEngine {
     }
     this.fire(name, BUS[name], gain, pan, clamp(opts?.rate ?? 1, 0.25, 4, 1));
   }
+
+  async loadVoices(base: string, files: readonly string[]): Promise<void> { await this.g?.radio.load(base, files); }
+  speak(file: string, o: SpeakOptions): number { return this.running ? (this.g?.radio.say(file, o) ?? 0) : 0; }
 
   private fire(name: SoundName, bus: BusName, gain: number, pan: number, rate: number): void {
     const g = this.g, buffer = g?.sounds.get(name);
@@ -211,7 +217,7 @@ export class ApexAudioEngine implements IAudioEngine {
     this.disposed = true;
     if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', this.onVisibility);
     const g = this.g; this.g = null;
-    if (g) { g.music.dispose(); g.player.dispose(); g.ambience.dispose(); g.traffic.dispose(); g.bag.dispose(); g.sounds.clear(); }
+    if (g) { g.music.dispose(); g.player.dispose(); g.ambience.dispose(); g.traffic.dispose(); g.radio.dispose(); g.bag.dispose(); g.sounds.clear(); }
     this.lastPlayed.clear();
     this.live?.close().catch((e: unknown) => console.warn('[audio] no se pudo cerrar', e));
     this.live = null;

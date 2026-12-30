@@ -5,6 +5,8 @@ export const initPhysics = (): Promise<void> => (ready ??= RAPIER.init());
 export const GROUP = { Static: 0x0001, Car: 0x0002, /** Barreras de carrera: solo las toca el jugador. */ Gate: 0x0004 } as const;
 const groups = (member: number, filter: number): number => (member << 16) | filter;
 export interface Contact { a: number; b: number; force: number; /** Punto de contacto (mundo). */ x: number; y: number; z: number }
+/** Superficie que un chasis está tocando: punto al azar de la zona de contacto, normal en planta hacia el auto y velocidad del otro cuerpo. */
+export interface Touch { other: number; x: number; y: number; z: number; nx: number; nz: number; vx: number; vz: number; moving: boolean; wood: boolean }
 interface StaticSet { data: Float32Array; x: number; z: number; body: RAPIER.RigidBody | null; count: number }
 
 /** Mundo Rapier: chasis y obstáculos. El suelo es analítico y no pasa por aquí. */
@@ -39,6 +41,15 @@ export class PhysicsWorld {
   }
   step(): void {
     this.world.step(this.events); this.events.drainContactForceEvents((e) => { const c1 = this.world.getCollider(e.collider1()), c2 = this.world.getCollider(e.collider2()), a = c1?.parent()?.handle, b = c2?.parent()?.handle; if (a === undefined || b === undefined) return; let x = 0, y = 0, z = 0, n = 0; this.world.contactPair(c1, c2, (m) => { for (let i = 0; i < m.numSolverContacts(); i++) { const p = m.solverContactPoint(i); if (p) { x += p.x; y += p.y; z += p.z; n++; } } }); this.contacts.push({ a, b, force: e.totalForceMagnitude(), x: n ? x / n : Number.NaN, y: n ? y / n : 0, z: n ? z / n : 0 }); });
+  }
+  /** Todo lo que toca el chasis ahora mismo, aunque sea un roce sin fuerza (los eventos de contacto solo avisan de golpes). */
+  touching(b: RAPIER.RigidBody, out: Touch[]): void {
+    out.length = 0; const c = b.collider(0), others: RAPIER.Collider[] = []; this.world.contactPairsWith(c, (o) => { others.push(o); });
+    for (const o of others) {
+      let n = 0, x = 0, y = 0, z = 0, nx = 0, nz = 0; this.world.contactPair(c, o, (m) => { const q = m.normal(); for (let i = 0; i < m.numSolverContacts(); i++) { const p = m.solverContactPoint(i); if (p && Math.random() < 1 / ++n) { x = p.x; y = p.y; z = p.z; nx = q.x; nz = q.z; } } });
+      const l = Math.hypot(nx, nz), body = o.parent(); if (!n || l < 0.3 || !body) continue; const t = b.translation(), s = (t.x - x) * nx + (t.z - z) * nz < 0 ? -1 / l : 1 / l, v = body.isFixed() ? null : body.linvel();
+      out.push({ other: body.handle, x, y, z, nx: nx * s, nz: nz * s, vx: v?.x ?? 0, vz: v?.z ?? 0, moving: !body.isFixed(), wood: body.isFixed() && o.friction() < 0.045 });
+    }
   }
   /** Línea de visión contra edificios y barreras. */
   blocked(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): boolean { const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, l = Math.hypot(dx, dy, dz) || 1; return this.world.castRay(new RAPIER.Ray({ x: x0, y: y0, z: z0 }, { x: dx / l, y: dy / l, z: dz / l }), l, true, undefined, groups(0xffff, GROUP.Static)) !== null; }

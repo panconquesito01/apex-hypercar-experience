@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.0.0-rc (30-12-2026)
+- Chispas al chocar y mientras el auto se raya contra muros u otros autos, en el punto exacto donde toca; un árbol suelta virutas.
+- Las patrullas tienen vida: se abollan, echan humo y, tras varios choques fuertes, estallan, saltan piezas y quedan ardiendo; a los 8 segundos se desvanecen.
+- Cinco estructuras derribables (nuevas: grúa y tótem de combustible, que explota). Crujen, se quiebran en tramos al caer y levantan polvo, escombros, agua o fuego.
+- Sirenas rehechas con tres tonos y eco de calle. Policía con seis voces firmes, de hombre y de mujer, y subtítulos: central y patrullas por radio, altavoz de la patrulla cuando está cerca y megáfono desde el helicóptero y los bloqueos.
+- La web publicada cuenta visitas con Vercel Web Analytics, sin enviar los códigos de sala. En local no se activa.
+
 ## 1.0.0-rc (29-12-2026)
 - Dirección: cerca de 30 % más giro entre 40 y 130 km/h. En el garaje, «Dirección» cambia de verdad cuánto gira el auto (antes solo la rapidez) y «Reacción» va aparte; los demás ajustes pesan más, muestran su efecto y se pueden copiar a todos los autos.
 - Reversa: de 50 km/h de tope a 61–90 según el auto, y llega a 50 en menos de 2 s.

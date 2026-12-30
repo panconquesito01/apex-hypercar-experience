@@ -29,7 +29,7 @@ export function startHud(root: HTMLElement): () => void {
   const pulse = new BarSlot(q('pulse')), pulseOn = new ClassSlot(q('pulsebox'), 'on'), dragBox = new ClassSlot(q('dragbox'), 'gone'), shift = new StrSlot(q('shift')), shiftGo = new ClassSlot(q('shift'), 'go'), shiftLate = new ClassSlot(q('shift'), 'late'), eheat = new BarSlot(q('eheat'));
   const district = new StrSlot(q('district')), clock = new NumSlot(q('clock'), (m) => fmtClock(m / 60));
   const promptBox = new ClassSlot(q('prompt'), 'show'), promptKey = new StrSlot(q('pkey')), promptText = new StrSlot(q('ptext')), promptHasKey = new ClassSlot(q('pkey'), 'gone');
-  let promptRaw: string | null = null;
+  let promptRaw: string | null = null; const radioBox = new ClassSlot(q('radio'), 'show'), radioMega = new ClassSlot(q('radio'), 'mega'), radioWho = new StrSlot(q('rwho')), radioText = new StrSlot(q('rtext'));
 
   const raceOn = new ClassSlot(root, 'racing'), raceName = new StrSlot(q('rname')), raceKind = new StrSlot(q('rkind'));
   const pos = new NumSlot(q('pos'), digit), racers = new NumSlot(q('racers'), (n) => `/${n}`), posBox = new ClassSlot(q('posbox'), 'gone');
@@ -113,6 +113,7 @@ export function startHud(root: HTMLElement): () => void {
 
     for (let i = 0; i < TAGS; i++) { const g = tags[i]!, v = f.tags[i]; g.show.set(!!v); if (v) { g.n.set(v.name); g.d.set(v.dist < 100 ? Math.round(v.dist) : Math.round(v.dist / 10) * 10); g.e.style.transform = `translate(${(v.x * root.clientWidth).toFixed(1)}px, ${(v.y * root.clientHeight).toFixed(1)}px) translate(-50%, -100%)`; } }
     // Aviso contextual
+    radioBox.set(f.radio !== null); if (f.radio) { radioMega.set(f.radio.mega); radioWho.set(f.radio.who); radioText.set(f.radio.text); }
     if (f.prompt !== promptRaw) {
       promptRaw = f.prompt;
       promptBox.set(promptRaw !== null);

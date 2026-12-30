@@ -70,7 +70,7 @@ export class Crowd {
   }
   /** Entre el dibujo del tráfico y el cierre de sus búferes. */
   draw(decals: CarDecals, night: number, cam: THREE.Vector3): void {
-    for (const p of this.peers.values()) { for (const g of p.ghosts.values()) { const u = g.s; Q.setFromEuler(E.set(u.pitch, g.h, 0, 'YXZ')); this.traffic.police(kind(u), g.pos, Q, g.spin, 0, u.off ? 0 : 2, u.id * 0.3, decals, night, cam); if (!u.off) this.police.beacon(kind(u), g.pos, Q, u.id, decals, night); } if (p.frame.heli && !this.police.heli.on) this.police.showHeli(p.frame.heli, decals); }
+    for (const p of this.peers.values()) { for (const g of p.ghosts.values()) { const u = g.s; Q.setFromEuler(E.set(u.pitch, g.h, 0, 'YXZ')); this.traffic.police(kind(u), g.pos, Q, g.spin, 0, u.off ? 0 : 2, u.id * 0.3, decals, night, cam, u.off ? 1 : 0); if (!u.off) this.police.beacon(kind(u), g.pos, Q, u.id, decals, night); } if (p.frame.heli && !this.police.heli.on) this.police.showHeli(p.frame.heli, decals); }
   }
   *units(): Generator<{ id: number; x: number; y: number; z: number; vx: number; vz: number; h: number; off: boolean }> { for (const [id, p] of this.peers) for (const g of p.ghosts.values()) yield { id: id * 10_000 + g.s.id, x: g.pos.x, y: g.pos.y, z: g.pos.z, vx: Math.sin(g.h) * g.s.v, vz: Math.cos(g.h) * g.s.v, h: g.h, off: g.s.off }; }
   /** Fin de la partida compartida (o de este mundo). */

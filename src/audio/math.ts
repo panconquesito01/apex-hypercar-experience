@@ -62,16 +62,17 @@ export function panFor(dx: number, dz: number, fx: number, fz: number): number {
   return clamp(side * 0.7 * Math.min(1, d / 4), -0.7, 0.7, 0);
 }
 
-/** Barrido de sirena: 'wail' lento de lejos, 'yelp' rápido de cerca. `phase` en ciclos. */
-export function sirenFrequency(phase: number, yelp: boolean): number {
-  const p = phase - Math.floor(phase);
-  const tri = p < 0.62 ? p / 0.62 : 1 - (p - 0.62) / 0.38;
-  const s = tri * tri * (3 - 2 * tri);
-  return yelp ? 720 + 780 * s : 610 + 760 * s;
+/** Tonos de una sirena electrónica: lamento largo, aullido corto y ráfaga. */
+export type SirenTone = 'wail' | 'yelp' | 'phaser';
+const SIREN: Readonly<Record<SirenTone, { lo: number; hi: number; rate: number; up: number }>> = { wail: { lo: 540, hi: 1420, rate: 0.21, up: 0.42 }, yelp: { lo: 600, hi: 1450, rate: 3.1, up: 0.4 }, phaser: { lo: 800, hi: 1550, rate: 8.5, up: 0.3 } };
+/** Barrido como el de un oscilador real que carga y descarga: sube rápido, se asienta arriba y cae alargándose. `phase` en ciclos. */
+export function sirenFrequency(phase: number, tone: SirenTone): number {
+  const q = SIREN[tone], p = phase - Math.floor(phase), k = 3.2, n = 1 - Math.exp(-k), up = p < q.up, s = up ? (1 - Math.exp((-k * p) / q.up)) / n : 1 - (1 - Math.exp((-k * (p - q.up)) / (1 - q.up))) / n;
+  return q.lo * (q.hi / q.lo) ** s;
 }
-export function sirenRate(yelp: boolean): number {
-  return yelp ? 2.9 : 0.23;
-}
+export const sirenRate = (tone: SirenTone): number => SIREN[tone].rate;
+/** De lejos solo se oye el lamento; de cerca cada patrulla va cambiando de tono a su aire. */
+export function sirenTone(d: number, clock: number): SirenTone { if (d > 90) return 'wail'; const c = ((clock % 13) + 13) % 13; return c < 6 ? 'yelp' : c < 8 ? 'phaser' : 'wail'; }
 
 export type Surface = 'asphalt' | 'concrete' | 'dirt' | 'grass';
 export interface RoadTone { readonly freq: number; readonly q: number; readonly gain: number; readonly grit: number; readonly squeal: number }

@@ -178,7 +178,10 @@ Autor: Ddiaz Design (https://sketchfab.com/ddiaz-design), según los metadatos d
 - **Marca**: Koenigsegg, BMW, Bugatti, Ferrari, Lamborghini, McLaren, Nissan, Pagani, Porsche, Toyota, Aston Martin, Audi, Chevrolet, Ford, Honda, Acura, Lexus, Maserati, Mazda, Mercedes-Benz, Mitsubishi, Subaru, Volkswagen y los nombres de sus autos son marcas de sus titulares. Este proyecto no está afiliado.
 
 ## Software
-three.js, React, zustand, Vite, ws (MIT) · Rapier (Apache-2.0) · Saira y Atkinson Hyperlegible Next (SIL OFL 1.1).
+three.js, React, zustand, Vite, ws, @vercel/analytics (MIT) · Rapier (Apache-2.0) · Saira y Atkinson Hyperlegible Next (SIL OFL 1.1).
+
+## Voces
+Radio policial (`public/assets/radio/`): generada con ElevenLabs (elevenlabs.io), seis voces sintéticas diseñadas para este juego, con cuenta gratuita: exige dar crédito y no permite uso comercial.
 
 ## Propio
 Ciudad, tráfico, letreros, efectos, interfaz, música y sonidos: generados por código en este repositorio.

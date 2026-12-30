@@ -62,6 +62,7 @@ export interface HudFrame {
   telemetry: Telemetry; race: RaceHud | null; pursuit: PursuitHud; drift: DriftHud;
   /** Guía al destino marcado; null si no hay o no se está conduciendo. */ gps: GpsHud | null; waypoint: { x: number; z: number } | null;
   blips: MapBlip[]; route: Float32Array | null; // xz intercalado de la ruta GPS
+  /** Voz de la policía en el aire. */ radio: { who: string; text: string; mega: boolean } | null;
   prompt: string | null; // p. ej. "ENTER — Iniciar Costa Rápida"
   district: string; clock: number; // hora 0..24
   tags: { x: number; y: number; name: string; dist: number }[]; // jugadores en pantalla, 0..1
@@ -190,11 +191,14 @@ export interface EngineAudioProfile {
   cylinders: number; idleRpm: number; maxRpm: number; /** Colector al que va cada encendido, en orden de encendido (0..3). */ bank: string; turbo: number; spool: number; brightness: number; pipe: number; growl: number; rasp: number; pops: number; whine: number; whineRatio: number;
   /** Cuánto se juntan los colectores antes de salir (0 = dos escapes separados, 1 = uno). */ merge: number; /** Desigualdad de los tubos primarios. */ spread: number; /** Bramido de admisión. */ intake: number; /** Irregularidad en ralentí. */ lope: number; /** Resonancia principal del escape (Hz). */ formant: number; /** Corrección de volumen para que ninguno tape a los demás. */ level: number;
 }
-export type OneShot = 'shutter' | 'impact' | 'scrape' | 'shift' | 'blowoff' | 'nitroStart' | 'checkpoint' | 'win' | 'lose' | 'busted' | 'thunder' | 'hover' | 'select' | 'back' | 'error' | 'purchase' | 'countdown' | 'go' | 'horn' | 'rotor' | 'collapse' | 'pulseIn' | 'pulseOut';
+export type OneShot = 'shutter' | 'impact' | 'scrape' | 'shift' | 'blowoff' | 'nitroStart' | 'checkpoint' | 'win' | 'lose' | 'busted' | 'thunder' | 'hover' | 'select' | 'back' | 'error' | 'purchase' | 'countdown' | 'go' | 'horn' | 'rotor' | 'collapse' | 'explosion' | 'crumple' | 'creak' | 'squelch' | 'pulseIn' | 'pulseOut';
 export interface IAudioEngine {
   /** Llamar tras un gesto del usuario; idempotente. */
   start(): Promise<void>; setVolumes(v: AudioSettings): void; update(dt: number, frame: AudioFrame): void;
   play(name: OneShot, opts?: { gain?: number; x?: number; y?: number; z?: number; rate?: number }): void; dispose(): void; readonly running: boolean;
+  /** Descarga las voces de la policía. */ loadVoices(base: string, files: readonly string[]): Promise<void>;
+  /** Dice una grabación por radio (`at` null) o por el altavoz de una patrulla; devuelve su duración o 0 si no pudo. */ speak(file: string, o: { at: { x: number; y: number; z: number } | null; clear: number; hand?: boolean }): number;
+  /** Posición de la patrulla que habla por altavoz. */ speaker: { x: number; y: number; z: number } | null;
 }
 
 export const DEBUG_VIEWS = [{ id: 'wireframe', label: 'Malla' }, { id: 'colliders', label: 'Colisiones' }, { id: 'boxes', label: 'Cajas' }, { id: 'frustum', label: 'Frustum fijo' }, { id: 'occluders', label: 'Oclusores' }, { id: 'sectors', label: 'Sectores' }, { id: 'lod', label: 'LOD' }, { id: 'roads', label: 'Grafo vial' }, { id: 'raycasts', label: 'Rayos' }, { id: 'suspension', label: 'Suspensión' }, { id: 'paths', label: 'Rutas de IA' }, { id: 'pursuit', label: 'Persecución' }, { id: 'visibility', label: 'Visibilidad' }, { id: 'cascades', label: 'Cascadas' }] as const;

@@ -1,5 +1,5 @@
 import type { AudioFrame } from '@/shared/contracts';
-import { clamp, distanceGain, dopplerRatio, finite, panFor, sirenFrequency, sirenRate } from './math';
+import { clamp, distanceGain, dopplerRatio, finite, driveCurve, panFor, sirenFrequency, sirenRate, sirenTone } from './math';
 import { NodeBag, SmoothParam, engineWave } from './params';
 import { VoiceAllocator } from './voices';
 
@@ -14,7 +14,7 @@ const KIND = {
 } as const;
 
 interface EngineVoice { osc: OscillatorNode; freq: SmoothParam; gain: SmoothParam; lp: SmoothParam; pan: SmoothParam; roar: SmoothParam; timer: number; wave: PeriodicWave }
-interface SirenVoice { freq: SmoothParam; gain: SmoothParam; lp: SmoothParam; pan: SmoothParam; timer: number; phase: number; yelp: boolean }
+interface SirenVoice { freq: SmoothParam; freq2: SmoothParam; gain: SmoothParam; lp: SmoothParam; pan: SmoothParam; timer: number; phase: number; clock: number }
 
 /** Reserva fija de voces para rivales, tráfico y sirenas. Nunca crea nodos durante la partida. */
 export class TrafficAudio {
@@ -36,10 +36,13 @@ export class TrafficAudio {
       bag.chain(mix, lp, g, pan, engineOut);
       this.engines.push({ osc, freq: p(osc.frequency, 0.035, 10), gain: p(g.gain, 0.045, 0), lp: p(lp.frequency, 0.06, 1500), pan: p(pan.pan, 0.04, 0), roar: p(roar.gain, 0.08, 0), timer: 0, wave });
     }
+    // Rebote en las fachadas: dos ecos cortos y apagados.
+    const street = bag.gain(0.3); for (const [t, f] of [[0.09, 2200], [0.21, 1300]] as const) { const d = bag.add(ctx.createDelay(0.5)); d.delayTime.value = t; bag.chain(street, d, bag.filter('lowpass', f, 0.5), sirenOut); }
     for (let i = 0; i < SIREN_VOICES; i++) {
-      const osc = bag.osc('sawtooth', 700, i * 7), hp = bag.filter('highpass', 480), horn = bag.filter('peaking', 1500, 1.1, 7), lp = bag.filter('lowpass', 3500, 0.5), g = bag.gain(0), pan = bag.pan();
-      bag.chain(osc, hp, horn, lp, g, pan, sirenOut);
-      this.sirens.push({ freq: p(osc.frequency, 0.014, 700), gain: p(g.gain, 0.06, 0), lp: p(lp.frequency, 0.08, 3500), pan: p(pan.pan, 0.05, 0), timer: 0, phase: i * 0.37, yelp: false });
+      // Onda cuadrada con algo de sierra por una bocina de compresión: resonancias en 1.1 y 2.7 kHz y saturación.
+      const osc = bag.osc('square', 700, i * 7), saw = bag.osc('sawtooth', 700, i * 7 + 5), a = bag.gain(0.5), b = bag.gain(0.35), hp = bag.filter('highpass', 520, 0.9), horn = bag.filter('peaking', 1120, 1.5, 8), ring = bag.filter('peaking', 2700, 2.2, 7), lp = bag.filter('lowpass', 3500, 0.5), g = bag.gain(0), pan = bag.pan();
+      osc.connect(a); saw.connect(b); b.connect(hp); bag.chain(a, hp, horn, ring, bag.shaper(driveCurve(1.4)), lp, g, pan, sirenOut); pan.connect(street);
+      this.sirens.push({ freq: p(osc.frequency, 0.007, 700), freq2: p(saw.frequency, 0.007, 700), gain: p(g.gain, 0.06, 0), lp: p(lp.frequency, 0.08, 3500), pan: p(pan.pan, 0.05, 0), timer: 0, phase: i * 0.37, clock: 0 });
     }
   }
 
@@ -73,10 +76,10 @@ export class TrafficAudio {
       if (!s) { v.gain.set(0); v.timer += dt; if (v.timer > RELEASE + 0.1) this.sirenSlots.free(i); continue; }
       const dx = s.x - lx, dy = s.y - ly, dz = s.z - lz, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
       v.timer = 0;
-      if (d < 55) v.yelp = true; else if (d > 80) v.yelp = false;
-      v.phase = (v.phase + dt * sirenRate(v.yelp) * (1 + 0.04 * i)) % 1;
-      v.freq.set(sirenFrequency(v.phase, v.yelp) * dopplerRatio(dx, dy, dz, s.vx, s.vy, s.vz, lvx, 0, lvz));
-      v.gain.set(distanceGain(d, 16, SIREN_RANGE) * 0.2);
+      v.clock += dt; const tone = sirenTone(d, v.clock + s.id * 4.7);
+      v.phase = (v.phase + dt * sirenRate(tone) * (1 + 0.04 * i)) % 1;
+      const hz = sirenFrequency(v.phase, tone) * dopplerRatio(dx, dy, dz, s.vx, s.vy, s.vz, lvx, 0, lvz); v.freq.set(hz); v.freq2.set(hz);
+      v.gain.set(distanceGain(d, 16, SIREN_RANGE) * 0.19);
       v.lp.set(700 + 4200 / (1 + d / 90));
       v.pan.set(panFor(dx, dz, L.fx, L.fz));
     }

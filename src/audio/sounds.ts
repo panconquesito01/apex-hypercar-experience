@@ -90,6 +90,22 @@ const RECIPES: Readonly<Record<SoundName, Recipe>> = {
     const f = band(sr), g = band(sr), o = osc(); let hit = 0, next = 0;
     return (t, dt) => { if (t >= next) { hit = t; next = t + 0.05 + 0.13 * r(); } const n = r() * 2 - 1; return Math.tanh(f(n, 40, 420) * env(t - 0.85, 0.01, 0.5) * 3.2 + o(46, dt) * env(t - 0.85, 0.004, 0.35) * 1.2 + g(n, 900, 5200) * env(t - hit, 0.001, 0.035) * Math.min(1, t * 1.6) * Math.exp(-Math.max(0, t - 1) / 0.5) * 1.1); };
   } },
+  /** Fogonazo grave con cola que rueda y chapa que cae. */
+  explosion: { length: 2.8, peak: 0.98, build: (sr, r) => {
+    const f = band(sr), g = band(sr), h = band(sr), o = osc(); let hit = 0, next = 0.35;
+    return (t, dt) => { if (t >= next) { hit = t; next = t + 0.07 + 0.2 * r(); } const n = r() * 2 - 1; return Math.tanh(f(n, 30, 260 + 5200 * Math.exp(-t / 0.05)) * env(t, 0.002, 0.34) * 4 + o(34 + 70 * Math.exp(-t / 0.09), dt) * env(t, 0.003, 0.3) * 1.6 + g(n, 60, 420) * env(t - 0.12, 0.08, 0.7) * 1.6 + h(n, 1400, 6200) * env(t - hit, 0.001, 0.03) * Math.min(1, Math.max(0, t - 0.3) * 4) * Math.exp(-t / 0.8) * 0.8); };
+  } },
+  /** Carrocería que se aplasta: golpe seco, vidrio y metal que resuena. */
+  crumple: { length: 1.5, peak: 0.95, build: (sr, r) => {
+    const f = band(sr), g = band(sr), o = osc(), rings = [211, 347, 523, 811, 1270].map((hz) => ({ hz: hz * (0.96 + 0.08 * r()), o: osc(), d: 0.1 + 0.22 * r() })); let hit = 0, next = 0.04;
+    return (t, dt) => { if (t >= next) { hit = t; next = t + 0.02 + 0.09 * r() * (1 + t * 3); } const n = r() * 2 - 1; let m = 0; for (const q of rings) m += q.o(q.hz, dt) * env(t, 0.001, q.d); return Math.tanh(f(n, 80, 900) * env(t, 0.002, 0.13) * 3.4 + o(58, dt) * env(t, 0.002, 0.14) + m * 0.34 + g(n, 2600, 9000) * env(t - hit, 0.0008, 0.022) * Math.exp(-t / 0.4) * 1.5); };
+  } },
+  /** Metal que cruje antes de ceder. */
+  creak: { length: 1.3, peak: 0.6, build: (sr, r) => {
+    const o = osc('saw'), f = band(sr), g = band(sr); let hz = 90, next = 0;
+    return (t, dt) => { if (t >= next) { next = t + 0.03 + 0.07 * r(); hz = 70 + 170 * r() + 120 * t; } const k = env(t, 0.03, 0.55); return Math.tanh(f(o(hz, dt), 260, 1900) * k * 2.4 + g(r() * 2 - 1, 700, 3200) * k * 0.35); };
+  } },
+  squelch: { length: 0.12, peak: 0.4, build: (sr, r) => { const f = band(sr); return (t) => f(r() * 2 - 1, 900, 4200) * (env(t, 0.001, 0.025) + 0.6 * env(t - 0.05, 0.001, 0.018)); } },
   pulseIn: { length: 0.9, peak: 0.6, build: (sr, r) => { const f = band(sr), o = osc(); return (t, dt) => o(150 * Math.exp(-t / 0.22) + 38, dt) * env(t, 0.006, 0.3) + f(r() * 2 - 1, 200, 5200 * Math.exp(-t / 0.2) + 250) * env(t, 0.01, 0.22) * 0.8; } },
   pulseOut: { length: 0.55, peak: 0.45, build: (sr, r) => { const f = band(sr), o = osc(); return (t, dt) => o(45 + 190 * t, dt) * env(t, 0.12, 0.12) * 0.7 + f(r() * 2 - 1, 250, 500 + 6500 * t) * env(t, 0.2, 0.1) * 0.8; } },
   checkpoint: { length: 0.7, peak: 0.5, build: () => bell([76, 83], 0.075, 0.18) },

@@ -49,6 +49,8 @@ export const Hud = memo(function Hud() {
 
       <div className="h-count" data-h="count" aria-live="assertive"><div className="lamps">{[1, 2, 3].map((n) => <i key={n} data-h="clamp" />)}</div><b data-h="countn" /></div>
 
+      <p className="h-radio" data-h="radio" aria-live="off"><b data-h="rwho" /><span data-h="rtext" /></p>
+
       <div className="h-prompt" data-h="prompt" role="status" onPointerDown={() => game().press('interact')}><kbd data-h="pkey" /><span data-h="ptext" /></div>
 
       <section className="h-map" aria-label="Minimapa">

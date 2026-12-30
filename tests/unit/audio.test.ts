@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AudioSource3D } from '@/shared/contracts';
-import { ceilingCurve, clamp, distanceGain, dopplerRatio, driveCurve, firingFrequency, panFor, roadTone, sirenFrequency, volumeCurve, windGain } from '@/audio/math';
+import { ceilingCurve, clamp, distanceGain, dopplerRatio, driveCurve, firingFrequency, panFor, roadTone, sirenFrequency, sirenRate, sirenTone, volumeCurve, windGain } from '@/audio/math';
 import { MOOD_BPM, STEPS, chooseMood, createBar, generateBar, scaleFor, type Mood } from '@/audio/music-patterns';
 import { SOUND_NAMES, renderNoiseLoop, renderSound, renderTunnelImpulse } from '@/audio/sounds';
 import { VoiceAllocator } from '@/audio/voices';
@@ -41,7 +41,8 @@ describe('curvas', () => {
     expect(panFor(0, 10, 0, 1)).toBeCloseTo(0);
   });
   it('la sirena es continua en el cierre de ciclo y rápida solo en yelp', () => {
-    for (const yelp of [true, false]) expect(Math.abs(sirenFrequency(0.9999, yelp) - sirenFrequency(0, yelp))).toBeLessThan(1);
+    for (const t of ['wail', 'yelp', 'phaser'] as const) { expect(Math.abs(sirenFrequency(0.9999, t) - sirenFrequency(0, t))).toBeLessThan(1); for (let i = 0; i < 100; i++) { const f = sirenFrequency(i / 100, t); expect(f).toBeGreaterThan(500); expect(f).toBeLessThan(1600); } }
+    expect(sirenRate('yelp')).toBeGreaterThan(sirenRate('wail') * 8); expect(sirenTone(200, 3)).toBe('wail'); expect(sirenTone(20, 3)).toBe('yelp'); expect(sirenTone(20, 7)).toBe('phaser');
   });
   it('techo maestro: impar, monótono y siempre < 1; saturación pasa por 0', () => {
     const c = ceilingCurve(4);

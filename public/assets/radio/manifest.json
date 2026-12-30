@@ -1,0 +1,442 @@
+{
+ "lines": {
+  "mega-stop": [
+   {
+    "file": "mega-stop-1.mp3",
+    "voice": "h1",
+    "who": "Altavoz",
+    "text": "¡Policía! ¡Detenga el vehículo! ¡Oríllese a la derecha, ahora!"
+   },
+   {
+    "file": "mega-stop-2.mp3",
+    "voice": "h1",
+    "who": "Altavoz",
+    "text": "¡Última advertencia, apague el motor!"
+   },
+   {
+    "file": "mega-stop-3.mp3",
+    "voice": "h1",
+    "who": "Altavoz",
+    "text": "¡Detenga el auto! ¡Es una orden!"
+   },
+   {
+    "file": "mega-stop-4.mp3",
+    "voice": "h1",
+    "who": "Altavoz",
+    "text": "¡Baje la velocidad y oríllese!"
+   },
+   {
+    "file": "mega-stop-5.mp3",
+    "voice": "h1",
+    "who": "Altavoz",
+    "text": "¡Pare ahora o lo sacamos de la vía!"
+   },
+   {
+    "file": "mega-stop-6.mp3",
+    "voice": "m1",
+    "who": "Altavoz",
+    "text": "¡Policía! ¡Detenga el vehículo! ¡Oríllese a la derecha, ahora!"
+   },
+   {
+    "file": "mega-stop-7.mp3",
+    "voice": "m1",
+    "who": "Altavoz",
+    "text": "¡Apague el motor, manos donde pueda verlas!"
+   },
+   {
+    "file": "mega-stop-8.mp3",
+    "voice": "m1",
+    "who": "Altavoz",
+    "text": "¡Deténgase! ¡No se lo voy a repetir!"
+   },
+   {
+    "file": "mega-stop-9.mp3",
+    "voice": "m1",
+    "who": "Altavoz",
+    "text": "¡Baje la velocidad! ¡Oríllese ahora!"
+   },
+   {
+    "file": "mega-stop-10.mp3",
+    "voice": "m1",
+    "who": "Altavoz",
+    "text": "¡Está rodeado! ¡Apague el motor y baje del auto!"
+   },
+   {
+    "file": "mega-stop-11.mp3",
+    "voice": "h2",
+    "who": "Altavoz",
+    "text": "¡Policía! ¡Detenga el vehículo! ¡Oríllese a la derecha, ahora!"
+   },
+   {
+    "file": "mega-stop-12.mp3",
+    "voice": "h2",
+    "who": "Altavoz",
+    "text": "¡Última advertencia, apague el motor!"
+   },
+   {
+    "file": "mega-stop-13.mp3",
+    "voice": "m2",
+    "who": "Altavoz",
+    "text": "¡Policía! ¡Detenga el vehículo! ¡Oríllese a la derecha, ahora!"
+   },
+   {
+    "file": "mega-stop-14.mp3",
+    "voice": "m2",
+    "who": "Altavoz",
+    "text": "¡Apague el motor, manos donde pueda verlas!"
+   },
+   {
+    "file": "mega-stop-15.mp3",
+    "voice": "h3",
+    "who": "Altavoz",
+    "text": "¡Policía! ¡Detenga el vehículo! ¡Oríllese a la derecha, ahora!"
+   },
+   {
+    "file": "mega-stop-16.mp3",
+    "voice": "h3",
+    "who": "Altavoz",
+    "text": "¡Última advertencia, apague el motor!"
+   },
+   {
+    "file": "mega-stop-17.mp3",
+    "voice": "m3",
+    "who": "Altavoz",
+    "text": "¡Policía! ¡Detenga el vehículo! ¡Oríllese a la derecha, ahora!"
+   },
+   {
+    "file": "mega-stop-18.mp3",
+    "voice": "m3",
+    "who": "Altavoz",
+    "text": "¡Apague el motor, manos donde pueda verlas!"
+   }
+  ],
+  "mega-heli": [
+   {
+    "file": "mega-heli-1.mp3",
+    "voice": "h2",
+    "who": "Helicóptero",
+    "text": "¡Le habla la policía desde el helicóptero! ¡Detenga el vehículo!"
+   },
+   {
+    "file": "mega-heli-2.mp3",
+    "voice": "h2",
+    "who": "Helicóptero",
+    "text": "¡Lo tenemos en la mira! ¡Deténgase ya!"
+   },
+   {
+    "file": "mega-heli-3.mp3",
+    "voice": "m1",
+    "who": "Helicóptero",
+    "text": "¡Policía! ¡Desde el aire lo vemos todo! ¡Deténgase!"
+   }
+  ],
+  "mega-wall": [
+   {
+    "file": "mega-wall-1.mp3",
+    "voice": "h2",
+    "who": "Bloqueo",
+    "text": "¡Bloqueo policial! ¡Frene ahora!"
+   },
+   {
+    "file": "mega-wall-2.mp3",
+    "voice": "h2",
+    "who": "Bloqueo",
+    "text": "¡Alto! ¡No intente cruzar!"
+   },
+   {
+    "file": "mega-wall-3.mp3",
+    "voice": "m1",
+    "who": "Bloqueo",
+    "text": "¡Bloqueo policial! ¡Detenga el vehículo!"
+   }
+  ],
+  "start": [
+   {
+    "file": "start-1.mp3",
+    "voice": "h2",
+    "who": "Central",
+    "text": "Central a todas las unidades: vehículo a exceso de velocidad. Intercepten."
+   },
+   {
+    "file": "start-2.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Central a todas las unidades: persecución en curso."
+   },
+   {
+    "file": "start-3.mp3",
+    "voice": "m2",
+    "who": "Central",
+    "text": "Central a todas las unidades: persecución en curso."
+   },
+   {
+    "file": "start-4.mp3",
+    "voice": "m3",
+    "who": "Central",
+    "text": "Central a todas las unidades: persecución en curso."
+   }
+  ],
+  "spotted": [
+   {
+    "file": "spotted-1.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Central, unidad doce. Tengo al sospechoso a la vista."
+   },
+   {
+    "file": "spotted-2.mp3",
+    "voice": "h2",
+    "who": "Unidad 9",
+    "text": "Tengo al sospechoso a la vista."
+   },
+   {
+    "file": "spotted-3.mp3",
+    "voice": "h3",
+    "who": "Unidad 5",
+    "text": "Tengo al sospechoso a la vista."
+   },
+   {
+    "file": "spotted-4.mp3",
+    "voice": "m1",
+    "who": "Unidad 7",
+    "text": "Central, unidad siete. Vehículo sospechoso localizado. Inicio persecución."
+   }
+  ],
+  "rammed": [
+   {
+    "file": "rammed-1.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Central, unidad doce. El sospechoso me embistió. Sigo en persecución."
+   },
+   {
+    "file": "rammed-2.mp3",
+    "voice": "m1",
+    "who": "Unidad 7",
+    "text": "Unidad siete, recibí un impacto. Continúo."
+   }
+  ],
+  "unitdown": [
+   {
+    "file": "unitdown-1.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "¡Atención, patrulla destruida! ¡Envíen asistencia médica!"
+   },
+   {
+    "file": "unitdown-2.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Central a unidades: perdimos una patrulla. Extremen precauciones."
+   }
+  ],
+  "backup": [
+   {
+    "file": "backup-1.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Recibido. Refuerzos en camino."
+   },
+   {
+    "file": "backup-2.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Solicito refuerzos."
+   },
+   {
+    "file": "backup-3.mp3",
+    "voice": "h2",
+    "who": "Unidad 9",
+    "text": "Solicito refuerzos."
+   },
+   {
+    "file": "backup-4.mp3",
+    "voice": "h3",
+    "who": "Unidad 5",
+    "text": "Solicito refuerzos."
+   }
+  ],
+  "roadblock": [
+   {
+    "file": "roadblock-1.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Bloqueo autorizado, cierren la avenida."
+   },
+   {
+    "file": "roadblock-2.mp3",
+    "voice": "m2",
+    "who": "Central",
+    "text": "Bloqueo autorizado, cierren la avenida."
+   },
+   {
+    "file": "roadblock-3.mp3",
+    "voice": "m3",
+    "who": "Central",
+    "text": "Bloqueo autorizado, cierren la avenida."
+   },
+   {
+    "file": "roadblock-4.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Aquí unidad doce. Bloqueo en posición, lo esperamos."
+   }
+  ],
+  "ram": [
+   {
+    "file": "ram-1.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Vamos a embestirlo de frente. ¡Mantengan distancia!"
+   },
+   {
+    "file": "ram-2.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Unidad pesada en posición. Voy a sacarlo de la vía."
+   }
+  ],
+  "heli": [
+   {
+    "file": "heli-1.mp3",
+    "voice": "h2",
+    "who": "Central",
+    "text": "Atención, helicóptero en el aire. Mantengan contacto visual."
+   },
+   {
+    "file": "heli-2.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Helicóptero asignado. Unidades en tierra, sigan sus indicaciones."
+   }
+  ],
+  "allunits": [
+   {
+    "file": "allunits-1.mp3",
+    "voice": "h2",
+    "who": "Central",
+    "text": "A todas las unidades: prioridad máxima. Deténganlo a como dé lugar."
+   }
+  ],
+  "lost": [
+   {
+    "file": "lost-1.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Aquí unidad doce. Perdí contacto visual con el sospechoso."
+   },
+   {
+    "file": "lost-2.mp3",
+    "voice": "m1",
+    "who": "Unidad 7",
+    "text": "Unidad siete a central. Lo perdimos de vista."
+   }
+  ],
+  "search": [
+   {
+    "file": "search-1.mp3",
+    "voice": "h2",
+    "who": "Central",
+    "text": "Revisen calles laterales y estacionamientos. No puede estar lejos."
+   },
+   {
+    "file": "search-2.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Central a unidades: establezcan perímetro. Revisen cada calle."
+   },
+   {
+    "file": "search-3.mp3",
+    "voice": "m1",
+    "who": "Unidad 7",
+    "text": "Unidad siete, sin rastro del vehículo. Continúo la búsqueda."
+   },
+   {
+    "file": "search-4.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Unidad doce, reviso la zona. Nada por ahora."
+   }
+  ],
+  "chase": [
+   {
+    "file": "chase-1.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Unidad doce, sigo detrás del sospechoso. No se detiene."
+   },
+   {
+    "file": "chase-2.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Central a unidades: mantengan la presión. No lo dejen salir."
+   },
+   {
+    "file": "chase-3.mp3",
+    "voice": "m1",
+    "who": "Unidad 7",
+    "text": "Unidad siete, lo tengo adelante. Conduce de forma temeraria."
+   },
+   {
+    "file": "chase-4.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Todas las unidades, reporten posición."
+   },
+   {
+    "file": "chase-5.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Unidad doce, mantengo contacto visual. Va muy rápido."
+   },
+   {
+    "file": "chase-6.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Atención, el sospechoso cambia de dirección. Lo sigo."
+   }
+  ],
+  "escape": [
+   {
+    "file": "escape-1.mp3",
+    "voice": "h2",
+    "who": "Central",
+    "text": "Central a unidades: búsqueda cancelada. Regresen a patrullar."
+   },
+   {
+    "file": "escape-2.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Sospechoso sin localizar. Se cierra el operativo."
+   }
+  ],
+  "bust": [
+   {
+    "file": "bust-1.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "Central, sospechoso detenido. Situación controlada."
+   },
+   {
+    "file": "bust-2.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Confirmado, sospechoso bajo custodia. Buen trabajo."
+   }
+  ],
+  "crushed": [
+   {
+    "file": "unitdown-1.mp3",
+    "voice": "h1",
+    "who": "Unidad 12",
+    "text": "¡Atención, patrulla destruida! ¡Envíen asistencia médica!"
+   },
+   {
+    "file": "unitdown-2.mp3",
+    "voice": "m1",
+    "who": "Central",
+    "text": "Central a unidades: perdimos una patrulla. Extremen precauciones."
+   }
+  ]
+ }
+}
