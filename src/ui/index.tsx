@@ -2,6 +2,7 @@ import '@fontsource-variable/saira/wdth.css';
 import '@fontsource-variable/saira/wdth-italic.css';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import './ui.css';
+import './career.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { installBoot } from './boot/boot';

@@ -67,7 +67,7 @@ export const Hud = memo(function Hud() {
           <div className="h-speed"><b data-h="digit" /><b data-h="digit" /><b data-h="digit" /><small data-h="unit" /></div>
         </div>
         <div className="h-drag gone" data-h="dragbox"><b data-h="shift" /><div className="bar"><i data-h="eheat" /></div></div>
-        <div className="h-boost"><i data-h="boost" /></div>
+        <div className="h-boost" data-h="boostbox"><i data-h="boost" /><small data-h="boostn" /></div>
         <div className="h-nitro" data-h="nitrobox"><span>Nitro</span><div className="bar"><i data-h="nitro" /></div></div>
         <div className="h-nitro h-pulse" data-h="pulsebox"><span>Pulso</span><div className="bar"><i data-h="pulse" /></div></div>
       </section>

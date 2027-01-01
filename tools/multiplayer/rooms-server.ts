@@ -8,6 +8,7 @@ import type { Plugin } from 'vite';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { Hub } from '../../src/net/Hub.ts';
 import { WS_PATH } from '../../src/net/protocol.ts';
+import { DRIVE, performanceOf, tuned } from '../../src/vehicles/config/specs';
 
 export const LAN = process.env.APEX_LAN === '1';
 const MAX_CLIENTS = 64, BEAT = 15_000;
@@ -23,7 +24,7 @@ export const lanUrls = (port: number): string[] => Object.values(networkInterfac
 interface Upgradable { on(e: 'upgrade', f: (q: IncomingMessage, s: Duplex, head: Buffer) => void): unknown; on(e: 'close', f: () => void): unknown; address(): unknown }
 export function attachRooms(http: Upgradable, lan = LAN, /** Vercel corta cada conexión a los 300 s: se renueva antes. */ web = false): void {
   const port = (): number => { const a = http.address(); return a && typeof a === 'object' && 'port' in a ? Number(a.port) : 0; };
-  const hub = new Hub(Date.now, Math.random, () => (lan ? lanUrls(port()) : []), web ? 230 : 0), wss = new WebSocketServer({ noServer: true, maxPayload: 8192, perMessageDeflate: false }), alive = new WeakSet<WebSocket>();
+  const hub = new Hub(Date.now, Math.random, () => (lan ? lanUrls(port()) : []), web ? 230 : 0, (id, b) => { const d = DRIVE.get(id); return d ? performanceOf(tuned(d, b)) : null; }), wss = new WebSocketServer({ noServer: true, maxPayload: 8192, perMessageDeflate: false }), alive = new WeakSet<WebSocket>();
   http.on('upgrade', (q, s, head) => {
     if (q.url?.split('?')[0] !== WS_PATH) return; // lo demás (recarga de Vite) no es nuestro
     if (!(web ? sameDomain : sameSite)(q.headers) || wss.clients.size >= MAX_CLIENTS) { s.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n'); return; }

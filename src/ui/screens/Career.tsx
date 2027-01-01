@@ -1,93 +1,108 @@
+/** APEX ELITE: los quince, lo que pide el siguiente y las pruebas que lo acercan. */
 import { useMemo, useState } from 'react';
-import type { DistrictId, EventInfo, RaceKind, RivalInfo } from '@/shared/contracts';
-import { Btn, H_BACK, H_MOVE, H_OK, Lock, Page, Stepper, cx } from '../components';
+import { barred, campaign, eventState, logOf, nextGoal, piOf, requirements, rivalState, type Requirement, type RivalState } from '@/gameplay/career/career';
+import { RIVALS, rivalAt, type Rival } from '@/gameplay/career/rivals';
+import type { EventInfo, Profile, RaceKind } from '@/shared/contracts';
+import { modelOf } from '@/shared/model';
+import { classOf } from '@/vehicles/config/specs';
+import { Btn, ClassBadge, H_BACK, H_MOVE, H_OK, Lock, Page, Stepper, cx } from '../components';
 import { fmtCredits, fmtDec, fmtInt, fmtTime } from '../format';
-import { checks, demandsMet } from '@/gameplay/progression/league';
-import { DISTRICT, MARK, KIND, KIND_CODE, MEDAL, WEATHER, eventGate, rivalGate, rivalState } from '../labels';
+import { DISTRICT, KIND, KIND_CODE, MEDAL, TAG, WEATHER } from '../labels';
+import { garageEntry } from '../route';
 import { game, useUi } from '../store';
 
-const best = (e: EventInfo, v: number): string => (e.kind === 'drift' || e.kind === 'speedtrap' ? fmtInt(v) : fmtTime(v));
+const scored = (k: RaceKind): boolean => k === 'drift' || k === 'speedtrap';
+const mark = (e: EventInfo, v: number): string => (scored(e.kind) ? fmtInt(v) : fmtTime(v));
+const STATE: Record<RivalState, string> = { beaten: 'Vencido', ready: 'Acepta el duelo', pending: 'En curso', locked: 'Bloqueado' };
+const NEED_T: Record<Requirement['id'], string> = { wins: 'Carreras ganadas', challenges: 'Retos superados', reputation: 'Reputación' };
+type Show = 'all' | 'races' | 'challenges' | 'duels' | 'left';
+const SHOW: { v: Show; t: string }[] = [{ v: 'all', t: 'Todas' }, { v: 'left', t: 'Por ganar' }, { v: 'races', t: 'Carreras' }, { v: 'challenges', t: 'Retos' }, { v: 'duels', t: 'Duelos' }];
+const fits = (e: EventInfo, s: Show, p: Profile): boolean => s === 'all' || (s === 'duels' ? !!e.rivalId : s === 'challenges' ? e.challenge && !e.rivalId : s === 'races' ? !e.challenge && !e.rivalId : eventState(p, e).state !== 'done');
 
 export function Career({ onBack }: { onBack: () => void }) {
-  const { profile, rivals, events, map, vehicles } = useUi();
-  const rep = profile?.reputation ?? 0;
-  const ladder = useMemo(() => [...rivals].sort((a, b) => a.rank - b.rank), [rivals]);
-  const next = [...ladder].reverse().find((r) => rivalState(r, profile, events) !== 'defeated');
-  const [district, setDistrict] = useState<DistrictId | 'all'>('all');
-  const [kind, setKind] = useState<RaceKind | 'all'>('all');
-  const [sel, setSel] = useState<{ type: 'rival' | 'event'; id: string } | null>(() => (next ? { type: 'rival', id: next.id } : events[0] ? { type: 'event', id: events[0].id } : null));
-  const shown = events.filter((e) => (district === 'all' || e.district === district) && (kind === 'all' || e.kind === kind));
-  const place = (d: DistrictId): string => map?.districts.find((x) => x.id === d)?.name ?? DISTRICT[d];
-  const rival = sel?.type === 'rival' ? rivals.find((r) => r.id === sel.id) : undefined;
-  const event = sel?.type === 'event' ? events.find((e) => e.id === sel.id) : rival ? events.find((e) => e.rivalId === rival.id) : undefined;
-  const wins = profile?.defeatedRivals.length ?? 0;
+  const { profile, events, vehicles } = useUi();
+  const now = profile?.career.stage ?? 15, [stage, setStage] = useState(now), [show, setShow] = useState<Show>('all'), [kind, setKind] = useState<RaceKind | 'all'>('all'), goal = useMemo(() => (profile ? nextGoal(profile, events) : null), [profile, events]), [sel, setSel] = useState<string | null>(goal?.event?.id ?? null), [pane, setPane] = useState<'list' | 'stage' | 'event'>('stage');
+  if (!profile) return <Page title="APEX ELITE" onBack={onBack} hints={[H_BACK]}><p className="empty">Todavía no hay una partida guardada.</p></Page>;
+  const rival = rivalAt(stage), mine = events.filter((e) => e.stage === stage), list = mine.filter((e) => fits(e, show, profile) && (kind === 'all' || e.kind === kind)).sort((a, b) => Number(!!b.rivalId) - Number(!!a.rivalId) || a.duel - b.duel || Number(a.challenge) - Number(b.challenge) || a.pi - b.pi), event = mine.find((e) => e.id === sel) ?? null;
+  const pick = (r: number): void => { setStage(r); setSel(null); setShow('all'); setKind('all'); setPane('stage'); }, open = (e: EventInfo): void => { setSel(e.id); setPane('event'); };
+  /** Un requisito pendiente lleva a las pruebas que lo suman. */
+  const guide = (q: Requirement): void => { setShow(q.ok ? 'all' : q.id === 'challenges' ? 'challenges' : q.id === 'wins' ? 'races' : 'left'); setKind('all'); setPane('stage'); };
   return (
-    <Page title="APEX League" note={`${wins} de ${rivals.length} rivales vencidos`} wallet onBack={onBack} hints={[H_MOVE, H_OK, H_BACK]} className="career">
-      <section className="ladder" aria-label="Clasificación de rivales">
-        <h2>Clasificación</h2>
-        <ol>
-          {ladder.map((r) => {
-            const st = rivalState(r, profile, events);
-            return (
-              <li key={r.id}><button type="button" className={cx('tower-row', `is-${st}`, rival?.id === r.id && 'is-active')} data-autofocus={r.id === next?.id || undefined} onClick={() => setSel({ type: 'rival', id: r.id })}>
-                <b>{r.rank}</b><span>{r.alias}</span><small>{st === 'defeated' ? 'Vencido' : st === 'locked' ? <><Lock /> {fmtInt(rivalGate(r, events))}</> : st === 'pending' ? 'Con requisitos' : 'Desafiable'}</small>
-              </button></li>
-            );
-          })}
-        </ol>
-        {ladder.length === 0 && <p className="empty">Sin rivales registrados.</p>}
+    <Page title="APEX ELITE" note={`${15 - Math.min(15, now)} de 15 vencidos, ${Math.round(campaign(profile) * 100)} % de la campaña`} wallet onBack={onBack} hints={[H_MOVE, H_OK, H_BACK]} className={cx('elite', `on-${pane}`)}>
+      {goal && <div className="e-goal"><span>Siguiente objetivo</span><b>{goal.text}</b>{goal.event && <Btn onClick={() => { pick(goal.event!.stage); open(goal.event!); }}>Ver {goal.event.name}</Btn>}</div>}
+      <nav className="e-tabs" aria-label="Partes">{([['list', 'Lista'], ['stage', 'Etapa'], ['event', 'Prueba']] as const).map(([v, t]) => <button key={v} type="button" aria-pressed={pane === v} onClick={() => setPane(v)}>{t}</button>)}</nav>
+
+      <section className="e-list" aria-label="Clasificación"><ol>
+        {now === 0 && <li><button type="button" className={cx('tower-row', stage === 0 && 'is-active')} onClick={() => pick(0)}><b>★</b><span>Leyendas</span><small>Después de la corona</small></button></li>}
+        {RIVALS.map((r) => { const st = rivalState(profile, r); return <li key={r.id}><button type="button" data-rank={r.rank} className={cx('tower-row', `is-${st}`, stage === r.rank && 'is-active')} data-autofocus={r.rank === now || undefined} onClick={() => pick(r.rank)}><b>{r.rank}</b><span>{r.alias}</span><small>{st === 'locked' ? <><Lock /> {r.tier}</> : STATE[st]}</small></button></li>; })}
+      </ol></section>
+
+      <section className="e-stage" aria-label="Etapa">
+        {rival ? <Head r={rival} p={profile} car={vehicles.find((v) => v.id === rival.vehicle)?.name ?? ''} onGuide={guide} /> : <header className="e-head"><b className="rank">★</b><div><h2>Leyendas de APEX</h2><p>Pruebas largas para quien ya tiene la corona.</p></div></header>}
+        <div className="filters"><Stepper label="Mostrar" value={show} options={SHOW} onChange={setShow} /><Stepper label="Tipo" value={kind} options={[{ v: 'all' as const, t: 'Todos' }, ...[...new Set(mine.map((e) => e.kind))].map((v) => ({ v, t: KIND[v] }))]} onChange={setKind} /></div>
+        <ul className="event-list">{list.map((e) => <li key={e.id}><Row e={e} p={profile} active={event?.id === e.id} onPick={() => open(e)} /></li>)}{list.length === 0 && <li className="empty">Ninguna prueba coincide. <Btn onClick={() => { setShow('all'); setKind('all'); }}>Ver todas</Btn></li>}</ul>
       </section>
 
-      <section className="events" aria-label="Eventos">
-        <div className="filters">
-          <Stepper label="Distrito" value={district} options={[{ v: 'all' as const, t: 'Todos' }, ...(Object.keys(DISTRICT) as DistrictId[]).map((v) => ({ v, t: place(v) }))]} onChange={setDistrict} />
-          <Stepper label="Tipo" value={kind} options={[{ v: 'all' as const, t: 'Todos' }, ...(Object.keys(KIND) as RaceKind[]).map((v) => ({ v, t: KIND[v] }))]} onChange={setKind} />
-        </div>
-        <ul className="event-list">
-          {shown.map((e) => {
-            const gate = eventGate(e, rivals), done = profile?.completed[e.id];
-            return (
-              <li key={e.id}><button type="button" className={cx('event-row', rep < gate && 'is-locked', event?.id === e.id && 'is-active')} onClick={() => setSel({ type: 'event', id: e.id })}>
-                <b aria-label={KIND[e.kind]}>{KIND_CODE[e.kind]}</b>
-                <span>{e.name}<small>{place(e.district)}, {fmtDec(e.lengthKm)} km{e.laps > 1 ? ` × ${e.laps} vueltas` : ''}</small></span>
-                {rep < gate ? <em><Lock /> {fmtInt(gate)} REP</em> : done ? <em className={`medal m${done.medal}`}>{MEDAL[done.medal]}</em> : <em>{fmtCredits(e.reward)}</em>}
-              </button></li>
-            );
-          })}
-        </ul>
-        {shown.length === 0 && <div className="empty"><p>Ningún evento coincide con estos filtros.</p><Btn onClick={() => { setDistrict('all'); setKind('all'); }}>Quitar filtros</Btn></div>}
-      </section>
-
-      <Board rival={rival} event={event} rep={rep} gate={event ? eventGate(event, rivals) : (rival?.requiredReputation ?? 0)} place={event ? place(event.district) : ''} car={vehicles.find((v) => v.id === rival?.vehicle)?.name} />
+      <Board e={event} p={profile} />
     </Page>
   );
 }
 
-function Board({ rival, event, rep, gate, place, car }: { rival?: RivalInfo; event?: EventInfo; rep: number; gate: number; place: string; car?: string }) {
-  const done = useUi((s) => (event ? s.profile?.completed[event.id] : undefined));
-  if (!rival && !event) return <aside className="board"><p className="empty">Elige un rival o un evento.</p></aside>;
-  const profile = useUi((s) => s.profile), foe = rival?.id ?? event?.rivalId ?? null, list = foe && profile ? checks(foe, profile) : [], ready = !foe || !profile || demandsMet(foe, profile), beaten = !!foe && !!profile?.defeatedRivals.includes(foe);
-  const show = (id: keyof typeof MARK, v: number): string => (MARK[id].f === 's' ? fmtTime(v, 0) : fmtInt(v));
-  const locked = rep < gate;
+function Head({ r, p, car, onGuide }: { r: Rival; p: Profile; car: string; onGuide: (q: Requirement) => void }) {
+  const st = rivalState(p, r), list = requirements(p, r), duels = st === 'beaten' ? r.need.duels : st === 'locked' ? 0 : logOf(p, r.rank).duels.length;
+  return (
+    <>
+      <header className="e-head"><b className="rank">{r.rank}</b><div><h2>{r.alias}</h2><p>{r.name}, {r.tier.toLowerCase()}. Estilo {r.style}.</p></div><ClassBadge v={{ cls: classOf(r.pi), performance: r.pi }} /></header>
+      <p className="bio">{r.bio}</p>
+      <p className="fine">Conduce {car}{r.nitro ? ` con nitro` : ' sin nitro'}. Al vencerlo: {fmtCredits(r.reward.credits)}, {fmtInt(r.reward.reputation)} de reputación y dos fichas.</p>
+      {st === 'beaten' ? <p className="e-done">Le ganaste los {r.need.duels === 1 ? 'duelos' : `${r.need.duels} duelos`}. Puedes repetir sus pruebas.</p> : (
+        <ul className="e-needs" aria-label="Requisitos del rival">
+          {list.map((q) => { const have = st === 'locked' && q.id !== 'reputation' ? 0 : q.have, ok = st !== 'locked' && q.ok; return <li key={q.id}><button type="button" className={cx(ok && 'ok')} disabled={st === 'locked'} onClick={() => onGuide(q)}><span>{NEED_T[q.id]}</span><b>{fmtInt(have)} / {fmtInt(q.need)}</b><i style={{ width: `${Math.min(1, have / Math.max(1, q.need)) * 100}%` }} /></button></li>; })}
+          <li><button type="button" className={cx(duels >= r.need.duels && 'ok')} disabled={st !== 'ready'} onClick={() => onGuide({ id: 'wins', have: 0, need: 0, ok: true })}><span>Duelos</span><b>{duels} / {r.need.duels}</b><i style={{ width: `${(duels / r.need.duels) * 100}%` }} /></button></li>
+        </ul>)}
+      {st === 'locked' && <p className="fine">Vence a los de abajo para abrir esta etapa. Lo que ganes antes no cuenta aquí, salvo la reputación.</p>}
+    </>
+  );
+}
+
+function Row({ e, p, active, onPick }: { e: EventInfo; p: Profile; active: boolean; onPick: () => void }) {
+  const { state } = eventState(p, e), done = p.completed[e.id], no = barred(e, p.vehicle, p.builds[p.vehicle]);
+  return (
+    <button type="button" data-event={e.id} className={cx('event-row', state === 'locked' && 'is-locked', e.rivalId && 'is-duel', active && 'is-active')} onClick={onPick}>
+      <b aria-label={KIND[e.kind]}>{KIND_CODE[e.kind]}</b>
+      <span>{e.name}<small>{[e.tag ? TAG[e.tag] : e.challenge ? 'Reto' : '', DISTRICT[e.district], `${fmtDec(e.lengthKm)} km${e.laps > 1 ? ` en ${e.laps} vueltas` : ''}`].filter(Boolean).join(', ')}</small></span>
+      {done?.medal ? <em className={`medal m${done.medal}`}>{MEDAL[done.medal]}</em> : state === 'locked' ? <em><Lock /></em> : no ? <em className="bad">Otro auto</em> : <em>{fmtCredits(e.reward)}</em>}
+    </button>
+  );
+}
+
+function Board({ e, p }: { e: EventInfo | null; p: Profile }) {
+  const { vehicles } = useUi();
+  if (!e) return <aside className="board"><p className="empty">Elige una prueba de la lista para ver el recorrido, el premio y el auto que conviene.</p></aside>;
+  const { state, why } = eventState(p, e), done = p.completed[e.id], no = barred(e, p.vehicle, p.builds[p.vehicle]), pi = piOf(p.vehicle, p.builds[p.vehicle]), gap = pi - e.pi, car = (k: string): string => vehicles.find((v) => v.id === modelOf(k))?.name ?? '', best = e.targets, other = no ? p.owned.find((k) => !barred(e, k, p.builds[k])) : undefined;
   return (
     <aside className="board" aria-label="Detalle" aria-live="polite">
-      {rival && <header><b className="rank">{rival.rank}</b><div><h2>{rival.alias}</h2><p>{rival.name}</p></div></header>}
-      {rival && <p className="bio">{rival.bio}</p>}
-      {rival && <dl className="slats two"><div><dt>Especialidad</dt><dd>{KIND[rival.specialty]}</dd></div><div><dt>Conduce</dt><dd>{car ?? 'Vehículo desconocido'}</dd></div></dl>}
-      {list.length > 0 && !beaten && <ul className="demands" aria-label="Requisitos del rival">{list.map((c) => <li key={c.id} className={c.ok ? 'ok' : undefined}><span>{c.ok ? '✓ ' : ''}{MARK[c.id].t}</span><b>{show(c.id, Math.min(c.have, c.need))} / {show(c.id, c.need)}</b></li>)}</ul>}
-      {event && <><h3 className={rival ? 'sub' : 'main'}>{event.name}</h3><p className="bio">{event.description}</p>
-        <dl className="slats">
-          <div><dt>Tipo</dt><dd>{KIND[event.kind]}</dd></div>
-          <div><dt>Distrito</dt><dd>{place}</dd></div>
-          <div><dt>Recorrido</dt><dd>{fmtDec(event.lengthKm)} km{event.laps > 1 ? ` × ${event.laps}` : ''}</dd></div>
-          <div><dt>Condiciones</dt><dd>{event.night ? 'Noche' : 'Día'}{event.weather ? `, ${WEATHER[event.weather].toLowerCase()}` : ''}</dd></div>
-          <div><dt>Premio</dt><dd className="amb">{fmtCredits(event.reward)}</dd></div>
-          <div><dt>Reputación</dt><dd className="amb">+{fmtInt(event.reputation)}</dd></div>
-          {done && <div><dt>Tu marca</dt><dd>{best(event, done.best)}</dd></div>}
-        </dl></>}
+      <h3 className="main">{e.name}</h3><p className="bio">{e.description}</p>
+      <dl className="slats">
+        <div><dt>Tipo</dt><dd>{KIND[e.kind]}</dd></div>
+        <div><dt>Recorrido</dt><dd>{fmtDec(e.lengthKm)} km{e.laps > 1 ? `, ${e.laps} vueltas` : ''}</dd></div>
+        <div><dt>Duración estimada</dt><dd>{fmtTime(e.seconds, 0)}</dd></div>
+        <div><dt>Condiciones</dt><dd>{e.night ? 'Noche' : 'Día'}{e.weather ? `, ${WEATHER[e.weather].toLowerCase()}` : ''}</dd></div>
+        {e.racers > 1 && <div><dt>Corredores</dt><dd>{e.racers}</dd></div>}
+        {best && <div><dt>Oro, plata, bronce</dt><dd>{best.map((v) => (scored(e.kind) ? fmtInt(v) : fmtTime(v, 0))).join(' · ')}</dd></div>}
+        {(e.brand || e.maxClass) && <div><dt>Solo para</dt><dd>{e.brand ?? `clase ${e.maxClass} o menos`}</dd></div>}
+        <div><dt>Nivel recomendado</dt><dd>{classOf(e.pi)} {e.pi}</dd></div>
+        <div><dt>Tu {car(p.vehicle)}</dt><dd className={gap < -45 || no ? 'red' : undefined}>{classOf(pi)} {pi}</dd></div>
+        <div><dt>Premio</dt><dd className="amb">{fmtCredits(e.reward)}, +{fmtInt(e.reputation)} REP</dd></div>
+        {done && <div><dt>Tu marca</dt><dd>{mark(e, done.best)}{done.position && e.racers > 1 && done.position < 9 ? `, ${done.position}.º` : ''}</dd></div>}
+      </dl>
       <div className="board-go">
-        {locked ? <p>Te faltan {fmtInt(gate - rep)} puntos de reputación.</p> : event && !ready ? <p>Cumple los requisitos de arriba. Las persecuciones cuentan solo si escapas.</p> : !event && <p>Este rival todavía no tiene un evento asignado.</p>}
-        <Btn kind="primary" locked={locked || !event || !ready} onClick={() => { if (event) game().startEvent(event.id); }}>{rival ? 'Desafiar' : 'Iniciar evento'}</Btn>
+        {why ? <p>{why}.</p> : no ? <p className="bad">{no}.</p> : gap < -45 ? <p>Tu auto queda corto. Mejóralo o ve con otro más rápido.</p> : done?.wins ? <p>Ya la ganaste {done.wins === 1 ? 'una vez' : `${done.wins} veces`}: repetirla paga menos.</p> : null}
+        {state !== 'locked' && !no && <Btn kind="primary" onClick={() => game().startEvent(e.id)}>{e.rivalId ? 'Correr el duelo' : 'Correr ahora'}</Btn>}
+        {state !== 'locked' && no && (other ? <Btn kind="primary" onClick={() => game().selectVehicle(other)}>Usar {car(other)}</Btn> : <Btn kind="primary" onClick={() => { garageEntry.tab = 'dealer'; game().enterGarage(); }}>Buscar un auto</Btn>)}
+        {state === 'locked' && why && <Btn locked onClick={() => undefined}>Bloqueada</Btn>}
+        {state !== 'locked' && <Btn onClick={() => game().guideTo(e.id)}>Ir manejando con GPS</Btn>}
+        {state !== 'locked' && gap < -45 && !no && <Btn onClick={() => { garageEntry.tab = 'perf'; game().enterGarage(); }}>Mejorar mi auto</Btn>}
       </div>
     </aside>
   );

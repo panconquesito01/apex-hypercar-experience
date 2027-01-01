@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { EventInfo, KeyBindings, RivalInfo } from '@/shared/contracts';
+import type { KeyBindings } from '@/shared/contracts';
 import { fmtClock, fmtDistance, fmtTime, hexToHsl, hslToHex, toSpeed } from '@/ui/format';
 import { allConflicts, findConflict, isReserved, keyLabel, rebind, unbind } from '@/ui/keys';
-import { PAINTS, eventGate } from '@/ui/labels';
+import { PAINTS } from '@/ui/labels';
 import { pickNext, type Box } from '@/ui/nav';
 
 const keys = (): KeyBindings => ({ throttle: ['KeyW', 'ArrowUp'], brake: ['KeyS'], left: ['KeyA'], right: ['KeyD'], handbrake: ['Space'], nitro: ['ShiftLeft'], pulse: ['KeyV'], camera: ['KeyC'], lookBack: ['KeyB'], reset: ['KeyR'], lights: ['KeyL'], map: ['KeyM'], pause: ['Escape'], diagnostics: ['F3'], interact: ['Enter'], shiftUp: ['KeyE'], shiftDown: ['KeyQ'], horn: ['KeyH'] });
@@ -32,7 +32,3 @@ describe('navegación espacial', () => {
   it('cruza a la fila más cercana', () => { expect(pickNext(grid, 2, 'right')).toBe(4); expect(pickNext(grid, 3, 'left')).toBe(0); expect(pickNext(grid, 0, 'left')).toBe(-1); });
 });
 
-it('un duelo exige la reputación del rival si es mayor', () => {
-  const r = { id: 'r', requiredReputation: 900 } as RivalInfo, e = { rivalId: 'r', requiredReputation: 400 } as EventInfo;
-  expect(eventGate(e, [r])).toBe(900); expect(eventGate({ ...e, rivalId: null }, [r])).toBe(400);
-});

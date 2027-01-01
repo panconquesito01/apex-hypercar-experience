@@ -6,6 +6,7 @@ import { fmtClock, fmtCredits, fmtDistance, fmtInt } from '../format';
 import { KIND, WEATHER } from '../labels';
 import { useBack } from '../nav';
 import { garageEntry, openSub } from '../route';
+import { modelOf } from '@/shared/model';
 import { useNet } from '@/net/Online';
 import { game, hudFrame, useUi } from '../store';
 
@@ -27,20 +28,20 @@ export const Wordmark = () => <div className="wordmark"><b>APEX</b><span>Hyperca
 const COFFEE = 'https://buymeacoffee.com/davidrivera2077';
 
 export function Menu() {
-  const { profile, vehicles, events, rivals, map, gpuWarning } = useUi();
+  const { profile, vehicles, rivals, map, gpuWarning } = useUi();
   const [warn, setWarn] = useState(true);
   useBack(() => undefined);
-  const car = vehicles.find((v) => v.id === profile?.vehicle), party = useNet((s) => (s.room?.config.live ? s.room.members.length : 0));
+  const car = vehicles.find((v) => v.id === modelOf(profile?.vehicle ?? '')), party = useNet((s) => (s.room?.config.live ? s.room.members.length : 0));
   const started = !!profile && (profile.stats.playTime > 0 || profile.stats.distance > 0);
-  const next = rivals.filter((r) => !profile?.defeatedRivals.includes(r.id)).sort((a, b) => b.rank - a.rank)[0];
+  const next = rivals.find((r) => r.rank === profile?.career.stage);
   const units = useUi((s) => s.settings?.gameplay.units ?? 'kmh');
   const items: { t: string; v: string; go: () => void; off?: boolean }[] = [
     { t: 'Continuar', v: started ? 'Última partida' : 'Sin partida previa', go: () => game().continueGame(), off: !started },
     { t: 'Conducción libre', v: map ? `${map.districts.length} distritos` : '', go: () => game().startFreeRoam() },
-    { t: 'Modo carrera', v: next ? `Rival n.º ${next.rank}: ${next.alias}` : `${events.length} eventos`, go: () => openSub('career') },
+    { t: 'Modo carrera', v: next ? `Puesto ${next.rank}: ${next.alias}` : 'La corona es tuya', go: () => openSub('career') },
     { t: 'Multijugador', v: party ? `Partida abierta, ${party} en línea` : 'Con amigos, hasta 8', go: () => useUi.setState({ screen: 'online' }) },
-    { t: 'Garaje', v: car?.name ?? '', go: () => { garageEntry.tab = 'apariencia'; game().enterGarage(); } },
-    { t: 'Selección de vehículo', v: `${profile?.owned.length ?? 0} de ${vehicles.length}`, go: () => { garageEntry.tab = 'ficha'; game().enterGarage(); } },
+    { t: 'Garaje', v: car?.name ?? '', go: () => { garageEntry.tab = 'mine'; game().enterGarage(); } },
+    { t: 'Concesionario', v: `${vehicles.length} autos`, go: () => { garageEntry.tab = 'dealer'; game().enterGarage(); } },
     { t: 'Mapa', v: '', go: () => openSub('map') },
     { t: 'Estadísticas', v: profile ? fmtDistance(profile.stats.distance, units) : '', go: () => openSub('stats') },
     { t: 'Configuración', v: '', go: () => openSub('settings') },
@@ -77,7 +78,7 @@ export function Paused() {
   const [weather, setWeather] = useState<WeatherKind | ''>('');
   const [ask, setAsk] = useState<'abandon' | 'menu' | null>(null);
   const room = useNet((s) => s.room), live = room?.config.live === true, friends = live ? room.members.length - 1 : 0, online = room !== null && !live, host = room?.members.find((m) => m.id === useNet.getState().me)?.host ?? false;
-  const resume = (): void => game().resume();
+  const duel = useNet((s) => s.duel !== null && s.duel.phase !== 'FINISHED'), resume = (): void => game().resume();
   useBack(resume);
   return (
     <>
@@ -88,13 +89,13 @@ export function Paused() {
           <button type="button" className="menu-row" data-autofocus onClick={resume}><span>Reanudar</span></button>
           {online && <button type="button" className="menu-row" onClick={() => game().online.back()}><span>{race ? 'Abandonar y volver a la sala' : 'Volver a la sala'}</span></button>}
           {online && host && <button type="button" className="menu-row" onClick={() => game().online.end()}><span>Terminar para todos</span></button>}
-          {!online && race && <button type="button" className="menu-row" onClick={() => game().restartEvent()}><span>Reiniciar evento</span></button>}
-          {!online && race && <button type="button" className="menu-row" onClick={() => setAsk('abandon')}><span>Abandonar evento</span></button>}
+          {!online && race && !duel && <button type="button" className="menu-row" onClick={() => game().restartEvent()}><span>Reiniciar evento</span></button>}
+          {!online && race && <button type="button" className="menu-row" onClick={() => setAsk('abandon')}><span>{duel ? 'Abandonar el reto' : 'Abandonar evento'}</span></button>}
           {!online && <button type="button" className="menu-row" onClick={() => openSub('party')}><span>{live ? 'Partida con amigos' : 'Invitar amigos'}</span>{live && <small>{friends ? `${friends + 1} jugadores` : 'Abierta'}</small>}</button>}
           <button type="button" className="menu-row" onClick={() => openSub('map')}><span>Mapa</span></button>
           {!online && !race && !chased && <button type="button" className="menu-row" onClick={() => game().startPursuit()}><span>Provocar persecución</span></button>}
           {!online && !race && <button type="button" className="menu-row" onClick={() => openSub('career')}><span>Modo carrera</span></button>}
-          {!online && !race && <button type="button" className="menu-row" onClick={() => { garageEntry.tab = 'apariencia'; game().enterGarage(); }}><span>Garaje</span></button>}
+          {!online && !race && <button type="button" className="menu-row" onClick={() => { garageEntry.tab = 'mine'; game().enterGarage(); }}><span>Garaje</span></button>}
           <button type="button" className="menu-row" onClick={() => openSub('settings')}><span>Configuración</span></button>
           {!online && <button type="button" className="menu-row" onClick={() => (race ? setAsk('menu') : game().toMenu())}><span>Menú principal</span></button>}
         </nav>

@@ -1,3 +1,4 @@
+import { modelOf } from '@/shared/model';
 import { DentSet, dentShader } from './dents';
 import * as THREE from 'three';
 import type { VehicleBuild } from '@/shared/contracts';
@@ -97,7 +98,9 @@ export class VehicleVisual {
   private head = 0; private brake = 0;
   onLevel: (() => void) | null = null;
 
+  /** Archivo 3D; `id` puede ser un segundo ejemplar del mismo modelo. */ readonly model: string;
   constructor(private readonly library: VehicleLibrary, readonly id: string) {
+    this.model = modelOf(id);
     this.manifest = library.manifest(id);
     this.group.name = `vehicle:${id}`;
   }
@@ -111,8 +114,8 @@ export class VehicleVisual {
     if (this.pending.has(lod)) return;
     this.pending.add(lod);
     try {
-      const t = await this.library.acquire(this.id, lod);
-      if (this.disposed) { this.library.release(this.id, lod); return; }
+      const t = await this.library.acquire(this.model, lod);
+      if (this.disposed) { this.library.release(this.model, lod); return; }
       const level = this.instantiate(t.scene, lod);
       this.levels.set(lod, level);
       if (this.wanted === lod || !this.current) this.activate(level);
@@ -235,7 +238,7 @@ export class VehicleVisual {
   private disposeLevel(l: Level): void {
     l.root.removeFromParent();
     for (const list of l.mats.values()) for (const m of list) m.dispose(); // texturas y geometría pertenecen a la plantilla
-    this.library.release(this.id, l.lod);
+    this.library.release(this.model, l.lod);
   }
   dispose(): void {
     this.disposed = true;

@@ -180,6 +180,20 @@
    "acceptance": "Pruebas correctas, capturas revisadas y una persona conforme con el mapa",
    "evidence": "tests/unit/world.test.ts, tests/unit/walls.test.ts, tests/integration/courses.test.ts, tests/integration/gps.test.ts",
    "next": "Que una persona recorra el norte y los viñedos"
+  },
+  {
+   "id": "T-13",
+   "name": "Road to the Crown",
+   "description": "Campaña de 15 rivales, 253 pruebas, mecánica por auto, economía, garaje, móvil y retos en la calle",
+   "priority": "P1",
+   "state": "PARTIAL",
+   "dependencies": [],
+   "updated": "2027-01-01T22:00:00.000Z",
+   "agent": "01-game-director",
+   "files": "src/gameplay/career, src/vehicles/config, src/net/challenge.ts, src/ui/garage",
+   "acceptance": "Criterios de la fase 23 cumplidos y una persona conforme con dificultad y ritmo",
+   "evidence": "docs/QA_REPORT.md, docs/PERFORMANCE_REPORT.md",
+   "next": "Que una persona juegue las primeras etapas y pruebe un reto entre dos equipos"
   }
  ]
 }

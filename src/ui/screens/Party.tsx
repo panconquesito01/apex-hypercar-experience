@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNet } from '@/net/Online';
 import { CHAT_MAX, MAX_PLAYERS, NAME_MAX, type RoomState } from '@/net/protocol';
 import { Btn, ClassBadge, Confirm, Field, H_BACK, H_MOVE, H_OK, Page, Toggle, cx } from '../components';
+import { DuelDraft } from '../Duel';
 import { game, hudFrame, toast, useUi } from '../store';
 
 export function Party({ onBack }: { onBack: () => void }) {
@@ -28,13 +29,14 @@ function Invite({ onBack }: { onBack: () => void }) {
 }
 
 function Open({ room, onBack }: { room: RoomState; onBack: () => void }) {
-  const { me: myId, urls, ping, status, error } = useNet(), vehicles = useUi((s) => s.vehicles), api = game().online, [leaving, setLeaving] = useState(false), [, tick] = useState(0);
+  const { me: myId, urls, ping, status, error } = useNet(), vehicles = useUi((s) => s.vehicles), api = game().online, [leaving, setLeaving] = useState(false), [foe, setFoe] = useState(0), duel = useNet((s) => s.duel), [, tick] = useState(0);
   useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 1000); return () => clearInterval(t); }, []);
   const me = room.members.find((m) => m.id === myId), host = me?.host ?? false, out = me?.where !== 'track', c = room.config, busy = !!hudFrame.race || hudFrame.pursuit.state === 'pursuit' || hudFrame.pursuit.state === 'searching';
   const local = urls.length === 0 && /^(localhost|127\.)/.test(location.hostname), link = `${urls[0] ?? `${location.origin}/`}?sala=${room.code}`, free = MAX_PLAYERS - room.members.length;
   const copy = (): void => { (navigator.clipboard?.writeText(link) ?? Promise.reject(new Error())).then(() => toast('Enlace copiado', 'Mándaselo a tus amigos', 'good'), () => toast('No se pudo copiar', 'Dicta el código de la partida.', 'bad')); };
   const send = (): void => { navigator.share({ title: 'APEX', text: 'Entra a mi partida de APEX', url: link }).catch((e: unknown) => { if (!(e instanceof DOMException && e.name === 'AbortError')) copy(); }); };
   const far = (id: number): string => { const p = hudFrame.blips.find((b) => b.kind === 'player' && b.label === room.members.find((m) => m.id === id)?.name); if (!p || out) return ''; const d = Math.hypot(p.x - hudFrame.telemetry.x, p.z - hudFrame.telemetry.z); return d < 950 ? `A ${Math.max(10, Math.round(d / 10) * 10)} m` : `A ${(d / 1000).toLocaleString('es', { maximumFractionDigits: 1 })} km`; };
+  if (foe) return <DuelDraft to={foe} onDone={() => setFoe(0)} />;
   return (
     <Page title="Partida con amigos" note={status === 'on' ? `${room.members.length} de ${MAX_PLAYERS} jugadores${ping === null ? '' : `, ${ping} ms`}` : 'Reconectando…'} onBack={onBack} hints={[H_MOVE, H_OK, H_BACK]} className="online is-room party">
       <section className="o-side">
@@ -50,7 +52,8 @@ function Open({ room, onBack }: { room: RoomState; onBack: () => void }) {
           <li key={m.id} className={cx(mine && 'me', on && 'is-ok')}>{v ? <ClassBadge v={v} /> : <span className="cls" />}<b>{m.name}</b><small>{v?.name ?? m.vehicle}</small>
             <em className={cx(on && 'ok')}>{mine ? (host ? 'Anfitrión' : 'Tú') : on ? far(m.id) || 'En la calle' : 'En el menú'}</em>
             {!mine && <div className="p-acts">
-              {on && !out && <><button type="button" aria-disabled={busy || undefined} onClick={() => { if (busy) toast('Ahora no se puede', hudFrame.race ? 'Termina o abandona el evento primero.' : 'Primero escapa de la policía.', 'bad'); else if (!api.goTo(m.id)) toast('Todavía no se sabe dónde está', undefined, 'bad'); }} aria-label={`Ir con ${m.name}`}>Ir a su lado</button>
+              {on && !out && <><button type="button" className="p-duel-go" aria-disabled={busy || !!duel || undefined} onClick={() => { if (duel && duel.phase !== 'FINISHED') toast('Ya tienes un reto en curso', undefined, 'bad'); else if (busy) toast('Ahora no se puede', hudFrame.race ? 'Termina o abandona el evento primero.' : 'Primero escapa de la policía.', 'bad'); else { api.duel.close(); setFoe(m.id); } }} aria-label={`Retar a ${m.name}`}>Retar a carrera</button>
+                <button type="button" aria-disabled={busy || undefined} onClick={() => { if (busy) toast('Ahora no se puede', hudFrame.race ? 'Termina o abandona el evento primero.' : 'Primero escapa de la policía.', 'bad'); else if (!api.goTo(m.id)) toast('Todavía no se sabe dónde está', undefined, 'bad'); }} aria-label={`Ir con ${m.name}`}>Ir a su lado</button>
                 <button type="button" onClick={() => { api.track(m.id); toast(`GPS hacia ${m.name}`, undefined, 'good'); }} aria-label={`Marcar a ${m.name} en el GPS`}>GPS</button></>}
               {host && <button type="button" onClick={() => api.kick(m.id)} aria-label={`Sacar a ${m.name}`}>Sacar</button>}
             </div>}</li>); })}

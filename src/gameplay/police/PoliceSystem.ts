@@ -15,6 +15,7 @@ import type { DriveSpec } from '@/vehicles/config/specs';
 import type { Lot } from '@/world/types';
 import { Breakers } from './Breakers';
 import { PLAIN_FEEL, PLAIN_VOICE } from '@/vehicles/config/character';
+import { NO_BOOST, PLAIN_MECH } from '@/vehicles/config/mechanics';
 import type { RadioKey } from './radioLines';
 
 export type UnitState = 'PATROL' | 'CHASE' | 'INTERCEPT' | 'BLOCK' | 'SEARCH' | 'RAM' | 'DISABLED';
@@ -39,7 +40,7 @@ export const insideHideout = (h: Hideout, x: number, z: number): boolean => { co
 /** La policía manda patrullas acordes al auto que persigue: imposibles de dejar atrás solo por acelerar, pero alcanzables para uno lento. */
 const fit = { top: 102, power: 1 };
 const ram = (k: number): DriveSpec => ({ ...spec(0.8 + k * 0.4), mass: 2500 + 1100 * k, comHeight: 0.5, travel: 0.2 });
-const spec = (k: number): DriveSpec => ({ ...PLAIN_FEEL, mass: 1750, power: 720 * 745.7 * k * fit.power, idle: 850, maxRpm: 7000, gears: [22, 36, 52, 70, 92, 104], topSpeed: Math.min(82 + 20 * k, fit.top * (0.94 + 0.16 * k)), grip: 1.45 + 0.1 * k, downforce: 1.8, brake: 1.4, turn: 1.25, rough: 1, frontDrive: 0.4, steer: 0.6, spring: 1.1, damping: 1.1, travel: 0.15, comHeight: 0.42, nitro: 0, shiftTime: 0.12, torquePeak: 0.6, audio: { ...PLAIN_VOICE, idleRpm: 850, maxRpm: 7000, turbo: 0.3 } });
+const spec = (k: number): DriveSpec => ({ ...PLAIN_FEEL, mass: 1750, power: 720 * 745.7 * k * fit.power, idle: 850, maxRpm: 7000, gears: [22, 36, 52, 70, 92, 104], topSpeed: Math.min(82 + 20 * k, fit.top * (0.94 + 0.16 * k)), grip: 1.45 + 0.1 * k, downforce: 1.8, brake: 1.4, turn: 1.25, rough: 1, frontDrive: 0.4, steer: 0.6, spring: 1.1, damping: 1.1, travel: 0.15, comHeight: 0.42, nitro: 0, induction: NO_BOOST, mech: PLAIN_MECH, shiftTime: 0.12, torquePeak: 0.6, audio: { ...PLAIN_VOICE, idleRpm: 850, maxRpm: 7000, turbo: 0.3 } });
 export const levelFor = (bounty: number, min: number): number => { let l = min; for (let i = 1; i <= 5; i++) if (bounty >= LEVELS[i]!.bounty) l = Math.max(l, i); return Math.min(5, l); };
 
 /** Segundos que sigue en la calle una patrulla destruida; en el último tramo se desvanece. */

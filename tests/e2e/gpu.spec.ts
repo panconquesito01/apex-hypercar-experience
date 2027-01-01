@@ -1,11 +1,11 @@
 import type { Page } from '@playwright/test';
-import { expect, screen, test } from './fixture';
+import { expect, screen, test, begin } from './fixture';
 const D = { kind: 'dedicated', name: 'NVIDIA GeForce GTX 1650' }, I = { kind: 'integrated', name: 'Intel UHD Graphics' };
 /** El servidor se simula: el real cerraría y abriría ventanas durante la prueba. */
 async function open(p: Page, options: unknown[], query: string): Promise<unknown[]> {
   const posts: unknown[] = []; let choice = 'dedicated';
   await p.route('**/__apex/gpu', (r) => { if (r.request().method() === 'POST') { const b = r.request().postDataJSON() as { choice: string }; posts.push(b); choice = b.choice; } return r.fulfill({ json: { options, choice } }); });
-  await p.goto(`/?apexdebug${query}`); await screen(p, 'menu'); await p.getByRole('button', { name: /Configuración/i }).click(); await expect(p.getByRole('heading', { name: 'Tarjeta gráfica' })).toBeVisible(); return posts;
+  await p.goto(`/?apexdebug${query}`); await screen(p, 'menu'); await begin(p); await p.getByRole('button', { name: /Configuración/i }).click(); await expect(p.getByRole('heading', { name: 'Tarjeta gráfica' })).toBeVisible(); return posts;
 }
 test('en la ventana del lanzador, cambiar de gráfica pide confirmación y reabre', async ({ game: p }) => {
   const posts = await open(p, [D, I], '&ventana'), s = p.getByRole('spinbutton', { name: 'Gráfica', exact: true }); await expect(s).toHaveAttribute('aria-valuetext', /GTX 1650 \(dedicada\)/);

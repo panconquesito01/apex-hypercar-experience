@@ -27,7 +27,7 @@ export function Wallet() {
 }
 
 /** Clase y desempeño del auto: la letra dice contra quién corre, el número ordena dentro de la clase. */
-export const ClassBadge = ({ v }: { v: { cls: VehicleClass; performance: number } }) => <span className={`cls c-${v.cls}`} aria-label={`Clase ${v.cls}, desempeño ${v.performance}`}><i>{v.cls}</i><em>{v.performance}</em></span>;
+export const ClassBadge = ({ v }: { v: { cls: VehicleClass; performance: number } }) => <span className={`cls c-${v.cls === 'S+' ? 'SP' : v.cls}`} aria-label={`Clase ${v.cls}, desempeño ${v.performance}`}><i>{v.cls}</i><em>{v.performance}</em></span>;
 export const Star = (p: { on?: boolean; h?: string }) => <svg className={cx('star', p.on && 'on')} data-h={p.h} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 15.2 8.5 22.7 9.4 17.2 14.6 18.6 22 12 18.3 5.4 22 6.8 14.6 1.3 9.4 8.8 8.5Z" /><path className="hi" d="M12 1.6 15.2 8.5 22.7 9.4 12 13Z" /></svg>;
 /** Nivel de alerta en estrellas. */
 export const Stars = ({ level, label }: { level: number; label: string }) => <span className="stars" role="img" aria-label={label}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} on={n <= level} />)}</span>;

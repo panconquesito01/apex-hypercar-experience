@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ActionId, AudioSettings, GameplaySettings, GamepadSettings, GraphicsSettings, KeyBindings, QualityPreset, Settings as S, TouchSettings } from '@/shared/contracts';
+import type { ActionId, AudioSettings, GameplaySettings, GamepadSettings, GraphicsSettings, HudPart, KeyBindings, QualityPreset, Settings as S, TouchSettings } from '@/shared/contracts';
 import { Btn, Confirm, H_BACK, H_MOVE, H_TABS, Page, Row, Slider, Stepper, Tabs, Toggle, cx } from '../components';
 import { fmtDec, fmtInt } from '../format';
 import { ACTION, ACTION_GROUPS, PRESET } from '../labels';
@@ -118,6 +118,7 @@ function GpuGuide({ used }: { used: GpuKind }) {
 const VOL: { id: keyof AudioSettings; t: string }[] = [{ id: 'master', t: 'General' }, { id: 'engine', t: 'Motores' }, { id: 'effects', t: 'Efectos' }, { id: 'ambient', t: 'Ambiente' }, { id: 'music', t: 'Música' }, { id: 'ui', t: 'Interfaz' }];
 const Audio = ({ a }: { a: AudioSettings }) => <div className="cols"><section><h2>Volumen</h2>{VOL.map((v) => <Slider key={v.id} label={v.t} value={a[v.id]} min={0} max={1} step={0.05} onChange={(x) => patch('audio', { [v.id]: x })} />)}</section></div>;
 
+const HUD: { id: HudPart; t: string }[] = [{ id: 'map', t: 'Mostrar minimapa' }, { id: 'tower', t: 'Mostrar tabla de carrera' }, { id: 'tach', t: 'Mostrar cuentavueltas' }, { id: 'gps', t: 'Mostrar indicaciones del GPS' }, { id: 'chain', t: 'Mostrar puntos de derrape' }, { id: 'radio', t: 'Mostrar subtítulos de la policía' }, { id: 'tags', t: 'Mostrar nombres de jugadores' }];
 function Gameplay({ g }: { g: GameplaySettings }) {
   const set = (v: Partial<GameplaySettings>): void => patch('gameplay', v);
   return (
@@ -133,6 +134,8 @@ function Gameplay({ g }: { g: GameplaySettings }) {
       <section><h2>Pantalla y accesibilidad</h2>
         <Stepper label="Unidades" value={g.units} options={[{ v: 'kmh', t: 'km/h' }, { v: 'mph', t: 'mph' }]} onChange={(units) => set({ units })} />
         <Slider label="Tamaño del HUD" value={g.hudScale} min={0.7} max={1.4} step={0.05} onChange={(hudScale) => set({ hudScale })} />
+        <Slider label="Opacidad del HUD" value={g.hudOpacity} min={0.4} max={1} step={0.05} onChange={(hudOpacity) => set({ hudOpacity })} />
+        {HUD.map((h) => <Toggle key={h.id} label={h.t} value={!g.hudHide.includes(h.id)} onChange={(on) => set({ hudHide: on ? g.hudHide.filter((x) => x !== h.id) : [...g.hudHide, h.id] })} />)}
         <Slider label="Vibración de cámara" value={g.cameraShake} min={0} max={1} step={0.05} onChange={(cameraShake) => set({ cameraShake })} />
         <Toggle label="Reducir movimiento" hint="Quita animaciones y destellos" value={g.reducedMotion} onChange={(reducedMotion) => set({ reducedMotion })} />
         <Toggle label="Alto contraste" hint="Fondos sólidos y texto más claro" value={g.highContrast} onChange={(highContrast) => set({ highContrast })} />
@@ -198,6 +201,9 @@ function Touch({ t }: { t: TouchSettings }) {
       </section>
       <section><h2>Pantalla</h2>
         <Stepper label="Controles en pantalla" value={t.show} options={[{ v: 'auto', t: 'Automático' }, { v: 'on', t: 'Siempre' }, { v: 'off', t: 'Nunca' }]} onChange={(show) => set({ show })} />
+        <Slider label="Tamaño de los botones" value={t.size} min={0.8} max={1.25} step={0.05} onChange={(size) => set({ size })} />
+        <Slider label="Separación del borde" value={t.inset} min={0} max={8} step={0.5} format={(v) => (v ? fmtDec(v) : 'Junto al borde')} onChange={(inset) => set({ inset })} />
+        <Slider label="Altura de los botones" value={t.lift} min={0} max={8} step={0.5} format={(v) => (v ? fmtDec(v) : 'Abajo')} onChange={(lift) => set({ lift })} />
         <Toggle label="Pedales a la izquierda" value={t.swap} onChange={(swap) => set({ swap })} />
         <Toggle label="Vibración" hint="No disponible en iPhone" value={t.vibration} onChange={(vibration) => set({ vibration })} />
         {PHONE && canFullscreen() && <Row label="Pantalla completa"><Btn onClick={() => void goFullscreen()}>Activar</Btn></Row>}

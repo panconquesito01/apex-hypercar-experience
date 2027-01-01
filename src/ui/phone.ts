@@ -31,7 +31,7 @@ export function installPhone(root: HTMLElement): () => void {
     if (!tiltAsked && useUi.getState().settings?.touch.steering === 'tilt') void askTilt().then((ok) => { if (!ok) tiltFailed(); });
   };
   const full = (): void => { if (!document.fullscreenElement) declined = true; }; // salió a propósito: no se insiste
-  const turn = (): void => { if (portrait.matches && useUi.getState().screen === 'driving') game().pause(); };
+  const turn = (): void => { if (!portrait.matches) { useUi.setState({ upright: false }); return; } if (useUi.getState().screen === 'driving') { game().pause(); useUi.setState({ upright: true }); } };
   const block = (e: Event): void => { if (!(e.target instanceof HTMLInputElement)) e.preventDefault(); };
   let lock: WakeLockSentinel | null = null;
   const awake = (): void => {

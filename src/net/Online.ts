@@ -6,23 +6,24 @@ import type { VehicleLibrary } from '@/assets/loaders/VehicleLibrary';
 import type { PhysicsWorld } from '@/physics/PhysicsWorld';
 import { DRIVE } from '@/vehicles/config/specs';
 import { CLOCK_WRAP, F, PROTOCOL, S, SEND_MS, WS_PATH, cleanCode, cleanName, validCrowd, validState, type ClientMsg, type Member, type RoomConfig, type RoomState, type RoomSummary, type ServerMsg } from './protocol';
+import type { DuelSay, DuelView } from './challenge';
 import { RemoteCar, type GroundAt } from './RemoteCar';
 
-export interface NetState { status: 'off' | 'connecting' | 'on'; me: number; name: string; rooms: RoomSummary[]; room: RoomState | null; chat: { from: string; text: string; n: number }[]; error: string; urls: string[]; ping: number | null }
+export interface NetState { status: 'off' | 'connecting' | 'on'; me: number; name: string; rooms: RoomSummary[]; room: RoomState | null; chat: { from: string; text: string; n: number }[]; error: string; urls: string[]; ping: number | null; /** Reto entre jugadores en curso. */ duel: DuelView | null }
 const NAME_KEY = 'apex-hypercar:nombre', WHO_KEY = 'apex-hypercar:sala';
 /** Al azar y solo para las salas: deja que quien vuelve ocupe su propio lugar. */
 const whoAmI = (): string => { try { let w = localStorage.getItem(WHO_KEY); if (!w) localStorage.setItem(WHO_KEY, (w = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join(''))); return w; } catch { return ''; } };
 const storedName = (): string => { try { return localStorage.getItem(NAME_KEY) ?? ''; } catch { return ''; } };
-export const useNet = create<NetState>(() => ({ status: 'off', me: 0, name: typeof localStorage === 'undefined' ? '' : storedName(), rooms: [], room: null, chat: [], error: '', urls: [], ping: null }));
+export const useNet = create<NetState>(() => ({ status: 'off', me: 0, name: typeof localStorage === 'undefined' ? '' : storedName(), rooms: [], room: null, chat: [], error: '', urls: [], ping: null, duel: null }));
 
 export interface OnlineEvents { launch(grid: number[], config: RoomConfig): void; go(): void; end(reason: string): void; vehicle(): { vehicle: string; build: VehicleBuild }; message(from: string, text: string): void;
-  /** Entraste a la partida abierta de otra persona. */ visit(): void; /** Cambió algo de la partida abierta. */ shared(c: RoomConfig, host: boolean): void; peer(name: string, on: boolean): void; /** Se cerró el enlace: el juego sigue en solitario. */ apart(reason: string): void; crowd(id: number, w: number[], /** Segundos desde que se envió. */ lag: number): void; hit(a: number[]): void }
+  /** Entraste a la partida abierta de otra persona. */ visit(): void; /** Cambió algo de la partida abierta. */ shared(c: RoomConfig, host: boolean): void; peer(name: string, on: boolean): void; /** Se cerró el enlace: el juego sigue en solitario. */ apart(reason: string): void; crowd(id: number, w: number[], /** Segundos desde que se envió. */ lag: number): void; hit(a: number[]): void; duel(m: DuelSay): void; /** Si ese jugador es sólido ahora (en un reto puede no serlo). */ solid(id: number): boolean }
 export interface OwnState { x: number; y: number; z: number; qx: number; qy: number; qz: number; qw: number; vx: number; vy: number; vz: number; steer: number; rpm: number; brake: boolean; nitro: boolean; lights: boolean; progress: number; paused?: boolean; /** Milisegundos que lleva simulado de menos respecto al cuadro. */ behind: number; yaw: number; gas: number; gear: number; slip: number; slipFront: number; hand: boolean; air: boolean }
 const r2 = (v: number): number => Math.round(v * 100) / 100, r3 = (v: number): number => Math.round(v * 1000) / 1000, r5 = (v: number): number => Math.round(v * 1e5) / 1e5;
 
 export class Online {
   readonly remotes = new Map<number, RemoteCar>(); readonly group = new THREE.Group(); /** En pista (o entrando) con la sala. */ active = false; config: RoomConfig | null = null; grid: number[] = []; private ws: WebSocket | null = null; private next: WebSocket | null = null; private old: WebSocket | null = null; private seat: { id: number; key: string } | null = null; private tries = 0; private misses = 0; private lastCode = ''; private hosted = false; private renewAt = 0; private timer = 0; private sent = 0; private pingAt = 0; private pinger = 0; private chatN = 0;
-  /** Último estado de cada quien, aunque su auto todavía no esté en escena. */ readonly last = new Map<number, number[]>(); private hosting: Partial<RoomConfig> | null = null; private inWorld = false; private told: { on: boolean; at: number } | null = null; private mine: number[] | null = null; /** Reloj del servidor menos el local: la muestra de menor ida y vuelta es la más fiel. */ private samples: { rtt: number; off: number }[] = []; private clock = NaN; private flags = 0; private syncT = 0; private solid = false; private seenOn: Set<number> | null = null;
+  /** Último estado de cada quien, aunque su auto todavía no esté en escena. */ readonly last = new Map<number, number[]>(); private hosting: Partial<RoomConfig> | null = null; private inWorld = false; private told: { on: boolean; at: number } | null = null; private mine: number[] | null = null; /** Reloj del servidor menos el local: la muestra de menor ida y vuelta es la más fiel. */ private samples: { rtt: number; off: number }[] = []; private clock = NaN; private flags = 0; private syncT = 0; private readonly firm = new Map<number, boolean>(); private seenOn: Set<number> | null = null;
   constructor(private readonly lib: VehicleLibrary, private readonly physics: () => PhysicsWorld, private readonly on: OnlineEvents) {}
   private get room(): RoomState | null { return useNet.getState().room; }
   /** Hay una partida abierta en curso. */ get live(): boolean { return this.room?.config.live === true; }
@@ -74,14 +75,17 @@ export class Online {
   }
   /** Antes de que el alojamiento corte por tiempo. Una pestaña olvidada fuera de una sala no se renueva: gastaría para nada. */
   private renew(): void { this.renewAt = 0; if (!this.room && document.hidden) { this.close(); return; } if (!this.next) this.open(); }
-  close(): void { const all = [this.ws, this.next, this.old]; this.ws = this.next = this.old = null; this.seat = null; this.tries = this.misses = this.renewAt = 0; clearInterval(this.pinger); clearInterval(this.syncT); clearTimeout(this.timer); this.samples.length = 0; this.clock = NaN; this.mine = null; for (const w of all) w?.close(1000); useNet.setState({ status: 'off', room: null, rooms: [], ping: null, error: '' }); this.forget(); }
+  close(): void { const all = [this.ws, this.next, this.old]; this.ws = this.next = this.old = null; this.seat = null; this.tries = this.misses = this.renewAt = 0; clearInterval(this.pinger); clearInterval(this.syncT); clearTimeout(this.timer); this.samples.length = 0; this.clock = NaN; this.mine = null; for (const w of all) w?.close(1000); useNet.setState({ status: 'off', room: null, rooms: [], ping: null, error: '', duel: null }); this.forget(); }
   private forget(): void { this.last.clear(); this.told = null; this.seenOn = null; this.sync(); }
   /** Sale de la partida abierta y sigue en solitario. */
   part(): void { this.send({ t: 'leave' }); this.close(); }
   send(m: ClientMsg): void { if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(m)); }
   join(code: string): void { useNet.setState({ error: '' }); this.lastCode = cleanCode(code); this.send({ t: 'join', code: this.lastCode }); }
 
+  /** Milisegundos que faltan para una hora del servidor. */
+  until(at: number): number { const d = at - (performance.now() + this.clock); return d - Math.round(d / CLOCK_WRAP) * CLOCK_WRAP; }
   private receive(m: ServerMsg): void {
+    if (m.t.startsWith('challenge:')) { this.on.duel(m as DuelSay); return; }
     switch (m.t) {
       case 'welcome': {
         const moved = this.seat !== null && this.seat.id !== m.id || this.seat !== null && this.seat.key !== m.key; this.seat = { id: m.id, key: m.key }; this.hosted = m.ttl > 0; this.renewAt = m.ttl ? performance.now() + m.ttl * 1000 : 0; useNet.setState({ status: 'on', me: m.id, urls: m.urls });
@@ -103,11 +107,12 @@ export class Online {
     }
   }
   /** Avisa quién llegó y quién se fue. */
-  private greet(r: RoomState): void { const on = new Set(r.members.filter((m) => m.where === 'track' && m.id !== useNet.getState().me).map((m) => m.id)), was = this.seenOn; this.seenOn = on; if (!was) return; for (const id of on) if (!was.has(id)) { const m = r.members.find((q) => q.id === id)!; this.names.set(id, m.name); this.on.peer(m.name, true); } for (const id of was) if (!on.has(id)) { this.on.peer(r.members.find((q) => q.id === id)?.name ?? this.names.get(id) ?? 'Un jugador', false); if (!r.members.some((q) => q.id === id)) this.last.delete(id); } for (const m of r.members) this.names.set(m.id, m.name); }
+  private greet(r: RoomState): void { const on = new Set(r.members.filter((m) => m.where === 'track' && m.id !== useNet.getState().me).map((m) => m.id)), was = this.seenOn; this.seenOn = on; if (!was) return; for (const id of on) if (!was.has(id)) { const m = r.members.find((q) => q.id === id)!; this.names.set(id, m.name); if (!this.rival(id)) this.on.peer(m.name, true); } for (const id of was) if (!on.has(id)) { if (!this.rival(id)) this.on.peer(r.members.find((q) => q.id === id)?.name ?? this.names.get(id) ?? 'Un jugador', false); if (!r.members.some((q) => q.id === id)) this.last.delete(id); } for (const m of r.members) this.names.set(m.id, m.name); }
+  /** Está cargando el mismo reto: no se anuncia que salió y volvió. */ private rival(id: number): boolean { return useNet.getState().duel?.racers.some((q) => q.id === id && !q.out) ?? false; }
   private readonly names = new Map<number, string>();
   /** Iguala los autos en escena con quienes están en pista. */
   sync(): void {
-    const s = useNet.getState(), on = new Set<number>(), solid = (this.linked ? s.room?.config.collisions : this.config?.collisions) ?? false; if (solid !== this.solid) { this.solid = solid; for (const c of this.remotes.values()) c.dispose(); this.remotes.clear(); } if (this.active || this.linked) for (const m of s.room?.members ?? []) { if (m.id === s.me || m.where !== 'track') continue; on.add(m.id); if (!this.remotes.has(m.id)) { const c = new RemoteCar(m.id, m.name, DRIVE.has(m.vehicle) ? m.vehicle : 'ccx', m.build, this.lib, this.physics(), solid), l = this.last.get(m.id); c.buffer.clock = this.clock; if (l) c.buffer.push(l, performance.now()); this.remotes.set(m.id, c); this.group.add(c.visual.group); } }
+    const s = useNet.getState(), on = new Set<number>(), all = (this.linked ? s.room?.config.collisions : this.config?.collisions) ?? false; if (this.active || this.linked) for (const m of s.room?.members ?? []) { if (m.id === s.me || m.where !== 'track') continue; on.add(m.id); const solid = all && this.on.solid(m.id); if (this.firm.get(m.id) !== solid) { this.remotes.get(m.id)?.dispose(); this.remotes.delete(m.id); this.firm.set(m.id, solid); } if (!this.remotes.has(m.id)) { const c = new RemoteCar(m.id, m.name, DRIVE.has(m.vehicle) ? m.vehicle : 'ccx', m.build, this.lib, this.physics(), solid), l = this.last.get(m.id); c.buffer.clock = this.clock; if (l) c.buffer.push(l, performance.now()); this.remotes.set(m.id, c); this.group.add(c.visual.group); } }
     for (const [id, c] of this.remotes) if (!on.has(id)) { c.dispose(); this.remotes.delete(id); }
   }
   step(now: number, me: { x: number; z: number }): void { for (const c of this.remotes.values()) c.step(now, me); }

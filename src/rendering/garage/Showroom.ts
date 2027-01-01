@@ -20,13 +20,16 @@ export class Showroom {
   setFocus(f: GarageFocus): void { this.focus = f; this.userYaw = this.userPitch = 0; this.zoom = 1; this.idle = 0; }
   drag(dx: number, dy: number): void { this.userYaw -= dx * 0.006; this.userPitch = Math.max(-0.12, Math.min(0.9, this.userPitch + dy * 0.004)); this.idle = 0; }
   wheel(d: number): void { this.zoom = Math.max(0.62, Math.min(1.5, this.zoom * (1 + d * 0.0009))); this.idle = 0; }
-  update(cam: THREE.PerspectiveCamera, dt: number, panelShift: number): void {
+  /** `sheet`: en vertical la interfaz ocupa la mitad de abajo y el auto sube. */
+  update(cam: THREE.PerspectiveCamera, dt: number, panelShift: number, sheet = false): void {
+    const tall = cam.aspect < 1, lift = tall && sheet ? -0.5 : 0; if (tall) panelShift = 0;
     this.t += dt; this.idle += dt; const m = this.car?.manifest, w = m?.wheels.FL.position; let yaw = 0.72, pitch = 0.13, dist = 6.1, tx = 0, ty = 0.5, tz = 0, fov = 34; const f = this.focus;
     if (f === 'wheel' && w) { yaw = 1.35; pitch = 0.05; dist = 2.5; tx = w[0]; ty = w[1]; tz = w[2]; } else if (f === 'front') { yaw = 0.35; pitch = 0.07; dist = 4.6; tz = 0.9; } else if (f === 'rear') { yaw = Math.PI - 0.45; pitch = 0.1; dist = 4.9; tz = -0.9; } else if (f === 'cinematic') { yaw = this.t * 0.16; pitch = 0.05 + 0.07 * Math.sin(this.t * 0.21); dist = 5.4 + Math.sin(this.t * 0.17); fov = 28; } else if (f === 'orbit') yaw = 0.72 + Math.max(0, this.idle - 5) * 0.09;
+    if (tall) dist *= Math.min(2.1, 0.92 / cam.aspect);
     if (this.t === dt) { cam.fov = fov; this.dist = dist; this.yaw = yaw; this.pitch = pitch; } this.yaw = damp(this.yaw, yaw + this.userYaw, 4.2, dt); this.pitch = damp(this.pitch, pitch + this.userPitch, 4.2, dt); this.dist = damp(this.dist, dist * this.zoom, 4.2, dt); this.target.set(damp(this.target.x, tx, 4.2, dt), damp(this.target.y, ty, 4.2, dt), damp(this.target.z, tz, 4.2, dt)); cam.up.set(0, 1, 0);
     this.cabin.intensity = f === 'interior' ? 1.1 : 0;
     if (f === 'interior' && m) { const c = m.cockpitCamera; this.cabin.position.set(0, c[1] + 0.05, c[2] - 0.15); cam.position.set(c[0], c[1], c[2]); cam.rotation.set(-0.12 + this.userPitch * 0.5, Math.PI + this.userYaw * 0.8, 0, 'YXZ'); cam.fov = 72; cam.near = 0.05; } else { const cp = Math.cos(this.pitch); cam.position.set(this.target.x + Math.sin(this.yaw) * cp * this.dist, Math.max(0.16, this.target.y + Math.sin(this.pitch) * this.dist), this.target.z + Math.cos(this.yaw) * cp * this.dist); cam.lookAt(this.target); cam.fov = damp(cam.fov, fov, 6, dt); cam.near = 0.1; }
-    cam.updateProjectionMatrix(); if (panelShift && f !== 'interior') { cam.projectionMatrix.elements[8] = panelShift; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); } cam.updateMatrixWorld();
+    cam.updateProjectionMatrix(); if ((panelShift || lift) && f !== 'interior') { cam.projectionMatrix.elements[8] = panelShift; cam.projectionMatrix.elements[9] = lift; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); } cam.updateMatrixWorld();
     if (this.car) { if (this.engineOn) { const v = Math.sin(this.t * 76) * 0.0007; this.car.group.position.y = v; } else this.car.group.position.y = 0; this.spin = 0; this.car.setWheels([0, 0, 0, 0], f === 'wheel' ? [0.35, 0.35, 0, 0] : [0.12, 0.12, 0, 0], [this.spin, this.spin, this.spin, this.spin]); }
   }
   dispose(): void { this.setCar(null); this.scene.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); } }); this.env.dispose(); this.key.dispose(); }

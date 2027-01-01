@@ -1,28 +1,10 @@
-import type { MarkId, Marks, PrizeCard, Profile, PursuitReport } from '@/shared/contracts';
-import { EVENTS } from '@/gameplay/races/data';
-import { DRIVE, STARTER, VEHICLES, defaultBuild } from '@/vehicles/config/specs';
+import { give } from './economy';
+import { fitOf } from './profile';
+import { UPGRADE_IDS, incompatible } from '@/vehicles/config/upgrades';
+import type { UpgradeLevel, MarkId, Marks, PrizeCard, Profile, PursuitReport } from '@/shared/contracts';
+import { STARTER, defaultBuild, infoOf } from '@/vehicles/config/specs';
 
-/** Requisitos de cada rival, además de la reputación: carreras ganadas, botín acumulado e hitos de persecución. */
-export interface Demand { wins: number; bounty: number; marks: [MarkId, number][] }
-export const DEMANDS: Record<string, Demand> = {
-  lince: { wins: 2, bounty: 3000, marks: [['time', 60], ['infractions', 3]] },
-  cobalto: { wins: 4, bounty: 12000, marks: [['paint', 4], ['cost', 12000]] },
-  vela: { wins: 5, bounty: 30000, marks: [['blocks', 2], ['taken', 4]] },
-  indigo: { wins: 7, bounty: 60000, marks: [['breakers', 1], ['infractions', 6]] },
-  atlas: { wins: 9, bounty: 110000, marks: [['time', 240], ['cost', 60000], ['spikes', 1]] },
-  reina: { wins: 11, bounty: 180000, marks: [['bounty', 45000], ['taken', 10], ['blocks', 5]] },
-};
 export const MARK_IDS: MarkId[] = ['bounty', 'cost', 'time', 'taken', 'paint', 'blocks', 'spikes', 'breakers', 'infractions'];
-
-/** Eventos ganados sin contar los duelos. */
-export const eventWins = (p: Profile): number => EVENTS.filter((e) => !e.rivalId && (p.completed[e.id]?.medal ?? 0) > 0).length;
-export interface Check { id: 'wins' | 'total' | MarkId; have: number; need: number; ok: boolean }
-export function checks(rival: string, p: Profile): Check[] {
-  const d = DEMANDS[rival]; if (!d) return [];
-  const row = (id: Check['id'], have: number, need: number): Check => ({ id, have, need, ok: have >= need });
-  return [row('wins', eventWins(p), d.wins), row('total', p.stats.bounty, d.bounty), ...d.marks.map(([id, n]) => row(id, p.marks[id] ?? 0, n))];
-}
-export const demandsMet = (rival: string, p: Profile): boolean => p.defeatedRivals.includes(rival) || checks(rival, p).every((c) => c.ok);
 
 /** Solo cuentan las persecuciones de las que se escapa. Devuelve los hitos que esta mejoró. */
 export function recordMarks(p: Profile, r: PursuitReport): MarkId[] {
@@ -34,7 +16,7 @@ export function recordMarks(p: Profile, r: PursuitReport): MarkId[] {
 // --- Alerta por auto e incautación ---
 export const STRIKES = 3;
 export const impounded = (p: Profile, id: string): boolean => (p.strikes[id] ?? 0) >= STRIKES;
-export const releaseCost = (id: string): number => Math.max(500, Math.round(((VEHICLES.find((v) => v.id === id)?.price ?? 0) * 0.12) / 500) * 500);
+export const releaseCost = (id: string): number => Math.max(500, Math.round(((infoOf(id)?.price ?? 0) * 0.12) / 500) * 500);
 /** La alerta queda en el auto con el que se huyó. */
 export const heatAfter = (now: number, level: number): number => Math.min(5, Math.max(now, level * 0.8) + 0.35);
 /** Correr con otro auto enfría los que quedaron guardados. */
@@ -42,7 +24,7 @@ export function coolOthers(p: Profile, used: string, by = 0.7): void { for (cons
 /** Anota la captura; a la tercera el auto queda incautado y se pasa a otro. Sin ninguno libre, el inicial vuelve gratis. */
 export function strike(p: Profile, id: string): boolean {
   p.strikes[id] = (p.strikes[id] ?? 0) + 1; delete p.heat[id]; if (!impounded(p, id)) return false;
-  let next = p.owned.find((v) => !impounded(p, v)); if (!next) { delete p.strikes[STARTER]; next = STARTER; } if (p.vehicle === id) p.vehicle = next; return impounded(p, id);
+  let next = p.owned.find((v) => !impounded(p, v)); if (!next) { if (p.owned.includes(STARTER)) { delete p.strikes[STARTER]; next = STARTER; } else next = give(p, STARTER, 'starter', 0); } if (p.vehicle === id) p.vehicle = next; return impounded(p, id);
 }
 
 // --- Fichas al vencer a un rival: tres a la vista, tres tapadas, se eligen dos ---
@@ -59,7 +41,7 @@ export function claim(p: Profile, c: PrizeCard): string {
     case 'cool': p.heat = {}; return 'Todos tus autos quedaron limpios';
     case 'pardon': p.tokens.pardon++; return 'La próxima captura no lleva multa';
     case 'release': p.tokens.release++; return 'Recupera gratis un auto incautado';
-    case 'part': { const b = (p.builds[p.vehicle] ??= defaultBuild(p.vehicle)), one = DRIVE.get(p.vehicle)!.gears.length === 1, ks = (Object.keys(b.upgrades) as (keyof typeof b.upgrades)[]).filter((k) => b.upgrades[k] < 3 && !(one && k === 'transmission')).sort((x, y) => b.upgrades[x] - b.upgrades[y]), k = ks[0]; if (!k) { p.credits += 20000; return 'Tu auto ya está al máximo: +20.000 créditos'; } b.upgrades[k] = (b.upgrades[k] + 1) as 1 | 2 | 3; return `Etapa ${b.upgrades[k]} instalada en tu auto`; }
-    case 'car': { const id = c.vehicle!; if (p.owned.includes(id)) { p.credits += 40000; return 'Ya tenías ese auto: +40.000 créditos'; } p.owned.push(id); p.builds[id] = defaultBuild(id); return `${VEHICLES.find((v) => v.id === id)?.name ?? 'El auto'} ahora es tuyo`; }
+    case 'part': { const b = (p.builds[p.vehicle] ??= defaultBuild(p.vehicle)), fit = fitOf(p.vehicle), ks = UPGRADE_IDS.filter((k) => k !== 'turbo' && k !== 'nitro' && b.upgrades[k] < 3 && !incompatible(fit, k)).sort((x, y) => b.upgrades[x] - b.upgrades[y]), k = ks[0]; if (!k) { p.credits += 20000; return 'Tu auto ya está al máximo: +20.000 créditos'; } b.upgrades[k] = (b.upgrades[k] + 1) as UpgradeLevel; return `Pieza ${['', 'Street', 'Sport', 'Race'][b.upgrades[k]]} instalada en tu auto`; }
+    case 'car': { const id = c.vehicle!; if (p.owned.some((k) => k === id)) { const n = Math.round(((infoOf(id)?.price ?? 0) * 0.5) / 500) * 500; p.credits += n; return `Ya tenías ese auto: +${n.toLocaleString('es')} créditos`; } give(p, id, 'rival', 0); return `${infoOf(id)?.name ?? 'El auto'} ahora es tuyo`; }
   }
 }

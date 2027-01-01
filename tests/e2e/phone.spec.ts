@@ -15,7 +15,7 @@ const mid = async (p: Page, q: string): Promise<P> => { const b = (await p.locat
 const input = (p: Page): Promise<{ t: number; b: number; s: number; h: boolean; n: boolean; v: number }> => p.evaluate(() => { const i = window.__apex.game.input, b = window.__apex.game.player.body; return { t: i.throttle, b: i.brake, s: i.steer, h: i.handbrake, n: i.nitro, v: b.speed }; });
 
 test('con los dedos: acelerar y girar a la vez, rodar el pulgar entre pedales y frenar', async ({ game: p }) => {
-  await roam(p); const f = new Fingers(await p.context().newCDPSession(p)), gas = await mid(p, '.t-throttle'), hand = await mid(p, '.t-handbrake'), brake = await mid(p, '.t-brake'), nitro = await mid(p, '.t-nitro'), wheel = await mid(p, '.t-slide');
+  await p.evaluate(() => { const g = window.__apex.game; g.profile.builds['vw-beetle'].upgrades.nitro = 1; g.publish(); }); await roam(p); const f = new Fingers(await p.context().newCDPSession(p)), gas = await mid(p, '.t-throttle'), hand = await mid(p, '.t-handbrake'), brake = await mid(p, '.t-brake'), nitro = await mid(p, '.t-nitro'), wheel = await mid(p, '.t-slide');
   await f.down(1, gas); await p.waitForTimeout(1500); let i = await input(p); expect(i.t).toBe(1); expect(i.v).toBeGreaterThan(4);
   await f.down(2, wheel); await f.move(2, { x: wheel.x + 60, y: wheel.y }); await p.waitForTimeout(250); i = await input(p); expect(i.s).toBeLessThan(-0.8); expect(i.t).toBe(1); // derecha = negativo
   await f.move(2, { x: wheel.x - 60, y: wheel.y }); await p.waitForTimeout(120); expect((await input(p)).s).toBeGreaterThan(0.8);

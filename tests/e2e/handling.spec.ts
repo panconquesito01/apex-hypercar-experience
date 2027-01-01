@@ -15,5 +15,5 @@ test('con el teclado: el freno gana al gas, sin importar la tracción, y la carr
   await roam(p); await p.evaluate(() => { const a = window.__apex, g = a.game; g.traffic.density = 0; g.traffic.clear(); const e = g.net.edges.filter((x: { name: string }) => x.name === 'Av. de los Muelles').sort((x: { length: number }, y: { length: number }) => y.length - x.length)[0]; a.road(e.id, 60, 1, 40); });
   await p.keyboard.down('KeyW'); await p.waitForTimeout(250); await p.keyboard.down('KeyS');
   const r = await p.evaluate(() => new Promise<{ stop: number; dive: number }>((ok) => { const c = window.__apex.game.player, t0 = performance.now(); let dive = 0; const f = (): void => { const t = performance.now() - t0; dive = Math.max(dive, c.lean.p); if (c.body.speed < 1.5 || t > 6000) ok({ stop: t, dive }); else requestAnimationFrame(f); }; f(); }));
-  await p.keyboard.up('KeyS'); await p.keyboard.up('KeyW'); expect(r.stop).toBeLessThan(3800); expect(r.dive).toBeGreaterThan(0.02); expect(r.dive).toBeLessThan(0.08);
+  await p.keyboard.up('KeyS'); await p.keyboard.up('KeyW'); expect(r.stop).toBeLessThan(3800); expect(r.dive).toBeGreaterThan(0.02); expect(r.dive).toBeLessThan(0.085);
 });

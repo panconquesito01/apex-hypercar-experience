@@ -1,3 +1,7 @@
+import { EVENTS } from '@/gameplay/races/data';
+import { buildCourse, corridor, evenGates, gateCount, trouble } from '@/gameplay/races/course';
+import { planWalls, straight } from '@/gameplay/races/gates';
+import type { Path } from '@/world/roads/RoadGraph';
 import * as THREE from 'three';
 import type { Game } from '@/game/Game';
 import { DEBUG_VIEWS, type DebugViewId } from '@/shared/contracts';
@@ -28,6 +32,7 @@ export class DebugViews {
     if (on.has('frustum') && this.frozen) this.ndc(this.frozen, 0xffffff);
     if (on.has('cascades')) { const sh = g.engine.sun.shadow as unknown as { getCamera(i: number): THREE.OrthographicCamera }; for (let i = 0; i < 2; i++) { const c = sh.getCamera(i); this.ndc(c.matrixWorld.clone().multiply(c.projectionMatrixInverse), i ? 0x4080ff : 0xffe040); } }
     if (on.has('roads')) for (const e of g.net.edges) { const P = g.net.pts[e.id]!; if (!P) continue; const c = e.cls === 'highway' ? 0xff8a2a : e.cls === 'coastal' ? 0x40c0ff : 0xe8e8e8; for (let i = 0; i + 7 < P.length; i += 4) { const dx = P[i]! - cam.x, dz = P[i + 2]! - cam.z; if (dx * dx + dz * dz < 640000) this.seg(P[i]!, P[i + 1]! + 0.4, P[i + 2]!, P[i + 4]!, P[i + 5]! + 0.4, P[i + 6]!, c); } }
+    if (on.has('route')) this.route(g);
     if (on.has('suspension')) for (const w of p.body.wheels) { this.seg(w.x, w.y, w.z, w.x, w.y + 0.3 + (w.load / (p.body.mass * 9.81)) * 2.4, w.z, w.ground ? (w.slip > 0.3 ? 0xff4030 : 0x35d07f) : 0x606060); if (w.ground) this.seg(w.hit.nx + w.x, w.y + w.hit.ny, w.hit.nz + w.z, w.x, w.y, w.z, 0x4080ff); }
     const path = (P: { n: number; step: number; closed: boolean; x: Float32Array; y: Float32Array; z: Float32Array }, from: number, len: number, c: number): void => { for (let k = 0; k < len; k++) { const i = Math.floor(from) + k, a = P.closed ? i % P.n : i, b = P.closed ? (i + 1) % P.n : i + 1; if (b >= P.n || a < 0) break; this.seg(P.x[a]!, P.y[a]! + 0.5, P.z[a]!, P.x[b]!, P.y[b]! + 0.5, P.z[b]!, c); } };
     if (on.has('paths')) { for (const r of g.race?.racers ?? []) path(r.driver.path, r.driver.index, 60, 0xffd040); if (g.race) path(g.race.path, g.race.index, 90, 0xffffff); for (const u of g.police.units) if (u.driver) path(u.driver.path, u.driver.index, 40, 0x4070ff); for (const a of g.traffic.agents) this.seg(a.x, a.y + 1, a.z, a.x + Math.sin(a.heading) * (3 + a.v), a.y + 1, a.z + Math.cos(a.heading) * (3 + a.v), 0x9adfff); }
@@ -35,6 +40,14 @@ export class DebugViews {
     if (on.has('pursuit')) for (const u of g.police.units) { const c = { PATROL: 0x9adfff, CHASE: 0xff4030, INTERCEPT: 0xff9020, BLOCK: 0xffffff, RAM: 0xff30d0, SEARCH: 0xffe040, DISABLED: 0x505860 }[u.state]; this.box(u.pos.x - 1.2, u.pos.y, u.pos.z - 1.2, u.pos.x + 1.2, u.pos.y + 3, u.pos.z + 1.2, c); this.seg(u.pos.x, u.pos.y + 3, u.pos.z, u.pos.x, u.pos.y + 14, u.pos.z, c); }
     this.geo.setDrawRange(0, this.n); this.geo.attributes.position!.needsUpdate = true; this.geo.attributes.color!.needsUpdate = true; if (on.has('visibility')) this.horizon();
   }
+  /** Trazada de la prueba en curso (o de la más cercana), por velocidad aconsejada; controles en amarillo, muros guía en celeste, y en magenta lo que hay que revisar. */
+  private route(g: Game): void {
+    const r = g.race, c = g.player!.pos; let P = r?.path ?? null; if (!P) { const e = EVENTS.reduce((a, b) => (Math.hypot(b.x - c.x, b.z - c.z) < Math.hypot(a.x - c.x, a.z - c.z) ? b : a)); if (this.seen?.id !== e.id) this.seen = { id: e.id, path: buildCourse(g.graph, e), walls: null }; P = this.seen!.path; } else if (this.seen?.path !== P) this.seen = { id: r!.def.id, path: P, walls: null }; const S = this.seen!; S.walls ??= planWalls(g.net, P).map((w) => straight(w.pts));
+    for (let i = 0; i + 1 < P.n + (P.closed ? 1 : 0); i++) { const a = i % P.n, b = (i + 1) % P.n; if (Math.hypot(P.x[a]! - c.x, P.z[a]! - c.z) > 900) continue; const k = Math.min(1, P.speed[a]! / 70), y = P.y[a]! + 0.5, y2 = P.y[b]! + 0.5; this.seg(P.x[a]!, y, P.z[a]!, P.x[b]!, y2, P.z[b]!, this.tmp.setHSL(k * 0.33, 1, 0.5).getHex()); for (const q of [P.lo[a]!, P.hi[a]!]) this.seg(P.x[a]! - P.tz[a]! * q, y, P.z[a]! + P.tx[a]! * q, P.x[b]! - P.tz[b]! * q, y2, P.z[b]! + P.tx[b]! * q, 0x506070); const why = trouble(P, a); if (why) this.box(P.x[a]! - 1, y, P.z[a]! - 1, P.x[a]! + 1, y + (why === 'slope' ? 3 : why === 'tight' ? 5 : 8), P.z[a]! + 1, 0xff30d0); }
+    for (const i of r?.checkpoints ?? evenGates(P, gateCount(P))) { const q = corridor(g.net, P, i), w = P.hi[i]! + 1.4, tx = P.tx[i]!, tz = P.tz[i]!, y = P.y[i]!; for (const s of [-1, 1]) this.seg(q.x - tz * w * s, y, q.z + tx * w * s, q.x - tz * w * s, y + 7, q.z + tx * w * s, 0xffd040); this.seg(q.x - tz * w, y + 7, q.z + tx * w, q.x + tz * w, y + 7, q.z - tx * w, 0xffd040); }
+    for (const w of S.walls) for (let k = 3; k < w.length; k += 3) for (const h of [0.2, 1.4]) this.seg(w[k - 3]!, w[k - 2]! + h, w[k - 1]!, w[k]!, w[k + 1]! + h, w[k + 2]!, 0x40e0ff);
+  }
+  private seen: { id: string; path: Path; walls: number[][] | null } | null = null; private readonly tmp = new THREE.Color();
   /** Horizonte de oclusión: pendiente bloqueada por azimut, centrada en la vista. */
   private horizon(): void { const x = this.canvas.getContext('2d')!, H = this.g.vis.horizonMap, f = new THREE.Vector3(); this.g.engine.camera.getWorldDirection(f); const c = Math.round((Math.atan2(f.x, f.z) / 6.2832) * H.length); x.clearRect(0, 0, 720, 120); x.fillStyle = '#ff40c0'; for (let i = 0; i < 720; i++) { const s = H[(((c + 360 - i) % H.length) + H.length) % H.length]!; if (s > -1e8) { const h = 30 + s * 60; x.fillRect(i, 120 - Math.max(1, h), 1, h); } } x.strokeStyle = '#fff'; x.strokeRect(360 - 90, 0.5, 180, 119); x.fillStyle = '#fff'; x.font = '12px sans-serif'; x.fillText('Horizonte de oclusión (pendiente por azimut; recuadro ≈ campo de visión)', 8, 14); }
   dispose(): void { this.set('wireframe', false); this.lines.removeFromParent(); this.geo.dispose(); (this.lines.material as THREE.Material).dispose(); this.canvas.remove(); }

@@ -145,7 +145,7 @@ function CarPick({ cars, profile, value, equal, onPick, onDone }: { cars: Vehicl
   useEffect(() => { const root = document.querySelector<HTMLElement>('.apex'); if (root) focusFirst(root); return () => { setTimeout(() => { const r = document.querySelector<HTMLElement>('.apex'); if (r) focusFirst(r); }, 0); }; }, []);
   return (
     <main className="garage is-pick" data-layer aria-label="Elegir auto">
-      <section className="g-left panel" aria-label="Autos"><h1>Tu auto</h1><CarBrowser vehicles={cars} profile={profile} value={value.id} auto picking onPick={onPick} /></section>
+      <section className="g-left panel" aria-label="Autos"><h1>Tu auto</h1><CarBrowser vehicles={cars} profile={profile} value={value.id} auto mode="pick" onPick={onPick} /></section>
       <div className="g-stage">
         <div className="g-name"><h2>{value.name}</h2><ClassBadge v={value} /><p>{loading ? 'Cargando modelo…' : value.engine}</p></div>
         <div className="g-tools pick-go"><div className="pick-rates">{STATS.map(([k, t]) => <div className="rate" key={k}><span>{t}</span><div><div className="rbar a" role="img" aria-label={`${t}: ${Math.round(value.ratings[k] * 100)} de 100`}><i style={{ width: `${value.ratings[k] * 100}%` }} /></div><b>{Math.round(value.ratings[k] * 100)}</b></div></div>)}</div>

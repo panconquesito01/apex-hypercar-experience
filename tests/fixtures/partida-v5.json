@@ -1,0 +1,262 @@
+{
+ "app": "apex-hypercar",
+ "version": 5,
+ "savedAt": "2027-01-01T19:31:27.592Z",
+ "profile": {
+  "version": 5,
+  "vehicle": "honda-s2000",
+  "owned": [
+   "vw-beetle",
+   "agera-rs",
+   "honda-s2000"
+  ],
+  "builds": {
+   "vw-beetle": {
+    "paint": "#5a1518",
+    "finish": "gloss",
+    "clearcoat": 1,
+    "rims": "#c4c8cc",
+    "calipers": "#8d9094",
+    "rideHeight": 0,
+    "upgrades": {
+     "engine": 0,
+     "transmission": 0,
+     "tires": 0,
+     "brakes": 1,
+     "suspension": 0,
+     "nitro": 0
+    },
+    "setup": {
+     "steering": 0,
+     "response": 0,
+     "brakes": 0,
+     "drift": 0,
+     "suspension": 0,
+     "gearing": 0,
+     "aero": 0,
+     "nitro": 0,
+     "turbo": 0
+    },
+    "handling": "grip"
+   },
+   "agera-rs": {
+    "paint": "#b9bec4",
+    "finish": "metallic",
+    "clearcoat": 1,
+    "rims": "#24262a",
+    "calipers": "#e0541b",
+    "rideHeight": 0,
+    "upgrades": {
+     "engine": 2,
+     "transmission": 0,
+     "tires": 0,
+     "brakes": 0,
+     "suspension": 0,
+     "nitro": 1
+    },
+    "setup": {
+     "steering": 0,
+     "response": 0,
+     "brakes": 0,
+     "drift": 0,
+     "suspension": 0,
+     "gearing": 0,
+     "aero": 0,
+     "nitro": 0,
+     "turbo": 0
+    },
+    "handling": "grip"
+   },
+   "honda-s2000": {
+    "paint": "#1f6f5c",
+    "finish": "matte",
+    "clearcoat": 1,
+    "rims": "#a9adb2",
+    "calipers": "#8d9094",
+    "rideHeight": 0,
+    "upgrades": {
+     "engine": 3,
+     "transmission": 0,
+     "tires": 2,
+     "brakes": 0,
+     "suspension": 0,
+     "nitro": 0
+    },
+    "setup": {
+     "steering": 0,
+     "response": 0,
+     "brakes": 0,
+     "drift": 0,
+     "suspension": 0,
+     "gearing": 0,
+     "aero": 0,
+     "nitro": 0,
+     "turbo": 0
+    },
+    "handling": "grip"
+   }
+  },
+  "credits": 578200,
+  "reputation": 2600,
+  "completed": {
+   "primer-pulso": {
+    "best": 71.25,
+    "medal": 3,
+    "wins": 4
+   },
+   "san-telmo": {
+    "best": 148.5,
+    "medal": 2,
+    "wins": 1
+   }
+  },
+  "defeatedRivals": [
+   "lince",
+   "cobalto",
+   "vela"
+  ],
+  "heat": {},
+  "strikes": {},
+  "marks": {},
+  "tokens": {
+   "pardon": 0,
+   "release": 0
+  },
+  "stats": {
+   "distance": 0,
+   "topSpeed": 0,
+   "races": 31,
+   "wins": 17,
+   "pursuits": 0,
+   "escapes": 0,
+   "busts": 0,
+   "longestPursuit": 0,
+   "bounty": 0,
+   "driftScore": 0,
+   "playTime": 0
+  }
+ },
+ "settings": {
+  "graphics": {
+   "preset": "medium",
+   "renderScale": 1,
+   "dynamicResolution": true,
+   "maxFps": 0,
+   "antialias": "msaa2",
+   "shadows": 2,
+   "reflections": 1,
+   "drawDistance": 1600,
+   "traffic": 0.7,
+   "vegetation": 0.85,
+   "particles": 0.8,
+   "motionBlur": 0.45,
+   "bloom": 0.5,
+   "ambientOcclusion": true,
+   "volumetrics": true,
+   "vehicleDetail": 1,
+   "anisotropy": 8
+  },
+  "audio": {
+   "master": 0.8,
+   "engine": 0.85,
+   "effects": 0.8,
+   "ambient": 0.65,
+   "ui": 0.6,
+   "music": 0.45
+  },
+  "gameplay": {
+   "units": "mph",
+   "difficulty": "normal",
+   "tractionControl": true,
+   "abs": true,
+   "stability": 0.6,
+   "autoShift": true,
+   "cameraShake": 0.6,
+   "reducedMotion": false,
+   "highContrast": false,
+   "hudScale": 1,
+   "timeFlow": true
+  },
+  "keys": {
+   "throttle": [
+    "KeyW",
+    "ArrowUp"
+   ],
+   "brake": [
+    "KeyS",
+    "ArrowDown"
+   ],
+   "left": [
+    "KeyA",
+    "ArrowLeft"
+   ],
+   "right": [
+    "KeyD",
+    "ArrowRight"
+   ],
+   "handbrake": [
+    "Space"
+   ],
+   "nitro": [
+    "ShiftLeft",
+    "ShiftRight"
+   ],
+   "pulse": [
+    "KeyX"
+   ],
+   "camera": [
+    "KeyC"
+   ],
+   "lookBack": [
+    "KeyB"
+   ],
+   "reset": [
+    "KeyR"
+   ],
+   "lights": [
+    "KeyL"
+   ],
+   "map": [
+    "KeyM"
+   ],
+   "pause": [
+    "Escape",
+    "KeyP"
+   ],
+   "diagnostics": [
+    "F3"
+   ],
+   "interact": [
+    "Enter",
+    "KeyF"
+   ],
+   "shiftUp": [
+    "KeyE"
+   ],
+   "shiftDown": [
+    "KeyQ"
+   ],
+   "horn": [
+    "KeyH"
+   ]
+  },
+  "gamepad": {
+   "deadzone": 0.12,
+   "steerCurve": 1.6,
+   "vibration": 0.7
+  },
+  "touch": {
+   "show": "auto",
+   "steering": "slide",
+   "sensitivity": 1,
+   "autoThrottle": false,
+   "swap": false,
+   "vibration": true
+  }
+ },
+ "world": {
+  "hour": 17.4,
+  "weather": "clear"
+ },
+ "checksum": "fbe809f2"
+}

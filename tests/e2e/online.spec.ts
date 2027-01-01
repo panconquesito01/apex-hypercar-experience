@@ -1,7 +1,7 @@
 import { chromium, type Browser, type Page } from '@playwright/test';
-import { expect, screen, test } from './fixture';
+import { begin, expect, screen, test } from './fixture';
 const enter = async (p: Page, name: string): Promise<void> => { await p.getByRole('button', { name: /Multijugador/ }).click(); await p.getByLabel('Nombre', { exact: true }).fill(name); await p.getByRole('button', { name: 'Conectar' }).click(); await expect(p.getByRole('button', { name: 'Crear sala' })).not.toHaveAttribute('aria-disabled', 'true'); };
-const second = async (browser: Browser, bad: string[]): Promise<Page> => { const p = await (await browser.newContext({ viewport: { width: 1280, height: 720 }, baseURL: 'http://127.0.0.1:5274' })).newPage(); p.setDefaultTimeout(15_000); p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') bad.push(m.text()); }); await p.goto('/?apexdebug'); await screen(p, 'menu'); return p; };
+const second = async (browser: Browser, bad: string[]): Promise<Page> => { const p = await (await browser.newContext({ viewport: { width: 1280, height: 720 }, baseURL: 'http://127.0.0.1:5274' })).newPage(); p.setDefaultTimeout(15_000); p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') bad.push(m.text()); }); await p.goto('/?apexdebug'); await screen(p, 'menu'); await begin(p); return p; };
 const remote = (p: Page): Promise<{ n: number; seen: boolean; x: number; z: number; age: number }> => p.evaluate(() => { const l = [...window.__apex.game.net$.remotes.values()], c = l[0]; return { n: l.length, seen: !!c?.seen, x: c?.pos.x ?? 0, z: c?.pos.z ?? 0, age: c ? c.buffer.age(performance.now()) : 1e9 }; });
 const own = (p: Page): Promise<{ x: number; z: number }> => p.evaluate(() => { const q = window.__apex.game.player.pos; return { x: q.x, z: q.z }; });
 

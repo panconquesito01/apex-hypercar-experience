@@ -30,12 +30,12 @@ export function Results() {
   if (!r) return <main className="results" data-layer aria-label="Resultados"><div className="r-board"><p className="empty">No hay resultados que mostrar.</p><Btn auto kind="primary" onClick={go}>Continuar</Btn></div></main>;
   const name = (id: string): string => vehicles.find((v) => v.id === id)?.name ?? events.find((e) => e.id === id)?.name ?? rivals.find((x) => x.id === id)?.alias ?? id;
   const scored = r.kind === 'drift' || r.kind === 'speedtrap', field = r.standings.length > 0, title = r.won ? 'Victoria' : field && r.position <= 3 && r.medal > 0 ? PLACE[r.position]! : 'Evento terminado';
-  const first = r.standings[0]?.time ?? null, rep = profile?.reputation ?? 0, gates = [...vehicles.map((v) => ({ n: v.name, at: v.requiredReputation })), ...events.map((e) => ({ n: e.name, at: e.requiredReputation }))], next = gates.filter((g) => g.at > rep).sort((x, y) => x.at - y.at)[0], floor = gates.reduce((m, g) => (g.at <= rep ? Math.max(m, g.at) : m), 0);
+  const first = r.standings[0]?.time ?? null, goal = r.targets?.[3 - r.medal - 1], rep = profile?.reputation ?? 0, gates = [...vehicles.map((v) => ({ n: v.name, at: v.requiredReputation }))], next = gates.filter((g) => g.at > rep).sort((x, y) => x.at - y.at)[0], floor = gates.reduce((m, g) => (g.at <= rep ? Math.max(m, g.at) : m), 0);
   return (
     <main className={cx('results', 'is-finish', r.won && 'won')} data-layer aria-label="Resultados">
       <div className="r-frame" aria-hidden="true" />
       <div className="r-board">
-        <header><p>{r.name}, {KIND[r.kind].toLowerCase()}</p><h1>{title}</h1>{r.medal > 0 && <span className={`r-medal m${r.medal}`}>{MEDAL[r.medal]}</span>}</header>
+        <header><p>{r.name}, {KIND[r.kind].toLowerCase()}</p><h1>{r.rank ? `Puesto ${r.rank}` : title}</h1>{r.medal > 0 && <span className={`r-medal m${r.medal}`}>{MEDAL[r.medal]}</span>}</header>
         {field && <ol className="r-rows">{r.standings.map((s, i) => <li key={s.name} className={cx(s.isPlayer && 'me')} style={{ animationDelay: `${0.35 + i * 0.07}s` }}><b>{i + 1}</b><span>{s.name}<small>{s.isPlayer ? name(profile?.vehicle ?? '') : name(s.vehicle)}</small></span><em>{s.time === null ? (s.gap > 0 ? `a ${fmtDistance(s.gap, units)}` : 'No llegó') : i === 0 || first === null ? fmtTime(s.time) : `+${(s.time - first).toFixed(2)} s`}</em></li>)}</ol>}
         <dl className="r-stats">
           {scored && <div><dt>Puntos</dt><dd>{fmtInt(r.score)}</dd></div>}
@@ -43,6 +43,9 @@ export function Results() {
           <div><dt>{scored ? 'Tu mejor marca' : 'Tu mejor tiempo'}</dt><dd>{r.bestTime === null ? '—' : scored ? fmtInt(r.bestTime) : fmtTime(r.bestTime)}</dd></div>
           <div><dt>Velocidad máx.</dt><dd>{fmtInt(toSpeed(r.topSpeed, units))} <small>{speedUnit(units)}</small></dd></div>
         </dl>
+        {goal !== undefined && r.medal < 3 && <p className="r-goal">Para {MEDAL[(r.medal + 1) as 1].toLowerCase()}: {scored ? `${fmtInt(goal)} puntos` : fmtTime(goal)}</p>}
+        {r.note && <p className="r-note"><b>{r.note.who}</b>{r.note.text}</p>}
+        {r.progress && <p className="r-goal">{r.progress}</p>}
         {r.newRecord && <p className="r-record">Nuevo récord personal</p>}
         <div className="r-pay">
           <dl className="r-gain"><div><dt>Créditos</dt><dd><Count to={r.credits} wait={700} pre="+" /></dd></div><div><dt>Reputación</dt><dd><Count to={r.reputation} wait={950} pre="+" /></dd></div></dl>
@@ -76,7 +79,7 @@ export function Busted() {
           {credits !== undefined && <div><dt>Te quedan</dt><dd>{fmtCredits(credits)}</dd></div>}
         </dl>}
         {b?.impounded && <p className="bio">A la tercera captura el auto queda incautado. Puedes recuperarlo en el garaje.</p>}
-        <div className="actions"><Btn kind="primary" auto onClick={go}>Volver a la calle</Btn><Btn onClick={() => { garageEntry.tab = 'apariencia'; game().enterGarage(); }}>Garaje</Btn><Btn onClick={() => game().toMenu()}>Menú</Btn></div>
+        <div className="actions"><Btn kind="primary" auto onClick={go}>Volver a la calle</Btn><Btn onClick={() => { garageEntry.tab = 'mine'; game().enterGarage(); }}>Garaje</Btn><Btn onClick={() => game().toMenu()}>Menú</Btn></div>
       </div>
       <Hints items={[H_MOVE, H_OK]} />
     </main>

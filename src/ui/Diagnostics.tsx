@@ -3,6 +3,8 @@ import type { Diagnostics as D } from '@/shared/contracts';
 import { fmtInt } from './format';
 import { DEBUG_VIEWS, type DebugViewId } from '@/shared/contracts';
 import { diagnostics, game } from './store';
+/** La vista de rutas es una herramienta de desarrollo: en la web publicada solo con `?apexdebug`. */
+const VIEWS = DEBUG_VIEWS.filter((v) => v.id !== 'route' || import.meta.env.DEV || new URLSearchParams(location.search).has('apexdebug'));
 
 const ms = (n: number): string => `${n.toFixed(2)} ms`;
 const fps = (n: number): string => n.toFixed(1);
@@ -34,7 +36,7 @@ export function Diagnostics() {
       <p className="diag-none">Sin datos de diagnóstico todavía.</p>
       {GROUPS.map((g) => <section key={g.t}><h2>{g.t}</h2><dl>{g.rows.map(([t]) => <div key={t}><dt>{t}</dt><dd>—</dd></div>)}</dl></section>)}
       {/* Con el ratón: el teclado sigue conduciendo. */}
-      <div className="diag-views" role="group" aria-label="Vistas de depuración">{DEBUG_VIEWS.map((v) => <button key={v.id} type="button" tabIndex={-1} aria-pressed={views.has(v.id)} onMouseDown={(e) => e.preventDefault()} onClick={() => flip(v.id)}>{v.label}</button>)}</div>
+      <div className="diag-views" role="group" aria-label="Vistas de depuración">{VIEWS.map((v) => <button key={v.id} type="button" tabIndex={-1} aria-pressed={views.has(v.id)} onMouseDown={(e) => e.preventDefault()} onClick={() => flip(v.id)}>{v.label}</button>)}</div>
     </aside>
   );
 }

@@ -1,5 +1,17 @@
 # Cambios
 
+## Road to the Crown (01-01-2027)
+- Campaña nueva: 15 rivales con historia, auto y estilo propios; requisitos por etapa y duelo final de cada uno.
+- 253 pruebas (antes 43), con duración, nivel recomendado y dificultad para tu auto.
+- Cada auto respira como el real: el turbo y el nitro son piezas aparte. 13 familias de mejoras de 4 escalones, con dependencias.
+- Economía nueva: auto inicial modesto, venta de autos y confirmación al comprar.
+- Garaje rehecho en seis secciones, con filtros, favoritos y comparación. Menús y HUD adaptados a teléfono vertical y horizontal.
+- Retos entre jugadores en plena calle, con ruta de A a B en el mapa; el servidor cronometra y paga.
+- Mapa: vista previa de la ruta, filtros y marcadores propios.
+- Los rivales ya no alteran su potencia según tu posición ni se teletransportan al atascarse.
+- Sin el tirón al empezar una persecución o activar el GPS.
+- Las partidas anteriores se convierten y se guarda una copia del original.
+
 ## 1.0.0-rc (30-12-2026)
 - Multijugador: cada auto se ve donde está en ese instante (antes, unos 0,2 s atrás) y sin tirones; se ven el derrape, el humo, las huellas, el freno de mano, las marchas y el peso de los demás.
 - Multijugador: quien vuelve tras una caída no sale repetido, nadie aparece encima de otro y los choques entre jugadores ya no hacen volar los autos.

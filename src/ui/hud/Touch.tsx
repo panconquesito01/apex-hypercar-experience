@@ -26,7 +26,7 @@ export function Touch() {
   if (!s) return null;
   const tap = (id: ActionId, label: string, body: React.ReactNode, cls = '') => <button type="button" tabIndex={-1} data-tap={id} data-snd="none" aria-label={label} className={cx('t-key', `t-${id}`, cls)}>{body}</button>;
   return (
-    <div ref={ref} className={cx('touchpad', s.swap && 'swap', auto && 'autoshift', s.autoThrottle && 'autogas')} role="group" aria-label="Controles en pantalla">
+    <div ref={ref} className={cx('touchpad', s.swap && 'swap', auto && 'autoshift', s.autoThrottle && 'autogas')} style={{ '--ts': s.size, '--ti': s.inset, '--tl': s.lift } as React.CSSProperties} role="group" aria-label="Controles en pantalla">
       {s.steering === 'slide' && <div className="t-slide" data-steer><span>{icon('M14 6l-6 6 6 6')}{icon('M10 6l6 6-6 6')}</span><i>{icon('M12 2.6a9.4 9.4 0 1 0 0 18.8 9.4 9.4 0 0 0 0-18.8M12 9.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8M2.8 11.2l6.8.4M21.2 11.2l-6.8.4M12 14.4v6.8')}</i></div>}
       {s.steering === 'buttons' && <><div className="t-key t-left" data-hold="left" aria-label="Izquierda">{icon('M15 4 7 12l8 8')}</div><div className="t-key t-right" data-hold="right" aria-label="Derecha">{icon('M9 4l8 8-8 8')}</div></>}
       {s.steering === 'tilt' && <div className="t-tilt" aria-hidden="true"><i /></div>}
@@ -67,7 +67,7 @@ function control(root: HTMLElement, s: TouchSettings): () => void {
   // En los arrancones el cambio es siempre manual. La carga se escribe solo cuando cambia un 1 %.
   const charge = (['nitro', 'pulse'] as const).map((id) => ({ id, el: root.querySelector<HTMLElement>(`.t-${id}`)!, last: -1 }));
   const beat = (): void => {
-    root.classList.toggle('drag', hudFrame.race?.kind === 'drag');
+    root.classList.toggle('drag', hudFrame.race?.kind === 'drag'); root.classList.toggle('no-nitro', !hudFrame.telemetry.nitroKit);
     for (const c of charge) { const v = Math.round(hudFrame.telemetry[c.id] * 100); if (v === c.last) continue; c.last = v; c.el.style.setProperty('--c', String(v)); c.el.classList.toggle('empty', v < 3); }
   };
   beat(); const drag = window.setInterval(beat, 100);

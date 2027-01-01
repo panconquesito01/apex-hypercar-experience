@@ -1,10 +1,18 @@
-import type { DistrictId, EventInfo, RaceKind, RivalInfo, WeatherKind } from '@/shared/contracts';
+import type { DistrictId, EventInfo, EventTag, RaceKind, VehicleClass, WeatherKind } from '@/shared/contracts';
+import { RIVALS, STAGE_PI, WEIGHT, rivalById, stageCredits, stageReputation } from '@/gameplay/career/rivals';
+import { classOf } from '@/vehicles/config/performance';
+import catalog from './catalog.json';
+export { RIVALS };
 import { brumal, riverV } from '@/world/generation/natural';
 /** Punto en el marco de Brumal (u a lo largo del río, v hacia la ribera sur). */
 const n = (u: number, v: number): [number, number] => brumal(u, v + riverV(u));
-export interface EventDef { id: string; name: string; kind: RaceKind; district: DistrictId; laps: number; closed: boolean; pts: [number, number][]; reward: number; reputation: number; requiredReputation: number; rivalId: string | null; hour: number | null; weather: WeatherKind | null; racers: number; description: string; /** segundos (crono/evasión), puntos (derrape) o km/h acumulados (radares) para oro, plata, bronce. */ targets?: [number, number, number]; /** Cuánto pesa el auto en la meta: menos en trazados muy trabados. */ fit?: number; level?: number }
-const e = (id: string, name: string, kind: RaceKind, district: DistrictId, laps: number, closed: boolean, pts: [number, number][], reward: number, reputation: number, req: number, racers: number, description: string, x: Partial<EventDef> = {}): EventDef => ({ id, name, kind, district, laps, closed, pts, reward, reputation, requiredReputation: req, rivalId: null, hour: null, weather: null, racers, description, ...x });
-export const EVENTS: EventDef[] = [
+export interface EventDef { id: string; name: string; kind: RaceKind; district: DistrictId; laps: number; closed: boolean; pts: [number, number][]; reward: number; reputation: number; requiredReputation: number; rivalId: string | null; hour: number | null; weather: WeatherKind | null; racers: number; description: string; /** segundos (crono/evasión), puntos (derrape) o km/h acumulados (radares) para oro, plata, bronce. */ targets?: [number, number, number]; /** Cuánto pesa el auto en la meta: menos en trazados muy trabados. */ fit?: number; level?: number;
+  /** Etapa que la abre: 15 a 1; 0 = después de la corona. */ stage: number; tag?: EventTag; /** Solo esta marca. */ brand?: string; /** Orden del duelo dentro de su etapa. */ duel?: number; /** Desempeño recomendado y de los rivales. */ pi: number; /** Retos: 'open' = sin muros guía; 'free' = cada quien elige por dónde. */ rule?: 'open' | 'free'; /** Índices de la trazada con control; si falta, van parejos. */ at?: number[]; /** Solo autos de hasta esta clase. */ maxClass?: VehicleClass; /** Medidas del trazado, calculadas al generar el catálogo. */ km: number; x: number; y: number; z: number; est: number; curvy: number }
+type Raw = Omit<EventDef, 'pi' | 'km' | 'x' | 'y' | 'z' | 'est' | 'curvy'>
+const STAGE_OF: Record<string, number> = { 'primer-pulso': 15, 'vuelta-meridian': 15, 'marea-baja': 15, 'reto-lince': 15, 'san-telmo': 14, 'oxido-vivo': 14, 'un-kilometro': 14, 'peajes-costa': 14, 'reto-cobalto': 14, 'puente-estuario': 13, 'alto-dorado': 13, 'radares-del-anillo': 13, 'reto-vela': 13, 'plaza-vieja': 12, 'media-luna': 12, 'garganta-lateral': 12, 'reto-indigo': 12, interurbana: 11, 'pista-aerodromo': 11, 'peajes-anillo': 11, 'reto-atlas': 11, 'sin-ultimo': 10, 'turno-de-noche': 10, 'corte-de-luces': 10, 'reto-reina': 10, condor: 9, vinedos: 9, 'eco-inverso': 9, 'bruma-ultimo': 8, 'examen-final': 8, 'paso-niebla': 7, 'camino-real': 7, 'recta-norte': 6, 'anillo-total': 6, 'faro-contrarreloj': 5, 'ruta-nueve': 5, circunvalacion: 4, 'radares-del-lago': 4, 'halcon-de-lado': 3, 'gran-valle': 3, 'vientos-contrarreloj': 2, 'dos-ciudades': 2, 'tormenta-central': 1 };
+const e = (id: string, name: string, kind: RaceKind, district: DistrictId, laps: number, closed: boolean, pts: [number, number][], reward: number, reputation: number, req: number, racers: number, description: string, x: Partial<EventDef> = {}): Raw => ({ stage: STAGE_OF[id]!, ...(id.startsWith('reto-') ? { tag: 'duel' as const, duel: 0 } : {}), id, name, kind, district, laps, closed, pts, reward, reputation, requiredReputation: req, rivalId: null, hour: null, weather: null, racers, description, ...x });
+/** Trazados hechos a mano: conservan su identificador, y con él los récords de partidas anteriores. */
+export const HAND: Raw[] = [
   e('primer-pulso', 'Primer Pulso', 'sprint', 'central', 1, false, [[-290, 140], [270, 140], [480, 350], [130, 560], [-290, 560]], 4200, 160, 0, 4, 'Presentación en sociedad: una pasada por el corazón de Central Meridian.'),
   e('vuelta-meridian', 'Vuelta Meridian', 'circuit', 'central', 3, true, [[-80, 210], [-290, -280], [-500, 70], [-290, 420]], 6800, 230, 0, 5, 'Tres vueltas entre torres. Frenadas en ángulo recto y ningún margen.'),
   e('marea-baja', 'Marea Baja', 'timetrial', 'oceanfront', 1, false, [[560, 1130], [130, 1110], [-700, 1020], [-1700, 1050], [-2230, 700]], 5200, 200, 40, 1, 'Contrarreloj por el Paseo del Océano, de punta a punta.', { targets: [44, 50, 59], hour: 17.2 }),
@@ -51,27 +59,19 @@ export const EVENTS: EventDef[] = [
   e('tormenta-central', 'Tormenta Central', 'circuit', 'central', 3, true, [[-500, 210], [-500, -210], [-290, -280], [-80, -70], [130, 140], [480, 210], [340, 420], [-80, 420]], 33000, 970, 2240, 6, 'Lluvia intensa, visibilidad mínima y seis autos muy cerca.', { hour: 21.5, weather: 'storm' }),
   e('reto-reina', 'Final: Reina Meridian', 'circuit', 'central', 3, true, [[-80, 210], [-80, -210], [-290, -280], [-500, 70], [-500, 490], [-500, 720], [-80, 1000], [340, 720], [340, 490], [130, 420]], 120000, 2700, 2800, 2, 'La mejor de APEX LEAGUE te espera frente a la torre Meridian.', { rivalId: 'reina', hour: 0.5 }),
 ];
-const r = (id: string, rank: number, name: string, alias: string, bio: string, specialty: RaceKind, vehicle: string, paint: string, skill: number, aggression: number, requiredReputation: number): RivalInfo => ({ id, rank, name, alias, bio, specialty, vehicle, paint, skill, aggression, requiredReputation });
-export const RIVALS: RivalInfo[] = [
-  r('lince', 6, 'Tomás Arriaga', 'Lince', 'Repartidor en Central Meridian. Memoriza semáforos como otros memorizan canciones.', 'sprint', 'vw-golf-r32', '#d9a11e', 0.66, 0.45, 220),
-  r('cobalto', 5, 'Renata Solís', 'Cobalto', 'Soldadora naval. Prefiere la lluvia porque a los demás les da miedo.', 'circuit', 'nissan-gtr-r34', '#1f4fa3', 0.74, 0.7, 480),
-  r('vela', 4, 'Ignacio Prado', 'Vela', 'Ex regatista. Lee el viento de la costanera y lo usa de rebufo.', 'sprint', 'mercedes-slr', '#e9e4d6', 0.8, 0.35, 880),
-  r('indigo', 3, 'Mara Quiñones', 'Índigo', 'Coreógrafa. Dice que una curva mal cerrada se nota desde la última fila.', 'drift', 'porsche-carrera-gt', '#45309a', 0.84, 0.55, 1360),
-  r('atlas', 2, 'Bruno Weiss', 'Atlas', 'Ingeniero de puentes. No corre contra personas, corre contra la distancia.', 'sprint', 'bugatti-chiron', '#2f3b34', 0.92, 0.5, 2000),
-  r('reina', 1, 'Aurelia Montt', 'Reina Meridian', 'Fundó APEX LEAGUE y nunca perdió en el centro. Todavía guarda las llaves de su primer auto.', 'circuit', 'jesko-attack', '#8c1020', 0.98, 0.65, 2800),
-];
-export const RACER_NAMES = ['Nico', 'Sable', 'Tala', 'Kobe', 'Ruta', 'Dalia', 'Fausto', 'Lira', 'Onix', 'Brisa'];
-export const toInfo = (d: EventDef, lengthKm: number, x: number, z: number): EventInfo => ({ id: d.id, name: d.name, kind: d.kind, district: d.district, laps: d.laps, lengthKm, reward: d.reward, reputation: d.reputation, requiredReputation: d.requiredReputation, rivalId: d.rivalId, x, z, night: d.hour !== null && (d.hour > 18.5 || d.hour < 5.5), weather: d.weather, description: d.description });
-
-/** Desempeño → cuánto cambia la meta. Sale de medir a la IA en los mismos trazados con autos de cada clase. */
-const FIT: Record<'time' | 'trap' | 'drift', [number, number][]> = {
-  time: [[193, 1.9], [273, 1.47], [376, 1.18], [452, 1.1], [562, 1], [646, 0.97], [890, 0.92]],
-  trap: [[193, 0.42], [273, 0.52], [376, 0.68], [452, 0.74], [562, 0.87], [646, 0.98], [890, 1.1]],
-  drift: [[193, 0.45], [273, 0.66], [376, 0.88], [452, 0.94], [562, 1], [890, 1]],
-};
-export function targetScale(kind: RaceKind, performance: number): number { const t = FIT[kind === 'drift' ? 'drift' : kind === 'speedtrap' ? 'trap' : 'time']; if (performance <= t[0]![0]) return t[0]![1]; for (let i = 1; i < t.length; i++) { const [a, x] = t[i - 1]!, [b, y] = t[i]!; if (performance <= b) return x + ((y - x) * (performance - a)) / (b - a); } return t.at(-1)![1]; }
-/** Las metas de tiempo, puntos y radares se ajustan al desempeño del auto con el que se corre. */
-export function fitTargets(d: EventDef, performance: number): EventDef {
-  if (!d.targets || d.kind === 'evasion') return d; const k = Math.pow(targetScale(d.kind, performance), d.fit ?? 1), to = (n: number): number => (d.kind === 'drift' || d.kind === 'speedtrap' ? Math.round((n * k) / 50) * 50 : Math.round(n * k));
-  return { ...d, targets: [to(d.targets[0]), to(d.targets[1]), to(d.targets[2])] };
+const SIDE: ReadonlySet<RaceKind> = new Set(['timetrial', 'speedtrap', 'drift', 'toll', 'evasion']);
+/** Reto (contra el reloj, el radar o la policía) o carrera contra otros. */
+export const isChallenge = (e: { kind: RaceKind; rivalId: string | null }): boolean => !e.rivalId && SIDE.has(e.kind);
+const META = catalog.meta as unknown as Record<string, { km: number; x: number; y: number; z: number; est: number; curvy: number; targets?: [number, number, number] }>;
+function finish(d: Raw): EventDef {
+  const m = META[d.id]!, rv = rivalById(d.rivalId), s = d.stage, w = d.rivalId ? WEIGHT.duel : isChallenge(d) ? WEIGHT.challenge : WEIGHT.race, ask = d.tag === 'endurance' ? 1.45 : d.tag === 'special' ? 1.3 : d.tag === 'brand' ? 1.25 : 1, pi = (rv ? rv.pi : STAGE_PI[s]!) ;
+  // Una carrera corta paga algo menos que una larga de la misma etapa; el promedio de la etapa no cambia.
+  const size = Math.min(1.25, Math.max(0.8, 0.7 + m.est / 400)), part = d.rivalId ? 1 : size * ask; return { ...d, ...m, pi, ...(d.tag === 'class' ? { maxClass: classOf(pi) } : {}), reward: Math.round((stageCredits(s) * w * part) / 50) * 50, reputation: Math.round(stageReputation(s) * w), requiredReputation: 0 };
 }
+export const EVENTS: EventDef[] = [...HAND, ...(catalog.events as unknown as Raw[])].filter((d) => META[d.id]).map(finish);
+const BY_ID = new Map(EVENTS.map((d) => [d.id, d]));
+export const eventById = (id: string): EventDef | undefined => BY_ID.get(id);
+export const RACER_NAMES = ['Nico', 'Sable', 'Tala', 'Kobe', 'Ruta', 'Dalia', 'Fausto', 'Lira', 'Onix', 'Brisa'];
+const INFO = new WeakMap<EventDef, EventInfo>();
+export const toInfo = (d: EventDef): EventInfo => { let i = INFO.get(d); if (!i) INFO.set(d, (i = info(d))); return i; };
+const info = (d: EventDef): EventInfo => ({ id: d.id, name: d.name, kind: d.kind, district: d.district, laps: d.laps, lengthKm: d.km, reward: d.reward, reputation: d.reputation, requiredReputation: d.requiredReputation, rivalId: d.rivalId, x: d.x, z: d.z, night: d.hour !== null && (d.hour > 18.5 || d.hour < 5.5), weather: d.weather, description: d.description, stage: d.stage, tag: d.tag ?? null, brand: d.brand ?? null, duel: d.duel ?? 0, pi: d.pi, maxClass: d.maxClass ?? null, racers: d.racers, challenge: isChallenge(d), seconds: d.est, targets: d.targets ?? null });

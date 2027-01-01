@@ -7,7 +7,7 @@ import { launch } from '../shared/browser.mjs';
 const N = Number(process.argv[2] ?? 5), SEC = Number(process.argv[3] ?? 15), BASE = process.env.APEX_URL ?? 'http://127.0.0.1:5274', OUT = 'reports/multiplayer', EVENT = 'primer-pulso';
 mkdirSync(OUT, { recursive: true });
 const NET = () => { // 33 ± 12 ms por sentido, en orden; pausas ocasionales de 100 ms como las medidas en producción
-  const Real = window.WebSocket, line = () => { let at = 0; return (f) => { const n = performance.now(); at = Math.max(at, n + 27 + Math.random() * 14 + (Math.random() < 0.01 ? 100 : 0)); setTimeout(f, at - n); }; };
+  const Real = window.WebSocket, line = () => { let at = 0; const q = []; /* en fila: setTimeout redondea y podría adelantar un mensaje, algo que una conexión real no hace */ return (f) => { const n = performance.now(); at = Math.max(at, n + 27 + Math.random() * 14 + (Math.random() < 0.01 ? 100 : 0)); q.push(f); setTimeout(() => q.shift()(), at - n); }; };
   window.WebSocket = class extends Real { constructor(u, p) { super(u, p); const down = line(), up = line(), send = super.send.bind(this); this.send = (d) => up(() => { if (this.readyState === 1) send(d); }); let h = null; Object.defineProperty(this, 'onmessage', { set: (f) => { h = f; }, get: () => h }); super.addEventListener('message', (e) => down(() => h?.(e))); } };
 };
 const screen = (p, s, t = 90_000) => p.waitForFunction((x) => window.__apex?.ui.getState().screen === x, s, { timeout: t });

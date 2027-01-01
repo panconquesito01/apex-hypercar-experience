@@ -25,7 +25,7 @@ export function startHud(root: HTMLElement): () => void {
   const tach = new Tach(q('tach') as HTMLCanvasElement), mini = new Minimap(q('mini') as HTMLCanvasElement);
   const digits = all('digit').map((e) => ({ n: new NumSlot(e, digit), dim: new ClassSlot(e, 'dim') }));
   const unit = new StrSlot(q('unit')), gear = new StrSlot(q('gear')), gearHot = new ClassSlot(q('gear'), 'hot');
-  const nitro = new BarSlot(q('nitro')), nitroOn = new ClassSlot(q('nitrobox'), 'on'), boost = new BarSlot(q('boost')), hand = new ClassSlot(q('hand'), 'on'), drift = new ClassSlot(q('drift'), 'on');
+  const nitro = new BarSlot(q('nitro')), nitroOn = new ClassSlot(q('nitrobox'), 'on'), noNitro = new ClassSlot(q('nitrobox'), 'gone'), noBoost = new ClassSlot(q('boostbox'), 'gone'), boostN = new NumSlot(q('boostn'), (n) => `${(n / 10).toFixed(1).replace('.', ',')} bar`), boost = new BarSlot(q('boost')), hand = new ClassSlot(q('hand'), 'on'), drift = new ClassSlot(q('drift'), 'on');
   const pulse = new BarSlot(q('pulse')), pulseOn = new ClassSlot(q('pulsebox'), 'on'), dragBox = new ClassSlot(q('dragbox'), 'gone'), shift = new StrSlot(q('shift')), shiftGo = new ClassSlot(q('shift'), 'go'), shiftLate = new ClassSlot(q('shift'), 'late'), eheat = new BarSlot(q('eheat'));
   const district = new StrSlot(q('district')), clock = new NumSlot(q('clock'), (m) => fmtClock(m / 60));
   const promptBox = new ClassSlot(q('prompt'), 'show'), promptKey = new StrSlot(q('pkey')), promptText = new StrSlot(q('ptext')), promptHasKey = new ClassSlot(q('pkey'), 'gone');
@@ -71,7 +71,7 @@ export function startHud(root: HTMLElement): () => void {
     const limiter = t.rpm >= t.maxRpm * 0.96;
     tach.draw(t.rpm, t.maxRpm, t.nitroActive, limiter);
     gear.set(GEAR[t.gear + 1] ?? 'N'); gearHot.set(limiter);
-    nitro.set(t.nitro); nitroOn.set(t.nitroActive); boost.set(t.boost); hand.set(t.handbrake); drift.set(t.drifting); pulse.set(t.pulse); pulseOn.set(t.pulseOn);
+    noNitro.set(!t.nitroKit); noBoost.set(t.boostBar <= 0); if (t.nitroKit) { nitro.set(t.nitro); nitroOn.set(t.nitroActive); } if (t.boostBar > 0) { boost.set(t.boost); boostN.set(Math.round(t.boost * t.boostBar * 10)); } hand.set(t.handbrake); drift.set(t.drifting); pulse.set(t.pulse); pulseOn.set(t.pulseOn);
     const drag = r?.kind === 'drag'; dragBox.set(!drag); if (r && drag) { shift.set(r.shift === 'ready' ? (r.countdown > 0 ? 'Mantén ahí' : 'Cambia ya') : r.shift === 'late' ? (r.countdown > 0 ? 'Muy alto' : 'Pasado') : r.shift === 'perfect' ? '¡Perfecto!' : 'Motor'); shiftGo.set(r.shift === 'ready' || r.shift === 'perfect'); shiftLate.set(r.shift === 'late'); eheat.set(r.engineHeat); }
 
     // Carrera
